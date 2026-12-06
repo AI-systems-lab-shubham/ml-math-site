@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F6F1E7">
   <meta name="robots" content="noindex">
   <title>Page not found · ML Math</title>
@@ -12,6 +12,9 @@
   <style>
     /* Inline only: GitHub Pages serves this file at any URL depth, so relative links to CSS or fonts would break. */
     :root { --bone: #F6F1E7; --navy: #14213D; --burgundy: #7A1F3D; --muted: #4A5568; }
+    /* Dark theme: same values as site.css (DESIGN.md section 2). The saved choice is applied by the script below. */
+    :root[data-theme="dark"] { --bone: #1C1A17; --navy: #E4DCCD; --burgundy: #E7A3B4; --muted: #B3AA9A; --on-accent: #1C1A17; color-scheme: dark; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bone: #1C1A17; --navy: #E4DCCD; --burgundy: #E7A3B4; --muted: #B3AA9A; --on-accent: #1C1A17; color-scheme: dark; } }
     * { box-sizing: border-box; }
     html { background: var(--bone); }
     body { margin: 0; min-height: 100vh; background: var(--bone); color: var(--navy); font: 400 18px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -19,9 +22,19 @@
     .eyebrow { margin: 0 0 .5rem; font-size: .875rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
     h1 { margin: 0 0 1rem; font: 600 2rem/1.15 Fraunces, Georgia, serif; }
     p { margin: 0 0 1.5rem; }
-    a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.5rem; border-radius: 999px; background: var(--burgundy); color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+    a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.5rem; border-radius: 999px; background: var(--burgundy); color: var(--on-accent, #fff); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
     a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
   </style>
+  <script>
+    // Same rule as assets/js/rail-init.js (inline here: this page cannot load files by relative path).
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem("mlmath:ui:v1")).theme; } catch (e) {}
+      if (t !== "light" && t !== "dark") { try { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch (e) { t = "light"; } }
+      document.documentElement.setAttribute("data-theme", t);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#1C1A17" : "#F6F1E7");
+    })();
+  </script>
 </head>
 <body>
 <main id="main">

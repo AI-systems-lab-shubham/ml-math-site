@@ -36,7 +36,7 @@ function vectorsWidget(host) {
       svg("line", { x1: px(0), y1: py(0), x2: px(tip[0]), y2: py(0), style: stroke("blue", 3, "stroke-dasharray:3 6;stroke-linecap:round") }, plot);
       svg("line", { x1: px(tip[0]), y1: py(0), x2: px(tip[0]), y2: py(tip[1]), style: stroke("teal", 3, "stroke-dasharray:3 6;stroke-linecap:round") }, plot);
       arrow(plot, [0, 0], tip, "burgundy");
-      svg("circle", { cx: px(tip[0]), cy: py(tip[1]), r: 10, style: "fill:var(--c-burgundy);stroke:#fff;stroke-width:2;cursor:grab;touch-action:none" }, plot);
+      svg("circle", { cx: px(tip[0]), cy: py(tip[1]), r: 10, style: "fill:var(--c-burgundy);stroke:var(--paper);stroke-width:2;cursor:grab;touch-action:none" }, plot);
       text(c, px(tip[0]) + 14, py(tip[1]) - 12, `v = ${tup(tip)}`, { "text-anchor": "start", style: "fill:var(--c-burgundy)" });
       w.readout.textContent = `v = ${tup(v())}\nv${sub(1)} = ${n(vals[0])} across (blue dots)  ·  v${sub(2)} = ${n(vals[1])} up (teal dots)`;
     } else {
@@ -44,7 +44,7 @@ function vectorsWidget(host) {
       const gap = 84, box = 72, x0 = 320 - (count * gap) / 2 + (gap - box) / 2;
       v().forEach((value, k) => {
         const x = x0 + k * gap;
-        svg("rect", { x, y: 140, width: box, height: 72, rx: 8, style: "fill:#fff;stroke:var(--c-burgundy);stroke-width:2.5" }, c);
+        svg("rect", { x, y: 140, width: box, height: 72, rx: 8, style: "fill:var(--surface);stroke:var(--c-burgundy);stroke-width:2.5" }, c);
         text(c, x + box / 2, 184, n(value), { "text-anchor": "middle" });
         text(c, x + box / 2, 130, `v${sub(k + 1)}`, { "text-anchor": "middle", style: "fill:var(--c-burgundy)" });
       });
@@ -221,13 +221,13 @@ function multiplyWidget(host) {
   const matrix = (c, M, x0, y0, opts = {}) => {
     const { rows, cols } = shape(M);
     const wd = cols * CW, ht = rows * CH;
-    if (opts.hiRow != null) svg("rect", { x: x0, y: y0 + opts.hiRow * CH, width: wd, height: CH, rx: 4, style: "fill:#E4EAF4;stroke:var(--c-navy);stroke-width:2.5" }, c);
-    if (opts.hiCol != null) svg("rect", { x: x0 + opts.hiCol * CW, y: y0, width: CW, height: ht, rx: 4, style: "fill:#DDEFEC;stroke:var(--c-teal);stroke-width:2.5" }, c);
+    if (opts.hiRow != null) svg("rect", { x: x0, y: y0 + opts.hiRow * CH, width: wd, height: CH, rx: 4, style: "fill:var(--hi-row);stroke:var(--c-navy);stroke-width:2.5" }, c);
+    if (opts.hiCol != null) svg("rect", { x: x0 + opts.hiCol * CW, y: y0, width: CW, height: ht, rx: 4, style: "fill:var(--hi-col);stroke:var(--c-teal);stroke-width:2.5" }, c);
     if (opts.hiCell) svg("rect", { x: x0 + opts.hiCell[1] * CW + 2, y: y0 + opts.hiCell[0] * CH + 2, width: CW - 4, height: CH - 4, rx: 6, style: "fill:var(--c-burgundy)" }, c);
     M.forEach((r, i) => r.forEach((value, j) => {
       const hidden = opts.mask && !opts.mask(i, j);
       const onCell = opts.hiCell && opts.hiCell[0] === i && opts.hiCell[1] === j;
-      text(c, x0 + j * CW + CW / 2, y0 + i * CH + CH / 2 + 5, hidden ? "·" : n(value), { "text-anchor": "middle", style: onCell ? "fill:#fff" : "" });
+      text(c, x0 + j * CW + CW / 2, y0 + i * CH + CH / 2 + 5, hidden ? "·" : n(value), { "text-anchor": "middle", style: onCell ? "fill:var(--on-accent)" : "" });
     }));
     const br = (x, dir) => `M ${x + dir * 6} ${y0 - 4} H ${x} V ${y0 + ht + 4} H ${x + dir * 6}`;
     svg("path", { d: br(x0 - 6, 1), style: "stroke:var(--navy);stroke-width:2;fill:none" }, c);
