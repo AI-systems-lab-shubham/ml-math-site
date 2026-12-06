@@ -25,8 +25,8 @@ const CW = 56, CH = 40;
 function table(c, M, x0, y0, { hiRow = null, hiCol = null, fmtCell = n } = {}) {
   const { rows, cols } = shape(M);
   const wd = cols * CW, ht = rows * CH;
-  if (hiRow != null) svg("rect", { x: x0, y: y0 + hiRow * CH, width: wd, height: CH, rx: 4, style: "fill:#E4EAF4;stroke:var(--c-navy);stroke-width:2.5" }, c);
-  if (hiCol != null) svg("rect", { x: x0 + hiCol * CW, y: y0, width: CW, height: ht, rx: 4, style: "fill:#E4EAF4;stroke:var(--c-navy);stroke-width:2.5" }, c);
+  if (hiRow != null) svg("rect", { x: x0, y: y0 + hiRow * CH, width: wd, height: CH, rx: 4, style: "fill:var(--hi-row);stroke:var(--c-navy);stroke-width:2.5" }, c);
+  if (hiCol != null) svg("rect", { x: x0 + hiCol * CW, y: y0, width: CW, height: ht, rx: 4, style: "fill:var(--hi-row);stroke:var(--c-navy);stroke-width:2.5" }, c);
   M.forEach((r, i) => r.forEach((value, j) => text(c, x0 + j * CW + CW / 2, y0 + i * CH + CH / 2 + 5, fmtCell(value), { "text-anchor": "middle" })));
   const br = (x, dir) => `M ${x + dir * 6} ${y0 - 4} H ${x} V ${y0 + ht + 4} H ${x + dir * 6}`;
   svg("path", { d: br(x0 - 6, 1), style: "stroke:var(--navy);stroke-width:2;fill:none" }, c);
@@ -286,7 +286,7 @@ function transformWidget(host) {
     const plot = drawZPlane(c);
     const M = matrixNow();
     const poly = (pts, style) => svg("polygon", { points: pts.map((q) => `${zx(q[0])},${zy(q[1])}`).join(" "), style }, plot);
-    poly(unitSquare, "fill:none;stroke:var(--ink-muted, #6b6b6b);stroke-width:2;stroke-dasharray:6 6");
+    poly(unitSquare, "fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6");
     poly(transformedSquare(M), "fill:var(--c-navy);fill-opacity:0.22;stroke:var(--c-navy);stroke-width:3");
     const c1 = column(M, 1), c2 = column(M, 2);
     zarrow(plot, c1, "teal");

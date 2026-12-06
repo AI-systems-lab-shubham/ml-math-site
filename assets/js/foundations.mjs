@@ -41,13 +41,13 @@ function variablesWidget(host) {
     text(c, 50, 40, "Three copies of x, then 2 more", { "text-anchor": "start" });
     colors.forEach((col, i) => {
       if (x > 0) {
-        svg("rect", { x: cursor, y: 70, width: x * u, height: 56, rx: 6, style: `${fill(col)};stroke:#fff;stroke-width:2` }, c);
-        if (x * u > 24) text(c, cursor + (x * u) / 2, 104, "x", { "text-anchor": "middle", style: "fill:#fff" });
+        svg("rect", { x: cursor, y: 70, width: x * u, height: 56, rx: 6, style: `${fill(col)};stroke:var(--paper);stroke-width:2` }, c);
+        if (x * u > 24) text(c, cursor + (x * u) / 2, 104, "x", { "text-anchor": "middle", style: "fill:var(--on-accent)" });
       }
       cursor += x * u;
     });
-    svg("rect", { x: cursor, y: 70, width: 2 * u, height: 56, rx: 6, style: `${fill("ochre")};stroke:#fff;stroke-width:2` }, c);
-    text(c, cursor + u, 104, "2", { "text-anchor": "middle", style: "fill:#fff" });
+    svg("rect", { x: cursor, y: 70, width: 2 * u, height: 56, rx: 6, style: `${fill("ochre")};stroke:var(--paper);stroke-width:2` }, c);
+    text(c, cursor + u, 104, "2", { "text-anchor": "middle", style: "fill:var(--on-accent)" });
     const value = affine(3, x, 2);
     text(c, 50, 190, "Total length", { "text-anchor": "start" });
     svg("rect", { x: 50, y: 206, width: Math.max(value * u, 2), height: 56, rx: 6, style: `${fill("navy")}` }, c);
@@ -89,7 +89,7 @@ function equationsWidget(host) {
     const second = secondEquations[which];
     if (second) line(second, "burgundy", "stroke-dasharray:8 5");
     const y = 4 - x;
-    svg("circle", { cx: sx(x), cy: sy(y), r: 9, style: `${fill("teal")};stroke:#fff;stroke-width:2` }, plot);
+    svg("circle", { cx: sx(x), cy: sy(y), r: 9, style: `${fill("teal")};stroke:var(--paper);stroke-width:2` }, plot);
     let msg = `Point (x, y) = (${x}, ${y}).   x + y = ${x + y}   ✓ on the line`;
     if (second) {
       const res = solveTwoEquations(first, second);
@@ -143,7 +143,7 @@ function functionsWidget(host) {
     const y = f.fn(x);
     svg("line", { x1: sx(x), x2: sx(x), y1: sy(0), y2: sy(y), style: stroke("ochre", 2, "stroke-dasharray:6 4") }, plot);
     svg("line", { x1: sx(0), x2: sx(x), y1: sy(y), y2: sy(y), style: stroke("teal", 2, "stroke-dasharray:6 4") }, plot);
-    svg("circle", { cx: sx(x), cy: sy(y), r: 9, style: `${fill("burgundy")};stroke:#fff;stroke-width:2` }, plot);
+    svg("circle", { cx: sx(x), cy: sy(y), r: 9, style: `${fill("burgundy")};stroke:var(--paper);stroke-width:2` }, plot);
     axisNames(w.canvas, { sx, sy }, win, { x: "input", y: "output" });
     const table = tabulate(f.fn, [-2, -1, 0, 1, 2]).map((p) => `${minus(p.x)}→${minus(p.y)}`).join("   ");
     w.readout.style.whiteSpace = "pre-line";
@@ -176,10 +176,10 @@ function slopeWidget(host) {
     const p0 = { x: 0, y: linearValue(m, 0, b) };
     const p1 = { x: 1, y: linearValue(m, 1, b) };
     svg("polyline", { points: `${sx(0)},${sy(p0.y)} ${sx(1)},${sy(p0.y)} ${sx(1)},${sy(p1.y)}`, style: stroke("burgundy", 3) }, plot);
-    svg("circle", { cx: sx(0), cy: sy(b), r: 8, style: `${fill("ochre")};stroke:#fff;stroke-width:2` }, plot);
+    svg("circle", { cx: sx(0), cy: sy(b), r: 8, style: `${fill("ochre")};stroke:var(--paper);stroke-width:2` }, plot);
     const xi = xIntercept(m, b);
     if (xi !== null && xi >= win.xMin && xi <= win.xMax) {
-      svg("rect", { x: sx(xi) - 7, y: sy(0) - 7, width: 14, height: 14, style: `${fill("teal")};stroke:#fff;stroke-width:2` }, plot);
+      svg("rect", { x: sx(xi) - 7, y: sy(0) - 7, width: 14, height: 14, style: `${fill("teal")};stroke:var(--paper);stroke-width:2` }, plot);
     }
     axisNames(w.canvas, { sx, sy }, win);
     const slope = slopeBetween(p0, p1);
@@ -220,7 +220,7 @@ function exponentsWidget(host) {
       svg("rect", { x: x0, y: sy(v), width: slot * 0.7, height: Math.max(base - sy(v), 1), rx: 3, style: fill("burgundy") }, w.canvas);
       const a = Math.max(add[n], 0);
       const cx = x0 + slot * 0.35, cy = sy(a);
-      svg("polygon", { points: `${cx},${cy - 7} ${cx + 7},${cy} ${cx},${cy + 7} ${cx - 7},${cy}`, style: `${fill("ochre")};stroke:#fff;stroke-width:1.5` }, w.canvas);
+      svg("polygon", { points: `${cx},${cy - 7} ${cx + 7},${cy} ${cx},${cy + 7} ${cx - 7},${cy}`, style: `${fill("ochre")};stroke:var(--paper);stroke-width:1.5` }, w.canvas);
       const t = svg("text", { class: "tick-label", x: x0 + slot * 0.35, y: base + 18, "text-anchor": "middle" }, w.canvas);
       t.textContent = String(n);
     });
@@ -265,7 +265,7 @@ function logsWidget(host) {
     for (let j = 0; j <= maxK; j += 1) {
       const reached = j <= k;
       svg("rect", { x: 40 + j * slotW, y: 40, width: slotW - 8, height: 44, rx: 6, style: reached ? fill("blue") : "fill:none;stroke:var(--c-blue);stroke-width:1.5;stroke-dasharray:5 4" }, c);
-      text(c, 40 + j * slotW + (slotW - 8) / 2, 68, short(exponentialValue(1, base, j)), { "text-anchor": "middle", style: reached ? "fill:#fff" : "" });
+      text(c, 40 + j * slotW + (slotW - 8) / 2, 68, short(exponentialValue(1, base, j)), { "text-anchor": "middle", style: reached ? "fill:var(--on-accent)" : "" });
       if (j > 0) text(c, 40 + j * slotW - 4, 28, `×${base}`, { "text-anchor": "middle", class: "tick-label" });
     }
     
@@ -275,7 +275,7 @@ function logsWidget(host) {
       text(c, 40, y - 30, name, { "text-anchor": "start" });
       svg("line", { class: "axis", x1: 40, x2: 600, y1: y, y2: y }, c);
       for (let j = 0; j <= maxK; j += 1) svg("line", { class: "grid", x1: pos(j), x2: pos(j), y1: y - 8, y2: y + 8 }, c);
-      svg("circle", { cx: pos(k), cy: y, r: 11, style: `${fill("burgundy")};stroke:#fff;stroke-width:2` }, c);
+      svg("circle", { cx: pos(k), cy: y, r: 11, style: `${fill("burgundy")};stroke:var(--paper);stroke-width:2` }, c);
     };
     ruler(200, "Ordinary ruler", (j) => 40 + (exponentialValue(1, base, j) / top) * 560);
     ruler(320, "Log ruler", (j) => 40 + (j / maxK) * 560);
@@ -352,7 +352,7 @@ function averageWidget(host) {
       svg("line", { class: "grid", x1: sx(t), x2: sx(t), y1: 194, y2: 206 }, c);
       text(c, sx(t), 226, String(t), { class: "tick-label", "text-anchor": "middle" });
     }
-    values.forEach((v, idx) => svg("circle", { cx: sx(v), cy: 200, r: idx === 4 ? 7 : 6, style: `${fill(idx === 4 ? "ochre" : "blue")};stroke:#fff;stroke-width:2;opacity:.9` }, c));
+    values.forEach((v, idx) => svg("circle", { cx: sx(v), cy: 200, r: idx === 4 ? 7 : 6, style: `${fill(idx === 4 ? "ochre" : "blue")};stroke:var(--paper);stroke-width:2;opacity:.9` }, c));
     const m = mean(values);
     const md = median(values);
     svg("polygon", { points: `${sx(m)},250 ${sx(m) - 10},274 ${sx(m) + 10},274`, style: `${fill("burgundy")}` }, c);
@@ -391,7 +391,7 @@ function circleWidget(host) {
       const r2 = 36, end = (a * Math.PI) / 180;
       svg("path", { d: `M ${cx + r2} ${cy} A ${r2} ${r2} 0 ${a > 180 ? 1 : 0} 0 ${cx + r2 * Math.cos(end) /* num-ok: svg coordinate */} ${cy - r2 * Math.sin(end) /* num-ok: svg coordinate */}`, style: stroke("burgundy", 2) }, c);
     }
-    svg("circle", { cx: px, cy: py, r: 9, style: `${fill("burgundy")};stroke:#fff;stroke-width:2` }, c);
+    svg("circle", { cx: px, cy: py, r: 9, style: `${fill("burgundy")};stroke:var(--paper);stroke-width:2` }, c);
     text(c, cx + R + 22, cy - 8, "1", { class: "tick-label", "text-anchor": "start" });
     text(c, cx + 8, cy - R - 24, "1", { class: "tick-label", "text-anchor": "start" });
     w.readout.style.whiteSpace = "pre-line";
@@ -419,7 +419,7 @@ function notationWidget(host) {
       const x0 = 50 + idx * 112;
       const on = idx + 1 === i;
       svg("rect", { x: x0, y: 130, width: 96, height: 80, rx: 8, style: on ? fill("burgundy") : "fill:none;stroke:var(--line-strong);stroke-width:2" }, c);
-      text(c, x0 + 48, 182, String(v), { "text-anchor": "middle", style: on ? "fill:#fff" : "" });
+      text(c, x0 + 48, 182, String(v), { "text-anchor": "middle", style: on ? "fill:var(--on-accent)" : "" });
       text(c, x0 + 48, 120, `x${sub(idx + 1)}`, { "text-anchor": "middle", style: on ? "fill:var(--c-burgundy)" : "" });
     });
     w.readout.textContent = `x${sub(i)} = ${entryAt(list, i)}   ·   ${i} ∈ {1, …, ${list.length}} ✓`;

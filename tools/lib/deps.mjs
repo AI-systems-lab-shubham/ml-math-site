@@ -118,5 +118,6 @@ export function e2eFor(pages) {
   if (kinds.has("overview")) ["e2e-structure", "e2e-lesson-nav", "e2e-switcher"].forEach((n) => names.add(n));
   if (kinds.has("home")) ["e2e-structure", "e2e-nav", "e2e-progress-menu"].forEach((n) => names.add(n));
   if (kinds.has("404")) names.add("e2e-404");
+  if (kinds.size) names.add("e2e-theme");   // every page has the theme toggle (or, for 404, the inline theme)
   return names;
 }

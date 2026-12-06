@@ -48,7 +48,10 @@ const ALL_STEPS = [
   { name: "e2e-widgets", cmd: ["node", "tests/e2e/widgets-lazy.mjs"], browser: true, pagesArg: true },
   { name: "e2e-checks", cmd: ["node", "tests/e2e/checks.mjs"], browser: true },
   { name: "e2e-404", cmd: ["node", "tests/e2e/404.mjs"], browser: true },
+  { name: "e2e-theme", cmd: ["node", "tests/e2e/theme.mjs"], browser: true },
   { name: "ui", cmd: ["node", "tools/ui-verify.mjs"], browser: true, ui: true },
+  // Dark theme at three widths (its own --widths comes first, so --changed's appended widths do not override it).
+  { name: "ui-dark", cmd: ["node", "tools/ui-verify.mjs", "--scheme", "dark", "--widths", "375,900,1280"], browser: true, ui: true },
   { name: "email", cmd: ["node", "tools/check-email.mjs"], skipWhen: (out) => /^skipped:/m.test(out) },
 ];
 const only = opt("--only")?.split(",").filter(Boolean) ?? null;   // step names; they run in the order given
