@@ -18,7 +18,10 @@ const ONLY_PAGES = arg("--pages")?.split(",") ?? null;
 const JOBS = Number(arg("--jobs") ?? defaultJobs());   // pages checked at the same time (default 2, MLMATH_JOBS overrides)
 const ONLY_CHECKS = arg("--checks")?.split(",") ?? null;
 const SHOTS = !process.argv.includes("--no-shots");
-const REPORT_DIR = path.resolve(process.env.REPORT_DIR ?? path.join(siteRoot, "reports"));
+// --scheme dark runs every page with the device set to dark (DESIGN.md section 2); its report goes to reports/dark/.
+const SCHEME = arg("--scheme") ?? "light";
+if (!["light", "dark"].includes(SCHEME)) { console.error(`--scheme must be light or dark, not ${SCHEME}`); process.exit(2); }
+const REPORT_DIR = path.resolve(process.env.REPORT_DIR ?? path.join(siteRoot, SCHEME === "dark" ? "reports/dark" : "reports"));
 const CROP_WIDTHS = [375, 900, 1280]; // widget crops at native size are written at these widths (those that are also in --widths)
 const AXE_PATH = process.env.AXE_PATH ?? "";
 const AXE_WIDTHS = [375, 768, 900, 1280, 1440]; // axe runs at these widths (those that are also in --widths)
@@ -396,7 +399,7 @@ if (want("axe") && !axeSource) {
 
 async function runPage(pg) {
   for (const width of WIDTHS) {
-    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: SCHEME });
     await ctx.addInitScript(() => {
       window.__cls = 0;
       try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* unsupported */ }
@@ -478,7 +481,7 @@ async function runPage(pg) {
   // Touch pass at the widths where the rail shows: with a coarse pointer every outline row must be 44px.
   if (want("tap-target")) {
     for (const width of WIDTHS.filter((w) => w >= 900)) {
-      const ctx = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true });
+      const ctx = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, colorScheme: SCHEME });
       const page = await ctx.newPage();
       await page.goto(new URL(pg.url, base).href, { waitUntil: "networkidle" });
       await page.waitForTimeout(400);
@@ -494,7 +497,7 @@ async function runPage(pg) {
   // Reduced motion: no running animation and no transition longer than a blink.
   if (want("reduced-motion")) {
     const width = WIDTHS[WIDTHS.length - 1];
-    const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce", colorScheme: SCHEME });
     const page = await ctx.newPage();
     await page.goto(new URL(pg.url, base).href, { waitUntil: "networkidle" });
     await mountWidgets(page);

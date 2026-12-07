@@ -25,7 +25,25 @@ Contrast ratios were computed against the page background (WCAG 2 formula).
 - Info: `--c-blue` on a pale blue tint.
 - Colour is never the only signal. Pair it with an icon, label, line style or marker shape.
 
-**Dark theme (phase 2, optional)**: bg `#0E1626`, text `#EDE6D8` (14.6:1), accent `#E58FA8` (7.6:1), muted `#A9B2C3` (8.5:1).
+**Semantic tokens** (both themes): `--surface` (widget, stepper and popover panels; `#FFFFFF` in light), `--on-accent` (text on a filled accent button), `--accent-hover`, `--hover` and `--hover-soft` (row hover), `--accent-wash` and `--accent-wash-strong` (selected rows), `--teal-tint`, `--design-tint`, `--hi-row` and `--hi-col` (matrix highlights), `--shadow-pop`. Never hard-code a colour in CSS or a widget: use a token so both themes work.
+
+**Dark theme**: warm lamplight on dark paper, not cool navy and not black. Text is off-white at about 12.7:1, deliberately below 14:1 so letters do not glare or halo on a dark ground. Accents are lighter, slightly desaturated versions of the light-theme hues, so a diagram keeps its meaning across themes (teal is still teal).
+
+| Token | Dark hex | Contrast on `--bone` |
+|---|---|---|
+| `--bone` / `--paper` / `--surface` | `#1C1A17` / `#24211D` / `#2A2622` | n/a |
+| `--navy` (text) | `#E4DCCD` | 12.7:1 |
+| `--muted` | `#B3AA9A` | 7.6:1 |
+| `--burgundy` (accent, dusty rose) | `#E7A3B4` | 8.5:1; `--on-accent` `#1C1A17` on it is 8.5:1 |
+| `--c-navy` (diagram ink) | `#A9AEF0` | 8.3:1 |
+| `--c-teal` / `--c-blue` / `--c-ochre` | `#7CC4B8` / `#7CBDEB` / `#DDB36A` | 8.6:1 / 8.5:1 / 8.9:1 |
+| `--ok` | `#8FCCA6` | 9.4:1 |
+| `--rule` | `#3A3530` | decorative only |
+| `--line-strong` | `#7A7264` | 3.65:1 on bone, 3.16:1 on surface |
+
+In dark, `--c-navy` (diagram ink) is a light indigo, not the cream text colour: lesson text calls those arrows and bars "navy", so they stay in the navy family. It is kept clearly apart from `--c-blue` (CIELAB ΔE about 22). Tints become low-alpha washes of their hue (12 to 18%). Popover shadow is `0 8px 24px rgba(0,0,0,.45)`.
+
+**Choosing the theme**: the site follows the device setting (`prefers-color-scheme`) until the learner presses the sun/moon button in the header. That choice is saved as `theme` in `mlmath:ui:v1` (interface preferences, not progress). `assets/js/rail-init.js` applies it before first paint, so there is no flash. The button names its action ("Switch to dark theme"). Switching cross-fades colours for 200ms, with no fade under reduced motion. All figures above are checked by `tests/theme.test.mjs`, which reads the tokens from `site.css`.
 
 ## 3. Typography
 - Headings: **Fraunces**, weight 600. Body and UI: **Inter**. Formulas in prose, code and live numbers in widgets: **JetBrains Mono**. Maths: KaTeX (vendored fonts).

@@ -66,6 +66,7 @@ const headerHtml = (toRoot, withTerms) => `<header class="topbar" id="site-heade
   <div class="topbar-actions">
     <a class="topbar-progress" href="${toRoot}index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>${withTerms ? `
       <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>` : ""}
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
   </div>
 </header>
 <noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="${toRoot}index.html">Course home</a></p></noscript>`;
@@ -94,6 +95,8 @@ function headFor(oldHead, { toRoot, title, description, moduleId, conceptId = nu
   let h = oldHead.replace(/"\.\.\/\.\.\//g, `"${toRoot}`);
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   h = h.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`);
+  // The theme button (added after the split) is hidden without scripts, like the other script-driven header buttons.
+  h = h.replace("[data-nav-toggle], [data-highlight-toggle]", "[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle]");
   h = h.replace(/<meta name="site-root" content="[^"]*">/, `<meta name="site-root" content="${toRoot}">`);
   if (conceptId) h = h.replace(/(<meta name="module-id" content="[^"]*">)/, `$1\n  <meta name="concept-id" content="${conceptId}">`);
   h = h.replace(/<script type="module" src="[^"]*"><\/script>/, `<script type="module" src="${toRoot}assets/js/${script}"></script>`);
