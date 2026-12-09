@@ -90,15 +90,16 @@
     <header>
       <p class="eyebrow">Full card · 7 of 10</p>
       <h1>Σ notation</h1>
-      <p class="muted">Σ is a loop that adds: run the counter, work out each term, total them.</p>
+      <p class="muted">Σ is a loop that adds: run the counter, work out each term, and total them.</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>Think of a shop receipt. To get the total you go down the lines and add each price. A <span class="term" data-term="sum">sum</span> written with the Greek capital letter Σ (sigma) is that same instruction, packed small.</p>
-      <p>Under the Σ sits a counter, called the <span class="term" data-term="index">index</span>, and where it <span class="math" data-tex="\htmlData{sym=lo}{\text{starts}}">starts</span>. Above it sits where the counter <span class="math" data-tex="\htmlData{sym=hi}{\text{stops}}">stops</span>. To the right is the recipe for each term. For example:</p>
+      <p>Think of a shop receipt. To get the total, you go down the lines and add each price. Now imagine writing that instruction once, however long the list is. A <span class="term" data-term="sum">sum</span> written with the Greek capital letter Σ (read it “sigma”) does exactly that: it’s the receipt’s instruction, packed small.</p>
+      <p>(Where the receipt picture breaks: a receipt lists every price, and the prices follow no pattern. Σ gives one recipe, and the recipe works out each term for you.)</p>
+      <p>Under the Σ sits a counter, called the <span class="term" data-term="index">index</span>, and where it <span class="math" data-tex="\htmlData{sym=lo}{\text{starts}}">starts</span>. The counter is a labelled box like the ones in <a href="../variables/">Variables</a>, except that Σ fills it for you: first with the start value, then the next whole number, and so on. Above the Σ sits where the counter <span class="math" data-tex="\htmlData{sym=hi}{\text{stops}}">stops</span>. To the right is the recipe for each term. For example:</p>
       <div class="math-display" data-tex-display="\sum_{\htmlData{sym=i}{i}=1}^{4} \htmlData{sym=i}{i}^{2}=1^{2}+2^{2}+3^{2}+4^{2}">Σ i² = 1² + 2² + 3² + 4²</div>
-      <p>It reads “add up i squared, for i from 1 to 4”.</p>
+      <p>Read it aloud as “add up i squared, for i from 1 to 4”. The left side is the compact form; the right side is the receipt written out line by line. They’re the same sum.</p>
     </section>
 
     <section data-stage="picture">
@@ -145,19 +146,19 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>Without Σ you would write “a₁ + a₂ + … + a₁₀₀₀” and hope the reader fills in the dots correctly. Σ states the rule exactly and works for any length, including a length n that is not yet known.</p>
-      <p>Use it for adding a family of terms that follow one recipe. If the terms have no pattern, just list them. If a stop value is below the start, the sum is empty and equals 0.</p>
+      <p>Why not write the dots? Without Σ you’d write “a₁ + a₂ + … + a₁₀₀₀” and hope the reader fills in the dots correctly. Σ states the rule exactly and works for any length, including a length n that isn’t known yet.</p>
+      <p>Reach for it when you’re adding a family of terms that follow one recipe. If the terms have no pattern, list them instead. One edge case: if a stop value is below the start, the sum is empty and equals 0.</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-convention">◆ Convention</span></p>
-      <p>The idea, a loop that adds terms, is not optional: any long sum needs some way to say “continue the pattern”. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated.</p>
+      <p>Suppose you had to write long sums yourself. You’d soon need some way to say “continue the pattern”, so the idea, a loop that adds terms, isn’t optional. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated.</p>
     </section>
 
     <section data-stage="in-an-llm">
       <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
-      <p>Two Σ's carry most of the load. The <span class="term" data-term="dot-product">dot product</span> of a list of <span class="term" data-term="weight">weights</span> with a list of inputs is a sum of products: with w = (2, −1, 3) and x = (4, 5, 1), it is 2·4 + (−1)·5 + 3·1 = <span data-calc="dotExample">…</span>. A neuron computes this, and attention scores in a transformer are dot products too (Module 2).</p>
+      <p>In a language model, two Σ's carry most of the load. The <span class="term" data-term="dot-product">dot product</span> of a list of <span class="term" data-term="weight">weights</span> with a list of inputs is a sum of products: with w = (2, −1, 3) and x = (4, 5, 1), it is 2·4 + (−1)·5 + 3·1 = <span data-calc="dotExample">…</span>. A neuron computes this, and attention scores in a transformer are dot products too (Module 2).</p>
       <p>The second is the <span class="term" data-term="loss">loss</span>. The total surprise of a text is the sum of −log₂ p over its tokens. For three tokens with probabilities ½, ¼ and ⅛ that is 1 + 2 + 3 = <span data-calc="surpriseBits">…</span> bits, or <span data-calc="surpriseMean">…</span> bits per token on average. Dividing by the number of tokens is the idea behind the per-token training loss for next-token prediction.</p>
       <div class="callout simplified"><p><strong>Simplified.</strong> Real training losses are usually reported in nats (natural logs) and averaged over many tokens and many texts, but the structure is the same: a sum of a per-token term.</p></div>
       <div class="check explain-back">

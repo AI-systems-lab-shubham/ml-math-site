@@ -90,15 +90,16 @@
     <header>
       <p class="eyebrow">Full card · 6 of 10</p>
       <h1>Logarithms</h1>
-      <p class="muted">A logarithm counts how many times you multiplied.</p>
+      <p class="muted">A logarithm asks an exponent question backwards: how many times did you multiply?</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>Start at 1 and keep multiplying by 2: 1, 2, 4, 8. How many multiplications does it take to reach 8? Three. That count, three, is the <span class="term" data-term="logarithm">logarithm</span> of 8 for the <span class="term" data-term="base">base</span> 2. The base is the number you keep multiplying by.</p>
-      <p>We write it <span class="math" data-tex="\log_{2} 8 = 3">log₂ 8 = 3</span>. In general, <span class="math" data-tex="\log_{\htmlData{sym=bs}{b}} x = \htmlData{sym=k}{k}">log_b x = k</span> means “multiply 1 by <span class="math" data-tex="\htmlData{sym=bs}{b}">b</span> exactly <span class="math" data-tex="\htmlData{sym=k}{k}">k</span> times to get x”, which is the same as <span class="math" data-tex="b^{k}=x">bᵏ = x</span>.</p>
-      <p>The count does not have to be whole. 50 sits between 10 and 100, so its base-10 logarithm sits between 1 and 2 (about <span data-calc="log50">…</span>).</p>
-      <p>The useful consequence: gluing two runs of multiplications end to end adds their counts. So the logarithm of a product is the sum of the logarithms.</p>
+      <p>Remember the folded paper in <a href="../exponents/">Exponents</a>? Every fold doubled the thickness. Now run the story backwards. Start at 1 and keep multiplying by 2: 1, 2, 4, 8. How many multiplications does it take to reach 8? Three. That count, three, is the <span class="term" data-term="logarithm">logarithm</span> of 8 for the <span class="term" data-term="base">base</span> 2. The base is the number you keep multiplying by.</p>
+      <p>Here’s where people stall: a logarithm looks like a new kind of operation with its own strange rules. It isn’t. It’s an exponent you’re looking for. The exponent question goes forwards: double three times, and where do you land? At 8. The logarithm asks it backwards: how many doublings land you on 8? Three.</p>
+      <p>We write it <span class="math" data-tex="\log_{2} 8 = 3">log₂ 8 = 3</span>. In general, <span class="math" data-tex="\log_{\htmlData{sym=bs}{b}} x = \htmlData{sym=k}{k}">log_b x = k</span> means “multiply 1 by <span class="math" data-tex="\htmlData{sym=bs}{b}">b</span> exactly <span class="math" data-tex="\htmlData{sym=k}{k}">k</span> times to get x”, which is the same as <span class="math" data-tex="b^{k}=x">bᵏ = x</span>. Read the first aloud as “log base b of x is k”. The two statements are one fact written two ways, and the logarithm is the k: the exponent.</p>
+      <p>The count doesn’t have to be whole. 50 sits between 10 and 100, so its base-10 logarithm sits between 1 and 2 (about <span data-calc="log50">…</span>).</p>
+      <p>Here’s the payoff. Glue two runs of multiplications end to end and their counts add. So the logarithm of a product is the sum of the logarithms.</p>
       <div class="math-display" data-tex-display="\log(a\,b)=\log a+\log b">log(ab) = log a + log b</div>
     </section>
 
@@ -148,16 +149,17 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>Numbers made by repeated multiplication span enormous ranges: the quietest and loudest sounds people can comfortably hear span about 120–130 dB SPL (decibels of sound pressure level, relative to 20 µPa). At 120 dB that is a power ratio of about <span data-calc="db120">…</span>. Logarithms squeeze that range into small, evenly spaced numbers and turn multiplying into adding, which is far easier to handle.</p>
-      <p>They fit quantities that grow or shrink by ratios. They do not fit zero or negative numbers (no number of multiplications gives them), and they are the wrong tool when changes are additive.</p>
+      <p>Why would you want to count multiplications? Because numbers made by repeated multiplication span enormous ranges: the quietest and loudest sounds people can comfortably hear span about 120–130 dB SPL (decibels of sound pressure level, relative to 20 µPa). At 120 dB that is a power ratio of about <span data-calc="db120">…</span>. Logarithms squeeze that range into small, evenly spaced numbers and turn multiplying into adding, which is far easier to handle.</p>
+      <p>They fit quantities that grow or shrink by ratios. They don’t fit zero or negative numbers (no number of multiplications gives them), and they’re the wrong tool when changes are additive.</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-derived">✓ Derived</span> <span class="badge badge-convention">◆ Convention</span></p>
+      <p>Suppose you wanted a number that turns multiplying into adding. Where would you look?</p>
       <ol>
         <li><strong>The requirement.</strong> We want a number that turns multiplying into adding: f(a × b) = f(a) + f(b).</li>
-        <li><strong>Obvious candidate.</strong> Use the number itself, f(x) = x.</li>
+        <li><strong>Obvious candidate.</strong> Try the number itself, f(x) = x.</li>
         <li><strong>Why it fails.</strong> 3 × 4 = 12, but 3 + 4 = 7, not 12.</li>
       </ol>
       <p>Predict: what could you count about a product that adds up when you multiply?</p>
@@ -169,8 +171,8 @@
 
     <section data-stage="in-an-llm">
       <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
-      <p>A language model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 with 800 zeros after the decimal point; ordinary double-precision arithmetic has nothing that small and returns <span data-calc="underflow">…</span>. Add the <span class="term" data-term="natural-logarithm">natural logs</span> instead and the total is a comfortable <span data-calc="sumLogs">…</span>. This is why models and their training code work with <span class="term" data-term="log-probability">log-probabilities</span>.</p>
-      <p>Logs also set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = <span data-calc="nats4">…</span> nats, or <span data-calc="bits4">…</span> <span class="term" data-term="bit">bits</span>. The <span class="term" data-term="perplexity">perplexity</span> is e raised to the average surprise in nats, which comes to <span data-calc="ppl4">…</span>: as unsure as a choice among four equally likely tokens.</p>
+      <p>In a language model, logarithms do two jobs. The first is keeping tiny numbers usable. The model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 with 800 zeros after the decimal point; ordinary double-precision arithmetic has nothing that small and returns <span data-calc="underflow">…</span>. Add the <span class="term" data-term="natural-logarithm">natural logs</span> instead and the total is a comfortable <span data-calc="sumLogs">…</span>. This is why models and their training code work with <span class="term" data-term="log-probability">log-probabilities</span>.</p>
+      <p>The second job: logs set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = <span data-calc="nats4">…</span> nats, or <span data-calc="bits4">…</span> <span class="term" data-term="bit">bits</span>. The <span class="term" data-term="perplexity">perplexity</span> is e raised to the average surprise in nats, which comes to <span data-calc="ppl4">…</span>: as unsure as a choice among four equally likely tokens.</p>
       <div class="callout simplified"><p><strong>Simplified.</strong> Real per-token probabilities vary; 0.01 and a uniform spread over four tokens are chosen so the arithmetic is visible. Perplexity is defined as the exponential of the average negative log-probability; using bits and 2 raised to the power gives the same number.</p></div>
       <div class="check explain-back">
         <h3>Explain it back</h3>

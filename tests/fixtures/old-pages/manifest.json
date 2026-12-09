@@ -52,6 +52,30 @@
       "baseline": "24b6931",
       "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 names the trip-up (steepness, rise over run and rate of change are one number seen three ways) and says where the ramp picture breaks (negative slope); 'just' removed from the stage 7 Simplified note. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
       "sha256": "8d2d7e8dd4a5388686c2c1164d3c3d8a0ec1d8a7b1db4e21c6aedc476436b9c2"
+    },
+    {
+      "concept": "m00-exponents",
+      "anchor": "concept-exponents",
+      "date": "2026-12-08",
+      "baseline": "24b6931",
+      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 says where the folded-paper picture breaks and reads 2^5 and a r^n aloud; stage 5 names the trip-up from the brief (repeated multiplying outruns intuition; think in doublings), with no new numbers. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
+      "sha256": "87f2d62ad138b57babe8367e31535e888b194284642512c72a809926d8fc771a"
+    },
+    {
+      "concept": "m00-logarithms",
+      "anchor": "concept-logarithms",
+      "date": "2026-12-08",
+      "baseline": "24b6931",
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 opens from the Exponents doubling story asked backwards with 8 (exactly 3 doublings, a number already on the card), names the trip-up (a log is an exponent, not a new operation) and reads log_b x = k aloud. CARD-BRIEFS.md 'Open with' updated to match. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
+      "sha256": "fc88c411bce0989a32226b33241a7c2fe77b52dd96b4bf8ac8318f374ed70a72"
+    },
+    {
+      "concept": "m00-sigma",
+      "anchor": "concept-sigma",
+      "date": "2026-12-08",
+      "baseline": "24b6931",
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 keeps the receipt, says where it breaks, links the index back to the Variables box and connects the compact and expanded forms; 'just' removed. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
+      "sha256": "3d404e6cad8de3c12c23f4f08db5dddde1450a428e9cccbda31cfdd09ff91eac"
     }
   ]
 }

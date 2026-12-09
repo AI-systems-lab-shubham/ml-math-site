@@ -207,3 +207,197 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 
 **Facts preserved.** Every number (0, 1, 2, the Module 4 and Module 10 pointers, 2017), every formula (y = mx + b, z = wx + b), the citation (Vaswani et al., 2017), the Derived tag, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions.
+
+
+## Exponents, growth and decay (`m00-exponents`)
+
+**Mode:** A Foundation (basis: study, exponential growth bias; doubling framing helped). **Trip-up named:** “repeated multiplying outruns what your gut predicts … people tend to guess far too low.” No new numbers.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 1077 | 6 | 5.6 | 1 |
+| After | 1266 | 15 | 11.8 | 6 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Repeated multiplication by the same number describes change proportional to size. | Multiply by the same number again and again, and you get change in proportion to size. |
+
+**What changed.** Said as an action (“Multiply by the same number again and again, and you get change in proportion to size”). Same claim.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Fold a sheet of paper in half, then in half again. Each fold doubles the thickness. Adding the same amount each time makes steady progress; multiplying by the same number each time makes progress that speeds up (or slows down) with the size.<br><br>Writing “2 × 2 × 2 × 2 × 2” gets tiresome, so we count the copies with a small raised number, the exponent. The number being multiplied is the base:<br><br>25=2×2×2×2×2<br><br>If a quantity starts at a and is multiplied by a factor r at every step, after n steps it is<br><br>arn<br><br>When r is bigger than 1 this is growth. When r is between 0 and 1 it is decay. | Take a sheet of paper and fold it in half, then in half again. Each fold doubles the thickness. The first few folds barely show, and then the stack gets thick fast. That’s the difference between two kinds of change. Adding the same amount each time makes steady progress. Multiplying by the same number each time makes progress that speeds up (or slows down) with the size.<br><br>(Where the paper picture breaks: after a handful of folds, real paper won’t fold any more. The maths has no such limit, and you can keep doubling as long as you like.)<br><br>Writing “2 × 2 × 2 × 2 × 2” gets tiresome, so we count the copies with a small raised number, the exponent. The number being multiplied is the base. Read the left side aloud as “two to the fifth”:<br><br>25=2×2×2×2×2<br><br>If a quantity starts at a and is multiplied by a factor r at every step, after n steps it is<br><br>arn<br><br>Read it aloud as “a times r to the n”. When r is bigger than 1 this is growth. When r is between 0 and 1 it is decay. |
+
+**What changed.** Same folded paper, now noticing that the first folds barely show and then the stack gets thick fast. A new line says where the paper breaks. 2⁵ and a rⁿ are read aloud. Growth and decay definitions stay uncontracted.
+
+**CHECK.** “after a handful of folds, real paper won’t fold any more.” Added physical claim, stated loosely (no number) on purpose; a typical sheet stops at around seven folds, but that number is not on the page or in a test.
+
+**CHECK.** “Read the left side aloud as “two to the fifth”.” The display is 2⁵ = 2 × 2 × 2 × 2 × 2; “left side” refers to 2⁵.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| The exponent compresses “multiply this many times” into one symbol and exposes how startlingly fast repeated multiplication runs away, or fades. Without it, long products are error-prone and the speed is hidden.<br><br>It fits changes proportional to current size. It does not fit steady changes (use a line) or processes that level off (those need other curves). | Why bother with a raised number? The exponent packs “multiply this many times” into one symbol. Without it, long products are easy to get wrong, and you can’t see how fast they run away, or fade.<br><br>Here’s where people trip: repeated multiplying outruns what your gut predicts. Asked where doubling ends up a few steps from now, people tend to guess far too low, because intuition quietly adds instead of multiplying. Think in doublings instead: every doubling adds as much as you already have, so each step is bigger than all the growth before it put together. Watch the burgundy bars in the picture above pull away from the ochre diamonds.<br><br>It fits changes proportional to current size. It doesn’t fit steady changes (use a line) or processes that level off (those need other curves). |
+
+**What changed.** Opens with a question asked aloud. The old “startlingly fast” sentence is split: the first paragraph keeps “how fast they run away, or fade”; a new paragraph names the trip-up, advises thinking in doublings (the brief’s framing), and points at the burgundy bars and ochre diamonds in stage 2. No new numbers.
+
+**CHECK.** “Asked where doubling ends up a few steps from now, people tend to guess far too low, because intuition quietly adds instead of multiplying.” New claim about people. Basis: the exponential growth bias cited in the brief (CARD-BRIEFS.md, Exponents). Not added to CLAIMS.md, because no existing claim’s wording changed; say if you want a line for it.
+
+**CHECK.** “every doubling adds as much as you already have, so each step is bigger than all the growth before it put together.” New claim. True: starting from a, step k+1 adds a·2ᵏ, while all earlier steps added a(2ᵏ − 1) in total.
+
+**CHECK.** “Watch the burgundy bars in the picture above pull away from the ochre diamonds.” Matches the stage 2 widget (burgundy bars multiply, ochre diamonds add) when the factor is above 1.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ✓ Derived<br><br>- The requirement. The change at each step should be in proportion to the current amount.<br><br>- Obvious candidate. Add a fixed amount each step.<br><br>- Why it fails. A fixed addition ignores the size: 10 and 10,000 would grow by the same amount.<br><br>Predict: what operation makes the change scale with the size?<br><br>▸ I have made my prediction: show the reasoning<br><br>Multiplying by a fixed factor r changes an amount of size A by A × (r − 1), which is proportional to A. Repeating that n times from a start of a gives a·r·r·…·r, which we abbreviate a·rⁿ. The form is forced by the requirement, so it is Derived. | ✓ Derived<br><br>Suppose you had to invent a rule where the change depends on how much you already have.<br><br>- The requirement. The change at each step should be in proportion to the current amount.<br><br>- Obvious candidate. Try adding a fixed amount each step.<br><br>- Why it fails. A fixed addition ignores the size: 10 and 10,000 would grow by the same amount.<br><br>Predict: what operation makes the change scale with the size?<br><br>▸ I have made my prediction: show the reasoning<br><br>Multiplying by a fixed factor r changes an amount of size A by A × (r − 1), which is proportional to A. Repeating that n times from a start of a gives a·r·r·…·r, which we abbreviate a·rⁿ. The form is forced by the requirement, so it is Derived. |
+
+**What changed.** A one-line invitation (“Suppose you had to invent a rule…”); “Add a fixed amount” became “Try adding a fixed amount”. The 10 and 10,000 example, the Derived tag, the prediction and the reveal are unchanged.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| With a vocabulary of V tokens, the number of possible sequences of n tokens is Vⁿ. In the original Transformer's English–German translation experiment, the shared vocabulary was about 37,000 tokens; the English–French experiment used a 32,000 word-piece vocabulary (Vaswani et al., 2017). Even a sequence of just two tokens already has 1,369,000,000 possibilities.<br><br>That explosion is why a language model cannot store a table of answers for every sequence. It computes a probability from a formula instead.<br><br>Simplified. This is a counting argument, not a description of how any particular model works. Many sequences are nonsense, and models never visit most of them. | In a language model, exponents appear the moment you count possible texts. With a vocabulary of V tokens, the number of possible sequences of n tokens is Vⁿ. In the original Transformer's English–German translation experiment, the shared vocabulary was about 37,000 tokens; the English–French experiment used a 32,000 word-piece vocabulary (Vaswani et al., 2017). Even a sequence of only two tokens already has 1,369,000,000 possibilities.<br><br>That explosion is why a language model cannot store a table of answers for every sequence. It computes a probability from a formula instead.<br><br>Simplified. This is a counting argument, not a description of how any particular model works. Many sequences are nonsense, and models never visit most of them. |
+
+**What changed.** One new opening clause (“In a language model, exponents appear the moment you count possible texts.”); “just two tokens” became “only two tokens”. Vocabulary sizes, citation, calc and the Simplified note are unchanged.
+
+
+**Facts preserved.** Every number (2, 5, 1, 0, 10, 10,000, 37,000, 32,000, 2017), every formula (2⁵ = 2 × 2 × 2 × 2 × 2, a rⁿ, Vⁿ), the citation (Vaswani et al., 2017), the Derived tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions.
+
+
+## Logarithms (`m00-logarithms`)
+
+**Mode:** AB Bridge (basis: study, Kastberg). **Trip-up named:** “a logarithm looks like a new kind of operation with its own strange rules. It isn’t. It’s an exponent you’re looking for.”
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 1491 | 13 | 8.7 | 1 |
+| After | 1631 | 19 | 11.6 | 9 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| A logarithm counts how many times you multiplied. | A logarithm asks an exponent question backwards: how many times did you multiply? |
+
+**What changed.** “counts how many times you multiplied” became “asks an exponent question backwards: how many times did you multiply?”, which carries the trip-up.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Start at 1 and keep multiplying by 2: 1, 2, 4, 8. How many multiplications does it take to reach 8? Three. That count, three, is the logarithm of 8 for the base 2. The base is the number you keep multiplying by.<br><br>We write it log28=3. In general, logbx=k means “multiply 1 by b exactly k times to get x”, which is the same as bk=x.<br><br>The count does not have to be whole. 50 sits between 10 and 100, so its base-10 logarithm sits between 1 and 2 (about 1.7).<br><br>The useful consequence: gluing two runs of multiplications end to end adds their counts. So the logarithm of a product is the sum of the logarithms.<br><br>log(ab)=loga+logb | Remember the folded paper in Exponents? Every fold doubled the thickness. Now run the story backwards. Start at 1 and keep multiplying by 2: 1, 2, 4, 8. How many multiplications does it take to reach 8? Three. That count, three, is the logarithm of 8 for the base 2. The base is the number you keep multiplying by.<br><br>Here’s where people stall: a logarithm looks like a new kind of operation with its own strange rules. It isn’t. It’s an exponent you’re looking for. The exponent question goes forwards: double three times, and where do you land? At 8. The logarithm asks it backwards: how many doublings land you on 8? Three.<br><br>We write it log28=3. In general, logbx=k means “multiply 1 by b exactly k times to get x”, which is the same as bk=x. Read the first aloud as “log base b of x is k”. The two statements are one fact written two ways, and the logarithm is the k: the exponent.<br><br>The count doesn’t have to be whole. 50 sits between 10 and 100, so its base-10 logarithm sits between 1 and 2 (about 1.7).<br><br>Here’s the payoff. Glue two runs of multiplications end to end and their counts add. So the logarithm of a product is the sum of the logarithms.<br><br>log(ab)=loga+logb |
+
+**What changed.** AB opening from the Exponents card (“Remember the folded paper in Exponents?”, linked back), then the same 1, 2, 4, 8 count. A new paragraph names the trip-up and puts the forward (exponent) and backward (log) questions side by side with 8 and 3, numbers already on the card, so the statement is exact. log_b x = k is read aloud, and the text says the two statements are one fact. “The useful consequence” became “Here’s the payoff”.
+
+**CHECK.** The brief’s “how many doublings to reach 1,000?” is replaced by 8, as you decided; CARD-BRIEFS.md “Open with” is updated in the same commit.
+
+**CHECK.** “The two statements are one fact written two ways, and the logarithm is the k: the exponent.” New sentence; it restates the existing “which is the same as bᵏ = x”.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| Numbers made by repeated multiplication span enormous ranges: the quietest and loudest sounds people can comfortably hear span about 120–130 dB SPL (decibels of sound pressure level, relative to 20 µPa). At 120 dB that is a power ratio of about 1,000,000,000,000. Logarithms squeeze that range into small, evenly spaced numbers and turn multiplying into adding, which is far easier to handle.<br><br>They fit quantities that grow or shrink by ratios. They do not fit zero or negative numbers (no number of multiplications gives them), and they are the wrong tool when changes are additive. | Why would you want to count multiplications? Because numbers made by repeated multiplication span enormous ranges: the quietest and loudest sounds people can comfortably hear span about 120–130 dB SPL (decibels of sound pressure level, relative to 20 µPa). At 120 dB that is a power ratio of about 1,000,000,000,000. Logarithms squeeze that range into small, evenly spaced numbers and turn multiplying into adding, which is far easier to handle.<br><br>They fit quantities that grow or shrink by ratios. They don’t fit zero or negative numbers (no number of multiplications gives them), and they’re the wrong tool when changes are additive. |
+
+**What changed.** Opens with a question asked aloud (“Why would you want to count multiplications?”). The decibel sentence (sourced) is unchanged and uncontracted; the limits paragraph gains contractions.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ✓ Derived ◆ Convention<br><br>- The requirement. We want a number that turns multiplying into adding: f(a × b) = f(a) + f(b).<br><br>- Obvious candidate. Use the number itself, f(x) = x.<br><br>- Why it fails. 3 × 4 = 12, but 3 + 4 = 7, not 12.<br><br>Predict: what could you count about a product that adds up when you multiply?<br><br>▸ I have made my prediction: show the reasoning<br><br>Count the multiplications by the base. Multiplying b^j by b^k lays j runs and k runs end to end, giving b^(j+k), so the counts add. The idea is forced by the requirement (Derived). The choice of base is a Convention: another base only multiplies every logarithm by the same constant, which is why base 2 (bits), base 10 and base e (the natural logarithm) can be used interchangeably up to units. | ✓ Derived ◆ Convention<br><br>Suppose you wanted a number that turns multiplying into adding. Where would you look?<br><br>- The requirement. We want a number that turns multiplying into adding: f(a × b) = f(a) + f(b).<br><br>- Obvious candidate. Try the number itself, f(x) = x.<br><br>- Why it fails. 3 × 4 = 12, but 3 + 4 = 7, not 12.<br><br>Predict: what could you count about a product that adds up when you multiply?<br><br>▸ I have made my prediction: show the reasoning<br><br>Count the multiplications by the base. Multiplying b^j by b^k lays j runs and k runs end to end, giving b^(j+k), so the counts add. The idea is forced by the requirement (Derived). The choice of base is a Convention: another base only multiplies every logarithm by the same constant, which is why base 2 (bits), base 10 and base e (the natural logarithm) can be used interchangeably up to units. |
+
+**What changed.** A one-line invitation (“Suppose you wanted a number that turns multiplying into adding. Where would you look?”); “Use the number itself” became “Try the number itself”. Both tags, the prediction and the reveal are unchanged.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| A language model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 with 800 zeros after the decimal point; ordinary double-precision arithmetic has nothing that small and returns 0. Add the natural logs instead and the total is a comfortable −1842.1. This is why models and their training code work with log-probabilities.<br><br>Logs also set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = 1.386 nats, or 2 bits. The perplexity is e raised to the average surprise in nats, which comes to 4: as unsure as a choice among four equally likely tokens.<br><br>Simplified. Real per-token probabilities vary; 0.01 and a uniform spread over four tokens are chosen so the arithmetic is visible. Perplexity is defined as the exponential of the average negative log-probability; using bits and 2 raised to the power gives the same number. | In a language model, logarithms do two jobs. The first is keeping tiny numbers usable. The model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 with 800 zeros after the decimal point; ordinary double-precision arithmetic has nothing that small and returns 0. Add the natural logs instead and the total is a comfortable −1842.1. This is why models and their training code work with log-probabilities.<br><br>The second job: logs set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = 1.386 nats, or 2 bits. The perplexity is e raised to the average surprise in nats, which comes to 4: as unsure as a choice among four equally likely tokens.<br><br>Simplified. Real per-token probabilities vary; 0.01 and a uniform spread over four tokens are chosen so the arithmetic is visible. Perplexity is defined as the exponential of the average negative log-probability; using bits and 2 raised to the power gives the same number. |
+
+**What changed.** New frame: “In a language model, logarithms do two jobs. The first is keeping tiny numbers usable.” and “The second job: logs set the units…”. “A language model assigns” became “The model assigns”. Every number, calc, term and the Simplified note are unchanged.
+
+**CHECK.** “logarithms do two jobs” describes the two paragraphs already there (log-probabilities against underflow; units of quality measures). It does not claim these are the only uses.
+
+
+**Facts preserved.** Every number (1, 2, 4, 8, 3, 10, 100, 50, 120–130, 20 µPa, 120, 400, 0.01, 800, 4, Module 5), every formula (log₂ 8 = 3, log_b x = k, bᵏ = x, log(ab) = log a + log b, f(a × b) = f(a) + f(b), f(x) = x, 3 × 4 = 12, 3 + 4 = 7), the Derived and Convention tags, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions (8 is mentioned twice more, in the trip-up paragraph).
+
+
+## Σ notation (`m00-sigma`)
+
+**Mode:** AB Bridge (basis: study, abstract only, Zazkis). **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 965 | 8 | 8.3 | 1 |
+| After | 1083 | 13 | 12.0 | 8 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Σ is a loop that adds: run the counter, work out each term, total them. | Σ is a loop that adds: run the counter, work out each term, and total them. |
+
+**What changed.** “and” added before “total them”. Same claim.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Think of a shop receipt. To get the total you go down the lines and add each price. A sum written with the Greek capital letter Σ (sigma) is that same instruction, packed small.<br><br>Under the Σ sits a counter, called the index, and where it starts. Above it sits where the counter stops. To the right is the recipe for each term. For example:<br><br>i=1∑4i2=12+22+32+42<br><br>It reads “add up i squared, for i from 1 to 4”. | Think of a shop receipt. To get the total, you go down the lines and add each price. Now imagine writing that instruction once, however long the list is. A sum written with the Greek capital letter Σ (read it “sigma”) does exactly that: it’s the receipt’s instruction, packed small.<br><br>(Where the receipt picture breaks: a receipt lists every price, and the prices follow no pattern. Σ gives one recipe, and the recipe works out each term for you.)<br><br>Under the Σ sits a counter, called the index, and where it starts. The counter is a labelled box like the ones in Variables, except that Σ fills it for you: first with the start value, then the next whole number, and so on. Above the Σ sits where the counter stops. To the right is the recipe for each term. For example:<br><br>i=1∑4i2=12+22+32+42<br><br>Read it aloud as “add up i squared, for i from 1 to 4”. The left side is the compact form; the right side is the receipt written out line by line. They’re the same sum. |
+
+**What changed.** Same receipt, then “imagine writing that instruction once, however long the list is”. Σ is read aloud (“read it “sigma””). A new line says where the receipt breaks. The index is linked back to the Variables box. A new sentence connects the compact and the expanded forms (the AB side-by-side rule).
+
+**CHECK.** “Σ fills it for you: first with the start value, then the next whole number, and so on.” New statement that the index steps by 1. True for the notation used on this card.
+
+**CHECK.** “a receipt lists every price, and the prices follow no pattern. Σ gives one recipe.” Matches stage 5’s existing advice (no pattern: list them).
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| Without Σ you would write “a₁ + a₂ + … + a₁₀₀₀” and hope the reader fills in the dots correctly. Σ states the rule exactly and works for any length, including a length n that is not yet known.<br><br>Use it for adding a family of terms that follow one recipe. If the terms have no pattern, just list them. If a stop value is below the start, the sum is empty and equals 0. | Why not write the dots? Without Σ you’d write “a₁ + a₂ + … + a₁₀₀₀” and hope the reader fills in the dots correctly. Σ states the rule exactly and works for any length, including a length n that isn’t known yet.<br><br>Reach for it when you’re adding a family of terms that follow one recipe. If the terms have no pattern, list them instead. One edge case: if a stop value is below the start, the sum is empty and equals 0. |
+
+**What changed.** Opens with a question asked aloud (“Why not write the dots?”). “just list them” became “list them instead”. The empty-sum rule is unchanged, introduced as “One edge case”.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ◆ Convention<br><br>The idea, a loop that adds terms, is not optional: any long sum needs some way to say “continue the pattern”. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated. | ◆ Convention<br><br>Suppose you had to write long sums yourself. You’d soon need some way to say “continue the pattern”, so the idea, a loop that adds terms, isn’t optional. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated. |
+
+**What changed.** Told as an invitation (“Suppose you had to write long sums yourself.”). The Convention tag and the content are unchanged.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| Two Σ's carry most of the load. The dot product of a list of weights with a list of inputs is a sum of products: with w = (2, −1, 3) and x = (4, 5, 1), it is 2·4 + (−1)·5 + 3·1 = 6. A neuron computes this, and attention scores in a transformer are dot products too (Module 2).<br><br>The second is the loss. The total surprise of a text is the sum of −log₂ p over its tokens. For three tokens with probabilities ½, ¼ and ⅛ that is 1 + 2 + 3 = 6 bits, or 2 bits per token on average. Dividing by the number of tokens is the idea behind the per-token training loss for next-token prediction.<br><br>Simplified. Real training losses are usually reported in nats (natural logs) and averaged over many tokens and many texts, but the structure is the same: a sum of a per-token term. | In a language model, two Σ's carry most of the load. The dot product of a list of weights with a list of inputs is a sum of products: with w = (2, −1, 3) and x = (4, 5, 1), it is 2·4 + (−1)·5 + 3·1 = 6. A neuron computes this, and attention scores in a transformer are dot products too (Module 2).<br><br>The second is the loss. The total surprise of a text is the sum of −log₂ p over its tokens. For three tokens with probabilities ½, ¼ and ⅛ that is 1 + 2 + 3 = 6 bits, or 2 bits per token on average. Dividing by the number of tokens is the idea behind the per-token training loss for next-token prediction.<br><br>Simplified. Real training losses are usually reported in nats (natural logs) and averaged over many tokens and many texts, but the structure is the same: a sum of a per-token term. |
+
+**What changed.** “Two Σ's carry most of the load” now opens “In a language model, …”. Everything else is unchanged.
+
+
+**Facts preserved.** Every number (1, 2, 3, 4, 1000 in the subscript, the dot-product vectors, ½, ¼, ⅛, 0), every formula (Σ i² = 1² + 2² + 3² + 4², the dot product, −log₂ p), the Convention tag, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions.

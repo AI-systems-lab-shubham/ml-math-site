@@ -90,17 +90,18 @@
     <header>
       <p class="eyebrow">Full card · 5 of 10</p>
       <h1>Exponents, growth and decay</h1>
-      <p class="muted">Repeated multiplication by the same number describes change proportional to size.</p>
+      <p class="muted">Multiply by the same number again and again, and you get change in proportion to size.</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>Fold a sheet of paper in half, then in half again. Each fold doubles the thickness. Adding the same amount each time makes steady progress; multiplying by the same number each time makes progress that speeds up (or slows down) with the size.</p>
-      <p>Writing “2 × 2 × 2 × 2 × 2” gets tiresome, so we count the copies with a small raised number, the <span class="term" data-term="exponent">exponent</span>. The number being multiplied is the <span class="term" data-term="base">base</span>:</p>
+      <p>Take a sheet of paper and fold it in half, then in half again. Each fold doubles the thickness. The first few folds barely show, and then the stack gets thick fast. That’s the difference between two kinds of change. Adding the same amount each time makes steady progress. Multiplying by the same number each time makes progress that speeds up (or slows down) with the size.</p>
+      <p>(Where the paper picture breaks: after a handful of folds, real paper won’t fold any more. The maths has no such limit, and you can keep doubling as long as you like.)</p>
+      <p>Writing “2 × 2 × 2 × 2 × 2” gets tiresome, so we count the copies with a small raised number, the <span class="term" data-term="exponent">exponent</span>. The number being multiplied is the <span class="term" data-term="base">base</span>. Read the left side aloud as “two to the fifth”:</p>
       <div class="math-display" data-tex-display="2^{5}=2\times2\times2\times2\times2">2⁵ = 2 × 2 × 2 × 2 × 2</div>
       <p>If a quantity starts at <span class="math" data-tex="\htmlData{sym=a}{a}">a</span> and is multiplied by a <span class="term" data-term="factor">factor</span> <span class="math" data-tex="\htmlData{sym=r}{r}">r</span> at every step, after <span class="math" data-tex="\htmlData{sym=n}{n}">n</span> steps it is</p>
       <div class="math-display" data-tex-display="\htmlData{sym=a}{a}\,\htmlData{sym=r}{r}^{\htmlData{sym=n}{n}}">a rⁿ</div>
-      <p>When r is bigger than 1 this is <span class="term" data-term="growth">growth</span>. When r is between 0 and 1 it is <span class="term" data-term="decay">decay</span>.</p>
+      <p>Read it aloud as “a times r to the n”. When r is bigger than 1 this is <span class="term" data-term="growth">growth</span>. When r is between 0 and 1 it is <span class="term" data-term="decay">decay</span>.</p>
     </section>
 
     <section data-stage="picture">
@@ -147,16 +148,18 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>The exponent compresses “multiply this many times” into one symbol and exposes how startlingly fast repeated multiplication runs away, or fades. Without it, long products are error-prone and the speed is hidden.</p>
-      <p>It fits changes proportional to current size. It does not fit steady changes (use a line) or processes that level off (those need other curves).</p>
+      <p>Why bother with a raised number? The exponent packs “multiply this many times” into one symbol. Without it, long products are easy to get wrong, and you can’t see how fast they run away, or fade.</p>
+      <p>Here’s where people trip: repeated multiplying outruns what your gut predicts. Asked where doubling ends up a few steps from now, people tend to guess far too low, because intuition quietly adds instead of multiplying. Think in doublings instead: every doubling adds as much as you already have, so each step is bigger than all the growth before it put together. Watch the burgundy bars in the picture above pull away from the ochre diamonds.</p>
+      <p>It fits changes proportional to current size. It doesn’t fit steady changes (use a line) or processes that level off (those need other curves).</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Suppose you had to invent a rule where the change depends on how much you already have.</p>
       <ol>
         <li><strong>The requirement.</strong> The change at each step should be in proportion to the current amount.</li>
-        <li><strong>Obvious candidate.</strong> Add a fixed amount each step.</li>
+        <li><strong>Obvious candidate.</strong> Try adding a fixed amount each step.</li>
         <li><strong>Why it fails.</strong> A fixed addition ignores the size: 10 and 10,000 would grow by the same amount.</li>
       </ol>
       <p>Predict: what operation makes the change scale with the size?</p>
@@ -168,7 +171,7 @@
 
     <section data-stage="in-an-llm">
       <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
-      <p>With a vocabulary of V tokens, the number of possible sequences of n tokens is Vⁿ. In the original Transformer's English–German translation experiment, the shared vocabulary was about 37,000 tokens; the English–French experiment used a 32,000 word-piece vocabulary (Vaswani et al., 2017). Even a sequence of just two tokens already has <span data-calc="pairCount">…</span> possibilities.</p>
+      <p>In a language model, exponents appear the moment you count possible texts. With a vocabulary of V tokens, the number of possible sequences of n tokens is Vⁿ. In the original Transformer's English–German translation experiment, the shared vocabulary was about 37,000 tokens; the English–French experiment used a 32,000 word-piece vocabulary (Vaswani et al., 2017). Even a sequence of only two tokens already has <span data-calc="pairCount">…</span> possibilities.</p>
       <p>That explosion is why a language model cannot store a table of answers for every sequence. It computes a probability from a formula instead.</p>
       <div class="callout simplified"><p><strong>Simplified.</strong> This is a counting argument, not a description of how any particular model works. Many sequences are nonsense, and models never visit most of them.</p></div>
       <div class="check explain-back">

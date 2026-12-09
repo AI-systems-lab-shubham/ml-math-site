@@ -26,7 +26,7 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Notation** (m00-notation). Mode A. Basis: judgement. Open with: shorthand you already use (tally marks, a recipe's abbreviations). Trip-up: (find in reader test).
 
-**Logarithms** (m00-logarithms). Mode AB. Basis: study (Kastberg: students struggle to see a logarithm as an exponent; it worked when built from exponents). Open with: the Exponents card's doubling story, asked backwards ("how many doublings to reach 1,000?"). Trip-up: a log is an exponent, not a new kind of operation. Don't lean on: log-axis charts as the first picture (reading values off log axes was far less accurate than linear in one study: 42% vs 86%).
+**Logarithms** (m00-logarithms). Mode AB. Basis: study (Kastberg: students struggle to see a logarithm as an exponent; it worked when built from exponents). Open with: the Exponents card's doubling story, asked backwards with a number already on the card that is an exact power of 2 ("how many doublings take 1 to 8?" Exactly 3), so that "a log is an exponent" stays exactly true. Trip-up: a log is an exponent, not a new kind of operation. Don't lean on: log-axis charts as the first picture (reading values off log axes was far less accurate than linear in one study: 42% vs 86%).
 
 **Σ (sigma notation)** (m00-sigma). Mode AB. Basis: study, abstract only (Zazkis on summation notation). Open with: a receipt added line by line, then the same sum written compactly. Trip-up: (find in reader test). Don't lean on: the symbol before the receipt.
 
