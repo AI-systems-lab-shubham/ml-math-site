@@ -28,6 +28,30 @@
       "baseline": "ec74043",
       "note": "Voice rewrite (Build mode, docs/TRACE-REWRITE-DRAFT.md): tagline and stages 1, 5, 6, 7 reworded; the stage 6 reveal reasoning in data/checks/m03-trace.json now shows a worked counterexample instead of 'the tests include an example'. Module 3 was never frozen; listed so the page hash is pinned and facts-preserved runs on it.",
       "sha256": "0f2cbd5905917c4fbcbf1d1d0d1a99f4dd24c63278e0c065afdc9d5a2d6ea967"
+    },
+    {
+      "concept": "m00-equations",
+      "anchor": "concept-equations",
+      "date": "2026-12-08",
+      "baseline": "24b6931",
+      "note": "Voice rewrite, Mode A (docs/VOICE.md section 12, docs/CARD-BRIEFS.md): tagline and stages 1, 5, 6, 7 reworded; backward link to Variables; one-line stage 6 and stage 7 intros. The stage 6 reveal now says 'which is why it's tagged Derived' (was 'this card is tagged'). Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
+      "sha256": "fa5a37869f8608c4a1f4b9d480eb1efdc64446f814dc728ac3f2ff8be284d713"
+    },
+    {
+      "concept": "m00-functions",
+      "anchor": "concept-functions",
+      "date": "2026-12-08",
+      "baseline": "24b6931",
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6 reworded; stage 1 opens from the Variables expressions, replaces the vending machine with a machine you feed numbers (where it breaks stated), reads f(x) aloud, and names the trip-up (a relationship you can watch change, not only a rule you evaluate). Stage 7 unchanged. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
+      "sha256": "d5c963e59f8e9372fccc5cf2826e9b5ede9867857409ed11616f4e1c40606afc"
+    },
+    {
+      "concept": "m00-slope",
+      "anchor": "concept-slope",
+      "date": "2026-12-08",
+      "baseline": "24b6931",
+      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 names the trip-up (steepness, rise over run and rate of change are one number seen three ways) and says where the ramp picture breaks (negative slope); 'just' removed from the stage 7 Simplified note. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
+      "sha256": "8d2d7e8dd4a5388686c2c1164d3c3d8a0ec1d8a7b1db4e21c6aedc476436b9c2"
     }
   ]
 }

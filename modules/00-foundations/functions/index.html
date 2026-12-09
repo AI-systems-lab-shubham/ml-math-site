@@ -90,15 +90,17 @@
     <header>
       <p class="eyebrow">Full card · 3 of 10</p>
       <h1>Functions and graphs</h1>
-      <p class="muted">A function is a rule that gives exactly one output for each allowed input. A graph makes the rule visible.</p>
+      <p class="muted">A function is a rule that gives exactly one output for each allowed input. Its graph lets you watch the output move as the input changes.</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>Think of a vending machine. Press the same button and you always get the same snack. The button you press is the <span class="term" data-term="input">input</span>; the snack that drops is the <span class="term" data-term="output">output</span>. A <span class="term" data-term="function">function</span> is any rule that behaves like that: one input in, exactly one output out, the same every time.</p>
+      <p>Remember the expressions in <a href="../variables/">Variables</a>? Put a number in the box and the recipe hands you one number back. Now picture that recipe as a machine. You feed it a number, the <span class="term" data-term="input">input</span>, and a number comes out, the <span class="term" data-term="output">output</span>. Feed it the same number again and you get the same output again. A <span class="term" data-term="function">function</span> is any rule that behaves like that: one input in, exactly one output out, the same every time.</p>
+      <p>(Where the machine picture breaks: a real machine can jam or run empty. A function can’t. Every allowed input has its output.)</p>
       <p>We write the machine as a name and a recipe. For “double it, then add 1”:</p>
       <div class="math-display" data-tex-display="f(\htmlData{sym=x}{x})=2\htmlData{sym=x}{x}+1">f(x) = 2x + 1</div>
-      <p>Read f(x) as “the output of f when the input is x”. The letter f is just the machine's name.</p>
+      <p>Read f(x) aloud as “f of x”: the output of f when the input is x. The letter f is the machine’s name, nothing more.</p>
+      <p>Here’s where people stall: it’s easy to treat f(x) = 2x + 1 as a sum you work out once and then forget. A function is more than that. It’s a relationship you can watch change: nudge the input up and the output moves with it, always by twice as much. The formula and the graph below are the same function seen two ways. The formula tells you how to get one output; the graph shows every output at once, so you can see how it changes.</p>
     </section>
 
     <section data-stage="picture">
@@ -145,17 +147,18 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>Naming a rule lets us treat “how the output depends on the input” as one object that we can draw, compare, combine and improve. Without the idea you would have only a pile of separate facts.</p>
-      <p>It fits whenever each input has a single predictable output. It does not fit a rule where the same input can give different outcomes, such as a dice roll. For that you describe a spread of possible outputs with probabilities (Module 5).</p>
+      <p>Why give a rule a name? Because then “how the output depends on the input” becomes one object you can draw, compare, combine and improve. Without the idea you’d have only a pile of separate facts.</p>
+      <p>Reach for a function whenever each input has a single predictable output. It doesn’t fit a rule where the same input can give different outcomes, such as a dice roll. For that you describe a spread of possible outputs with probabilities (Module 5).</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-motivated">● Motivated</span></p>
+      <p>Suppose you were designing the machine yourself. What would you insist on?</p>
       <ol>
-        <li><strong>The requirement.</strong> A machine you can rely on: tell it what you put in and know what comes out.</li>
-        <li><strong>Obvious candidates.</strong> A complete list of pairs; a formula; a drawing.</li>
-        <li><strong>The catch.</strong> What if an input was allowed to give two different outputs?</li>
+        <li><strong>The requirement.</strong> You want a machine you can rely on: tell it what you put in, and you know what comes out.</li>
+        <li><strong>Obvious candidates.</strong> You could describe it with a complete list of pairs, a formula, or a drawing.</li>
+        <li><strong>The catch.</strong> What if an input were allowed to give two different outputs?</li>
       </ol>
       <p>Predict: what goes wrong if one input can produce two outputs?</p>
       <details class="reveal">

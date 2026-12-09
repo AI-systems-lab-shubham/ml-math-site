@@ -111,7 +111,7 @@ Every card has exactly one mode, stored as `voice: "A" | "AB" | "B"` in data/cou
 - Every analogy says where it breaks.
 - Every symbol is read aloud when it first appears.
 - Precision is identical in all modes: same definitions, same numbers, same tags, same claims.
-- Backward links only. At most one plain signpost sentence to a later module, with no explanation ("Module 6 puts this to work.").
+- Backward links only. At most one plain signpost sentence to a later module, with no explanation ("Module 6 puts this to work."). A module mention inside a Simplified note is a precision statement (it says where the simplification is lifted), not a signpost, and does not count toward this limit.
 
 ### A: Foundation
 For first meetings with ideas you can see or hold.

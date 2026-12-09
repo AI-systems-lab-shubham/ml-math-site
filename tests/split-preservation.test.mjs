@@ -53,12 +53,23 @@ test("mutation caught: a changed fixture is refused by readOld", () => {
   } finally { writeFileSync(f, orig); }
 });
 
-// Mutation tests: each change below must be caught.
+// Mutation tests: each change below must be caught. They edit the first split-out card that is still frozen word for
+// word (not on the rewritten list), since a rewritten card is exempt and a mutation there would go unnoticed by design.
+const frozen = (() => {
+  const rewritten = new Set(rewrittenList().map((r) => r.concept));
+  for (const m of built) {
+    const oldHtml = readOld(`${m.path}index.html`);
+    const split = m.concepts.filter((c) => c.status === "built" && oldHtml.includes(`id="${c.anchor}"`));
+    const k = split.findIndex((c) => !rewritten.has(c.id));
+    if (k >= 0) return { m, k };
+  }
+  throw new Error("no frozen card left to mutate");
+})();
 const mutants = {
-  "a word deleted from a card": (i) => { i.conceptHtmls[1] = i.conceptHtmls[1].replace(/(<section data-stage="meaning">[\s\S]*?<p>)(\S+) /, "$1"); },
+  "a word deleted from a card": (i, k) => { i.conceptHtmls[k] = i.conceptHtmls[k].replace(/(<section data-stage="meaning">[\s\S]*?<p>)(\S+) /, "$1"); },
   "two concept pages swapped": (i) => { i.conceptHtmls.reverse(); },
   "a concept page missing": (i) => { i.conceptHtmls.pop(); },
-  "a number changed": (i) => { i.conceptHtmls[1] = i.conceptHtmls[1].replace(/<\/article>/, "<p>extra 7</p></article>"); },
+  "a number changed": (i, k) => { i.conceptHtmls[k] = i.conceptHtmls[k].replace(/<\/article>/, "<p>extra 7</p></article>"); },
   "overview loses the lede": (i) => { i.overviewHtml = i.overviewHtml.replace(/<p class="lede">[\s\S]*?<\/p>/, ""); },
   "overview keeps the how-to text": (i) => { i.overviewHtml = i.overviewHtml.replace("</main>", "<p>Terms with a dotted underline are a tap or hover away from a plain-language and a mathematical definition.</p></main>"); },
   "home page loses the note": (i) => { i.homeHtml = i.homeHtml.replace(/Expand all and Collapse all open or close[^<]*/, ""); },
@@ -67,8 +78,8 @@ const mutants = {
 const withCallout = built.find((m) => readOld(`${m.path}index.html`).includes('<div class="callout">'));
 for (const [name, mutate] of Object.entries(mutants)) {
   test(`mutation caught: ${name}`, () => {
-    const i = inputs(built[0]);
-    mutate(i);
+    const i = inputs(frozen.m);
+    mutate(i, frozen.k);
     assert.notDeepEqual(comparePreservation(i), [], "the mutation went unnoticed");
   });
 }
@@ -109,8 +120,7 @@ for (const r of rewrittenList()) {
   });
 }
 test("a card that is not on the rewritten list is still compared word for word", () => {
-  const m = built[0];
-  const i = inputs(m);
-  i.conceptHtmls[1] = i.conceptHtmls[1].replace(/<\/article>/, "<p>extra</p></article>");
+  const i = inputs(frozen.m);
+  i.conceptHtmls[frozen.k] = i.conceptHtmls[frozen.k].replace(/<\/article>/, "<p>extra</p></article>");
   assert.notDeepEqual(comparePreservation(i), []);
 });
