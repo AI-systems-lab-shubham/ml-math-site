@@ -401,3 +401,195 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 
 **Facts preserved.** Every number (1, 2, 3, 4, 1000 in the subscript, the dot-product vectors, ½, ¼, ⅛, 0), every formula (Σ i² = 1² + 2² + 3² + 4², the dot product, −log₂ p), the Convention tag, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions.
+
+
+## Ratios, percentages and averages (`m00-ratios`)
+
+**Mode:** A Foundation (basis: judgement); compact card. **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 607 | 6 | 9.9 | 2 |
+| After | 660 | 7 | 10.6 | 5 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Compare by dividing; summarise by averaging. | Compare two amounts by dividing; summarise a list by averaging. |
+
+**What changed.** Says what is compared and what is summarised (“two amounts”, “a list”). Same claim.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| A ratio compares two amounts by dividing: 3 cups of flour to 1 cup of water is a ratio of 3 to 1. A percentage is a ratio written out of 100: 25% means 15 out of 60.<br><br>An average squeezes a list into one number. The mean shares the total out evenly; the median is the middle value of the sorted list. They answer different questions. | Say a bread recipe uses 3 cups of flour to 1 cup of water. Double the batch or halve it, and the amounts change, but the balance between flour and water doesn’t. That balance is a ratio: it compares two amounts by dividing, here 3 to 1. A percentage is a ratio written out of 100: 25% means 15 out of 60.<br><br>An average squeezes a whole list into one number, and there’s more than one way to do it. The mean shares the total out evenly; the median is the middle value of the sorted list. They answer different questions. |
+
+**What changed.** Opens with the brief’s scaled recipe, using the card’s own 3 cups to 1 (no new numbers): double or halve the batch and the balance stays. Then the ratio definition, unchanged in content. “there’s more than one way to do it” added before mean and median.
+
+**CHECK.** “Double the batch or halve it, and the amounts change, but the balance between flour and water doesn’t.” New sentence; it states that scaling both amounts keeps the ratio. True. No new numbers (doubling and halving are words).
+
+**CHECK.** The recipe is literal, not an analogy, so it carries no “where it breaks” note.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| Ratios and percentages let you compare things of different sizes: 30 out of 40 and 60 out of 100 can be put side by side. Averages let you describe a pile of numbers with one. Without them, comparing needs the whole raw list.<br><br>Use the mean for fairly symmetric data and when the total matters; use the median when a few extreme values would mislead. An outlier is such a value. | Why divide at all? Because ratios and percentages let you compare things of different sizes: 30 out of 40 and 60 out of 100 can be put side by side. Averages let you describe a pile of numbers with one. Without them, comparing needs the whole raw list.<br><br>Use the mean for fairly symmetric data and when the total matters; use the median when a few extreme values would mislead. An outlier is such a value. |
+
+**What changed.** Opens with a question asked aloud (“Why divide at all?”). The rest is unchanged.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ◆ Convention ● Motivated<br><br>“Out of 100” is a Convention: we could have used out of 10 or 1,000. Choosing the mean or the median is Motivated by the question: the mean when you care about the total, the median when you care about the typical case. There is no single correct average. | ◆ Convention ● Motivated<br><br>Why 100? No deep reason: “out of 100” is a Convention, and we could have used out of 10 or 1,000. Choosing between the mean and the median is Motivated by your question: the mean when you care about the total, the median when you care about the typical case. There’s no single correct average. |
+
+**What changed.** Opens “Why 100? No deep reason:” before the Convention statement; “the question” became “your question”. Both tags and the content are unchanged.
+
+**CHECK.** “No deep reason” is a judgement that restates the Convention tag (we could have used 10 or 1,000).
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| A training or validation loss is a mean: the per-token loss averaged over the tokens (and texts) in a batch. Benchmark scores are usually percentages: correct answers as a share of all questions. The link is direct, but the details of which tokens are averaged and how vary between training setups. | In a language model, a training or validation loss is a mean: the per-token loss averaged over the tokens (and texts) in a batch. Benchmark scores are usually percentages: correct answers as a share of all questions. The link is direct, but the details of which tokens are averaged and how vary between training setups. |
+
+**What changed.** Now opens “In a language model, …”. Everything else is unchanged, including “The link is direct, but …”.
+
+
+**Facts preserved.** Every number (3, 1, 15, 60, 100, 30, 40, 10, 1,000), the calc, the Convention and Motivated tags and the glossary terms (ratio, percentage, mean, median, outlier) are unchanged. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions (100 is mentioned once more, in “Why 100?”).
+
+
+## Sine and cosine (`m00-trig`)
+
+**Mode:** AB Bridge (basis: thin, mostly judgement); compact card. **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 778 | 4 | 5.1 | 1 |
+| After | 940 | 7 | 7.4 | 2 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Two shadows of an arrow turning around a circle. | An arrow turns around a circle, and its two shadows are the cosine and the sine. |
+
+**What changed.** Names the two shadows (“its two shadows are the cosine and the sine”). Same picture.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Draw a circle of radius 1, the unit circle, and an arrow from its centre to a point on the rim. Turn the arrow through an angle θ from the rightward direction. Shine a light from above and from the side: the arrow's shadows on the axes are what we study.<br><br>The horizontal shadow is the cosine, cosθ. The vertical shadow is the sine, sinθ. Angles are measured in degrees (a full turn is 360°) or radians (a full turn is 2π). | Remember the ramp in Slope? For each step along, you went up by some amount. Now take an arrow of length 1 and tilt it. The same two questions apply: how far along does it reach, and how far up?<br><br>Draw a circle of radius 1, the unit circle, and an arrow from its centre to a point on the rim. Turn the arrow through an angle θ (the Greek letter theta) from the rightward direction. Shine a light from above and the arrow casts a shadow on the floor; shine one from the side and it casts a shadow on the wall. Those two shadows, along the axes, are what we study.<br><br>The horizontal shadow, on the floor, is the cosine, cosθ, read “cos theta”. The vertical shadow, on the wall, is the sine, sinθ, read “sine theta”. Angles are measured in degrees (a full turn is 360°) or radians (a full turn is 2π).<br><br>(Where the shadow picture breaks: a real shadow is a length, and it’s never negative. Cosine and sine carry a sign. When the arrow points left of the centre, its floor shadow falls on the left and the cosine is negative; when it points below the centre, the sine is negative.) |
+
+**What changed.** AB opening from an earlier card: the Slope ramp (“how far along, how far up?”), linked back. The brief’s shadows on the floor and the wall replace “from above and from the side”. θ, cos θ and sin θ are read aloud. A new line says where the shadow picture breaks (signs), which the stage 2 widget already shows.
+
+**CHECK.** “Now take an arrow of length 1 and tilt it. The same two questions apply: how far along does it reach, and how far up?” New bridge; the along and up parts are the cosine and sine for an arrow of length 1, which is the unit-circle definition on this card.
+
+**CHECK.** “When the arrow points left of the centre, its floor shadow falls on the left and the cosine is negative; when it points below the centre, the sine is negative.” Added claim, standard for the unit circle; the stage 2 text already says “Watch them change sign as the arrow crosses an axis”.
+
+**CHECK.** “Shine a light from above and the arrow casts a shadow on the floor” assumes the light shines straight down (parallel rays). Not stated, to keep the picture light; say if you want it.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| Cosine and sine split a slanted quantity into the part along an axis and the part across it, and they describe anything that cycles. Without them, tilted arrows and repeating waves have no simple handle.<br><br>They suit rotation and oscillation; steady growth or decay needs exponents instead. | Why do you need them? Cosine and sine split a slanted quantity into the part along an axis and the part across it, and they describe anything that cycles. Without them, tilted arrows and repeating waves have no simple handle.<br><br>They suit rotation and oscillation. For steady growth or decay, reach for exponents instead. |
+
+**What changed.** Opens with a question asked aloud (“Why do you need them?”). The last sentence now reads “For steady growth or decay, reach for exponents instead.” Same content.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ● Motivated ◆ Convention<br><br>In a right triangle, “adjacent over hypotenuse” gives cosine for angles up to 90°. Defining it on the unit circle is Motivated: it extends the same idea to every angle, including those past 90°, where the old triangle picture breaks. The unit of angle is a Convention: 360 degrees is a historical choice, while radians are the unit that makes later formulas simplest. | ● Motivated ◆ Convention<br><br>You may have met cosine in a right triangle at school: “adjacent over hypotenuse”. That gives cosine for angles up to 90°, and then the triangle picture breaks, because a right triangle has no room for a bigger angle beside its right angle. Defining cosine on the unit circle is Motivated: it extends the same idea to every angle, including those past 90°. The unit of angle is a Convention: 360 degrees is a historical choice, while radians are the unit that makes later formulas simplest. |
+
+**What changed.** Opens from school (“You may have met cosine in a right triangle at school”) and says why the triangle picture stops at 90° before the Motivated step. Both tags and the Convention sentence are unchanged.
+
+**CHECK.** “a right triangle has no room for a bigger angle beside its right angle.” New reason. True: the other two angles of a right triangle add to 90°, so each is less than 90°.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| Cosine is how we compare vectors: cosine similarity of two vectors is the cosine of the angle between them, built from the dot product (Module 2).<br><br>Sine and cosine also appear directly. The original Transformer added fixed positional encodings made of sines and cosines to its token vectors, so the model can tell positions apart; for position 1, the first pair (the highest frequency, with a wavelength of 2π) is (sin 1, cos 1) = (0.841, 0.54) (Vaswani et al., 2017). The paper also tried learned position vectors and reported nearly identical results.<br><br>Simplified. The full encoding uses many frequencies across the vector (with d_model = 512 in the base model). Many later models use other ways of encoding position. | Cosine is how we compare vectors: cosine similarity of two vectors is the cosine of the angle between them, built from the dot product (Module 2).<br><br>Sine and cosine also appear directly. The original Transformer added fixed positional encodings made of sines and cosines to its token vectors, so the model can tell positions apart; for position 1, the first pair (the highest frequency, with a wavelength of 2π) is (sin 1, cos 1) = (0.841, 0.54) (Vaswani et al., 2017). The paper also tried learned position vectors and reported nearly identical results.<br><br>Simplified. The full encoding uses many frequencies across the vector (with d_model = 512 in the base model). Many later models use other ways of encoding position. |
+
+**What changed.** Unchanged.
+
+
+**Facts preserved.** Every number (1, 360°, 2π, 90°, the position-encoding values, 512, 2017), the formulas and calc spans, the citation (Vaswani et al., 2017), the Motivated and Convention tags, the Simplified note and the glossary terms are unchanged. Stage 7 is word for word the same. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions.
+
+
+## Reading mathematical notation (`m00-notation`)
+
+**Mode:** A Foundation (basis: judgement); compact card. **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 587 | 7 | 11.9 | 2 |
+| After | 656 | 10 | 15.2 | 4 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Symbols are shorthand: read them aloud and they become sentences. | Symbols are shorthand: read them aloud and they turn back into sentences. |
+
+**What changed.** “they become sentences” became “they turn back into sentences”. Same claim.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Notation is shorthand, like “tsp” for teaspoon. Each mark is a word or a hint about how to read the symbol next to it. A few turn up everywhere:<br><br>\| Mark \| Read aloud \| Meaning<br><br>\| x3 \| “x sub 3” \| a subscript picks the third entry<br><br>\| y^ \| “y hat” \| a hat marks an estimate or prediction<br><br>\| x∈S \| “x is in S” \| element of a set<br><br>\| ∀i \| “for all i” \| for all: true for every one<br><br>\| x \| “bold x” \| a vector: a list of numbers<br><br>\| R \| “the reals” \| the real numbers | You already read shorthand. A recipe says “tsp” and you think “teaspoon” without stopping. Maths notation works the same way: each mark is a word, or a hint about how to read the symbol next to it.<br><br>(Where the recipe picture breaks: “tsp” means teaspoon in every kitchen, but a maths mark can mean different things in different books.)<br><br>A few marks turn up everywhere. Here’s each one, with how to read it aloud:<br><br>\| Mark \| Read aloud \| Meaning<br><br>\| x3 \| “x sub 3” \| a subscript picks the third entry<br><br>\| y^ \| “y hat” \| a hat marks an estimate or prediction<br><br>\| x∈S \| “x is in S” \| element of a set<br><br>\| ∀i \| “for all i” \| for all: true for every one<br><br>\| x \| “bold x” \| a vector: a list of numbers<br><br>\| R \| “the reals” \| the real numbers |
+
+**What changed.** Opens with shorthand you already read (“tsp”), then says notation works the same way, with a line on where the recipe picture breaks. The table is unchanged; its lead-in now says it gives each mark read aloud.
+
+**CHECK.** “a maths mark can mean different things in different books.” Matches stage 6 (“Books differ”) and CLAIMS.md (“books differ” is stated on the page).
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| Notation packs a long sentence into a line so you can see the structure at a glance. Without it, a formula about a thousand numbers would be a thousand words.<br><br>It only helps if you can read it, so when stuck, translate the line into words one mark at a time. | Why bother with marks at all? Notation packs a long sentence into a line, so you can see the structure at a glance. Without it, a formula about a thousand numbers would be a thousand words.<br><br>It only helps if you can read it, so when you’re stuck, translate the line into words one mark at a time. |
+
+**What changed.** Opens with a question asked aloud (“Why bother with marks at all?”); “when stuck” became “when you’re stuck”.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ◆ Convention<br><br>Every mark here is a Convention. Books differ: some draw vectors with an arrow instead of bold, some number entries from 0. Check the notation page of whatever you are reading. | ◆ Convention<br><br>Every mark here is a Convention: people agreed on it, and not everyone agreed the same way. Some books draw vectors with an arrow instead of bold, and some number entries from 0. When you open a new book or paper, check its notation page first. |
+
+**What changed.** “Every mark here is a Convention: people agreed on it, and not everyone agreed the same way.” The two examples are unchanged; the advice now reads “When you open a new book or paper, check its notation page first.”
+
+**CHECK.** “check its notation page first” assumes the book or paper has one. The old text made the same assumption (“Check the notation page of whatever you are reading”).
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| The link is conceptual: papers about language models are written in this notation, with data as xᵢ, predictions as ŷ and vectors in bold, so reading it is a prerequisite for reading them. Nothing about a model changes with the notation. | The link is conceptual: papers about language models are written in this notation, with data as xᵢ, predictions as ŷ and vectors in bold, so reading it is a prerequisite for reading them. Nothing about a model changes with the notation. |
+
+**What changed.** Unchanged.
+
+
+**Facts preserved.** Every number (3, 0), the table (every mark, reading and meaning), the Convention tag and the glossary terms are unchanged. Stage 7 is word for word the same. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions.
