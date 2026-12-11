@@ -52,6 +52,8 @@ Not: a textbook, a spec sheet, a checklist, or a build log.
 | 6 How to arrive | Rediscovery, the learner inventing it | "Suppose you had to design this yourself." |
 | 7 In an LLM | Calm and exact, sourced, no hype | "In a transformer, ..." |
 
+The typical openings are examples, not templates. Within one module, no opener (a "Why …?" question, "Suppose …", "Picture …") should start more than about a third of the cards for the same stage. Vary it, and where the stage's point can stand first, start with the point itself.
+
 ## 7. Friendly but plain headings (optional)
 Keep the seven stage names for navigation, but allow a short human subtitle under each when it helps ("Meaning: what is it, really?"). Never replace the stage name.
 

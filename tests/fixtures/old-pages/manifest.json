@@ -34,72 +34,72 @@
       "anchor": "concept-equations",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode A (docs/VOICE.md section 12, docs/CARD-BRIEFS.md): tagline and stages 1, 5, 6, 7 reworded; backward link to Variables; one-line stage 6 and stage 7 intros. The stage 6 reveal now says 'which is why it's tagged Derived' (was 'this card is tagged'). Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "fa5a37869f8608c4a1f4b9d480eb1efdc64446f814dc728ac3f2ff8be284d713"
+      "note": "Voice rewrite, Mode A (docs/VOICE.md section 12, docs/CARD-BRIEFS.md): tagline and stages 1, 5, 6, 7 reworded; backward link to Variables; one-line stage 6 and stage 7 intros. The stage 6 reveal now says 'which is why it's tagged Derived' (was 'this card is tagged'). Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 6 opener varied (\"Try writing down…\").",
+      "sha256": "78961ff2935063669a6f397acb625515b633752baf5477f9e4ffff2efe99286b"
     },
     {
       "concept": "m00-functions",
       "anchor": "concept-functions",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6 reworded; stage 1 opens from the Variables expressions, replaces the vending machine with a machine you feed numbers (where it breaks stated), reads f(x) aloud, and names the trip-up (a relationship you can watch change, not only a rule you evaluate). Stage 7 unchanged. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "d5c963e59f8e9372fccc5cf2826e9b5ede9867857409ed11616f4e1c40606afc"
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6 reworded; stage 1 opens from the Variables expressions, replaces the vending machine with a machine you feed numbers (where it breaks stated), reads f(x) aloud, and names the trip-up (a relationship you can watch change, not only a rule you evaluate). Stage 7 unchanged. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 5 opener starts with the point.",
+      "sha256": "62387df01137c36ed57f53cff84318a308f911fe6d6acb7f631b1cf695b68216"
     },
     {
       "concept": "m00-slope",
       "anchor": "concept-slope",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 names the trip-up (steepness, rise over run and rate of change are one number seen three ways) and says where the ramp picture breaks (negative slope); 'just' removed from the stage 7 Simplified note. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "8d2d7e8dd4a5388686c2c1164d3c3d8a0ec1d8a7b1db4e21c6aedc476436b9c2"
+      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 names the trip-up (steepness, rise over run and rate of change are one number seen three ways) and says where the ramp picture breaks (negative slope); 'just' removed from the stage 7 Simplified note. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): \"often gets learned\" became \"can get learned\"; stage 5 and 6 openers varied.",
+      "sha256": "a6da5f93432d833150144e610af584383d8e032e821939bcbba03c3dd68481d2"
     },
     {
       "concept": "m00-exponents",
       "anchor": "concept-exponents",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 says where the folded-paper picture breaks and reads 2^5 and a r^n aloud; stage 5 names the trip-up from the brief (repeated multiplying outruns intuition; think in doublings), with no new numbers. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "87f2d62ad138b57babe8367e31535e888b194284642512c72a809926d8fc771a"
+      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 says where the folded-paper picture breaks and reads 2^5 and a r^n aloud; stage 5 names the trip-up from the brief (repeated multiplying outruns intuition; think in doublings), with no new numbers. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 5 trip-up reworded (\"guess too low, because intuition treats the growth as steady\", CLAIMS.md line added, Verify), widget described by shape and role, not colour; stage 5 and 6 openers varied.",
+      "sha256": "09daf8b5322c07f5ee8ad1890788bc2523c7f3180a3d729e2ef19d9f8b270b6c"
     },
     {
       "concept": "m00-logarithms",
       "anchor": "concept-logarithms",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 opens from the Exponents doubling story asked backwards with 8 (exactly 3 doublings, a number already on the card), names the trip-up (a log is an exponent, not a new operation) and reads log_b x = k aloud. CARD-BRIEFS.md 'Open with' updated to match. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "fc88c411bce0989a32226b33241a7c2fe77b52dd96b4bf8ac8318f374ed70a72"
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 opens from the Exponents doubling story asked backwards with 8 (exactly 3 doublings, a number already on the card), names the trip-up (a log is an exponent, not a new operation) and reads log_b x = k aloud. CARD-BRIEFS.md 'Open with' updated to match. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 7 \"a 1 with 800 zeros\" corrected to \"a 1 in the 800th place\" (error already on main; test added).",
+      "sha256": "f716fce53ebf140bafd5cc0a713d884af0681a40ece6e96210ed96ca9c09d2b9"
     },
     {
       "concept": "m00-sigma",
       "anchor": "concept-sigma",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 keeps the receipt, says where it breaks, links the index back to the Variables box and connects the compact and expanded forms; 'just' removed. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "3d404e6cad8de3c12c23f4f08db5dddde1450a428e9cccbda31cfdd09ff91eac"
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 keeps the receipt, says where it breaks, links the index back to the Variables box and connects the compact and expanded forms; 'just' removed. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 6 opener varied (\"Write enough long sums by hand…\").",
+      "sha256": "a868b10b49054a49771a80bf9e8e998d768bb2ecfccf4726b42355448019dbb0"
     },
     {
       "concept": "m00-ratios",
       "anchor": "concept-ratios",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode A (compact): tagline and stages 1, 5, 6, 7 reworded; stage 1 opens with the brief's scaled recipe using the card's own 3 to 1. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "1911491c5924746b6d8db905427882297e1dd48b217f3e3a14d96799b89cea1e"
+      "note": "Voice rewrite, Mode A (compact): tagline and stages 1, 5, 6, 7 reworded; stage 1 opens with the brief's scaled recipe using the card's own 3 to 1. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 5 and 6 openers start with the point.",
+      "sha256": "164ce6764393f776f1b64881e204193c12158886225f9eea824cedbf312c80a1"
     },
     {
       "concept": "m00-trig",
       "anchor": "concept-trig",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode AB (compact): tagline and stages 1, 5, 6 reworded; stage 1 opens from the Slope ramp (along and up), uses the brief's shadows on the floor and the wall, reads cos and sin aloud and says where the shadow picture breaks (signs). Stage 6 says why the triangle picture stops at 90 degrees. Stage 7 unchanged. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "498a59d1279ca3d4a0a9965f785acd80efd17426b42cbbd43325d5bcc4721ec3"
+      "note": "Voice rewrite, Mode AB (compact): tagline and stages 1, 5, 6 reworded; stage 1 opens from the Slope ramp (along and up), uses the brief's shadows on the floor and the wall, reads cos and sin aloud and says where the shadow picture breaks (signs). Stage 6 says why the triangle picture stops at 90 degrees. Stage 7 unchanged. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 5 opener starts with the point.",
+      "sha256": "37e138defa90ab5bdbd23616ed60f7b64bd04677a1d2f7918742e00920a68518"
     },
     {
       "concept": "m00-notation",
       "anchor": "concept-notation",
       "date": "2026-12-08",
       "baseline": "24b6931",
-      "note": "Voice rewrite, Mode A (compact): tagline and stages 1, 5, 6 reworded; stage 1 opens with shorthand you already read and says where the recipe picture breaks. The table and stage 7 are unchanged. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
-      "sha256": "e30274f822654ca80525ff13bd355b308d1ea2dba1760b9be930c4e1caa9701f"
+      "note": "Voice rewrite, Mode A (compact): tagline and stages 1, 5, 6 reworded; stage 1 opens with shorthand you already read and says where the recipe picture breaks. The table and stage 7 are unchanged. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 5 opener starts with the point.",
+      "sha256": "f0e0132aa83f94df5c02760d2803d06e4ac6977845d8bd2d0f94859308198eba"
     }
   ]
 }

@@ -10,7 +10,9 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 **Rules applied on every card.** Process talk removed (“the widget”, “this card”); “just” removed; contractions in prose, none in definitions, formulas or stage 7 claims; every analogy says where it breaks; symbols read aloud when introduced; backward links only (Variables, Slope, Exponents). Module mentions inside Simplified notes are precision statements and do not count toward the one-signpost limit (`docs/VOICE.md` section 12, refined in this branch).
 
-**CLAIMS.md.** No claim’s wording changed in stage 7 or elsewhere, so `docs/CLAIMS.md` is not edited. New judgements and added claims are listed below as CHECK items instead.
+**CLAIMS.md.** No existing claim’s wording changed. The review added two lines: the Exponents growth-bias statement (Verify, PMC9977824) and the corrected Logarithms decimal place (an error already on main).
+
+**Review fixes (2026-12-10).** Exponents trip-up reworded and sourced; the Exponents stage 5 pointer to the widget names shapes and roles, not colours (no other new sentence in Module 0 refers to anything only by colour; the colour words in the Slope, Sine and cosine and Variables stage 2 text predate this branch); Logarithms “800 zeros” corrected; Slope “often” became “can”. Opener variety (`docs/VOICE.md` section 6): stage 5 opens with a question only on Equations, Logarithms and Σ (plus Variables from the pilot), and the rest start with the point; stage 6 opens with “Suppose…” only on Functions and Logarithms (plus Variables), and the rest vary.
 
 
 ## Equations (`m00-equations`)
@@ -20,7 +22,7 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1422 | 22 | 15.5 | 1 |
-| After | 1469 | 27 | 18.4 | 13 |
+| After | 1463 | 26 | 17.8 | 12 |
 
 
 #### Tagline
@@ -56,9 +58,9 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| ✓ Derived<br><br>- The requirement. Say “the two parts always total 4” without choosing numbers.<br><br>- Obvious candidates. List the pairs (0 and 4, 1 and 3, …). Or describe it in a sentence.<br><br>- Why they fail. A list never ends once fractions are allowed, and a sentence cannot be calculated with.<br><br>Before you continue, predict: how many equations do you think you need to pin down both x and y?<br><br>▸ I have made my prediction: show the reasoning<br><br>Each equation removes one degree of freedom. Two unknowns start with two free choices. One equation ties them, leaving one free choice (slide x and y follows). A second independent equation removes the last one. So you need as many independent equations as unknowns. That count is forced by the requirement, which is why this card is tagged Derived. The symbol “=” itself is notation we agree on. | ✓ Derived<br><br>Suppose you had to find a way to write down the two-glasses rule yourself. Here’s how the search goes.<br><br>- The requirement. Say “the two parts always total 4” without choosing numbers.<br><br>- Obvious candidates. You could list the pairs (0 and 4, 1 and 3, …). Or you could describe the rule in a sentence.<br><br>- Why they fail. A list never ends once fractions are allowed, and you can’t calculate with a sentence.<br><br>Before you continue, predict: how many equations do you think you need to pin down both x and y?<br><br>▸ I have made my prediction: show the reasoning<br><br>Each equation removes one degree of freedom. Two unknowns start with two free choices. One equation ties them, leaving one free choice (slide x and y follows). A second independent equation removes the last one. So you need as many independent equations as unknowns. That count is forced by the requirement, which is why it’s tagged Derived. The symbol “=” itself is notation we agree on. |
+| ✓ Derived<br><br>- The requirement. Say “the two parts always total 4” without choosing numbers.<br><br>- Obvious candidates. List the pairs (0 and 4, 1 and 3, …). Or describe it in a sentence.<br><br>- Why they fail. A list never ends once fractions are allowed, and a sentence cannot be calculated with.<br><br>Before you continue, predict: how many equations do you think you need to pin down both x and y?<br><br>▸ I have made my prediction: show the reasoning<br><br>Each equation removes one degree of freedom. Two unknowns start with two free choices. One equation ties them, leaving one free choice (slide x and y follows). A second independent equation removes the last one. So you need as many independent equations as unknowns. That count is forced by the requirement, which is why this card is tagged Derived. The symbol “=” itself is notation we agree on. | ✓ Derived<br><br>Try writing down the two-glasses rule yourself, and watch the obvious attempts fail.<br><br>- The requirement. Say “the two parts always total 4” without choosing numbers.<br><br>- Obvious candidates. You could list the pairs (0 and 4, 1 and 3, …). Or you could describe the rule in a sentence.<br><br>- Why they fail. A list never ends once fractions are allowed, and you can’t calculate with a sentence.<br><br>Before you continue, predict: how many equations do you think you need to pin down both x and y?<br><br>▸ I have made my prediction: show the reasoning<br><br>Each equation removes one degree of freedom. Two unknowns start with two free choices. One equation ties them, leaving one free choice (slide x and y follows). A second independent equation removes the last one. So you need as many independent equations as unknowns. That count is forced by the requirement, which is why it’s tagged Derived. The symbol “=” itself is notation we agree on. |
 
-**What changed.** A one-line invitation before the list (“Suppose you had to find a way to write down the two-glasses rule yourself”). Bold labels, the Derived tag, the prediction prompt and the reveal logic are unchanged. The reveal’s “this card is tagged Derived” is now “it’s tagged Derived” (agreed in advance).
+**What changed.** A one-line invitation before the list (“Try writing down the two-glasses rule yourself, and watch the obvious attempts fail.”). Bold labels, the Derived tag, the prediction prompt and the reveal logic are unchanged. The reveal’s “this card is tagged Derived” is now “it’s tagged Derived” (agreed in advance).
 
 **CHECK.** The reveal is check text. Only “this card is” changed, to “it’s”; every other word of the reasoning is the same.
 
@@ -84,7 +86,7 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1116 | 16 | 14.3 | 1 |
-| After | 1281 | 28 | 21.9 | 7 |
+| After | 1277 | 28 | 21.9 | 7 |
 
 
 #### Tagline
@@ -119,9 +121,9 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| Naming a rule lets us treat “how the output depends on the input” as one object that we can draw, compare, combine and improve. Without the idea you would have only a pile of separate facts.<br><br>It fits whenever each input has a single predictable output. It does not fit a rule where the same input can give different outcomes, such as a dice roll. For that you describe a spread of possible outputs with probabilities (Module 5). | Why give a rule a name? Because then “how the output depends on the input” becomes one object you can draw, compare, combine and improve. Without the idea you’d have only a pile of separate facts.<br><br>Reach for a function whenever each input has a single predictable output. It doesn’t fit a rule where the same input can give different outcomes, such as a dice roll. For that you describe a spread of possible outputs with probabilities (Module 5). |
+| Naming a rule lets us treat “how the output depends on the input” as one object that we can draw, compare, combine and improve. Without the idea you would have only a pile of separate facts.<br><br>It fits whenever each input has a single predictable output. It does not fit a rule where the same input can give different outcomes, such as a dice roll. For that you describe a spread of possible outputs with probabilities (Module 5). | Naming a rule turns “how the output depends on the input” into one object you can draw, compare, combine and improve. Without the idea you’d have only a pile of separate facts.<br><br>Reach for a function whenever each input has a single predictable output. It doesn’t fit a rule where the same input can give different outcomes, such as a dice roll. For that you describe a spread of possible outputs with probabilities (Module 5). |
 
-**What changed.** Opens with a question asked aloud (“Why give a rule a name?”) and “Reach for a function whenever…”. The dice-roll limit and the Module 5 pointer are unchanged.
+**What changed.** Starts with the point (“Naming a rule turns “how the output depends on the input” into one object…”), then “Reach for a function whenever…”. The dice-roll limit and the Module 5 pointer are unchanged.
 
 
 #### Stage 6 How to arrive at it
@@ -147,12 +149,12 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 ## Slope and linear functions (`m00-slope`)
 
-**Mode:** A Foundation (basis: study, slope held as several separate conceptions). **Trip-up named:** “slope often gets learned as three separate ideas … They’re the same number seen three ways.”
+**Mode:** A Foundation (basis: study, slope held as several separate conceptions). **Trip-up named:** “slope can get learned as three separate ideas … They’re the same number seen three ways.”
 
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1005 | 13 | 12.9 | 1 |
-| After | 1145 | 20 | 17.5 | 6 |
+| After | 1141 | 19 | 16.7 | 6 |
 
 
 #### Tagline
@@ -168,11 +170,13 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| Walk up a ramp. For every step you take forward, you rise by the same amount. How steep the ramp is, how much you go up per step forward, is its slope: a steady rate of change. Where the ramp starts, its height at the very beginning, is the intercept.<br><br>A linear function packs both facts into one rule:<br><br>y=mx+b<br><br>Here m is the slope (rise per step across), b is the intercept (the height at x = 0), x is the step count and y the height. | Picture yourself walking up a ramp. Every step forward lifts you by the same amount. That steady lift per step is the ramp’s slope. Where the ramp starts, its height before you take a single step, is the intercept.<br><br>Here’s where people trip: slope often gets learned as three separate ideas. There’s steepness (how hard the climb feels), rise over run (how far up for how far along), and rate of change (how fast your height changes as you move forward). They’re the same number seen three ways. A steeper ramp lifts you more for each step of run, and that lift per step is exactly the rate at which your height changes.<br><br>(Where the ramp picture breaks: a ramp you walk up only goes up. A slope can also be negative, when the line goes down as you move to the right.)<br><br>A linear function packs both facts into one rule:<br><br>y=mx+b<br><br>Read it aloud as “y equals m x plus b”. Here m is the slope (rise per step across), b is the intercept (the height at x = 0), x is the step count and y is the height. |
+| Walk up a ramp. For every step you take forward, you rise by the same amount. How steep the ramp is, how much you go up per step forward, is its slope: a steady rate of change. Where the ramp starts, its height at the very beginning, is the intercept.<br><br>A linear function packs both facts into one rule:<br><br>y=mx+b<br><br>Here m is the slope (rise per step across), b is the intercept (the height at x = 0), x is the step count and y the height. | Picture yourself walking up a ramp. Every step forward lifts you by the same amount. That steady lift per step is the ramp’s slope. Where the ramp starts, its height before you take a single step, is the intercept.<br><br>Here’s where people trip: slope can get learned as three separate ideas. There’s steepness (how hard the climb feels), rise over run (how far up for how far along), and rate of change (how fast your height changes as you move forward). They’re the same number seen three ways. A steeper ramp lifts you more for each step of run, and that lift per step is exactly the rate at which your height changes.<br><br>(Where the ramp picture breaks: a ramp you walk up only goes up. A slope can also be negative, when the line goes down as you move to the right.)<br><br>A linear function packs both facts into one rule:<br><br>y=mx+b<br><br>Read it aloud as “y equals m x plus b”. Here m is the slope (rise per step across), b is the intercept (the height at x = 0), x is the step count and y is the height. |
 
 **What changed.** Same ramp, said to the reader. The rate-of-change term moves into a new paragraph that names the trip-up and shows steepness, rise over run and rate of change together, as the brief asks. A new line says where the ramp breaks. y = mx + b is read aloud.
 
-**CHECK.** “There’s steepness (how hard the climb feels), rise over run (how far up for how far along), and rate of change (how fast your height changes as you move forward). They’re the same number seen three ways.” New wording of the brief’s trip-up. “How hard the climb feels” is an everyday gloss for steepness, not a definition.
+**CHECK.** “can get learned” (review wording; the first draft said “often gets learned”). The brief’s basis is a study of slope conceptions; “can” claims no frequency.
+
+**CHECK.** “Slope can get learned as three separate ideas. There’s steepness (how hard the climb feels), rise over run (how far up for how far along), and rate of change (how fast your height changes as you move forward). They’re the same number seen three ways.” New wording of the brief’s trip-up. “How hard the climb feels” is an everyday gloss for steepness, not a definition.
 
 **CHECK.** “A slope can also be negative, when the line goes down as you move to the right.” Added claim; standard, and the stage 2 slider allows it.
 
@@ -183,18 +187,20 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| A straight line is the simplest relationship that still has a direction and a size. It is the baseline we compare other shapes to. Zoom in far enough on almost any smooth curve and it looks like a line, which is the idea behind derivatives (Module 4).<br><br>It does not fit processes where the step depends on the current size, or where an effect levels off. | Why care so much about straight lines? A straight line is the simplest relationship that still has a direction and a size, so it’s the baseline we compare other shapes to. Zoom in far enough on almost any smooth curve and it looks like a line, which is the idea behind derivatives (Module 4).<br><br>It doesn’t fit processes where the step depends on the current size, or where an effect levels off. |
+| A straight line is the simplest relationship that still has a direction and a size. It is the baseline we compare other shapes to. Zoom in far enough on almost any smooth curve and it looks like a line, which is the idea behind derivatives (Module 4).<br><br>It does not fit processes where the step depends on the current size, or where an effect levels off. | A straight line is the simplest relationship that still has a direction and a size, so it’s the baseline we compare other shapes to. Zoom in far enough on almost any smooth curve and it looks like a line, which is the idea behind derivatives (Module 4).<br><br>It doesn’t fit processes where the step depends on the current size, or where an effect levels off. |
 
-**What changed.** Opens with a question asked aloud (“Why care so much about straight lines?”); two sentences joined with “so”. The Module 4 pointer and the limit are unchanged.
+**What changed.** Two sentences joined with “so”; the paragraph still starts with the point (“A straight line is the simplest relationship…”). The Module 4 pointer and the limit are unchanged.
 
 
 #### Stage 6 How to arrive at it
 
 | Before | After |
 |---|---|
-| ✓ Derived<br><br>- The requirement. Each equal step across changes the height by the same amount, m.<br><br>- Start. At x = 0 the height is b.<br><br>- Take steps. After 1 step: b + m. After 2 steps: b + m + m.<br><br>Predict: what is the height after x steps?<br><br>▸ I have made my prediction: show the reasoning<br><br>After x steps you have added m exactly x times to b, so the height is b + x copies of m, which is mx + b. Nothing else is possible if every step adds the same amount, so the formula is forced: it is Derived. | ✓ Derived<br><br>Suppose all you knew about a line was this: every step across changes the height by the same amount. Can you work out its formula?<br><br>- The requirement. Each equal step across changes the height by the same amount, m.<br><br>- Start. At x = 0 the height is b.<br><br>- Take steps. After 1 step: b + m. After 2 steps: b + m + m.<br><br>Predict: what is the height after x steps?<br><br>▸ I have made my prediction: show the reasoning<br><br>After x steps you have added m exactly x times to b, so the height is b + x copies of m, which is mx + b. Nothing else is possible if every step adds the same amount, so the formula is forced: it is Derived. |
+| ✓ Derived<br><br>- The requirement. Each equal step across changes the height by the same amount, m.<br><br>- Start. At x = 0 the height is b.<br><br>- Take steps. After 1 step: b + m. After 2 steps: b + m + m.<br><br>Predict: what is the height after x steps?<br><br>▸ I have made my prediction: show the reasoning<br><br>After x steps you have added m exactly x times to b, so the height is b + x copies of m, which is mx + b. Nothing else is possible if every step adds the same amount, so the formula is forced: it is Derived. | ✓ Derived<br><br>All you know about the line is this: every step across changes the height by the same amount. That turns out to be enough to build its formula.<br><br>- The requirement. Each equal step across changes the height by the same amount, m.<br><br>- Start. At x = 0 the height is b.<br><br>- Take steps. After 1 step: b + m. After 2 steps: b + m + m.<br><br>Predict: what is the height after x steps?<br><br>▸ I have made my prediction: show the reasoning<br><br>After x steps you have added m exactly x times to b, so the height is b + x copies of m, which is mx + b. Nothing else is possible if every step adds the same amount, so the formula is forced: it is Derived. |
 
-**What changed.** A one-line invitation (“Suppose all you knew about a line was this… Can you work out its formula?”). The three steps, the Derived tag, the prediction and the reveal are unchanged.
+**What changed.** A one-line lead-in (“All you know about the line is this: every step across changes the height by the same amount. That turns out to be enough to build its formula.”). The three steps, the Derived tag, the prediction and the reveal are unchanged.
+
+**CHECK.** “That turns out to be enough to build its formula” anticipates the reveal (the formula is forced, so Derived). It does not give the answer to the prediction.
 
 
 #### Stage 7 In an LLM
@@ -211,12 +217,12 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 ## Exponents, growth and decay (`m00-exponents`)
 
-**Mode:** A Foundation (basis: study, exponential growth bias; doubling framing helped). **Trip-up named:** “repeated multiplying outruns what your gut predicts … people tend to guess far too low.” No new numbers.
+**Mode:** A Foundation (basis: study, exponential growth bias; doubling framing helped). **Trip-up named:** “repeated multiplying outruns what your gut predicts … people tend to guess too low, because intuition treats the growth as steady.” No new numbers.
 
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1077 | 6 | 5.6 | 1 |
-| After | 1266 | 15 | 11.8 | 6 |
+| After | 1268 | 14 | 11.0 | 8 |
 
 
 #### Tagline
@@ -245,24 +251,26 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| The exponent compresses “multiply this many times” into one symbol and exposes how startlingly fast repeated multiplication runs away, or fades. Without it, long products are error-prone and the speed is hidden.<br><br>It fits changes proportional to current size. It does not fit steady changes (use a line) or processes that level off (those need other curves). | Why bother with a raised number? The exponent packs “multiply this many times” into one symbol. Without it, long products are easy to get wrong, and you can’t see how fast they run away, or fade.<br><br>Here’s where people trip: repeated multiplying outruns what your gut predicts. Asked where doubling ends up a few steps from now, people tend to guess far too low, because intuition quietly adds instead of multiplying. Think in doublings instead: every doubling adds as much as you already have, so each step is bigger than all the growth before it put together. Watch the burgundy bars in the picture above pull away from the ochre diamonds.<br><br>It fits changes proportional to current size. It doesn’t fit steady changes (use a line) or processes that level off (those need other curves). |
+| The exponent compresses “multiply this many times” into one symbol and exposes how startlingly fast repeated multiplication runs away, or fades. Without it, long products are error-prone and the speed is hidden.<br><br>It fits changes proportional to current size. It does not fit steady changes (use a line) or processes that level off (those need other curves). | The exponent packs “multiply this many times” into one symbol. Without it, long products are easy to get wrong, and you can’t see how fast they run away, or fade.<br><br>Here’s where people trip: repeated multiplying outruns what your gut predicts. Asked where doubling ends up a few steps from now, people tend to guess too low, because intuition treats the growth as steady. Think in doublings instead: every doubling adds as much as you already have, so each step is bigger than all the growth before it put together. In the picture above, the bars that multiply pull away from the diamonds that add.<br><br>It fits changes proportional to current size. It doesn’t fit steady changes (use a line) or processes that level off (those need other curves). |
 
-**What changed.** Opens with a question asked aloud. The old “startlingly fast” sentence is split: the first paragraph keeps “how fast they run away, or fade”; a new paragraph names the trip-up, advises thinking in doublings (the brief’s framing), and points at the burgundy bars and ochre diamonds in stage 2. No new numbers.
+**What changed.** Starts with the point (“The exponent packs “multiply this many times” into one symbol”). The old “startlingly fast” sentence is split: the first paragraph keeps “how fast they run away, or fade”; a new paragraph names the trip-up, advises thinking in doublings (the brief’s framing), and points at the stage 2 picture by shape and role, not colour.
 
-**CHECK.** “Asked where doubling ends up a few steps from now, people tend to guess far too low, because intuition quietly adds instead of multiplying.” New claim about people. Basis: the exponential growth bias cited in the brief (CARD-BRIEFS.md, Exponents). Not added to CLAIMS.md, because no existing claim’s wording changed; say if you want a line for it.
+**CHECK.** “people tend to guess too low, because intuition treats the growth as steady.” New claim about people, reworded in review (was “far too low, because intuition quietly adds instead of multiplying”). Now in CLAIMS.md, tagged Verify, citing PMC9977824 (exponential growth bias with linear and log axes).
 
 **CHECK.** “every doubling adds as much as you already have, so each step is bigger than all the growth before it put together.” New claim. True: starting from a, step k+1 adds a·2ᵏ, while all earlier steps added a(2ᵏ − 1) in total.
 
-**CHECK.** “Watch the burgundy bars in the picture above pull away from the ochre diamonds.” Matches the stage 2 widget (burgundy bars multiply, ochre diamonds add) when the factor is above 1.
+**CHECK.** “In the picture above, the bars that multiply pull away from the diamonds that add.” Describes the stage 2 widget by shape and role (bars multiply, diamonds add), not colour; true when the factor is above 1.
 
 
 #### Stage 6 How to arrive at it
 
 | Before | After |
 |---|---|
-| ✓ Derived<br><br>- The requirement. The change at each step should be in proportion to the current amount.<br><br>- Obvious candidate. Add a fixed amount each step.<br><br>- Why it fails. A fixed addition ignores the size: 10 and 10,000 would grow by the same amount.<br><br>Predict: what operation makes the change scale with the size?<br><br>▸ I have made my prediction: show the reasoning<br><br>Multiplying by a fixed factor r changes an amount of size A by A × (r − 1), which is proportional to A. Repeating that n times from a start of a gives a·r·r·…·r, which we abbreviate a·rⁿ. The form is forced by the requirement, so it is Derived. | ✓ Derived<br><br>Suppose you had to invent a rule where the change depends on how much you already have.<br><br>- The requirement. The change at each step should be in proportion to the current amount.<br><br>- Obvious candidate. Try adding a fixed amount each step.<br><br>- Why it fails. A fixed addition ignores the size: 10 and 10,000 would grow by the same amount.<br><br>Predict: what operation makes the change scale with the size?<br><br>▸ I have made my prediction: show the reasoning<br><br>Multiplying by a fixed factor r changes an amount of size A by A × (r − 1), which is proportional to A. Repeating that n times from a start of a gives a·r·r·…·r, which we abbreviate a·rⁿ. The form is forced by the requirement, so it is Derived. |
+| ✓ Derived<br><br>- The requirement. The change at each step should be in proportion to the current amount.<br><br>- Obvious candidate. Add a fixed amount each step.<br><br>- Why it fails. A fixed addition ignores the size: 10 and 10,000 would grow by the same amount.<br><br>Predict: what operation makes the change scale with the size?<br><br>▸ I have made my prediction: show the reasoning<br><br>Multiplying by a fixed factor r changes an amount of size A by A × (r − 1), which is proportional to A. Repeating that n times from a start of a gives a·r·r·…·r, which we abbreviate a·rⁿ. The form is forced by the requirement, so it is Derived. | ✓ Derived<br><br>What we’re after is a rule where the change depends on how much you already have. The first idea that comes to mind doesn’t work.<br><br>- The requirement. The change at each step should be in proportion to the current amount.<br><br>- Obvious candidate. Try adding a fixed amount each step.<br><br>- Why it fails. A fixed addition ignores the size: 10 and 10,000 would grow by the same amount.<br><br>Predict: what operation makes the change scale with the size?<br><br>▸ I have made my prediction: show the reasoning<br><br>Multiplying by a fixed factor r changes an amount of size A by A × (r − 1), which is proportional to A. Repeating that n times from a start of a gives a·r·r·…·r, which we abbreviate a·rⁿ. The form is forced by the requirement, so it is Derived. |
 
-**What changed.** A one-line invitation (“Suppose you had to invent a rule…”); “Add a fixed amount” became “Try adding a fixed amount”. The 10 and 10,000 example, the Derived tag, the prediction and the reveal are unchanged.
+**What changed.** A two-sentence lead-in (“What we’re after is a rule where the change depends on how much you already have. The first idea that comes to mind doesn’t work.”); “Add a fixed amount” became “Try adding a fixed amount”. The 10 and 10,000 example, the Derived tag, the prediction and the reveal are unchanged.
+
+**CHECK.** “The first idea that comes to mind doesn’t work” announces step 3 (Why it fails), which shows it.
 
 
 #### Stage 7 In an LLM
@@ -284,7 +292,7 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1491 | 13 | 8.7 | 1 |
-| After | 1631 | 19 | 11.6 | 9 |
+| After | 1633 | 19 | 11.6 | 9 |
 
 
 #### Tagline
@@ -331,11 +339,13 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| A language model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 with 800 zeros after the decimal point; ordinary double-precision arithmetic has nothing that small and returns 0. Add the natural logs instead and the total is a comfortable −1842.1. This is why models and their training code work with log-probabilities.<br><br>Logs also set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = 1.386 nats, or 2 bits. The perplexity is e raised to the average surprise in nats, which comes to 4: as unsure as a choice among four equally likely tokens.<br><br>Simplified. Real per-token probabilities vary; 0.01 and a uniform spread over four tokens are chosen so the arithmetic is visible. Perplexity is defined as the exponential of the average negative log-probability; using bits and 2 raised to the power gives the same number. | In a language model, logarithms do two jobs. The first is keeping tiny numbers usable. The model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 with 800 zeros after the decimal point; ordinary double-precision arithmetic has nothing that small and returns 0. Add the natural logs instead and the total is a comfortable −1842.1. This is why models and their training code work with log-probabilities.<br><br>The second job: logs set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = 1.386 nats, or 2 bits. The perplexity is e raised to the average surprise in nats, which comes to 4: as unsure as a choice among four equally likely tokens.<br><br>Simplified. Real per-token probabilities vary; 0.01 and a uniform spread over four tokens are chosen so the arithmetic is visible. Perplexity is defined as the exponential of the average negative log-probability; using bits and 2 raised to the power gives the same number. |
+| A language model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 with 800 zeros after the decimal point; ordinary double-precision arithmetic has nothing that small and returns 0. Add the natural logs instead and the total is a comfortable −1842.1. This is why models and their training code work with log-probabilities.<br><br>Logs also set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = 1.386 nats, or 2 bits. The perplexity is e raised to the average surprise in nats, which comes to 4: as unsure as a choice among four equally likely tokens.<br><br>Simplified. Real per-token probabilities vary; 0.01 and a uniform spread over four tokens are chosen so the arithmetic is visible. Perplexity is defined as the exponential of the average negative log-probability; using bits and 2 raised to the power gives the same number. | In a language model, logarithms do two jobs. The first is keeping tiny numbers usable. The model assigns a probability to each next token, and the probability of a whole sequence is the product of the individual probabilities (Module 5). Multiply 400 probabilities of 0.01 and the exact answer is a 1 in the 800th place after the decimal point; ordinary double-precision arithmetic has nothing that small and returns 0. Add the natural logs instead and the total is a comfortable −1842.1. This is why models and their training code work with log-probabilities.<br><br>The second job: logs set the units of the usual quality measures. If a model spreads its probability evenly over 4 tokens, the surprise at each is ln 4 = 1.386 nats, or 2 bits. The perplexity is e raised to the average surprise in nats, which comes to 4: as unsure as a choice among four equally likely tokens.<br><br>Simplified. Real per-token probabilities vary; 0.01 and a uniform spread over four tokens are chosen so the arithmetic is visible. Perplexity is defined as the exponential of the average negative log-probability; using bits and 2 raised to the power gives the same number. |
 
-**What changed.** New frame: “In a language model, logarithms do two jobs. The first is keeping tiny numbers usable.” and “The second job: logs set the units…”. “A language model assigns” became “The model assigns”. Every number, calc, term and the Simplified note are unchanged.
+**What changed.** New frame: “In a language model, logarithms do two jobs. The first is keeping tiny numbers usable.” and “The second job: logs set the units…”. “A language model assigns” became “The model assigns”. “a 1 with 800 zeros after the decimal point” is corrected to “a 1 in the 800th place after the decimal point”. Every other number, calc, term and the Simplified note are unchanged.
 
 **CHECK.** “logarithms do two jobs” describes the two paragraphs already there (log-probabilities against underflow; units of quality measures). It does not claim these are the only uses.
+
+**CHECK.** Correction of an error already on main (24b6931): 0.01⁴⁰⁰ = 10⁻⁸⁰⁰ has 799 zeros after the decimal point and the 1 in place 800, so “800 zeros” was one too many. Checked with exact integer arithmetic in a new test (tests/foundations-math.test.mjs, “the Logarithms card’s exact product…”) and noted in CLAIMS.md.
 
 
 **Facts preserved.** Every number (1, 2, 4, 8, 3, 10, 100, 50, 120–130, 20 µPa, 120, 400, 0.01, 800, 4, Module 5), every formula (log₂ 8 = 3, log_b x = k, bᵏ = x, log(ab) = log a + log b, f(a × b) = f(a) + f(b), f(x) = x, 3 × 4 = 12, 3 + 4 = 7), the Derived and Convention tags, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 24b6931: no differences, no exceptions (8 is mentioned twice more, in the trip-up paragraph).
@@ -348,7 +358,7 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 965 | 8 | 8.3 | 1 |
-| After | 1083 | 13 | 12.0 | 8 |
+| After | 1082 | 12 | 11.1 | 8 |
 
 
 #### Tagline
@@ -386,9 +396,9 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| ◆ Convention<br><br>The idea, a loop that adds terms, is not optional: any long sum needs some way to say “continue the pattern”. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated. | ◆ Convention<br><br>Suppose you had to write long sums yourself. You’d soon need some way to say “continue the pattern”, so the idea, a loop that adds terms, isn’t optional. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated. |
+| ◆ Convention<br><br>The idea, a loop that adds terms, is not optional: any long sum needs some way to say “continue the pattern”. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated. | ◆ Convention<br><br>Write enough long sums by hand and you’ll soon need some way to say “continue the pattern”, so the idea, a loop that adds terms, isn’t optional. The symbols are a Convention: Σ for “sum”, i as the usual counter, start below and stop above. A book could swap them, and some do write the range after the symbol. What matters is that the rule, the start and the stop are all stated. |
 
-**What changed.** Told as an invitation (“Suppose you had to write long sums yourself.”). The Convention tag and the content are unchanged.
+**What changed.** Told as experience (“Write enough long sums by hand and you’ll soon need some way to say “continue the pattern””). The Convention tag and the content are unchanged.
 
 
 #### Stage 7 In an LLM
@@ -410,7 +420,7 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 607 | 6 | 9.9 | 2 |
-| After | 660 | 7 | 10.6 | 5 |
+| After | 655 | 7 | 10.7 | 5 |
 
 
 #### Tagline
@@ -439,20 +449,20 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| Ratios and percentages let you compare things of different sizes: 30 out of 40 and 60 out of 100 can be put side by side. Averages let you describe a pile of numbers with one. Without them, comparing needs the whole raw list.<br><br>Use the mean for fairly symmetric data and when the total matters; use the median when a few extreme values would mislead. An outlier is such a value. | Why divide at all? Because ratios and percentages let you compare things of different sizes: 30 out of 40 and 60 out of 100 can be put side by side. Averages let you describe a pile of numbers with one. Without them, comparing needs the whole raw list.<br><br>Use the mean for fairly symmetric data and when the total matters; use the median when a few extreme values would mislead. An outlier is such a value. |
+| Ratios and percentages let you compare things of different sizes: 30 out of 40 and 60 out of 100 can be put side by side. Averages let you describe a pile of numbers with one. Without them, comparing needs the whole raw list.<br><br>Use the mean for fairly symmetric data and when the total matters; use the median when a few extreme values would mislead. An outlier is such a value. | Ratios and percentages let you compare things of different sizes: 30 out of 40 and 60 out of 100 can be put side by side. Averages let you describe a pile of numbers with one. Without them, comparing needs the whole raw list.<br><br>Use the mean for fairly symmetric data and when the total matters; use the median when a few extreme values would mislead. An outlier is such a value. |
 
-**What changed.** Opens with a question asked aloud (“Why divide at all?”). The rest is unchanged.
+**What changed.** Unchanged.
 
 
 #### Stage 6 How to arrive at it
 
 | Before | After |
 |---|---|
-| ◆ Convention ● Motivated<br><br>“Out of 100” is a Convention: we could have used out of 10 or 1,000. Choosing the mean or the median is Motivated by the question: the mean when you care about the total, the median when you care about the typical case. There is no single correct average. | ◆ Convention ● Motivated<br><br>Why 100? No deep reason: “out of 100” is a Convention, and we could have used out of 10 or 1,000. Choosing between the mean and the median is Motivated by your question: the mean when you care about the total, the median when you care about the typical case. There’s no single correct average. |
+| ◆ Convention ● Motivated<br><br>“Out of 100” is a Convention: we could have used out of 10 or 1,000. Choosing the mean or the median is Motivated by the question: the mean when you care about the total, the median when you care about the typical case. There is no single correct average. | ◆ Convention ● Motivated<br><br>“Out of 100” is a Convention with no deep reason behind it: we could have used out of 10 or 1,000. Choosing between the mean and the median is Motivated by your question: the mean when you care about the total, the median when you care about the typical case. There’s no single correct average. |
 
-**What changed.** Opens “Why 100? No deep reason:” before the Convention statement; “the question” became “your question”. Both tags and the content are unchanged.
+**What changed.** “Out of 100” is now said to be “a Convention with no deep reason behind it”; “the question” became “your question”; “There’s no single correct average”. Both tags and the content are unchanged.
 
-**CHECK.** “No deep reason” is a judgement that restates the Convention tag (we could have used 10 or 1,000).
+**CHECK.** “with no deep reason behind it” is a judgement that restates the Convention tag (we could have used 10 or 1,000).
 
 
 #### Stage 7 In an LLM
@@ -474,7 +484,7 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 778 | 4 | 5.1 | 1 |
-| After | 940 | 7 | 7.4 | 2 |
+| After | 935 | 6 | 6.4 | 2 |
 
 
 #### Tagline
@@ -505,9 +515,9 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| Cosine and sine split a slanted quantity into the part along an axis and the part across it, and they describe anything that cycles. Without them, tilted arrows and repeating waves have no simple handle.<br><br>They suit rotation and oscillation; steady growth or decay needs exponents instead. | Why do you need them? Cosine and sine split a slanted quantity into the part along an axis and the part across it, and they describe anything that cycles. Without them, tilted arrows and repeating waves have no simple handle.<br><br>They suit rotation and oscillation. For steady growth or decay, reach for exponents instead. |
+| Cosine and sine split a slanted quantity into the part along an axis and the part across it, and they describe anything that cycles. Without them, tilted arrows and repeating waves have no simple handle.<br><br>They suit rotation and oscillation; steady growth or decay needs exponents instead. | Cosine and sine split a slanted quantity into the part along an axis and the part across it, and they describe anything that cycles. Without them, tilted arrows and repeating waves have no simple handle.<br><br>They suit rotation and oscillation. For steady growth or decay, reach for exponents instead. |
 
-**What changed.** Opens with a question asked aloud (“Why do you need them?”). The last sentence now reads “For steady growth or decay, reach for exponents instead.” Same content.
+**What changed.** The last sentence now reads “For steady growth or decay, reach for exponents instead.” Same content; the first paragraph keeps its original opening.
 
 
 #### Stage 6 How to arrive at it
@@ -540,7 +550,7 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 587 | 7 | 11.9 | 2 |
-| After | 656 | 10 | 15.2 | 4 |
+| After | 650 | 10 | 15.4 | 4 |
 
 
 #### Tagline
@@ -567,9 +577,9 @@ Nine Module 0 cards (every card except Variables, which was rewritten in the pil
 
 | Before | After |
 |---|---|
-| Notation packs a long sentence into a line so you can see the structure at a glance. Without it, a formula about a thousand numbers would be a thousand words.<br><br>It only helps if you can read it, so when stuck, translate the line into words one mark at a time. | Why bother with marks at all? Notation packs a long sentence into a line, so you can see the structure at a glance. Without it, a formula about a thousand numbers would be a thousand words.<br><br>It only helps if you can read it, so when you’re stuck, translate the line into words one mark at a time. |
+| Notation packs a long sentence into a line so you can see the structure at a glance. Without it, a formula about a thousand numbers would be a thousand words.<br><br>It only helps if you can read it, so when stuck, translate the line into words one mark at a time. | Notation packs a long sentence into a line, so you can see the structure at a glance. Without it, a formula about a thousand numbers would be a thousand words.<br><br>It only helps if you can read it, so when you’re stuck, translate the line into words one mark at a time. |
 
-**What changed.** Opens with a question asked aloud (“Why bother with marks at all?”); “when stuck” became “when you’re stuck”.
+**What changed.** A comma added before “so”, and “when stuck” became “when you’re stuck”. Same content.
 
 
 #### Stage 6 How to arrive at it

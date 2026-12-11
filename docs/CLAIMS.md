@@ -16,6 +16,7 @@ Format: `page · claim · basis`
 - Exponents · 37,000² = 1,369,000,000 sequences of two tokens · Test: `exponentialValue`.
 - Exponents · the original Transformer's English–German experiment used a shared vocabulary of about 37,000 tokens (byte-pair encoding); English–French used a 32,000 word-piece vocabulary · Source: Vaswani et al., 2017, §5.1. Verify.
 - Exponents · 2¹⁰ = 1024, 1 + 10 = 11, doublings to reach 1000 is 10 · Test: `growthSequence`, `additionSequence`, `stepsToReach`.
+- Exponents · people tend to guess exponential growth too low, because intuition treats the growth as steady (exponential growth bias) · Source: study of exponential growth bias with linear and log axes, PMC9977824. Stated without numbers. Verify.
 
 ## Logarithms
 - Logs · log₂ 8 = 3, log₁₀ 1000 = 3, log₂ 32 = 5, log₁₀ 50 ≈ 1.70 · Test: `logSteps`.
@@ -33,6 +34,7 @@ Format: `page · claim · basis`
 - Bits · picking one of 8 equally likely options takes 3 yes/no questions · Test: `bitsToChoose`.
 - Perception · "perception is logarithmic" is only approximate; power laws fit some senses better · Source: Weber–Fechner vs Stevens' power law (S. S. Stevens, 1957, Psychological Review). Stated as a caution, no numbers. Verify.
 - LLM · product of 400 probabilities of 0.01 underflows to 0 in double precision, while the sum of natural logs is −1842.1 · Test: "summing logs avoids underflow". 10⁻⁸⁰⁰ is below the smallest double (about 5 × 10⁻³²⁴), which is a property of IEEE 754 double precision.
+- LLM · the exact product 0.01⁴⁰⁰ = 10⁻⁸⁰⁰ is written as “a 1 in the 800th place after the decimal point” (799 zeros, then the 1) · Test: "the Logarithms card's exact product…". Corrects an error already on main (`24b6931`): the card said “a 1 with 800 zeros after the decimal point”, one zero too many.
 - LLM · sequence probability is the product of per-token probabilities · Source: chain rule of probability (Module 5), standard for autoregressive models.
 - LLM · uniform over 4 tokens: ln 4 = 1.386 nats = 2 bits, perplexity 4 · Test: `perplexityFromNats`, `natsToBits`.
 - LLM · perplexity = exp(average negative log-probability in nats), equivalently 2^(bits) · Source: standard definition. Test as above.

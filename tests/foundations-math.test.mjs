@@ -154,6 +154,17 @@ test("summing logs avoids underflow that multiplying probabilities hits", () => 
   close(sumOfLogs(probs), -1842.0680743952367, 1e-6);
 });
 
+test("the Logarithms card's exact product: 0.01 to the 400th is 10^-800, a 1 in the 800th decimal place", () => {
+  // Exact integer arithmetic: 0.01^400 = 1 / 100^400, and 100^400 = 10^800.
+  const denominator = 100n ** 400n;
+  assert.equal(denominator, 10n ** 800n);
+  // 1 / 10^800 written out: 799 zeros after the decimal point, then the 1 in place 800.
+  const digits = "0".repeat(denominator.toString().length - 2) + "1";
+  assert.equal(digits.length, 800);
+  assert.equal(digits.indexOf("1") + 1, 800);
+  assert.equal(digits.indexOf("1"), 799);
+});
+
 test("perplexity is exp of the average surprise in nats", () => {
   close(perplexityFromNats(Math.log(4)), 4);
   close(natsToBits(Math.log(4)), 2);
