@@ -124,6 +124,30 @@
       "baseline": "2c9ace7",
       "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6 reworded; stage 1 opens from a table you have read, links back to Combining vectors, says where the machine picture breaks and reads 2x2 and Mv aloud; stage 5 opens with a question. Agreed exception: the stage 6 reveal says 'the picture above' instead of 'the widget above'. Stage 7 unchanged. Trip-up: none (brief says find in reader test).",
       "sha256": "a8e8a2ce024b229cb58955b644ae133203239ffe35b3b41b2f83d629d90e255e"
+    },
+    {
+      "concept": "m01-matmul",
+      "anchor": "concept-matmul",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 now opens from the Matrices machine (two machines in a row) before the row-by-column rule, as the brief asks, says where the picture breaks, connects meaning and procedure, and softens 'as in most machine-learning texts' to 'the usual convention here; some texts, including the Transformer paper, write vectors as rows'. Stage 6 step 4 reworded for clarity (same derivation). Agreed exception: the reveal says 'the picture above' instead of 'the widget'. Trip-up: none (brief says find in reader test).",
+      "sha256": "b800c4a8be662de07a62a1e4de79c597ef91211b9ca7464a922fda43eb2e6046"
+    },
+    {
+      "concept": "m01-systems",
+      "anchor": "concept-systems",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6, 7 reworded; stage 1 opens from the Equations glasses (linked), says where the picture breaks, and puts the lines and Ax = b side by side; stage 6 step 3 now credits the row view to Matrix multiplication (was the Matrices card, an error on main). Stage 7: 'which this card does not cover' became 'which is set aside here'. Trip-up: none (brief says find in reader test).",
+      "sha256": "fc421997dfcb4549ac78ef6db235743fa8e7524f8940bfdb481b0f45158dad3e"
+    },
+    {
+      "concept": "m01-span",
+      "anchor": "concept-span",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6 reworded; stage 1 opens with the brief's question and the Combining vectors walks (linked), says where the robot picture breaks, reads the span formula aloud and connects picture and formula; stage 5 links back to Systems. Stage 7 unchanged. Trip-up: none (brief says find in reader test).",
+      "sha256": "13df810e0fe1714e9e8db1138c49f6796ab354c589f4fe993b963de09456c49c"
     }
   ]
 }

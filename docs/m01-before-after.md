@@ -212,3 +212,197 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 
 **Facts preserved.** Every number (2, 1, 0, 3, 6 and all calc spans), the formula Mv = v₁(column 1) + v₂(column 2), the citation (Vaswani et al., 2017, §3.2 and §3.3), the Motivated tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions (1 and 2 are mentioned once more, in the read-aloud line).
+
+
+## Matrix-vector and matrix-matrix multiplication (`m01-matmul`)
+
+**Mode:** AB Bridge (basis: thin, one small preliminary study). **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 1579 | 6 | 3.8 | 1 |
+| After | 1810 | 11 | 6.1 | 8 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Each entry of a product is a row dotted with a column. Chaining two machines is multiplying their matrices. | Put two matrix machines in a row and you get one machine: their product. Each of its entries is a row dotted with a column. |
+
+**What changed.** Leads with the brief’s idea (two machines in a row make one machine, their product), then the row-dotted-with-column rule. Same two facts, in the order the brief asks.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| In the last card, each output entry was “a row paired with the input, multiplied entry by entry, then added”. That is the dot product from the Σ card, and the whole recipe is the matrix-vector product: one dot product per row.<br><br>Back to x + y = 4. The one-row matrix [1 1] times the vector (x, y) is the single number x + y. For (x, y) = (1, 3) the product is ⟨calc: eqRowCheck⟩, so that pair solves the equation. Each equation is one row of weights; stack two equations and you have a two-row matrix. See Equations in Module 0.<br><br>Matrix multiplication chains two machines. Feed a vector through B, then through A. The single machine that does both in one go is AB, with vectors written as columns, as in most machine-learning texts. Its entry in row i, column j is the dot product of row i of A with column j of B. Each column of AB is A applied to the matching column of B.<br><br>For the dot products to exist, A must have as many columns as B has rows. Written with shapes, an m×n times an n×p gives m×p.<br><br>(AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ | The Matrices card turned a matrix into a machine: a vector goes in, a vector comes out. Now put two machines in a row, so the first one’s output feeds the second. Is there a single machine that does both in one go? There is, and finding it is what multiplying matrices means.<br><br>(Where the two-machines picture breaks: two real machines in a row can’t always be replaced by one. Two matrix machines always can, because each one only scales and adds.)<br><br>Start with one machine and one vector. In Matrices, each output entry was “a row paired with the input, multiplied entry by entry, then added”. That’s the dot product from the Σ card, and the whole recipe is the matrix-vector product: one dot product per row.<br><br>Back to x + y = 4. The one-row matrix [1 1] times the vector (x, y) is the single number x + y. For (x, y) = (1, 3) the product is ⟨calc: eqRowCheck⟩, so that pair solves the equation. Each equation is one row of weights; stack two equations and you have a two-row matrix. See Equations in Module 0.<br><br>Matrix multiplication chains the two machines. Feed a vector through B, then through A. The single machine that does both in one go is AB, read “A times B”. Notice the order: B acts first, because it sits next to the vector. That’s with vectors written as columns, the usual convention here; some texts, including the Transformer paper, write vectors as rows. The entry of AB in row i, column j is the dot product of row i of A with column j of B.<br><br>So the product has two faces. Its meaning is “do B, then A”. Its procedure is “pair each row of A with each column of B”. They’re the same thing: each column of AB is A applied to the matching column of B, so every column of B is one vector going through the second machine.<br><br>For the dot products to exist, A must have as many columns as B has rows. Written with shapes, an m×n times an n×p gives m×p. In the formula below, read (AB)ᵢⱼ as “the i, j entry of AB”.<br><br>(AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ |
+
+**What changed.** AB opening from an earlier card: the Matrices machine (linked), then two machines in a row, one feeding the next, as the brief asks, before any row-by-column rule. A new line says where the two-machines picture breaks. The old first paragraph (matrix-vector product as one dot product per row) follows, with “the last card” now “In Matrices” and the Σ card linked. The bridge box is unchanged. AB is read aloud, and a new paragraph sets meaning (“do B, then A”) beside procedure (“pair each row of A with each column of B”) and says how they connect. (AB)ᵢⱼ is read aloud.
+
+**CHECK.** “two real machines in a row can’t always be replaced by one. Two matrix machines always can, because each one only scales and adds.” Added. The second half is the card’s own claim (the product AB is one machine); “because each only scales and adds” is the linearity rule from Matrices stage 5.
+
+**CHECK.** “Notice the order: B acts first, because it sits next to the vector.” Added; ABv = A(Bv), stated on the card as (AB)v = A(Bv) in stage 6.
+
+**CHECK.** Pre-check fix: “with vectors written as columns, as in most machine-learning texts” became “with vectors written as columns, the usual convention here; some texts, including the Transformer paper, write vectors as rows”. The old claim could not be checked; the new one matches the Matrices card’s Simplified note (the paper writes x W). CLAIMS.md updated. **Finding, not edited:** the takeaway in `data/course.json` still says “as in most machine-learning texts”.
+
+**CHECK.** “every column of B is one vector going through the second machine.” New sentence; it restates the existing “Each column of AB is A applied to the matching column of B” (A acts second).
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| It lets you fold many chained steps into one machine, and it lets a computer do all the dot products in one regular pattern. Without the rule, “apply B then A” would need to be spelled out every time.<br><br>When it does not fit. The inner sizes must match. The order matters: AB and BA are usually different, and one can exist without the other. Multiplying matching entries of two same-shaped tables is a different operation, so do not confuse the two.<br><br>Cost. An m×n times n×p product takes m·n·p multiplications; the widget shows the count for each example. | You’ll use it whenever one step feeds another. It folds many chained steps into one machine, and it lets a computer do all the dot products in one regular pattern. Without the rule, you’d have to spell out “apply B then A” every time.<br><br>When it does not fit. The inner sizes must match. The order matters: AB and BA are usually different, and one can exist without the other. Multiplying matching entries of two same-shaped tables is a different operation, so don’t confuse the two.<br><br>Cost. An m×n times n×p product takes m·n·p multiplications; the picture above shows the count for each example. |
+
+**What changed.** Opens “You’ll use it whenever one step feeds another.” “the widget shows the count” became “the picture above shows the count”. The limits and the m·n·p cost are unchanged.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ✓ Derived<br><br>- The requirement. The product AB must be the machine that does B first, then A: (AB)v = A(Bv) for every v.<br><br>- Obvious candidate. Multiply matching entries of A and B.<br><br>- Why it fails. For P = [[1, 2], [3, 4]] and Q = [[0, 1], [1, 1]], applying Q then P to (1, 0) gives ⟨calc: composedVec⟩. The matching-entries table ⟨calc: entrywiseMatrix⟩ sends (1, 0) to ⟨calc: entrywiseVec⟩. They disagree.<br><br>- Why the row-by-column rule remains. Write out A(Bv). Each entry of the result collects, from each column of B, a weighted sum of A's entries: a row of A paired with a column of B. That rule is forced by the requirement.<br><br>Before you continue, predict: for P and Q above, is PQ the same as QP?<br><br>▸ I have made my prediction: show the reasoning<br><br>PQ is ⟨calc: productMatrix⟩. Swapping the order, as the swap example in the widget shows, changes the answer in general: doing B then A is a different journey from doing A then B. Order matters because the first machine's output is the second machine's input. | ✓ Derived<br><br>Suppose you have two machines, B and then A, and you want the one machine that does both. What would you try first?<br><br>- The requirement. The product AB must be the machine that does B first, then A: (AB)v = A(Bv) for every v.<br><br>- Obvious candidate. The first thing to try: multiply matching entries of A and B.<br><br>- Why it fails. For P = [[1, 2], [3, 4]] and Q = [[0, 1], [1, 1]], applying Q then P to (1, 0) gives ⟨calc: composedVec⟩. The matching-entries table ⟨calc: entrywiseMatrix⟩ sends (1, 0) to ⟨calc: entrywiseVec⟩. They disagree.<br><br>- Why the row-by-column rule remains. Write out A(Bv). Entry i of the result is a weighted total of the entries of v, and the weight on vⱼ is row i of A paired with column j of B. That rule is forced by the requirement.<br><br>Before you continue, predict: for P and Q above, is PQ the same as QP?<br><br>▸ I have made my prediction: show the reasoning<br><br>PQ is ⟨calc: productMatrix⟩. Swapping the order, as the swap example in the picture above shows, changes the answer in general: doing B then A is a different journey from doing A then B. Order matters because the first machine's output is the second machine's input. |
+
+**What changed.** A one-line invitation with the learner’s guess at the pivot (“Suppose you have two machines, B and then A, and you want the one machine that does both. What would you try first?”); step 2 reads “The first thing to try: multiply matching entries”. Pre-check fix in step 4: “Each entry of the result collects, from each column of B, a weighted sum of A’s entries: a row of A paired with a column of B” became “Entry i of the result is a weighted total of the entries of v, and the weight on vⱼ is row i of A paired with column j of B.” Agreed exception in the reveal: “in the widget” became “in the picture above”. The Derived tag, the P and Q example and the prediction are unchanged.
+
+**CHECK.** Step 4: A(Bv)ᵢ = Σₖ Aᵢₖ(Σⱼ Bₖⱼvⱼ) = Σⱼ(Σₖ AᵢₖBₖⱼ)vⱼ, so the weight on vⱼ is row i of A paired with column j of B. Same derivation, stated exactly.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| - Projections and feed-forward layers are matrix products. The query, key and value projections and the two feed-forward matrices all work by matrix multiplication (Vaswani et al., 2017, §3.2 and §3.3). A ⟨calc: ffShape⟩ matrix times one ⟨calc: dModel⟩-entry vector takes ⟨calc: ffMults⟩ multiplications.<br><br>- A large share of the arithmetic. Much of a transformer's computation is matrix multiplication, including these layers and the attention-score step. We do not give a percentage here, since it depends on the model size and the sequence length.<br><br>- Hardware. A GPU can do many independent multiplications and additions at once, which suits the many independent dot products inside a matrix product. This is general public knowledge about why such chips are used, not a statement about any company's systems.<br><br>Simplified. Real systems process many tokens at once, so the right-hand matrix has many columns instead of one. The attention scores multiply two matrices built from the same inputs (Module 2 and Module 10 build this up). | Here is where matrix products show up in a transformer, and why the hardware suits them.<br><br>- Projections and feed-forward layers are matrix products. The query, key and value projections and the two feed-forward matrices all work by matrix multiplication (Vaswani et al., 2017, §3.2 and §3.3). A ⟨calc: ffShape⟩ matrix times one ⟨calc: dModel⟩-entry vector takes ⟨calc: ffMults⟩ multiplications.<br><br>- A large share of the arithmetic. Much of a transformer's computation is matrix multiplication, including these layers and the attention-score step. We do not give a percentage here, since it depends on the model size and the sequence length.<br><br>- Hardware. A GPU can do many independent multiplications and additions at once, which suits the many independent dot products inside a matrix product. This is general public knowledge about why such chips are used, not a statement about any company's systems.<br><br>Simplified. Real systems process many tokens at once, so the right-hand matrix has many columns instead of one. The attention scores multiply two matrices built from the same inputs (Module 2 and Module 10 build this up). |
+
+**What changed.** One framing sentence: “Here is where matrix products show up in a transformer, and why the hardware suits them.” Bullets, citations, calcs and the Simplified note (with its Module 2 and Module 10 mentions) are unchanged.
+
+
+**Facts preserved.** Every number (1, 3, 4, the P and Q matrices, the calc spans), the formula (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ and the shape rule, the citations (Vaswani et al., 2017, §3.2 and §3.3), the Derived tag, the bold lead-ins (including Back to x + y = 4), the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions.
+
+
+## Systems of linear equations (`m01-systems`)
+
+**Mode:** AB Bridge (basis: judgement). **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 1557 | 11 | 7.1 | 1 |
+| After | 1705 | 15 | 8.8 | 6 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Several equations about the same unknowns, all true at once. They have no solution, exactly one, or infinitely many. | Several equations about the same unknowns, all true at once. Together they have no solution, exactly one, or infinitely many, and never exactly two. |
+
+**What changed.** “They have no solution, exactly one, or infinitely many” became “Together they have no solution, exactly one, or infinitely many, and never exactly two.” The “never two” fact is already on the card (stage 1, objective 3, takeaway 2).
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Two glasses hold 4 litres in total. That alone does not say how much is in each: one equation, two unknowns, a whole line of answers. Now add a second fact: the first glass holds 2 litres more than the second. Two facts, both true at once, are a system of equations, and a solution must satisfy every equation in it.<br><br>Back to x + y = 4. The one-row matrix [1 1] times (x, y) is x + y, so x + y = 4 is a system with a single row. The picture on that card was a line of solutions. Adding a second equation adds a second line, and the solutions are the points on both. See Equations in Module 0, and the product [1 1](1, 3) = ⟨calc: eqRow⟩ from the multiplication card.<br><br>Each equation is one row of weights. Stack the rows into a matrix A, the totals into a vector b, and the unknowns into a vector x. The whole system is one statement about the matrix-vector product:<br><br>A x = b<br><br>There are only three outcomes. The lines can cross at one point (exactly one solution), run side by side and never meet (no solution), or lie on top of each other (infinitely many). A linear system never has exactly two solutions: two lines that share two points are the same line. | Back in Equations, two glasses held 4 litres in total. That alone doesn’t say how much is in each: one equation, two unknowns, a whole line of answers. Now add a second clue: the first glass holds 2 litres more than the second. Two facts, both true at once, are a system of equations, and a solution must satisfy every equation in it.<br><br>(Where the glasses picture breaks: a glass can’t hold a negative amount, but an unknown in a system can be any number, negative ones included.)<br><br>Back to x + y = 4. The one-row matrix [1 1] times (x, y) is x + y, so x + y = 4 is a system with a single row. The picture on that card was a line of solutions. Adding a second equation adds a second line, and the solutions are the points on both. See Equations in Module 0, and the product [1 1](1, 3) = ⟨calc: eqRow⟩ from Matrix multiplication.<br><br>Each equation is one row of weights. Stack the rows into a matrix A, the totals into a vector b, and the unknowns into a vector x. The whole system is one statement about the matrix-vector product:<br><br>A x = b<br><br>Read it aloud as “A times x equals b”. So you can see a system two ways. As lines on a grid, each equation is a line and a solution is a point on all of them. As Ax = b, each row of A times x must give the matching entry of b. They’re the same statement: a point lies on line i exactly when row i of A times that point gives bᵢ.<br><br>There are only three outcomes. The lines can cross at one point (exactly one solution), run side by side and never meet (no solution), or lie on top of each other (infinitely many). A linear system never has exactly two solutions: two lines that share two points are the same line. |
+
+**What changed.** AB opening from the Equations card (linked): “Back in Equations, two glasses held 4 litres in total”, then the brief’s second clue. A new line says where the glasses picture breaks. “from the multiplication card” is now a link to Matrix multiplication. Ax = b is read aloud, and a new paragraph sets the two representations side by side (lines on a grid; rows of Ax = b) and says how they connect.
+
+**CHECK.** “a glass can’t hold a negative amount, but an unknown in a system can be any number, negative ones included.” Added; standard.
+
+**CHECK.** “a point lies on line i exactly when row i of A times that point gives bᵢ.” Added; it is the definition of row i of Ax = b.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| Real questions have many facts and many unknowns. Writing them as Ax = b gives one object to reason about, and the tools of the earlier cards apply: if A has an inverse, the answer is x = A⁻¹b.<br><br>When it does not fit. If A has no inverse, you cannot use that formula. You then get either no solution or infinitely many, depending on whether the equations contradict each other or repeat each other. The same happens when there are fewer equations than unknowns: one equation in two unknowns, like x + y = 4, leaves a line of answers.<br><br>What to reach for instead. Elimination (add multiples of one equation to another, as in the worked example) works for any linear system, with or without an inverse. | Why write the equations as Ax = b at all? Because real questions have many facts and many unknowns, and Ax = b gives you one object to reason about. The tools from Transpose, identity and inverse then apply: if A has an inverse, the answer is x = A⁻¹b.<br><br>When it does not fit. If A has no inverse, you can’t use that formula. You then get either no solution or infinitely many, depending on whether the equations contradict each other or repeat each other. The same happens when there are fewer equations than unknowns: one equation in two unknowns, like x + y = 4, leaves a line of answers.<br><br>What to reach for instead. Elimination (add multiples of one equation to another, as in the worked example) works for any linear system, with or without an inverse. |
+
+**What changed.** Opens with a question asked aloud (“Why write the equations as Ax = b at all?”). “the tools of the earlier cards” is now a backward link to Transpose, identity and inverse (card 5). Contractions in prose. The limits and Elimination are unchanged.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ✓ Derived<br><br>- The requirement. Write “these totals, from these weighted sums of the same unknowns” as one statement.<br><br>- Obvious candidate. Keep each equation as a separate line of algebra.<br><br>- Why it falls short. Every equation has the same shape: a row of weights times the unknowns. The matrix-vector product from the Matrices card does exactly “row of weights times the unknowns” for every row at once.<br><br>- Why Ax = b remains. Stacking the rows is forced: row i of A times x must equal b_i. The notation letters A, x and b are a Convention.<br><br>Before you continue, predict: why can a linear system never have exactly two solutions?<br><br>▸ I have made my prediction: show the reasoning<br><br>If x and y both solve Ax = b, then so does every point on the straight line through them: for any number t, A(x + t(y − x)) = Ax + t(Ay − Ax) = b + t(b − b) = b. A straight line has infinitely many points, so having two solutions already means having infinitely many. | ✓ Derived<br><br>Put the two glasses equations side by side, x + y = 4 and x − y = 2, and you’ll see the same shape twice. Before step 3, ask yourself: what do they have in common?<br><br>- The requirement. Write “these totals, from these weighted sums of the same unknowns” as one statement.<br><br>- Obvious candidate. You could keep each equation as a separate line of algebra.<br><br>- Why it falls short. Every equation has the same shape: a row of weights times the unknowns. The matrix-vector product from Matrix multiplication does exactly “row of weights times the unknowns” for every row at once.<br><br>- Why Ax = b remains. Stacking the rows is forced: row i of A times x must equal b_i. The notation letters A, x and b are a Convention.<br><br>Before you continue, predict: why can a linear system never have exactly two solutions?<br><br>▸ I have made my prediction: show the reasoning<br><br>If x and y both solve Ax = b, then so does every point on the straight line through them: for any number t, A(x + t(y − x)) = Ax + t(Ay − Ax) = b + t(b − b) = b. A straight line has infinitely many points, so having two solutions already means having infinitely many. |
+
+**What changed.** A rediscovery lead-in with the learner’s prediction at the pivot (“Put the two glasses equations side by side, x + y = 4 and x − y = 2, and you’ll see the same shape twice. Before step 3, ask yourself: what do they have in common?”). Pre-check fix in step 3: “The matrix-vector product from the Matrices card” is now “from Matrix multiplication” (linked). The Derived tag, the Convention note, the prediction and the reveal are unchanged.
+
+**CHECK.** Correction of an error already on main: the row view of the matrix-vector product (“row of weights times the unknowns”) is taught on Matrix multiplication (“one dot product per row”); the Matrices card teaches the column view. Not a numbered claim, so CLAIMS.md is unchanged.
+
+**CHECK.** x + y = 4 and x − y = 2 are the card’s own worked example (stage 4 predict); no new numbers.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| - Next-token probabilities are one linear equation. A model’s next-token probabilities p₁, …, p_V must add up to 1 (a defining property of a probability distribution). As a system that is one row [1 1 … 1] with total 1. With V = 4 unknowns it leaves ⟨calc: probFree⟩ free choices. A real vocabulary has tens of thousands of tokens, so almost all of the probabilities are free, apart from this one equation (and each being at least 0, which this card does not cover).<br><br>Simplified. The probabilities also have to be non-negative, which is an inequality, not an equation. The count of free choices above ignores that. | - Next-token probabilities are one linear equation. A model’s next-token probabilities p₁, …, p_V must add up to 1 (a defining property of a probability distribution). As a system that is one row [1 1 … 1] with total 1. With V = 4 unknowns it leaves ⟨calc: probFree⟩ free choices. A real vocabulary has tens of thousands of tokens, so almost all of the probabilities are free, apart from this one equation (and each being at least 0, which is set aside here).<br><br>Simplified. The probabilities also have to be non-negative, which is an inequality, not an equation. The count of free choices above ignores that. |
+
+**What changed.** In the first bullet, “(and each being at least 0, which this card does not cover)” became “(and each being at least 0, which is set aside here)”. The claim and the Simplified note are unchanged.
+
+
+**Facts preserved.** Every number (4, 2, 1, 3, 0, V, the calc spans), the formula Ax = b and x = A⁻¹b, the reveal’s identity, the Derived tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions (4, 2 and 3 are each mentioned once more, in stage 6).
+
+
+## Span, linear independence, basis and rank (`m01-span`)
+
+**Mode:** AB Bridge (basis: study, Wawro et al.; Dorier and Harel); compact card. **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 1240 | 8 | 6.5 | 1 |
+| After | 1376 | 11 | 8.0 | 1 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Which points a set of arrows can reach, whether any arrow is redundant, and how many genuinely different directions a matrix has. | Where a set of arrows can take you, whether any arrow is redundant, and how many genuinely different directions a matrix has. |
+
+**What changed.** “Which points a set of arrows can reach” became “Where a set of arrows can take you”, the brief’s reachable-places framing. The rest is unchanged.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Picture a robot on a flat floor with two controls. One control drives it along one direction, the other along a second direction, and you can use each control by any amount, forwards or backwards. The set of floor points it can reach is the span of those two directions: everything you can make as a linear combination of them.<br><br>If the two directions are really different, the robot reaches the whole floor. If they are the same line (one control is just a multiple of the other), it reaches only that line: one control is redundant. Vectors where none is redundant are linearly independent. Independent vectors whose span is the whole space are a basis: no redundancy, and nothing out of reach. In the plane, two independent arrows are a basis.<br><br>Count the directions in a matrix by looking at its columns. The rank is the number of independent columns. A 2×2 matrix has rank 2, 1 or 0.<br><br>span(v₁, v₂) = { c₁v₁ + c₂v₂ } | Where can you get to using only these moves? In Combining vectors you scaled arrows and added them, one walk after another. Now turn that round: fix the arrows, and ask which places their walks can reach.<br><br>Picture a robot on a flat floor with two controls. One control drives it along one direction, the other along a second direction, and you can use each control by any amount, forwards or backwards. The set of floor points it can reach is the span of those two directions: everything you can make as a linear combination of them.<br><br>(Where the robot picture breaks: a real floor has walls. The plane goes on for ever, so “the whole floor” here means every point of the plane.)<br><br>If the two directions are really different, the robot reaches the whole floor. If they are the same line (one control is a multiple of the other), it reaches only that line: one control is redundant. Vectors where none is redundant are linearly independent. Independent vectors whose span is the whole space are a basis: no redundancy, and nothing out of reach. In the plane, two independent arrows are a basis.<br><br>Count the directions in a matrix by looking at its columns. The rank is the number of independent columns. A 2×2 matrix has rank 2, 1 or 0.<br><br>Read the line below as “the span of v one and v two is every c one v one plus c two v two, for all numbers c one and c two”. The places the robot can reach and the set in the formula are the same thing, seen once as a picture and once as a recipe.<br><br>span(v₁, v₂) = { c₁v₁ + c₂v₂ } |
+
+**What changed.** Opens with the brief’s question (“Where can you get to using only these moves?”) and the walks from Combining vectors (linked), before the robot and before any formal definition. A new line says where the robot picture breaks. “just a multiple” became “a multiple of the other”. The span formula is read aloud, and a sentence connects the picture (reachable places) with the formula (the set of recipes).
+
+**CHECK.** “The plane goes on for ever, so “the whole floor” here means every point of the plane.” Added; it makes the robot’s “whole floor” match “two independent arrows reach every point of the plane”.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| These ideas answer “can I reach it?” and “am I wasting effort?”. In the last card, Ax = b has a solution exactly when b is in the span of the columns of A. A basis gives every point exactly one recipe, so coordinates mean something. Rank measures how much a matrix really does.<br><br>When it does not fit. These are about linear recipes only (scaling and adding). They say nothing about curves or limits on amounts. | These ideas answer “can I reach it?” and “am I wasting effort?”. In Systems of equations, Ax = b has a solution exactly when b is in the span of the columns of A. A basis gives every point exactly one recipe, so coordinates mean something. Rank measures how much a matrix really does.<br><br>When it does not fit. These are about linear recipes only (scaling and adding). They say nothing about curves or limits on amounts. |
+
+**What changed.** “In the last card” is now a backward link to Systems of equations. Otherwise unchanged; it already starts with the point.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ● Motivated<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. | ● Motivated<br><br>Start with the question the robot raises, and the definitions follow one at a time.<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. |
+
+**What changed.** A one-line lead-in (“Start with the question the robot raises, and the definitions follow one at a time.”). Steps, the Motivated tag and the closing sentence are unchanged. The reveal is changed in the correctness section at the end.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| - A low-rank update. LoRA (Hu et al., 2021) adjusts a large weight matrix by adding the product of two thin matrices, a d×r one times an r×k one, with r much smaller than d and k. That product has rank at most r. For a ⟨calc: dModel⟩×⟨calc: dModel⟩ matrix (⟨calc: loraFull⟩ entries) and an illustrative r = 8, the two thin matrices hold ⟨calc: loraThin⟩ numbers in all.<br><br>- A small example of the rank bound. A 4×1 times a 1×3 matrix is 4×3 with ⟨calc: loraSmallFull⟩ entries but rank ⟨calc: loraRank⟩, and can be stored with ⟨calc: loraSmallThin⟩ numbers.<br><br>Simplified. This is only the rank and counting idea, not how LoRA is trained or which layers it is applied to. The value r = 8 is chosen for illustration; the paper studies several values of r. | - A low-rank update. LoRA (Hu et al., 2021) adjusts a large weight matrix by adding the product of two thin matrices, a d×r one times an r×k one, with r much smaller than d and k. That product has rank at most r. For a ⟨calc: dModel⟩×⟨calc: dModel⟩ matrix (⟨calc: loraFull⟩ entries) and an illustrative r = 8, the two thin matrices hold ⟨calc: loraThin⟩ numbers in all.<br><br>- A small example of the rank bound. A 4×1 times a 1×3 matrix is 4×3 with ⟨calc: loraSmallFull⟩ entries but rank ⟨calc: loraRank⟩, and can be stored with ⟨calc: loraSmallThin⟩ numbers.<br><br>Simplified. This is only the rank and counting idea, not how LoRA is trained or which layers it is applied to. The value r = 8 is chosen for illustration; the paper studies several values of r. |
+
+**What changed.** Unchanged.
+
+
+**Facts preserved.** Every number (2, 1, 0, 8, the calc spans), the span formula, the citation (Hu et al., 2021), the Motivated tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions.

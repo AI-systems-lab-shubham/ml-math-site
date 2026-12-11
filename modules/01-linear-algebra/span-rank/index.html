@@ -89,14 +89,17 @@
     <header>
       <p class="eyebrow">Compact card · 7 of 8</p>
       <h1>Span, linear independence, basis and rank</h1>
-      <p class="muted">Which points a set of arrows can reach, whether any arrow is redundant, and how many genuinely different directions a matrix has.</p>
+      <p class="muted">Where a set of arrows can take you, whether any arrow is redundant, and how many genuinely different directions a matrix has.</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Where can you get to using only these moves? In <a href="../combine/">Combining vectors</a> you scaled arrows and added them, one walk after another. Now turn that round: fix the arrows, and ask which places their walks can reach.</p>
       <p>Picture a robot on a flat floor with two controls. One control drives it along one direction, the other along a second direction, and you can use each control by any amount, forwards or backwards. The set of floor points it can reach is the <span class="term" data-term="span">span</span> of those two directions: everything you can make as a <span class="term" data-term="linear-combination">linear combination</span> of them.</p>
-      <p>If the two directions are really different, the robot reaches the whole floor. If they are the same line (one control is just a multiple of the other), it reaches only that line: one control is redundant. Vectors where none is redundant are <span class="term" data-term="linearly-independent">linearly independent</span>. Independent vectors whose span is the whole space are a <span class="term" data-term="basis">basis</span>: no redundancy, and nothing out of reach. In the plane, two independent arrows are a basis.</p>
+      <p>(Where the robot picture breaks: a real floor has walls. The plane goes on for ever, so “the whole floor” here means every point of the plane.)</p>
+      <p>If the two directions are really different, the robot reaches the whole floor. If they are the same line (one control is a multiple of the other), it reaches only that line: one control is redundant. Vectors where none is redundant are <span class="term" data-term="linearly-independent">linearly independent</span>. Independent vectors whose span is the whole space are a <span class="term" data-term="basis">basis</span>: no redundancy, and nothing out of reach. In the plane, two independent arrows are a basis.</p>
       <p>Count the directions in a matrix by looking at its columns. The <span class="term" data-term="rank">rank</span> is the number of independent columns. A 2×2 matrix has rank 2, 1 or 0.</p>
+      <p>Read the line below as “the span of v one and v two is every c one v one plus c two v two, for all numbers c one and c two”. The places the robot can reach and the set in the formula are the same thing, seen once as a picture and once as a recipe.</p>
       <div class="math-display" data-tex-display="\operatorname{span}(\htmlData{sym=vec1}{\mathbf{v}_1},\htmlData{sym=vec2}{\mathbf{v}_2})=\{\htmlData{sym=scalarc}{c}_1\htmlData{sym=vec1}{\mathbf{v}_1}+\htmlData{sym=scalarc}{c}_2\htmlData{sym=vec2}{\mathbf{v}_2}\}\ \text{for all numbers }\htmlData{sym=scalarc}{c}_1,\htmlData{sym=scalarc}{c}_2">span(v₁, v₂) = { c₁v₁ + c₂v₂ }</div>
     </section>
 
@@ -144,13 +147,14 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>These ideas answer “can I reach it?” and “am I wasting effort?”. In the last card, Ax = b has a solution exactly when b is in the span of the columns of A. A basis gives every point exactly one recipe, so coordinates mean something. Rank measures how much a matrix really does.</p>
+      <p>These ideas answer “can I reach it?” and “am I wasting effort?”. In <a href="../systems/">Systems of equations</a>, Ax = b has a solution exactly when b is in the span of the columns of A. A basis gives every point exactly one recipe, so coordinates mean something. Rank measures how much a matrix really does.</p>
       <p><strong>When it does not fit.</strong> These are about linear recipes only (scaling and adding). They say nothing about curves or limits on amounts.</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-motivated">● Motivated</span></p>
+      <p>Start with the question the robot raises, and the definitions follow one at a time.</p>
       <ol>
         <li><strong>The question.</strong> Which targets can I reach by scaling and adding my vectors?</li>
         <li><strong>The first answer.</strong> Define the span as exactly that set.</li>

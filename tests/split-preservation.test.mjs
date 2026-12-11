@@ -55,16 +55,30 @@ test("mutation caught: a changed fixture is refused by readOld", () => {
 
 // Mutation tests: each change below must be caught. They edit the first split-out card that is still frozen word for
 // word (not on the rewritten list), since a rewritten card is exempt and a mutation there would go unnoticed by design.
+// Once every split-out card has been rewritten (Module 1 voice rewrite), they run instead on the split tool's own
+// output for the first module (buildPages with keepRewritten), compared with no exemptions: a pristine baseline that
+// must itself pass, so each mutation is caught for its own reason and not because the pages were already different.
 const frozen = (() => {
   const rewritten = new Set(rewrittenList().map((r) => r.concept));
   for (const m of built) {
     const oldHtml = readOld(`${m.path}index.html`);
     const split = m.concepts.filter((c) => c.status === "built" && oldHtml.includes(`id="${c.anchor}"`));
     const k = split.findIndex((c) => !rewritten.has(c.id));
-    if (k >= 0) return { m, k };
+    if (k >= 0) return { m, k, pristine: false };
   }
-  throw new Error("no frozen card left to mutate");
+  return { m: built[0], k: 0, pristine: true };
 })();
+async function frozenInputs() {
+  const i = inputs(frozen.m);
+  if (!frozen.pristine) return i;
+  const { buildPages } = await import("../tools/split-modules.mjs");
+  const { files } = buildPages(course, readOld, { keepRewritten: true });
+  const split = frozen.m.concepts.filter((c) => c.status === "built" && i.oldHtml.includes(`id="${c.anchor}"`));
+  return { ...i, skipAnchors: new Set(), conceptHtmls: split.map((c) => files.get(`${c.path}index.html`)) };
+}
+test("the mutation baseline itself passes word for word", async () => {
+  assert.deepEqual(comparePreservation(await frozenInputs()), []);
+});
 const mutants = {
   "a word deleted from a card": (i, k) => { i.conceptHtmls[k] = i.conceptHtmls[k].replace(/(<section data-stage="meaning">[\s\S]*?<p>)(\S+) /, "$1"); },
   "two concept pages swapped": (i) => { i.conceptHtmls.reverse(); },
@@ -77,8 +91,8 @@ const mutants = {
 };
 const withCallout = built.find((m) => readOld(`${m.path}index.html`).includes('<div class="callout">'));
 for (const [name, mutate] of Object.entries(mutants)) {
-  test(`mutation caught: ${name}`, () => {
-    const i = inputs(frozen.m);
+  test(`mutation caught: ${name}`, async () => {
+    const i = await frozenInputs();
     mutate(i, frozen.k);
     assert.notDeepEqual(comparePreservation(i), [], "the mutation went unnoticed");
   });
@@ -119,8 +133,8 @@ for (const r of rewrittenList()) {
     assert.notEqual(articleHash(conceptPage(r.concept).replace("<h1>", "<h1>x ")), r.sha256);
   });
 }
-test("a card that is not on the rewritten list is still compared word for word", () => {
-  const i = inputs(frozen.m);
+test("a card that is not on the rewritten list is still compared word for word", async () => {
+  const i = await frozenInputs();
   i.conceptHtmls[frozen.k] = i.conceptHtmls[frozen.k].replace(/<\/article>/, "<p>extra</p></article>");
   assert.notDeepEqual(comparePreservation(i), []);
 });

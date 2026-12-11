@@ -128,7 +128,9 @@ export function rewriteLinks(articleHtml, course, fromConceptPath) {
   return { html: out, changes };
 }
 
-export function buildPages(course, readSource = readOld) {
+// keepRewritten: also return the split output for rewritten cards (never written to disk; tests use it as a pristine
+// baseline for mutation tests once every split card has been rewritten).
+export function buildPages(course, readSource = readOld, { keepRewritten = false } = {}) {
   const files = new Map();
   const links = [];
   for (const m of course.modules.filter((x) => x.status === "built")) {
@@ -187,7 +189,7 @@ ${TOC}
 </html>
 `;
       // A card whose voice was deliberately rewritten is hand-owned now: never regenerate it (see tools/lib/rewritten.mjs).
-      if (!rewrittenAnchors().has(c.anchor)) files.set(`${dir}index.html`, page);
+      if (keepRewritten || !rewrittenAnchors().has(c.anchor)) files.set(`${dir}index.html`, page);
     });
 
     // Overview: title, lede, time, outcomes, the primary button and the list of built concepts. Nothing else.
