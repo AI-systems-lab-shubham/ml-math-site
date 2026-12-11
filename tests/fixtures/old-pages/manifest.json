@@ -100,6 +100,30 @@
       "baseline": "24b6931",
       "note": "Voice rewrite, Mode A (compact): tagline and stages 1, 5, 6 reworded; stage 1 opens with shorthand you already read and says where the recipe picture breaks. The table and stage 7 are unchanged. Trip-up: none (brief says find in reader test). Exempt from the word-for-word freeze; facts-preserved checks it against the baseline. Review (2026-12-10): stage 5 opener starts with the point.",
       "sha256": "f0e0132aa83f94df5c02760d2803d06e4ac6977845d8bd2d0f94859308198eba"
+    },
+    {
+      "concept": "m01-vectors",
+      "anchor": "concept-vectors",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode A (docs/VOICE.md section 12, docs/CARD-BRIEFS.md): tagline and stages 1, 5, 6 reworded; stage 1 opens with the treasure-map step, names the brief's trip-up (arrow and list are one object seen two ways), says where the map picture breaks and reads v sub 1 aloud. Stage 7 unchanged. Exempt from the word-for-word freeze; facts-preserved checks it against the baseline.",
+      "sha256": "16b2b55cfe90b8aeb6850fb2c56679e019f45589623e2e14c11b8d2f19844d8e"
+    },
+    {
+      "concept": "m01-combine",
+      "anchor": "concept-combine",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6, 7 reworded; stage 1 says where the walking picture breaks and reads c1 a + c2 b aloud; stage 5 'the only two things a vector space needs' corrected to 'the two operations a vector space is built on'; stage 7 gets a one-line opener (two places, matching its two bullets). Agreed exception: the stage 6 reveal drops 'just' and 'this card' ('it's tagged Derived'), and the explain-back prompt drops 'just'. Trip-up: none (brief says find in reader test).",
+      "sha256": "94c3b27728949fccbce612d84d52e1e39ce2c3d01c085fdd249902a3d8764daa"
+    },
+    {
+      "concept": "m01-matrices",
+      "anchor": "concept-matrices",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode A: tagline and stages 1, 5, 6 reworded; stage 1 opens from a table you have read, links back to Combining vectors, says where the machine picture breaks and reads 2x2 and Mv aloud; stage 5 opens with a question. Agreed exception: the stage 6 reveal says 'the picture above' instead of 'the widget above'. Stage 7 unchanged. Trip-up: none (brief says find in reader test).",
+      "sha256": "a8e8a2ce024b229cb58955b644ae133203239ffe35b3b41b2f83d629d90e255e"
     }
   ]
 }

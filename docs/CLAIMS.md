@@ -81,6 +81,7 @@ Format: `page · claim · basis`
 - Vectors · learned embedding entries have no readable meaning on their own · Conceptual caution, stated as Simplified on the page.
 - Adding and scaling · 2a − b = (5, 0) for a = (2, 1), b = (−1, 2); tip-to-tail path (0, 0) → (4, 2) → (5, 0) · Test: `linearCombination`, `tipToTailPath`. The widget's largest reachable results stay inside the drawing (tested).
 - Adding and scaling · doing the same walk twice is (6, 4) = scaling (3, 2) by 2 · Test: "scale multiplies every entry" and the distributive test (the page quotes the arithmetic only).
+- Adding and scaling · adding and scaling are “the two operations a vector space is built on” (Why and when) · Maths: definition of a vector space (the two operations plus the rules they obey). Corrects “the only two things a vector space needs”, which was on main (2c9ace7) and overstated it; voice-m01.
 - Adding and scaling · two arrows at an angle give a total shorter than the sum of their lengths · Maths: triangle inequality, stated without numbers. Module 2 develops lengths.
 - Adding and scaling · the original Transformer adds a position vector to each token's embedding because both have dimension d_model · Source: Vaswani et al., 2017, §3.5. Verify.
 - Adding and scaling · each sub-layer's output is added to its input, then layer-normalised: LayerNorm(x + Sublayer(x)) · Source: Vaswani et al., 2017, §3.1. Verify.

@@ -89,14 +89,15 @@
     <header>
       <p class="eyebrow">Full card · 2 of 8</p>
       <h1>Adding, scaling and combining vectors</h1>
-      <p class="muted">Two moves build new vectors from old ones: stretch an arrow, and join arrows tip to tail.</p>
+      <p class="muted">Two moves make new vectors from old ones: stretch an arrow, or put arrows tip to tail.</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>Walk 3 blocks east and 1 north. Then walk 1 block west and 2 north. Doing the two walks one after the other is <span class="term" data-term="vector-addition">vector addition</span>: put the second arrow where the first one ends, and the total trip is the arrow from the very start to the very end. In numbers, add the first entries together and the second entries together.</p>
-      <p><span class="term" data-term="scaling">Scaling</span> is doing the same walk several times: twice as far in the same direction, or half as far. A negative number sends you backwards. Every entry is multiplied by the same <span class="term" data-term="scalar">scalar</span>, which is just the name for an ordinary number when it is used to scale a vector.</p>
-      <p>Put the two moves together and you get a <span class="term" data-term="linear-combination">linear combination</span>: scale some arrows, then add them.</p>
+      <p>Take two walks, one after the other. First go 3 blocks east and 1 north. Then go 1 block west and 2 north. Doing the two walks in turn is <span class="term" data-term="vector-addition">vector addition</span>: put the second arrow where the first one ends, and the total trip is the arrow from the very start to the very end. In numbers, add the first entries together and the second entries together.</p>
+      <p>(Where the walking picture breaks: a real walk follows streets and turns corners. An arrow is one straight step, and only where it starts and ends matters.)</p>
+      <p><span class="term" data-term="scaling">Scaling</span> is doing the same walk several times: twice as far in the same direction, or half as far. A negative number sends you backwards. Every entry is multiplied by the same <span class="term" data-term="scalar">scalar</span>, which is the name for an ordinary number when it’s used to scale a vector.</p>
+      <p>Put the two moves together and you get a <span class="term" data-term="linear-combination">linear combination</span>: scale some arrows, then add them. In the formula below, a and b are vectors and c₁ and c₂ are scalars; read it aloud as “c one times a, plus c two times b”.</p>
       <div class="math-display" data-tex-display="\htmlData{sym=scalarc}{c_1}\,\htmlData{sym=veca}{\mathbf{a}}+\htmlData{sym=scalarc}{c_2}\,\htmlData{sym=vecb}{\mathbf{b}}">c₁a + c₂b</div>
     </section>
 
@@ -144,28 +145,30 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>Adding and scaling are the only two things a vector space needs, and they build a huge family of vectors from a few. A question like “which arrows can I reach from a and b?” is a question about linear combinations.</p>
-      <p>Adding vectors (and so linear combinations) needs the same number of entries: you cannot add (1, 2) to (1, 2, 3). Scaling one vector does not. Adding also assumes entries mean the same thing in each vector, position by position.</p>
+      <p>Adding and scaling are the two operations a vector space is built on, and they build a huge family of vectors from a few. A question like “which arrows can I reach from a and b?” is a question about linear combinations.</p>
+      <p>Adding vectors (and so linear combinations) needs the same number of entries: you can’t add (1, 2) to (1, 2, 3). Scaling one vector doesn’t. Adding also assumes entries mean the same thing in each vector, position by position.</p>
       <p><strong>Many dimensions.</strong> Both rules work unchanged for any number of entries. Only the arrow picture runs out.</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Suppose you had to invent vector addition yourself, knowing only what a walk is.</p>
       <ol>
         <li><strong>The requirement.</strong> Adding two arrows must give the arrow of doing one walk and then the other.</li>
-        <li><strong>Obvious candidates.</strong> Add entry by entry, or multiply entry by entry, or keep the longer arrow.</li>
-        <li><strong>Why most fail.</strong> Walk 3 east then 1 east: you must end 4 east, so entries must add. East and north steps do not interfere, so each entry adds on its own.</li>
+        <li><strong>Obvious candidates.</strong> You could add entry by entry, multiply entry by entry, or keep the longer arrow.</li>
+        <li><strong>Why most fail.</strong> Walk 3 east then 1 east: you must end 4 east, so entries must add. East and north steps don’t interfere, so each entry adds on its own.</li>
       </ol>
       <p>Before you continue, predict: what should (3, 2) + (3, 2) be, and what single move gives the same result?</p>
       <details class="reveal">
         <summary>I have made my prediction: show the reasoning</summary>
-        <p>Doing the same walk twice gives (6, 4). That is each entry doubled, so doubling is just repeated adding. Scaling by 2 is forced to be “multiply every entry by 2”. Scaling by a fraction is forced the same way (half the walk), and a negative number is forced to mean walking backwards. That is why this card is Derived: addition and scaling fall out of what a walk is.</p>
+        <p>Doing the same walk twice gives (6, 4). That is each entry doubled, so doubling is repeated adding. Scaling by 2 is forced to be “multiply every entry by 2”. Scaling by a fraction is forced the same way (half the walk), and a negative number is forced to mean walking backwards. That is why it’s tagged Derived: addition and scaling fall out of what a walk is.</p>
       </details>
     </section>
 
     <section data-stage="in-an-llm">
       <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>In the original Transformer, vector addition turns up in two places.</p>
       <ul>
         <li><strong>Positions are added to token vectors.</strong> The original Transformer adds a position vector to each token's embedding, which works because both have the same dimension (Vaswani et al., 2017, §3.5).</li>
         <li><strong>Layers add their output to their input.</strong> Each sub-layer's output is added to the vector that went into it, then normalised (Vaswani et al., 2017, §3.1). This is vector addition, applied once per sub-layer.</li>
@@ -174,10 +177,10 @@
         <p><strong>Made-up illustration numbers, not real model weights.</strong> Take a token vector <span data-calc="embText">…</span> and a layer output <span data-calc="embUpdate">…</span>. Their sum is <span data-calc="embSum">…</span>, entry by entry.</p>
         <div class="math-display" data-tex-calc="summedUp"></div>
       </div>
-      <div class="callout simplified"><p><strong>Simplified.</strong> Real vectors have <span data-calc="dModel">…</span> entries, and the paper applies layer normalisation after the addition, which this card does not cover.</p></div>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Real vectors have <span data-calc="dModel">…</span> entries, and the paper applies layer normalisation after the addition, which is not covered here.</p></div>
       <div class="check explain-back">
         <h3>Explain it back</h3>
-        <p><label for="e-comb">In your own words: what does 2a − b mean as a walk, and why do the entries just add?</label></p>
+        <p><label for="e-comb">In your own words: what does 2a − b mean as a walk, and why do the entries add?</label></p>
         <textarea id="e-comb" name="e-comb" autocomplete="off"></textarea>
         <div class="row"><button type="button" class="button-secondary button-small" data-reveal>Show a model answer</button></div>
         <div class="model-answer" hidden><p>Walk along a twice as far, then walk along b backwards. East steps and north steps do not affect each other, so the total east is the sum of the east parts and the total north is the sum of the north parts. That is entry-by-entry adding.</p></div>
