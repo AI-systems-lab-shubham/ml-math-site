@@ -48,7 +48,7 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Linear transformations** (m01-transformations). Mode AB. Basis: judgement (consistent with Harel's concreteness first, then generalising). Open with: a grid being stretched or turned. Trip-up: (find in reader test).
 
-**Transpose, identity, inverse** (m01-transpose). Mode B. Basis: judgement. Open with: the question "how do I undo this?" and one line recalling Matrices and Linear transformations. Trip-up: (find in reader test).
+**Transpose, identity, inverse** (m01-transpose). Mode B. Basis: judgement. Open with: the question "how do I undo this?" and one line recalling Matrices and Matrix multiplication, each linked back (Linear transformations comes later in the course, so it cannot be recalled here). Trip-up: (find in reader test).
 
 ## Module 2
 

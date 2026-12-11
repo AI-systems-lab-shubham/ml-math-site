@@ -89,17 +89,20 @@
     <header>
       <p class="eyebrow">Full card · 4 of 8</p>
       <h1>Matrix-vector and matrix-matrix multiplication</h1>
-      <p class="muted">Each entry of a product is a row dotted with a column. Chaining two machines is multiplying their matrices.</p>
+      <p class="muted">Put two matrix machines in a row and you get one machine: their product. Each of its entries is a row dotted with a column.</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>In the last card, each output entry was “a row paired with the input, multiplied entry by entry, then added”. That is the <span class="term" data-term="dot-product">dot product</span> from the Σ card, and the whole recipe is the <span class="term" data-term="matrix-vector-product">matrix-vector product</span>: one dot product per row.</p>
+      <p>The <a href="../matrices/">Matrices</a> card turned a matrix into a machine: a vector goes in, a vector comes out. Now put two machines in a row, so the first one’s output feeds the second. Is there a single machine that does both in one go? There is, and finding it is what multiplying matrices means.</p>
+      <p>(Where the two-machines picture breaks: two real machines in a row can’t always be replaced by one. Two matrix machines always can, because each one only scales and adds.)</p>
+      <p>Start with one machine and one vector. In Matrices, each output entry was “a row paired with the input, multiplied entry by entry, then added”. That’s the <span class="term" data-term="dot-product">dot product</span> from the <a href="../../00-foundations/sigma/">Σ card</a>, and the whole recipe is the <span class="term" data-term="matrix-vector-product">matrix-vector product</span>: one dot product per row.</p>
       <div class="bridge">
         <p><strong>Back to x + y = 4.</strong> The one-row matrix [1 1] times the vector (x, y) is the single number x + y. For (x, y) = (1, 3) the product is <span data-calc="eqRowCheck">…</span>, so that pair solves the equation. Each equation is one row of weights; stack two equations and you have a two-row matrix. See <a href="../../00-foundations/equations/">Equations in Module 0</a>.</p>
       </div>
-      <p><span class="term" data-term="matrix-multiplication">Matrix multiplication</span> chains two machines. Feed a vector through B, then through A. The single machine that does both in one go is AB, with vectors written as columns, as in most machine-learning texts. Its entry in row i, column j is the dot product of row i of A with column j of B. Each column of AB is A applied to the matching column of B.</p>
-      <p>For the dot products to exist, A must have as many columns as B has rows. Written with <span class="term" data-term="shape">shapes</span>, an m×n times an n×p gives m×p.</p>
+      <p><span class="term" data-term="matrix-multiplication">Matrix multiplication</span> chains the two machines. Feed a vector through B, then through A. The single machine that does both in one go is AB, read “A times B”. Notice the order: B acts first, because it sits next to the vector. That’s with vectors written as columns, the usual convention here; some texts, including the Transformer paper, write vectors as rows. The entry of AB in row i, column j is the dot product of row i of A with column j of B.</p>
+      <p>So the product has two faces. Its meaning is “do B, then A”. Its procedure is “pair each row of A with each column of B”. They’re the same thing: each column of AB is A applied to the matching column of B, so every column of B is one vector going through the second machine.</p>
+      <p>For the dot products to exist, A must have as many columns as B has rows. Written with <span class="term" data-term="shape">shapes</span>, an m×n times an n×p gives m×p. In the formula below, read (AB)ᵢⱼ as “the i, j entry of AB”.</p>
       <div class="math-display" data-tex-display="(\htmlData{sym=matA}{A}\htmlData{sym=matB}{B})_{ij}=\sum_{k=1}^{\htmlData{sym=innern}{n}}A_{ik}\,B_{kj},\qquad(\htmlData{sym=rowsm}{m}\times\htmlData{sym=innern}{n})(\htmlData{sym=innern}{n}\times\htmlData{sym=colsp}{p})\to \htmlData{sym=rowsm}{m}\times\htmlData{sym=colsp}{p}">(AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ</div>
     </section>
 
@@ -147,29 +150,31 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>It lets you fold many chained steps into one machine, and it lets a computer do all the dot products in one regular pattern. Without the rule, “apply B then A” would need to be spelled out every time.</p>
-      <p><strong>When it does not fit.</strong> The inner sizes must match. The order matters: AB and BA are usually different, and one can exist without the other. Multiplying matching entries of two same-shaped tables is a different operation, so do not confuse the two.</p>
-      <p><strong>Cost.</strong> An m×n times n×p product takes m·n·p multiplications; the widget shows the count for each example.</p>
+      <p>You’ll use it whenever one step feeds another. It folds many chained steps into one machine, and it lets a computer do all the dot products in one regular pattern. Without the rule, you’d have to spell out “apply B then A” every time.</p>
+      <p><strong>When it does not fit.</strong> The inner sizes must match. The order matters: AB and BA are usually different, and one can exist without the other. Multiplying matching entries of two same-shaped tables is a different operation, so don’t confuse the two.</p>
+      <p><strong>Cost.</strong> An m×n times n×p product takes m·n·p multiplications; the picture above shows the count for each example.</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Suppose you have two machines, B and then A, and you want the one machine that does both. What would you try first?</p>
       <ol>
         <li><strong>The requirement.</strong> The product AB must be the machine that does B first, then A: (AB)v = A(Bv) for every v.</li>
-        <li><strong>Obvious candidate.</strong> Multiply matching entries of A and B.</li>
+        <li><strong>Obvious candidate.</strong> The first thing to try: multiply matching entries of A and B.</li>
         <li><strong>Why it fails.</strong> For P = [[1, 2], [3, 4]] and Q = [[0, 1], [1, 1]], applying Q then P to (1, 0) gives <span data-calc="composedVec">…</span>. The matching-entries table <span class="math" data-tex-calc="entrywiseMatrix"></span> sends (1, 0) to <span data-calc="entrywiseVec">…</span>. They disagree.</li>
-        <li><strong>Why the row-by-column rule remains.</strong> Write out A(Bv). Each entry of the result collects, from each column of B, a weighted sum of A's entries: a row of A paired with a column of B. That rule is forced by the requirement.</li>
+        <li><strong>Why the row-by-column rule remains.</strong> Write out A(Bv). Entry i of the result is a weighted total of the entries of v, and the weight on vⱼ is row i of A paired with column j of B. That rule is forced by the requirement.</li>
       </ol>
       <p>Before you continue, predict: for P and Q above, is PQ the same as QP?</p>
       <details class="reveal">
         <summary>I have made my prediction: show the reasoning</summary>
-        <p>PQ is <span class="math" data-tex-calc="productMatrix"></span>. Swapping the order, as the swap example in the widget shows, changes the answer in general: doing B then A is a different journey from doing A then B. Order matters because the first machine's output is the second machine's input.</p>
+        <p>PQ is <span class="math" data-tex-calc="productMatrix"></span>. Swapping the order, as the swap example in the picture above shows, changes the answer in general: doing B then A is a different journey from doing A then B. Order matters because the first machine's output is the second machine's input.</p>
       </details>
     </section>
 
     <section data-stage="in-an-llm">
       <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>Here is where matrix products show up in a transformer, and why the hardware suits them.</p>
       <ul>
         <li><strong>Projections and feed-forward layers are matrix products.</strong> The query, key and value <span class="term" data-term="learned-projection">projections</span> and the two <span class="term" data-term="feed-forward-layer">feed-forward</span> matrices all work by matrix multiplication (Vaswani et al., 2017, §3.2 and §3.3). A <span data-calc="ffShape">…</span> matrix times one <span data-calc="dModel">…</span>-entry vector takes <span data-calc="ffMults">…</span> multiplications.</li>
         <li><strong>A large share of the arithmetic.</strong> Much of a transformer's computation is matrix multiplication, including these layers and the attention-score step. We do not give a percentage here, since it depends on the model size and the sequence length.</li>

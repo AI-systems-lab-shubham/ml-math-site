@@ -89,14 +89,15 @@
     <header>
       <p class="eyebrow">Full card · 3 of 8</p>
       <h1>Matrices: tables and machines</h1>
-      <p class="muted">A matrix is a table of numbers. It is also a machine that turns one vector into another.</p>
+      <p class="muted">A matrix is a table of numbers, and also a machine that turns one vector into another.</p>
     </header>
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>A bakery's recipe card lists grams of flour and sugar in one loaf, and in one cake. That is a small table with two <span class="term" data-term="row">rows</span> (flour, sugar) and two <span class="term" data-term="column">columns</span> (loaf, cake). A table like this is a <span class="term" data-term="matrix">matrix</span>. Its <span class="term" data-term="shape">shape</span> is rows × columns, so this one is 2×2.</p>
-      <p>Now the machine view. Type in how many loaves and cakes you will bake, as the vector (loaves, cakes). Out comes the total flour and sugar. Each column says what <em>one</em> of that product contributes, and you scale it by how many you make. That is exactly “scale some vectors and add”, from the last card.</p>
-      <p>The columns also have a picture. The two <span class="term" data-term="unit-vector">unit arrows</span> (1, 0) and (0, 1) go in; the matrix sends them to its first and second columns. Every other input is a mix of those two unit arrows, so its output is the same mix of the two columns.</p>
+      <p>You’ve read tables like this before. A bakery's recipe card lists the grams of flour and sugar in one loaf, and in one cake. That’s a small table with two <span class="term" data-term="row">rows</span> (flour, sugar) and two <span class="term" data-term="column">columns</span> (loaf, cake). A table like this is a <span class="term" data-term="matrix">matrix</span>. Its <span class="term" data-term="shape">shape</span> is rows × columns, so this one is 2×2, read “two by two”.</p>
+      <p>Now the machine view. Type in how many loaves and cakes you’ll bake, as the vector (loaves, cakes). Out comes the total flour and sugar. Each column says what <em>one</em> of that product contributes, and you scale it by how many you make. That’s exactly “scale some vectors and add”, from <a href="../combine/">Combining vectors</a>.</p>
+      <p>(Where the machine picture breaks: a real machine could do almost anything to what you feed it. This one can only scale its columns and add them.)</p>
+      <p>The columns also have a picture. The two <span class="term" data-term="unit-vector">unit arrows</span> (1, 0) and (0, 1) go in; the matrix sends them to its first and second columns. Every other input is a mix of those two unit arrows, so its output is the same mix of the two columns. Read the formula below as “M times v equals v one times column 1, plus v two times column 2”.</p>
       <div class="math-display" data-tex-display="\htmlData{sym=matM}{M}\,\htmlData{sym=vecv}{\mathbf{v}}=v_1\,(\text{column }1\text{ of }\htmlData{sym=matM}{M})+v_2\,(\text{column }2\text{ of }\htmlData{sym=matM}{M})">Mv = v₁(column 1) + v₂(column 2)</div>
     </section>
 
@@ -144,24 +145,25 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>A matrix packs many weighted totals into one object, and lets one symbol, M, stand for the whole machine. Without it you would write a separate formula for each output.</p>
-      <p>A matrix machine always obeys two rules: doubling the input doubles the output, and the output for a sum is the sum of the outputs. So it cannot square a number, take a maximum or apply a curve. Those need something else, and a neural network adds them between matrices.</p>
-      <p>It also does not need to be square: a 3×2 matrix takes 2 numbers in and gives 3 out.</p>
+      <p>Why bother packing the numbers into a table? Because a matrix holds many weighted totals in one object, and lets one symbol, M, stand for the whole machine. Without it you’d write a separate formula for each output.</p>
+      <p>A matrix machine always obeys two rules: doubling the input doubles the output, and the output for a sum is the sum of the outputs. So it can’t square a number, take a maximum or apply a curve. Those need something else, and a neural network adds them between matrices.</p>
+      <p>It also doesn’t need to be square: a 3×2 matrix takes 2 numbers in and gives 3 out.</p>
     </section>
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-motivated">● Motivated</span></p>
+      <p>How should you write down a rule where every output is a fixed weighted total of the inputs? Here’s how the table wins.</p>
       <ol>
         <li><strong>The requirement.</strong> A rule where every output is a fixed weighted total of the inputs.</li>
-        <li><strong>Obvious candidates.</strong> A list of formulas, one per output, or a table of the weights.</li>
+        <li><strong>Obvious candidates.</strong> You could write a list of formulas, one per output, or a table of the weights.</li>
         <li><strong>Why the table.</strong> The formulas all have the same shape, so only the weights differ. A table of weights holds everything and is easy to compute with.</li>
       </ol>
-      <p>Reading the table as columns of arrows comes from the previous card: the input is v₁ copies of one arrow plus v₂ of another. The choice to list rows first, then columns, is a Convention: “2×3” means 2 rows, 3 columns.</p>
+      <p>Reading the table as columns of arrows comes from <a href="../combine/">Combining vectors</a>: the input is v₁ copies of one arrow plus v₂ of another. The choice to list rows first, then columns, is a Convention: “2×3” means 2 rows, 3 columns.</p>
       <p>Before you continue, predict: if M sends (1, 0) to (2, 1) and (0, 1) to (−1, 1), where does it send (1, 2)?</p>
       <details class="reveal">
         <summary>I have made my prediction: show the reasoning</summary>
-        <p>(1, 2) is 1 copy of (1, 0) plus 2 copies of (0, 1). So the output is 1 copy of (2, 1) plus 2 copies of (−1, 1): <span data-calc="matDefaultOut">…</span>. This is the default setting of the widget above.</p>
+        <p>(1, 2) is 1 copy of (1, 0) plus 2 copies of (0, 1). So the output is 1 copy of (2, 1) plus 2 copies of (−1, 1): <span data-calc="matDefaultOut">…</span>. This is the default setting of the picture above.</p>
       </details>
     </section>
 
