@@ -433,7 +433,7 @@
           "status": "built",
           "voice": "AB",
           "objectives": [
-            "Describe a [[linear transformation|linear-transformation]] as a map that keeps straight lines straight and the origin fixed, and write its matrix from where the unit arrows land",
+            "Describe a [[linear transformation|linear-transformation]] as a map that keeps straight lines straight, grid lines parallel and evenly spaced, and the origin fixed, and write its matrix from where the unit arrows land",
             "Write the matrices for a [[rotation|rotation]], a scaling, a [[shear|shear]] and a [[projection|projection]], and say which are invertible",
             "Explain why a projection loses information (rank 1, no inverse) while a rotation loses none"
           ],

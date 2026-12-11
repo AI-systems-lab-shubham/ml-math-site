@@ -419,7 +419,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1240 | 8 | 6.5 | 1 |
-| After | 1376 | 11 | 8.0 | 1 |
+| After | 1394 | 11 | 7.9 | 1 |
 
 
 #### Tagline
@@ -455,7 +455,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 | Before | After |
 |---|---|
-| ● Motivated<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. | ● Motivated<br><br>Start with the question the robot raises, and the definitions follow one at a time.<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. |
+| ● Motivated<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. | ● Motivated<br><br>Start with the question the robot raises, and the definitions follow one at a time.<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so if any two of the three are independent, the third is always inside their span, and if no two are, all three lie on one line. A plane has room for only two independent directions. |
 
 **What changed.** A one-line lead-in (“Start with the question the robot raises, and the definitions follow one at a time.”). Steps, the Motivated tag and the closing sentence are unchanged. The reveal is changed in the correctness section at the end.
 
@@ -479,7 +479,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1707 | 8 | 4.7 | 1 |
-| After | 1820 | 9 | 4.9 | 4 |
+| After | 1832 | 9 | 4.9 | 4 |
 
 
 #### Tagline
@@ -517,7 +517,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 | Before | After |
 |---|---|
-| ✓ Derived<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first two steps of the worked example show. | ✓ Derived<br><br>Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first two steps of the worked example show. |
+| ✓ Derived<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first two steps of the worked example show. | ✓ Derived<br><br>Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first step of the worked example shows. |
 
 **What changed.** A rediscovery lead-in with the learner’s guess at the pivot (“Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.”). Steps and the Derived tag are unchanged. The reveal is changed in the correctness section at the end.
 
@@ -532,3 +532,55 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 
 **Facts preserved.** Every number (1, 0, 2, 90°, 3, −1, the calc spans), every matrix (rotation, scaling, shear, projection), the citations (Vaswani et al., 2017, §3.2 and §3.3), the Derived tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions (1, 0 and 3 are each mentioned once more, in the opening and the stage 6 lead-in).
+
+
+## Correctness fixes outside the rewrite (separate commit)
+
+Agreed after the plan. Each corrects an error or a gap already on main (2c9ace7). No number or check answer changes.
+
+#### Linear transformations: Real life recognition rule (stage 3)
+
+| Before | After |
+|---|---|
+| Recognition rule. If a motion keeps straight lines straight and leaves the origin where it is, it is a linear transformation, and a matrix describes it. If it squashes the plane, the matrix has no inverse. | Recognition rule. If a motion keeps straight lines straight, keeps grid lines parallel and evenly spaced, and leaves the origin where it is, it is a linear transformation, and a matrix describes it. If it squashes the plane, the matrix has no inverse. |
+
+**CHECK.** The old rule was not enough on its own: a perspective map that fixes the origin keeps straight lines straight but isn’t linear, so a student applying the rule could reach a wrong conclusion. Adding “keeps grid lines parallel and evenly spaced” makes it the usual working test. CLAIMS.md updated.
+
+#### Linear transformations: objective 1 (data/course.json)
+
+| Before | After |
+|---|---|
+| Describe a linear transformation as a map that keeps straight lines straight and the origin fixed, and write its matrix from where the unit arrows land | Describe a linear transformation as a map that keeps straight lines straight, grid lines parallel and evenly spaced, and the origin fixed, and write its matrix from where the unit arrows land |
+
+**CHECK.** Same correction as the recognition rule. Still three objectives.
+
+#### Linear transformations: stage 6 reveal
+
+| Before | After |
+|---|---|
+| … Those are the two columns of the 90° matrix, as the first two steps of the worked example show. | … Those are the two columns of the 90° matrix, as the first step of the worked example shows. |
+
+**CHECK.** Only step 1 (“Read the matrix off the unit arrows”) shows where both (1, 0) and (0, 1) land; step 2 shows (3, 2) going to (−2, 3).
+
+#### Span: stage 6 reveal
+
+| Before | After |
+|---|---|
+| No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. | No. Two independent arrows already reach every point of the plane, so if any two of the three are independent, the third is always inside their span, and if no two are, all three lie on one line. A plane has room for only two independent directions. |
+
+**CHECK.** The old argument assumed two of the three were independent. The added clause covers the other case (all three on one line, so dependent). The answer (No) is unchanged.
+
+**Facts preserved.** tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions on either card.
+
+
+## Findings left for later (not edited)
+
+**Takeaway repeats a softened claim.** Matrix multiplication, takeaway 2 (`data/course.json`): “…with vectors written as columns, as in most machine-learning texts.” Stage 1 now says “the usual convention here; some texts, including the Transformer paper, write vectors as rows”. Takeaways are outside the rewrite’s scope.
+
+**Colour-only pointers in untouched stage 2 text** (for the later colour sweep; no new sentence in Module 1 points by colour alone):
+- Vectors: “The blue dots show how far across, the teal dots how far up.”
+- Combining vectors: “The dashed arrows are a (teal) and b (blue). … The thick teal arrow is c₁a, the thick blue arrow starts at its tip, and the burgundy arrow from the origin to the very end is the sum.”
+- Matrices: “The thick teal arrow is v₁ times column 1, the thick blue arrow starts at its tip and is v₂ times column 2, and the burgundy arrow is the output Mv.”
+- Linear transformations: “The teal arrow is where (1, 0) lands (column 1) and the blue arrow is where (0, 1) lands (column 2).”
+
+Colour that comes with a shape, label or role, and so is not colour-only: Systems “The burgundy dot marks the solution”, Span “The burgundy dot w is a target”, Matrix multiplication “one cell of the answer (burgundy)”, and the burgundy rotation arc on Linear transformations.

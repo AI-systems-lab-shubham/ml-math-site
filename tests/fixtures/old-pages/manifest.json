@@ -146,8 +146,8 @@
       "anchor": "concept-span",
       "date": "2026-12-11",
       "baseline": "2c9ace7",
-      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6 reworded; stage 1 opens with the brief's question and the Combining vectors walks (linked), says where the robot picture breaks, reads the span formula aloud and connects picture and formula; stage 5 links back to Systems. Stage 7 unchanged. Trip-up: none (brief says find in reader test).",
-      "sha256": "13df810e0fe1714e9e8db1138c49f6796ab354c589f4fe993b963de09456c49c"
+      "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6 reworded; stage 1 opens with the brief's question and the Combining vectors walks (linked), says where the robot picture breaks, reads the span formula aloud and connects picture and formula; stage 5 links back to Systems. Stage 7 unchanged. Trip-up: none (brief says find in reader test). Correctness fix (separate commit): the stage 6 reveal no longer assumes two of the three vectors are independent (one clause covers the case where all three lie on one line).",
+      "sha256": "f8368cd1c13a2334798c9fa0bb6320598865619697e6390e3a1b86203b5ca9ce"
     },
     {
       "concept": "m01-transpose",
@@ -162,8 +162,8 @@
       "anchor": "concept-transformations",
       "date": "2026-12-11",
       "baseline": "2c9ace7",
-      "note": "Voice rewrite, Mode AB: stages 1, 5, 6 reworded (tagline and stage 7 unchanged); stage 1 opens from the Matrices unit arrows and corrects an error on main (a projection does not keep grid squares as parallelograms: lines go to lines or to a point; squares become parallelograms only when the map can be undone, and flatten for a projection); says where the rubber sheet breaks; 'just' removed; stage 5 links back to Matrix multiplication and Transpose; stage 6 asks for a guess before step 3. Trip-up: none (brief says find in reader test).",
-      "sha256": "5c373d3b4c6ec177eff274ac1f016b7504e1669b9161dc137b88e8a4d01a7a1d"
+      "note": "Voice rewrite, Mode AB: stages 1, 5, 6 reworded (tagline and stage 7 unchanged); stage 1 opens from the Matrices unit arrows and corrects an error on main (a projection does not keep grid squares as parallelograms: lines go to lines or to a point; squares become parallelograms only when the map can be undone, and flatten for a projection); says where the rubber sheet breaks; 'just' removed; stage 5 links back to Matrix multiplication and Transpose; stage 6 asks for a guess before step 3. Trip-up: none (brief says find in reader test). Correctness fix (same branch, separate commit): the stage 3 recognition rule and objective 1 add 'grid lines parallel and evenly spaced' (straight lines and a fixed origin alone admit perspective maps, which are not linear); the stage 6 reveal says 'the first step of the worked example' (only step 1 shows both landing spots).",
+      "sha256": "53222cef243c108bbaad8cce255f61ae1723402ddabcc746fb28c26c4554060a"
     }
   ]
 }
