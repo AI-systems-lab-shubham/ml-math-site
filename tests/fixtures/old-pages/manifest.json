@@ -148,6 +148,22 @@
       "baseline": "2c9ace7",
       "note": "Voice rewrite, Mode AB: tagline and stages 1, 5, 6 reworded; stage 1 opens with the brief's question and the Combining vectors walks (linked), says where the robot picture breaks, reads the span formula aloud and connects picture and formula; stage 5 links back to Systems. Stage 7 unchanged. Trip-up: none (brief says find in reader test).",
       "sha256": "13df810e0fe1714e9e8db1138c49f6796ab354c589f4fe993b963de09456c49c"
+    },
+    {
+      "concept": "m01-transpose",
+      "anchor": "concept-transpose",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode B (compact): tagline and stages 1, 5, 6, 7 reworded; stage 1 opens with the question 'How do you undo a matrix?' and the mandatory recall line, linked back to Matrices and Matrix multiplication (CARD-BRIEFS.md 'Open with' updated: Linear transformations is later); A^T, I and A^-1 read aloud; the comparison of I with 1 says where it breaks. Stage 7 Simplified note: 'on this site' and 'this card' became 'here'. Trip-up: none (brief says find in reader test).",
+      "sha256": "bc46f0accdc4b118aff87e407e87b878e90f37197edd4a52d6234e9a67c9c9b9"
+    },
+    {
+      "concept": "m01-transformations",
+      "anchor": "concept-transformations",
+      "date": "2026-12-11",
+      "baseline": "2c9ace7",
+      "note": "Voice rewrite, Mode AB: stages 1, 5, 6 reworded (tagline and stage 7 unchanged); stage 1 opens from the Matrices unit arrows and corrects an error on main (a projection does not keep grid squares as parallelograms: lines go to lines or to a point; squares become parallelograms only when the map can be undone, and flatten for a projection); says where the rubber sheet breaks; 'just' removed; stage 5 links back to Matrix multiplication and Transpose; stage 6 asks for a guess before step 3. Trip-up: none (brief says find in reader test).",
+      "sha256": "5c373d3b4c6ec177eff274ac1f016b7504e1669b9161dc137b88e8a4d01a7a1d"
     }
   ]
 }

@@ -94,8 +94,10 @@
 
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
-      <p>Draw a grid on a rubber sheet, pin the origin, and then move the sheet. If you only turn it, stretch it evenly along its axes, lean it sideways, or squash it onto a line, then straight lines stay straight, the grid squares stay equally spaced parallelograms, and the origin stays put. A rule that moves the plane like that is a <span class="term" data-term="linear-transformation">linear transformation</span>.</p>
-      <p>On the <a href="../matrices/">Matrices card</a> we saw that a matrix sends the unit arrows (1, 0) and (0, 1) to its two columns, and that fixes where every other point goes. So every linear transformation of the plane is a 2×2 matrix, and the matrix is just the record of where the two unit arrows land. Four standard ones:</p>
+      <p>On the <a href="../matrices/">Matrices card</a>, the places where the two unit arrows landed fixed the whole machine. Now you can watch what that does to the whole plane at once.</p>
+      <p>Draw a grid on a rubber sheet, pin the origin, and then move the sheet. Turn it, stretch it evenly along its axes, lean it sideways, or squash it onto a line. Each time, a straight line stays a straight line or collapses to a single point, and the origin stays put. If the motion can be undone, the grid squares become equally spaced parallelograms; if it squashes the sheet onto a line, the squares flatten completely. A rule that moves the plane like that is a <span class="term" data-term="linear-transformation">linear transformation</span>.</p>
+      <p>(Where the rubber-sheet picture breaks: real rubber can bend, bunch up or tear. A linear transformation can’t. It moves every part of the plane in the same even way.)</p>
+      <p>That’s the Matrices idea again: a matrix sends the unit arrows (1, 0) and (0, 1) to its two columns, and that fixes where every other point goes. So every linear transformation of the plane is a 2×2 matrix, and the matrix is the record of where the two unit arrows land. Four standard ones, with their matrices below in the same order (read θ as “theta”):</p>
       <ul>
         <li>A <span class="term" data-term="rotation">rotation</span> turns the plane by an angle θ, counter-clockwise on the page, with vectors written as columns.</li>
         <li><span class="term" data-term="scaling">Scaling</span> stretches the x-direction by sx and the y-direction by sy.</li>
@@ -150,7 +152,7 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <p>Thinking of a matrix as a motion of space gives it a shape you can see: is it a turn, a stretch, a lean, a squash, or a mix? Chaining motions is multiplying matrices, and undoing a motion is taking the inverse, so the earlier cards come together here.</p>
+      <p>Seeing a matrix as a motion of space gives it a shape you can see: is it a turn, a stretch, a lean, a squash, or a mix? Chaining motions is multiplying matrices, and undoing a motion is taking the inverse, so <a href="../matmul/">Matrix multiplication</a> and <a href="../transpose-inverse/">Transpose, identity and inverse</a> come together here.</p>
       <p><strong>Invertible or not.</strong> A rotation loses no information, so it can be undone by turning back. A projection squashes the plane onto a line, so many points share one image: its rank is 1 and it has no inverse. Scaling by 0 does the same.</p>
       <p><strong>When it does not fit.</strong> Motions that move the origin (a slide), bend lines (a curve), or have limits (a maximum) are not linear. A translation can be written with an extra number added on, which is a different, slightly larger idea.</p>
     </section>
@@ -158,6 +160,7 @@
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
       <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.</p>
       <ol>
         <li><strong>The requirement.</strong> A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.</li>
         <li><strong>Where (1, 0) lands.</strong> At angle θ on the unit circle: (cos θ, sin θ). That is column 1.</li>

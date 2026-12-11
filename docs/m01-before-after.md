@@ -282,6 +282,70 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 **Facts preserved.** Every number (1, 3, 4, the P and Q matrices, the calc spans), the formula (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ and the shape rule, the citations (Vaswani et al., 2017, §3.2 and §3.3), the Derived tag, the bold lead-ins (including Back to x + y = 4), the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions.
 
 
+## Transpose, identity and inverse (`m01-transpose`)
+
+**Mode:** B Build (basis: judgement); compact card. **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 1354 | 9 | 6.6 | 1 |
+| After | 1478 | 11 | 7.4 | 4 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| Flip a table over its diagonal, find the machine that does nothing, and find the machine that undoes another. | Flip a table over its diagonal, meet the machine that does nothing, and find the machine that undoes another. |
+
+**What changed.** “find the machine that does nothing” became “meet the machine that does nothing”, so “find” is not used twice. Same three ideas.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| A table of marks has a row for each student and a column for each test. Turn it on its side and you have a row for each test and a column for each student: same numbers, flipped over the diagonal. That flip is the transpose. Every row becomes a column, so a table with 2 rows and 3 columns becomes one with 3 rows and 2 columns.<br><br>Next, a machine that does nothing. Multiplying a number by 1 leaves it unchanged. The matrix version is the identity matrix: 1s down the diagonal and 0s elsewhere. It sends every vector to itself.<br><br>Finally, a machine that undoes another. If a matrix A turns v into Av, the inverse A⁻¹ turns Av back into v. Not every machine can be undone. The inverse exists only for a square matrix (as many rows as columns) whose determinant is not zero. For a 2×2 matrix with rows (a, b) and (c, d), the determinant is ad − bc; on this card we use it only as that test.<br><br>(Aᵀ)ᵢⱼ = Aⱼᵢ, A A⁻¹ = I | How do you undo a matrix? You already have the pieces: a matrix is both a table and a machine (Matrices), and multiplying matrices runs one machine after another (Matrix multiplication). Two smaller tools come first: flipping the table, and the machine that does nothing.<br><br>A table of marks has a row for each student and a column for each test. Turn it on its side and you’ve got a row for each test and a column for each student: same numbers, flipped over the diagonal. That flip is the transpose, written Aᵀ and read “A transpose”. Every row becomes a column, so a table with 2 rows and 3 columns becomes one with 3 rows and 2 columns.<br><br>Next, a machine that does nothing. Multiplying a number by 1 leaves it unchanged. The matrix version is the identity matrix, written I: 1s down the diagonal and 0s elsewhere. It sends every vector to itself. (Where the comparison with 1 breaks: there’s one number 1, but an identity matrix for every size, I₂, I₃ and so on, and it has to match the size of what it multiplies.)<br><br>Finally, a machine that undoes another. If a matrix A turns v into Av, the inverse A⁻¹, read “A inverse”, turns Av back into v. Not every machine can be undone. The inverse exists only for a square matrix (as many rows as columns) whose determinant is not zero. For a 2×2 matrix with rows (a, b) and (c, d), the determinant is ad − bc; here we use it only as that test. Read the formulas below as “entry i, j of A transpose is entry j, i of A” and “A times A inverse is I”.<br><br>(Aᵀ)ᵢⱼ = Aⱼᵢ, A A⁻¹ = I |
+
+**What changed.** B opening: the question the card answers (“How do you undo a matrix?”), then the mandatory recall line, linked back to Matrices and Matrix multiplication, then a line saying the two smaller tools come first. The marks table, the identity and the inverse paragraphs follow, with Aᵀ, I and A⁻¹ named and read aloud, and the formulas read aloud. The comparison of the identity with the number 1 now says where it breaks. “on this card we use it only as that test” became “here we use it only as that test”.
+
+**CHECK.** The recall line names Matrices and Matrix multiplication, not Linear transformations as the brief said: Linear transformations is card 8 and this is card 5, so that link would point forward (`check-course` fails on forward links). CARD-BRIEFS.md “Open with” is updated in the same commit, as you decided.
+
+**CHECK.** “there’s one number 1, but an identity matrix for every size, I₂, I₃ and so on, and it has to match the size of what it multiplies.” Added; the worked example already shows I₂A = A and AI₃ = A for the 2×3 matrix.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| The transpose lets you pair rows with rows when a formula wants a row against a row. The identity is the starting point of every “undo”: an inverse is defined as the matrix that brings you back to the identity. The inverse lets you reverse a step exactly.<br><br>When it does not fit. An inverse exists only for a square matrix with a nonzero determinant. A tall or wide matrix, or a square one that squashes different inputs together, has none. Do not write A⁻¹ as “1/A”: it is a matrix, not a reciprocal of every entry.<br><br>Order. Reversing a chain reverses the order: (AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹. The tempting AᵀBᵀ and A⁻¹B⁻¹ are wrong in general; the worked example shows a case where they differ. | Each of the three does one job. The transpose lets you pair rows with rows when a formula wants a row against a row. The identity is the starting point of every “undo”: an inverse is defined as the matrix that brings you back to the identity. The inverse lets you reverse a step exactly.<br><br>When it does not fit. An inverse exists only for a square matrix with a nonzero determinant. A tall or wide matrix, or a square one that squashes different inputs together, has none. Don’t write A⁻¹ as “1/A”: it is a matrix, not a reciprocal of every entry.<br><br>Order. Reversing a chain reverses the order: (AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹. The tempting AᵀBᵀ and A⁻¹B⁻¹ are wrong in general; the worked example shows a case where they differ. |
+
+**What changed.** Starts with the point (“Each of the three does one job.”). “Do not write” became “Don’t write”. The limits and the order rule are unchanged.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ✓ Derived<br><br>- The requirement. A machine B that undoes A must satisfy B(Av) = v for every v. So BA must act like multiplying by 1: it must be the identity.<br><br>- The identity is forced. The only matrix with Iv = v for every v has 1s on the diagonal and 0s elsewhere. Its columns are the unit arrows, which must land on themselves.<br><br>- The order is forced. To undo “A then B” (the product BA when vectors are columns), undo B’s step last-first: apply B⁻¹ before A⁻¹. That is (BA)⁻¹ = A⁻¹B⁻¹, and the same reasoning gives (AB)⁻¹ = B⁻¹A⁻¹.<br><br>- When it fails. If A sends two inputs to one output, no B can recover which one it was. The 2×2 test for that is ad − bc = 0.<br><br>The name and symbol “ᵀ” for the transpose are a Convention; the swap itself is simply what “rows become columns” means.<br><br>Before you continue, predict: is (AB)⁻¹ equal to A⁻¹B⁻¹ for the A and B in the worked example?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. For those matrices AB ≠ BA, and the last two steps of the worked example show the entries: B⁻¹A⁻¹ matches the inverse of AB, while A⁻¹B⁻¹ gives a different matrix. | ✓ Derived<br><br>Start from what undoing means, and the rest follows.<br><br>- The requirement. A machine B that undoes A must satisfy B(Av) = v for every v. So BA must act like multiplying by 1: it must be the identity.<br><br>- The identity is forced. The only matrix with Iv = v for every v has 1s on the diagonal and 0s elsewhere. Its columns are the unit arrows, which must land on themselves.<br><br>- The order is forced. To undo “A then B” (the product BA when vectors are columns), undo the last step first: apply B⁻¹ before A⁻¹. That is (BA)⁻¹ = A⁻¹B⁻¹, and the same reasoning gives (AB)⁻¹ = B⁻¹A⁻¹.<br><br>- When it fails. If A sends two inputs to one output, no B can recover which one it was. The 2×2 test for that is ad − bc = 0.<br><br>The name and symbol “ᵀ” for the transpose are a Convention; the swap itself is what “rows become columns” means.<br><br>Before you continue, predict: is (AB)⁻¹ equal to A⁻¹B⁻¹ for the A and B in the worked example?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. For those matrices AB ≠ BA, and the last two steps of the worked example show the entries: B⁻¹A⁻¹ matches the inverse of AB, while A⁻¹B⁻¹ gives a different matrix. |
+
+**What changed.** A one-line lead-in (“Start from what undoing means, and the rest follows.”). Step 3 “undo B’s step last-first” became “undo the last step first” (same order: B⁻¹ before A⁻¹, so (BA)⁻¹ = A⁻¹B⁻¹). “simply” removed from the Convention sentence. The Derived tag, the prediction and the reveal are unchanged.
+
+**CHECK.** Step 3’s new wording, checked: “A then B” is BA; undoing it applies B⁻¹ first, then A⁻¹, which is the matrix A⁻¹B⁻¹. Unchanged formula.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| - Transpose in attention. In the original Transformer, the attention scores are computed from QKᵀ, the queries times the transpose of the keys (Vaswani et al., 2017, §3.2.1). For 4 tokens with key size ⟨calc: dK⟩ (illustrative: the paper's sizes, but 4 tokens), Q is 4×⟨calc: dK⟩, Kᵀ is ⟨calc: dK⟩×4, and the product is ⟨calc: qkShape⟩: one score for every pair of tokens, using ⟨calc: qkMults⟩ multiplications.<br><br>- No inverse for a narrowing projection. The query projection in that paper maps a ⟨calc: dModel⟩-entry vector to a ⟨calc: dK⟩-entry one, so its matrix is ⟨calc: projShape⟩, which is not square. A matrix that is not square has no inverse, so that step cannot be undone exactly. This follows from the shapes alone; it says nothing about what any trained model learns.<br><br>Simplified. The paper stores one row per token, so its matrices are the transposes of the column-convention ones used on this site. Real models also have many heads and a scaling factor in the scores; this card keeps only the shape of the step. | - Transpose in attention. In the original Transformer, the attention scores are computed from QKᵀ, the queries times the transpose of the keys (Vaswani et al., 2017, §3.2.1). For 4 tokens with key size ⟨calc: dK⟩ (illustrative: the paper's sizes, but 4 tokens), Q is 4×⟨calc: dK⟩, Kᵀ is ⟨calc: dK⟩×4, and the product is ⟨calc: qkShape⟩: one score for every pair of tokens, using ⟨calc: qkMults⟩ multiplications.<br><br>- No inverse for a narrowing projection. The query projection in that paper maps a ⟨calc: dModel⟩-entry vector to a ⟨calc: dK⟩-entry one, so its matrix is ⟨calc: projShape⟩, which is not square. A matrix that is not square has no inverse, so that step cannot be undone exactly. This follows from the shapes alone; it says nothing about what any trained model learns.<br><br>Simplified. The paper stores one row per token, so its matrices are the transposes of the column-convention ones used here. Real models also have many heads and a scaling factor in the scores; here we keep only the shape of the step. |
+
+**What changed.** Framing only, in the Simplified note: “the column-convention ones used on this site” became “… used here”, and “this card keeps only the shape of the step” became “here we keep only the shape of the step”. No contractions; the two bullets and their claims are unchanged.
+
+
+**Facts preserved.** Every number (2, 3, 1, 0, 4, the calc spans), the formulas (Aᵀ)ᵢⱼ = Aⱼᵢ and AA⁻¹ = I, ad − bc, (AB)⁻¹ = B⁻¹A⁻¹ and (BA)⁻¹ = A⁻¹B⁻¹, the citation (Vaswani et al., 2017, §3.2.1), the Derived tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions.
+
+
 ## Systems of linear equations (`m01-systems`)
 
 **Mode:** AB Bridge (basis: judgement). **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
@@ -406,3 +470,65 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 
 **Facts preserved.** Every number (2, 1, 0, 8, the calc spans), the span formula, the citation (Hu et al., 2021), the Motivated tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions.
+
+
+## Linear transformations: rotate, scale, shear, project (`m01-transformations`)
+
+**Mode:** AB Bridge (basis: judgement). **Trip-up named:** none. The brief says “find in reader test”, so none is invented.
+
+| | Words | “you/your” | per 1,000 words | Contractions |
+|---|---|---|---|---|
+| Before | 1707 | 8 | 4.7 | 1 |
+| After | 1820 | 9 | 4.9 | 4 |
+
+
+#### Tagline
+
+| Before | After |
+|---|---|
+| What a matrix does to the whole plane at once: turn it, stretch it, lean it over, or squash it flat. | What a matrix does to the whole plane at once: turn it, stretch it, lean it over, or squash it flat. |
+
+**What changed.** Unchanged.
+
+
+#### Stage 1 Meaning
+
+| Before | After |
+|---|---|
+| Draw a grid on a rubber sheet, pin the origin, and then move the sheet. If you only turn it, stretch it evenly along its axes, lean it sideways, or squash it onto a line, then straight lines stay straight, the grid squares stay equally spaced parallelograms, and the origin stays put. A rule that moves the plane like that is a linear transformation.<br><br>On the Matrices card we saw that a matrix sends the unit arrows (1, 0) and (0, 1) to its two columns, and that fixes where every other point goes. So every linear transformation of the plane is a 2×2 matrix, and the matrix is just the record of where the two unit arrows land. Four standard ones:<br><br>- A rotation turns the plane by an angle θ, counter-clockwise on the page, with vectors written as columns.<br><br>- Scaling stretches the x-direction by sx and the y-direction by sy.<br><br>- A shear leans the square over: the top slides sideways by k for each unit of height.<br><br>- A projection onto the x-axis drops every point straight down onto the x-axis.<br><br>rotation, scaling, shear, projection | On the Matrices card, the places where the two unit arrows landed fixed the whole machine. Now you can watch what that does to the whole plane at once.<br><br>Draw a grid on a rubber sheet, pin the origin, and then move the sheet. Turn it, stretch it evenly along its axes, lean it sideways, or squash it onto a line. Each time, a straight line stays a straight line or collapses to a single point, and the origin stays put. If the motion can be undone, the grid squares become equally spaced parallelograms; if it squashes the sheet onto a line, the squares flatten completely. A rule that moves the plane like that is a linear transformation.<br><br>(Where the rubber-sheet picture breaks: real rubber can bend, bunch up or tear. A linear transformation can’t. It moves every part of the plane in the same even way.)<br><br>That’s the Matrices idea again: a matrix sends the unit arrows (1, 0) and (0, 1) to its two columns, and that fixes where every other point goes. So every linear transformation of the plane is a 2×2 matrix, and the matrix is the record of where the two unit arrows land. Four standard ones, with their matrices below in the same order (read θ as “theta”):<br><br>- A rotation turns the plane by an angle θ, counter-clockwise on the page, with vectors written as columns.<br><br>- Scaling stretches the x-direction by sx and the y-direction by sy.<br><br>- A shear leans the square over: the top slides sideways by k for each unit of height.<br><br>- A projection onto the x-axis drops every point straight down onto the x-axis.<br><br>rotation, scaling, shear, projection |
+
+**What changed.** AB opening from the Matrices card (the existing link moves to the first sentence): the unit arrows’ landing places fixed the whole machine, and now you watch the whole plane. The brief’s grid on a rubber sheet follows. Pre-check fix: the sentence about what stays the same is corrected (below). A new line says where the rubber sheet breaks. “the matrix is just the record” lost “just”. θ is read aloud, and the list says its matrices are shown below in the same order.
+
+**CHECK.** Correction of an error already on main. Old: “If you only turn it, stretch it evenly along its axes, lean it sideways, or squash it onto a line, then straight lines stay straight, the grid squares stay equally spaced parallelograms, and the origin stays put.” That is false for the squash onto a line (a projection): it flattens the squares, and it sends a line such as x = 3 to the single point (3, 0). New: “Each time, a straight line stays a straight line or collapses to a single point, and the origin stays put. If the motion can be undone, the grid squares become equally spaced parallelograms; if it squashes the sheet onto a line, the squares flatten completely.” Noted in CLAIMS.md.
+
+**CHECK.** “real rubber can bend, bunch up or tear. A linear transformation can’t. It moves every part of the plane in the same even way.” Added. “The same even way” is a gloss for “equally spaced” grid lines; it is not a definition.
+
+
+#### Stage 5 Why and when
+
+| Before | After |
+|---|---|
+| Thinking of a matrix as a motion of space gives it a shape you can see: is it a turn, a stretch, a lean, a squash, or a mix? Chaining motions is multiplying matrices, and undoing a motion is taking the inverse, so the earlier cards come together here.<br><br>Invertible or not. A rotation loses no information, so it can be undone by turning back. A projection squashes the plane onto a line, so many points share one image: its rank is 1 and it has no inverse. Scaling by 0 does the same.<br><br>When it does not fit. Motions that move the origin (a slide), bend lines (a curve), or have limits (a maximum) are not linear. A translation can be written with an extra number added on, which is a different, slightly larger idea. | Seeing a matrix as a motion of space gives it a shape you can see: is it a turn, a stretch, a lean, a squash, or a mix? Chaining motions is multiplying matrices, and undoing a motion is taking the inverse, so Matrix multiplication and Transpose, identity and inverse come together here.<br><br>Invertible or not. A rotation loses no information, so it can be undone by turning back. A projection squashes the plane onto a line, so many points share one image: its rank is 1 and it has no inverse. Scaling by 0 does the same.<br><br>When it does not fit. Motions that move the origin (a slide), bend lines (a curve), or have limits (a maximum) are not linear. A translation can be written with an extra number added on, which is a different, slightly larger idea. |
+
+**What changed.** “Thinking of” became “Seeing” (the paragraph still starts with the point). “the earlier cards come together here” now names them, linked back: Matrix multiplication and Transpose, identity and inverse. The invertibility and limits paragraphs are unchanged.
+
+
+#### Stage 6 How to arrive at it
+
+| Before | After |
+|---|---|
+| ✓ Derived<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first two steps of the worked example show. | ✓ Derived<br><br>Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first two steps of the worked example show. |
+
+**What changed.** A rediscovery lead-in with the learner’s guess at the pivot (“Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.”). Steps and the Derived tag are unchanged. The reveal is changed in the correctness section at the end.
+
+
+#### Stage 7 In an LLM
+
+| Before | After |
+|---|---|
+| - Every linear layer is a linear map, plus a shift. The projections and feed-forward matrices of the original Transformer are matrices, so (ignoring biases) each one is a linear transformation, and it moves a whole space of vectors at once (Vaswani et al., 2017, §3.2 and §3.3). With a bias added it is a linear map followed by a slide, which is no longer linear in the strict sense.<br><br>- Why there is a nonlinearity in between. Two linear maps with nothing between them collapse into one matrix: applying ⟨calc: stackedProduct⟩ in a single step to (3, −1) gives ⟨calc: stackedCheck⟩, the same as applying the two in turn (⟨calc: stackedTwo⟩). The feed-forward layer of the original Transformer therefore puts a ReLU between its two matrices (Vaswani et al., 2017, §3.3).<br><br>Simplified. The example matrices are small made-up numbers, not weights from a model. Real layers also add biases and use many heads or very wide matrices. | - Every linear layer is a linear map, plus a shift. The projections and feed-forward matrices of the original Transformer are matrices, so (ignoring biases) each one is a linear transformation, and it moves a whole space of vectors at once (Vaswani et al., 2017, §3.2 and §3.3). With a bias added it is a linear map followed by a slide, which is no longer linear in the strict sense.<br><br>- Why there is a nonlinearity in between. Two linear maps with nothing between them collapse into one matrix: applying ⟨calc: stackedProduct⟩ in a single step to (3, −1) gives ⟨calc: stackedCheck⟩, the same as applying the two in turn (⟨calc: stackedTwo⟩). The feed-forward layer of the original Transformer therefore puts a ReLU between its two matrices (Vaswani et al., 2017, §3.3).<br><br>Simplified. The example matrices are small made-up numbers, not weights from a model. Real layers also add biases and use many heads or very wide matrices. |
+
+**What changed.** Unchanged.
+
+
+**Facts preserved.** Every number (1, 0, 2, 90°, 3, −1, the calc spans), every matrix (rotation, scaling, shear, projection), the citations (Vaswani et al., 2017, §3.2 and §3.3), the Derived tag, the bold lead-ins, the Simplified note and the glossary terms are unchanged. Checked by tests/facts-preserved.test.mjs against 2c9ace7: no differences, no exceptions (1, 0 and 3 are each mentioned once more, in the opening and the stage 6 lead-in).
