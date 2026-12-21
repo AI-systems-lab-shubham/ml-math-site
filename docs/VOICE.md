@@ -38,6 +38,7 @@ Not: a textbook, a spec sheet, a checklist, or a build log.
 - Every number comes from tested code. Every factual claim stays in docs/CLAIMS.md with its tag.
 - Simplifications are named where made ("this is true for 2x2; larger matrices need more care").
 - An analogy always states where it breaks.
+  - "(Where the X picture breaks: …)" is one allowed phrasing, not a template. Modules 0 and 1 use it often; from Module 2 on, vary it (fold the limit into a sentence, open with "This picture stops working when …", or put it in the Why and when stage). Module 0 and 1 text stays as it is.
 - "In an LLM" claims keep their sourced or Conceptual label.
 - If a rewrite changes a claim's wording, update CLAIMS.md in the same commit.
 

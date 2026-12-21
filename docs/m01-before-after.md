@@ -2,7 +2,7 @@
 
 The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the mode its `voice` field in `data/course.json` gives and following its entry in `docs/CARD-BRIEFS.md`. Branch `voice-m01`. The original text is taken from commit `2c9ace7` (what is on `main`, including the Module 0 rewrite).
 
-**Scope.** Tagline and stages 1, 5, 6 and 7 only. Objectives, stages 2 to 4, takeaways, Teach it, numbers, TeX, citations, provenance tags, glossary spans, widgets and check answers are untouched. Agreed exceptions: minimal edits to three stage 6 reveals and one explain-back prompt (Combining vectors, Matrices, Matrix multiplication) to remove process talk (“just”, “this card”, “the widget” became “the picture above”); and a separate correctness commit (section at the end) that also touches one objective and one stage 3 rule on Linear transformations and two reveals.
+**Scope.** Tagline and stages 1, 5, 6 and 7 only. Objectives, stages 2 to 4, takeaways, Teach it, numbers, TeX, citations, provenance tags, glossary spans, widgets and check answers are untouched. Agreed exceptions: minimal edits to three stage 6 reveals and one explain-back prompt (Combining vectors, Matrices, Matrix multiplication) to remove process talk (“just”, “this card”, “the widget” became “the picture above”); a separate correctness commit (section near the end) that also touches one objective and one stage 3 rule on Linear transformations and two reveals; and the Module 1 review (last section), which also edits the Matrix multiplication takeaway.
 
 **How to read it.** Each part shows the old text on the left and the new on the right, taken from the page HTML (calc spans are shown as ⟨calc: name⟩; their values come from tested code and did not change). “CHECK” marks a new judgement or an added claim, or a place where the meaning, not only the wording, could have shifted. A trip-up is named only where the brief documents one (Vectors); where the brief says “find in reader test”, none is invented.
 
@@ -10,7 +10,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 **Rules applied on every card.** Process talk removed; “just” removed; contractions in prose, none in definitions, formulas or stage 7 claims; every analogy says where it breaks; symbols read aloud when introduced; backward links only. Module mentions inside Simplified notes are precision statements and do not count toward the one-signpost limit.
 
-**Pre-check of the old text.** Every number in the tagline and stages 1, 5, 6 and 7, and the code behind every data-calc span on these pages, was recomputed before rewriting (with `assets/js/linalg-math.mjs` and by hand). No number was wrong. Four statements were loose or wrong and are corrected in the rewrite (each marked CHECK below): Combining vectors stage 5 (“the only two things a vector space needs”), Matrix multiplication stage 6 step 4 (unclear derivation), Systems stage 6 (credited the row view to the Matrices card), and Linear transformations stage 1 (said grid squares stay parallelograms under a projection). A fifth, Matrix multiplication stage 1 (“as in most machine-learning texts”), could not be checked and is softened.
+**Pre-check of the old text.** Every number in the tagline and stages 1, 5, 6 and 7, and the code behind every data-calc span on these pages, was recomputed before rewriting (with `assets/js/linalg-math.mjs` and by hand). No number was wrong. Three statements were loose or wrong and are corrected in the rewrite (each marked CHECK below): Combining vectors stage 5 (“the only two things a vector space needs”), Matrix multiplication stage 6 step 4 (unclear derivation), and Linear transformations stage 1 (said grid squares stay parallelograms under a projection). A fourth, Matrix multiplication stage 1 (“as in most machine-learning texts”), could not be checked and is softened. (The rewrite also re-credited the row view in Systems stage 6 from Matrices to Matrix multiplication; the Module 1 review found the original credit was right and reverted it.)
 
 **Opener variety (`docs/VOICE.md` section 6).** Stage 5 opens with a “Why …?” question only on Matrices and Systems; stage 6 opens with “Suppose …” only on Combining vectors and Matrix multiplication. Stage 1 opens with a question on Transpose and Span only, and no card opens with “Picture …”.
 
@@ -221,7 +221,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1579 | 6 | 3.8 | 1 |
-| After | 1810 | 11 | 6.1 | 8 |
+| After | 1871 | 12 | 6.4 | 8 |
 
 
 #### Tagline
@@ -245,7 +245,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 **CHECK.** “Notice the order: B acts first, because it sits next to the vector.” Added; ABv = A(Bv), stated on the card as (AB)v = A(Bv) in stage 6.
 
-**CHECK.** Pre-check fix: “with vectors written as columns, as in most machine-learning texts” became “with vectors written as columns, the usual convention here; some texts, including the Transformer paper, write vectors as rows”. The old claim could not be checked; the new one matches the Matrices card’s Simplified note (the paper writes x W). CLAIMS.md updated. **Finding, not edited:** the takeaway in `data/course.json` still says “as in most machine-learning texts”.
+**CHECK.** Pre-check fix: “with vectors written as columns, as in most machine-learning texts” became “with vectors written as columns, the usual convention here; some texts, including the Transformer paper, write vectors as rows”. The old claim could not be checked; the new one matches the Matrices card’s Simplified note (the paper writes x W). CLAIMS.md updated. The takeaway in `data/course.json` now says “with vectors written as columns, the usual convention here” (Module 1 review, last section).
 
 **CHECK.** “every column of B is one vector going through the second machine.” New sentence; it restates the existing “Each column of AB is A applied to the matching column of B” (A acts second).
 
@@ -353,7 +353,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1557 | 11 | 7.1 | 1 |
-| After | 1705 | 15 | 8.8 | 6 |
+| After | 1766 | 16 | 9.1 | 6 |
 
 
 #### Tagline
@@ -391,11 +391,11 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 | Before | After |
 |---|---|
-| ✓ Derived<br><br>- The requirement. Write “these totals, from these weighted sums of the same unknowns” as one statement.<br><br>- Obvious candidate. Keep each equation as a separate line of algebra.<br><br>- Why it falls short. Every equation has the same shape: a row of weights times the unknowns. The matrix-vector product from the Matrices card does exactly “row of weights times the unknowns” for every row at once.<br><br>- Why Ax = b remains. Stacking the rows is forced: row i of A times x must equal b_i. The notation letters A, x and b are a Convention.<br><br>Before you continue, predict: why can a linear system never have exactly two solutions?<br><br>▸ I have made my prediction: show the reasoning<br><br>If x and y both solve Ax = b, then so does every point on the straight line through them: for any number t, A(x + t(y − x)) = Ax + t(Ay − Ax) = b + t(b − b) = b. A straight line has infinitely many points, so having two solutions already means having infinitely many. | ✓ Derived<br><br>Put the two glasses equations side by side, x + y = 4 and x − y = 2, and you’ll see the same shape twice. Before step 3, ask yourself: what do they have in common?<br><br>- The requirement. Write “these totals, from these weighted sums of the same unknowns” as one statement.<br><br>- Obvious candidate. You could keep each equation as a separate line of algebra.<br><br>- Why it falls short. Every equation has the same shape: a row of weights times the unknowns. The matrix-vector product from Matrix multiplication does exactly “row of weights times the unknowns” for every row at once.<br><br>- Why Ax = b remains. Stacking the rows is forced: row i of A times x must equal b_i. The notation letters A, x and b are a Convention.<br><br>Before you continue, predict: why can a linear system never have exactly two solutions?<br><br>▸ I have made my prediction: show the reasoning<br><br>If x and y both solve Ax = b, then so does every point on the straight line through them: for any number t, A(x + t(y − x)) = Ax + t(Ay − Ax) = b + t(b − b) = b. A straight line has infinitely many points, so having two solutions already means having infinitely many. |
+| ✓ Derived<br><br>- The requirement. Write “these totals, from these weighted sums of the same unknowns” as one statement.<br><br>- Obvious candidate. Keep each equation as a separate line of algebra.<br><br>- Why it falls short. Every equation has the same shape: a row of weights times the unknowns. The matrix-vector product from the Matrices card does exactly “row of weights times the unknowns” for every row at once.<br><br>- Why Ax = b remains. Stacking the rows is forced: row i of A times x must equal b_i. The notation letters A, x and b are a Convention.<br><br>Before you continue, predict: why can a linear system never have exactly two solutions?<br><br>▸ I have made my prediction: show the reasoning<br><br>If x and y both solve Ax = b, then so does every point on the straight line through them: for any number t, A(x + t(y − x)) = Ax + t(Ay − Ax) = b + t(b − b) = b. A straight line has infinitely many points, so having two solutions already means having infinitely many. | ✓ Derived<br><br>Put the two glasses equations side by side, x + y = 4 and x − y = 2, and you’ll see the same shape twice. Before step 3, ask yourself: what do they have in common?<br><br>- The requirement. Write “these totals, from these weighted sums of the same unknowns” as one statement.<br><br>- Obvious candidate. You could keep each equation as a separate line of algebra.<br><br>- Why it falls short. Every equation has the same shape: a row of weights times the unknowns. The matrix-vector product from Matrices does exactly “row of weights times the unknowns” for every row at once.<br><br>- Why Ax = b remains. Stacking the rows is forced: row i of A times x must equal b_i. The notation letters A, x and b are a Convention.<br><br>Before you continue, predict: why can a linear system never have exactly two solutions?<br><br>▸ I have made my prediction: show the reasoning<br><br>If x and y both solve Ax = b, then so does every point on the straight line through them: for any number t, A(x + t(y − x)) = Ax + t(Ay − Ax) = b + t(b − b) = b. A straight line has infinitely many points, so having two solutions already means having infinitely many. |
 
-**What changed.** A rediscovery lead-in with the learner’s prediction at the pivot (“Put the two glasses equations side by side, x + y = 4 and x − y = 2, and you’ll see the same shape twice. Before step 3, ask yourself: what do they have in common?”). Pre-check fix in step 3: “The matrix-vector product from the Matrices card” is now “from Matrix multiplication” (linked). The Derived tag, the Convention note, the prediction and the reveal are unchanged.
+**What changed.** A rediscovery lead-in with the learner’s prediction at the pivot (“Put the two glasses equations side by side, x + y = 4 and x − y = 2, and you’ll see the same shape twice. Before step 3, ask yourself: what do they have in common?”). Step 3 now links “from Matrices” (was “from the Matrices card”; the rewrite first changed it to Matrix multiplication, reverted in the Module 1 review). The Derived tag, the Convention note, the prediction and the reveal are unchanged.
 
-**CHECK.** Correction of an error already on main: the row view of the matrix-vector product (“row of weights times the unknowns”) is taught on Matrix multiplication (“one dot product per row”); the Matrices card teaches the column view. Not a numbered claim, so CLAIMS.md is unchanged.
+**CHECK.** The row view of the matrix-vector product (“row of weights times the unknowns”) is first taught on Matrices: its worked example, step 2 “Table view: a row at a time” (“a row of M multiplied entry by entry with v, then added”), and the Predict hint. The credit to Matrices on main was right; see the Module 1 review. Not a numbered claim, so CLAIMS.md is unchanged.
 
 **CHECK.** x + y = 4 and x − y = 2 are the card’s own worked example (stage 4 predict); no new numbers.
 
@@ -419,7 +419,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1240 | 8 | 6.5 | 1 |
-| After | 1394 | 11 | 7.9 | 1 |
+| After | 1393 | 11 | 7.9 | 1 |
 
 
 #### Tagline
@@ -455,9 +455,9 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 | Before | After |
 |---|---|
-| ● Motivated<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. | ● Motivated<br><br>Start with the question the robot raises, and the definitions follow one at a time.<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so if any two of the three are independent, the third is always inside their span, and if no two are, all three lie on one line. A plane has room for only two independent directions. |
+| ● Motivated<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so a third arrow is always inside their span. A plane has room for only two independent directions. | ● Motivated<br><br>The robot raises a question, and each definition below answers one part of it.<br><br>- The question. Which targets can I reach by scaling and adding my vectors?<br><br>- The first answer. Define the span as exactly that set.<br><br>- The next question. Is any vector wasted? A vector is wasted if it is already in the span of the others. Call a set with no wasted vectors independent.<br><br>- The pair together. A set that reaches everything with nothing wasted is a basis. Counting the independent columns of a matrix is the rank.<br><br>These are good definitions rather than forced ones: other ways to phrase them exist, but these keep “reach” and “redundancy” separate.<br><br>Before you continue, predict: can three vectors in the plane be independent?<br><br>▸ I have made my prediction: show the reasoning<br><br>No. Two independent arrows already reach every point of the plane, so if any two of the three are independent, the third is always inside their span, and if no two are, all three lie on one line. A plane has room for only two independent directions. |
 
-**What changed.** A one-line lead-in (“Start with the question the robot raises, and the definitions follow one at a time.”). Steps, the Motivated tag and the closing sentence are unchanged. The reveal is changed in the correctness section at the end.
+**What changed.** A one-line lead-in (“The robot raises a question, and each definition below answers one part of it.”). Steps, the Motivated tag and the closing sentence are unchanged. The reveal is changed in the correctness section at the end.
 
 
 #### Stage 7 In an LLM
@@ -479,7 +479,7 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 | | Words | “you/your” | per 1,000 words | Contractions |
 |---|---|---|---|---|
 | Before | 1707 | 8 | 4.7 | 1 |
-| After | 1832 | 9 | 4.9 | 4 |
+| After | 1839 | 9 | 4.9 | 4 |
 
 
 #### Tagline
@@ -517,9 +517,9 @@ The eight Module 1 cards, rewritten in the voice of `docs/VOICE.md`, each in the
 
 | Before | After |
 |---|---|
-| ✓ Derived<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first two steps of the worked example show. | ✓ Derived<br><br>Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first step of the worked example shows. |
+| ✓ Derived<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first two steps of the worked example show. | ✓ Derived<br><br>Let’s rebuild the rotation matrix from the picture alone. Before you read step 3: if (1, 0) lands at (cos θ, sin θ), where should (0, 1) land?<br><br>- The requirement. A rotation by θ must keep lengths and angles, so the arrow (1, 0) lands at length 1, at angle θ.<br><br>- Where (1, 0) lands. At angle θ on the unit circle: (cos θ, sin θ). That is column 1.<br><br>- Where (0, 1) lands. It started 90° counter-clockwise from (1, 0), so it lands 90° counter-clockwise from (cos θ, sin θ), which is (−sin θ, cos θ). That is column 2.<br><br>- The matrix. Columns (cos θ, sin θ) and (−sin θ, cos θ) give rows (cos θ, −sin θ) and (sin θ, cos θ). The same idea gives the other three: write down where the unit arrows land, and the columns follow. The letters sx, sy, k and θ are names; the matrices are not a convention, but a counter-clockwise positive angle is.<br><br>Before you continue, predict: where does a 90° counter-clockwise rotation send (1, 0)? And (0, 1)?<br><br>▸ I have made my prediction: show the reasoning<br><br>(1, 0) turns a quarter-turn to point straight up: (0, 1). (0, 1) turns a quarter-turn to point left: (−1, 0). Those are the two columns of the 90° matrix, as the first step of the worked example shows. |
 
-**What changed.** A rediscovery lead-in with the learner’s guess at the pivot (“Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands.”). Steps and the Derived tag are unchanged. The reveal is changed in the correctness section at the end.
+**What changed.** A rediscovery lead-in with the learner’s guess at the pivot (“Let’s rebuild the rotation matrix from the picture alone. Before you read step 3: if (1, 0) lands at (cos θ, sin θ), where should (0, 1) land?”). Steps and the Derived tag are unchanged. The reveal is changed in the correctness section at the end.
 
 
 #### Stage 7 In an LLM
@@ -575,7 +575,7 @@ Agreed after the plan. Each corrects an error or a gap already on main (2c9ace7)
 
 ## Findings left for later (not edited)
 
-**Takeaway repeats a softened claim.** Matrix multiplication, takeaway 2 (`data/course.json`): “…with vectors written as columns, as in most machine-learning texts.” Stage 1 now says “the usual convention here; some texts, including the Transformer paper, write vectors as rows”. Takeaways are outside the rewrite’s scope.
+**Takeaway repeats a softened claim.** Resolved in the Module 1 review (last section).
 
 **Colour-only pointers in untouched stage 2 text** (for the later colour sweep; no new sentence in Module 1 points by colour alone):
 - Vectors: “The blue dots show how far across, the teal dots how far up.”
@@ -584,3 +584,48 @@ Agreed after the plan. Each corrects an error or a gap already on main (2c9ace7)
 - Linear transformations: “The teal arrow is where (1, 0) lands (column 1) and the blue arrow is where (0, 1) lands (column 2).”
 
 Colour that comes with a shape, label or role, and so is not colour-only: Systems “The burgundy dot marks the solution”, Span “The burgundy dot w is a target”, Matrix multiplication “one cell of the answer (burgundy)”, and the burgundy rotation arc on Linear transformations.
+
+
+## Module 1 review (2026-12-20)
+
+Agreed review fixes, one commit. No number, formula, tag or check answer changes. The “Before” column is the text of the voice rewrite (commit `fae7d09`); the tables above already show the new text.
+
+#### Systems: stage 6 step 3 (credit reverted)
+
+| Before | After |
+|---|---|
+| The matrix-vector product from Matrix multiplication does exactly “row of weights times the unknowns” for every row at once. | The matrix-vector product from Matrices does exactly “row of weights times the unknowns” for every row at once. |
+
+**CHECK.** Matrix multiplication stage 1 says “In Matrices, each output entry was ‘a row paired with the input, multiplied entry by entry, then added’”, and the rewrite’s Systems step 3 said Matrices teaches only the column view. They could not both be true. Matrices does teach the row view: its worked example, step 2 “Table view: a row at a time” (“Each output entry is a row of M multiplied entry by entry with v, then added (a dot product)”), its step 4 (“The row view is easier to calculate”), and the Predict hint (“Take row 1 of M … multiply matching entries, then add”). So the Matrix multiplication sentence stays, and Systems credits Matrices again, as main did. The link stays backward (Matrices is card 3, Systems card 6).
+
+#### Matrix multiplication: takeaway 2 (`data/course.json`)
+
+| Before | After |
+|---|---|
+| Multiplying matrices chains two machines into one: AB means do B first, then A, with vectors written as columns, as in most machine-learning texts. | Multiplying matrices chains two machines into one: AB means do B first, then A, with vectors written as columns, the usual convention here. |
+
+**CHECK.** An agreed one-line exception to “takeaways are out of scope”. The takeaway now matches stage 1 and no longer makes the unchecked “most texts” claim. CLAIMS.md updated. Still four takeaways.
+
+#### Linear transformations: stage 6 lead-in
+
+| Before | After |
+|---|---|
+| Let’s rebuild the rotation matrix from the picture alone. Before you read step 3, guess where (0, 1) lands. | Let’s rebuild the rotation matrix from the picture alone. Before you read step 3: if (1, 0) lands at (cos θ, sin θ), where should (0, 1) land? |
+
+**What changed.** The guess now has something to reason from: where (1, 0) lands, which step 2 states. No new fact; (cos θ, sin θ) is step 2’s own result.
+
+#### Span: stage 6 lead-in
+
+| Before | After |
+|---|---|
+| Start with the question the robot raises, and the definitions follow one at a time. | The robot raises a question, and each definition below answers one part of it. |
+
+**What changed.** The old line shared a template with Transpose, identity and inverse stage 6 (“Start from what undoing means, and the rest follows.”). Steps and the Motivated tag are unchanged.
+
+#### `docs/VOICE.md` section 5
+
+Added under “An analogy always states where it breaks”: “(Where the X picture breaks: …)” is one allowed phrasing, not a template; vary it from Module 2 on. Module 0 and Module 1 text is not edited for this.
+
+**Metrics.** The After rows of Matrix multiplication, Systems, Span and Linear transformations were re-exported with `tools/export-text.mjs` after these edits. The review edits change them by −1 to +7 words. The Matrix multiplication and Systems rows had already drifted before the review (61 more words and one more “you” each at `fae7d09` than the table showed); the refreshed rows include that.
+
+**Facts preserved.** tests/facts-preserved.test.mjs against 2c9ace7 after these edits: 30 of 30 pass, no exceptions added.

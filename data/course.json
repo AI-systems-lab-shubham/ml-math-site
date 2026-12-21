@@ -340,7 +340,7 @@
           ],
           "takeaways": [
             "Each entry of a product pairs a [[row|row]] of the left matrix with a [[column|column]] of the right one: a [[dot product|dot-product]].",
-            "Multiplying matrices chains two machines into one: AB means do B first, then A, with vectors written as columns, as in most machine-learning texts.",
+            "Multiplying matrices chains two machines into one: AB means do B first, then A, with vectors written as columns, the usual convention here.",
             "The inner sizes must match: an m×n times an n×p gives m×p.",
             "Order matters: AB and BA are usually different, and one can exist without the other."
           ],
