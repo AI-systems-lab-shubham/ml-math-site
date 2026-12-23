@@ -2,14 +2,14 @@
 // Every number comes from analytic-math.mjs (tests/analytic-math.test.mjs).
 import {
   norm1, norm2, distance, dot, isZero, cosineSimilarity, angleBetween, toDegrees, dotFromAngle, dotSign,
-  isOrthogonal, work, polar, project, projectionCoefficient, leftover, shadowLength, unitBall, unit,
+  isOrthogonal, work, polar, project, projectionCoefficient, leftover, shadowLength, shadowBar, boxToSegment, unitBall, unit,
   denoise, simulateDotVariance, exactCoinDotStats, dotVarianceFormula, attentionScale, baseDK,
   dotFromLengths, sgdStepWithPenalty, sgdStepWithDecay, cosineSpread, randomDirectionCosines,
 } from "./analytic-math.mjs";
 import { transformerBase } from "./linalg-math.mjs";
 import { svg, html, slider, radios, widgetShell, nextId, setReadoutRows } from "./widgets.mjs";
 import {
-  n, tup, paren, bm, colTex, stroke, fillOf, text, OX, OY, PLANE_VIEW, px, py, drawPlane, arrow, bootPage,
+  n, tup, paren, bm, colTex, stroke, fillOf, text, U, OX, OY, PLANE_VIEW, px, py, drawPlane, arrow, bootPage,
 } from "./linalg-shared.mjs";
 
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -108,10 +108,48 @@ const SIGN_TEXT = {
   perpendicular: "zero: the arrows are at right angles",
   opposite: "negative: the arrows lean opposite ways",
 };
+// The numbers along an axis stay in one row or column. It moves only when the shadow bar would cover one of them.
+function placeAxisNumbers(c, bar) {
+  const ticks = [...c.querySelectorAll(".tick-label")];
+  const across = ticks.filter((t) => t.getAttribute("text-anchor") === "middle");
+  const up = ticks.filter((t) => !across.includes(t));
+  const clear = (boxes) => !bar || boxes.every((r) => boxToSegment(r, bar) > 5);
+  const rows = [16, 34, -8];                       // baseline below (or above) the x axis
+  const row = rows.find((dy) => clear(across.map((t) => ({ x: +t.getAttribute("x"), y: py(0) + dy - 5, w: 11, h: 7 })))) ?? rows[0];
+  across.forEach((t) => t.setAttribute("y", py(0) + row));
+  const cols = [-1, 1];                            // left or right of the y axis
+  const col = cols.find((s) => clear(up.map((t) => ({ x: px(0) + s * 19, y: +t.getAttribute("y") - 5, w: 11, h: 7 })))) ?? cols[0];
+  up.forEach((t) => { t.setAttribute("x", px(0) + col * 8); t.setAttribute("text-anchor", col < 0 ? "end" : "start"); });
+}
+// The letters a and b sit by their arrow tips, in the first place that touches no arrow, bar, axis number or other letter.
+function placeLetters(c, { a, b, normal, bar }) {
+  const at = (p) => [px(p[0]), py(p[1])];
+  const lines = [[at([0, 0]), at(a)], [at([0, 0]), at(b)]];
+  const barLine = bar?.map(at);
+  const taken = [...c.querySelectorAll(".tick-label")].map((t) => {
+    const x = +t.getAttribute("x"), anchor = t.getAttribute("text-anchor");
+    return { x: x + (anchor === "end" ? -11 : anchor === "start" ? 11 : 0), y: +t.getAttribute("y") - 5, w: 13, h: 8 };
+  });
+  const put = (v, str, color, side) => {
+    const [tx, ty] = at(v);
+    const along = isZero(v) ? [0, 1] : unit(v);
+    const off = normal ?? [0, 1];
+    const spots = [[off, side * 16], [along, 16], [off, side * 34], [off, -side * 16], [[0, 1], 17], [[1, 0], 17], [[-1, 0], 17], [[0, 1], -17], [[1, 1], 17], [[-1, 1], 17], [[-1, -1], 17], [[1, -1], 17], [[1, 0], 36], [[-1, 0], 36], [[1, 0], 50], [[-1, 0], 50]]
+      .map(([d, k]) => ({ x: tx + d[0] * k, y: ty - d[1] * k, w: 7, h: 8 }));
+    const free = (r) => lines.every((l) => boxToSegment(r, l) > 3) && (!barLine || boxToSegment(r, barLine) > 5)
+      && taken.every((t) => Math.abs(t.x - r.x) > t.w + r.w || Math.abs(t.y - r.y) > t.h + r.h);
+    const spot = spots.find(free) ?? spots[0];
+    taken.push(spot);
+    text(c, spot.x, spot.y + 5, str, { "text-anchor": "middle", style: `fill:var(--c-${color})` });
+  };
+  put(a, "a", "blue", normal && dot(a, normal) > 1e-9 ? 1 : -1);
+  put(b, "b", "teal", -1);
+}
+const BAR_OFFSET = 13;   // drawing units from b's line to the middle of the bar: clears the arrowhead (6.3) with an 8-unit bar
 function dotWidget(host) {
   const w = widgetShell({
     title: "The dot product as a shadow",
-    description: "A grid with two arrows from the origin: a in blue and b in teal. A faint line extends b in both directions. A dotted line drops from the tip of a straight onto that line at a right angle, and the ochre segment from the origin to that foot is the shadow of a on b. The sum a1 times b1 plus a2 times b2, the angle between the arrows, the product of the two lengths and the cosine, and the sign are written below.",
+    description: "A grid with two arrows from the origin: a in blue and b in teal. A faint line extends b in both directions. A dotted line drops from the tip of a straight onto that line at a right angle. The ochre bar is the shadow of a on b: it is as long as the stretch from the origin to that foot, and it is drawn just below the line of b, or just to its right when b is vertical. When the shadow has no length there is no bar. The sum a1 times b1 plus a2 times b2, the angle between the arrows, the product of the two lengths and the cosine, and the sign are written below.",
     viewBox: PLANE_VIEW,
   });
   const a = [3, 2], b = [4, 0];
@@ -119,17 +157,17 @@ function dotWidget(host) {
     const c = w.canvas;
     c.replaceChildren();
     const plot = drawPlane(c);
-    if (!isZero(b)) {
+    const { normal, bar, drop } = shadowBar(a, b, BAR_OFFSET / U);
+    if (normal) {
       const u = unit(b);
       seg(plot, u.map((t) => -12 * t), u.map((t) => 12 * t), "teal", 1.5, "3 5");
-      const foot = project(a, b);
-      seg(plot, a, foot, "ochre", 2.5, "2 5");
-      seg(plot, [0, 0], foot, "ochre", 8);
     }
-    arrow(plot, [0, 0], b, "teal", { width: 4 });
-    arrow(plot, [0, 0], a, "blue", { width: 4 });
-    tag(c, a, "a", "blue", 8, -8);
-    tag(c, b, "b", "teal", 8, -8);
+    if (bar) seg(plot, ...bar, "ochre", 8).setAttribute("data-shadow-bar", "");
+    placeAxisNumbers(c, bar && bar.map((p) => [px(p[0]), py(p[1])]));
+    if (drop) seg(c, ...drop, "ochre", 2.5, "2 5").setAttribute("data-shadow-drop", "");
+    arrow(c, [0, 0], b, "teal", { width: 4 });
+    arrow(c, [0, 0], a, "blue", { width: 4 });
+    placeLetters(c, { a, b, normal, bar });
     const d = dot(a, b);
     const theta = angleBetween(a, b);
     w.readout.style.whiteSpace = "pre-line";

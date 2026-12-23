@@ -120,6 +120,38 @@ export function shadowLength(a, b) {
   return isZero(b) ? null : dot(a, b) / norm2(b);
 }
 
+/**
+ * Where to draw a's shadow on b's line when the bar sits beside the line instead of on it, so b never covers it.
+ * The bar is on the lower side of the line (on the right when b is vertical), `offset` away from it.
+ *   normal: length 1, at right angles to b, pointing to the bar's side; null for b = 0
+ *   bar:    [start, end], parallel to b and exactly as long as the shadow; null when there is no shadow to draw
+ *   drop:   [tip of a, end], along the perpendicular. It always reaches b's line; it goes on to the bar only when a is on
+ *           the other side of the line. null when a lies on b's line or b = 0
+ */
+export function shadowBar(a, b, offset) {
+  same(a, b);
+  if (isZero(b)) return { normal: null, bar: null, drop: null };
+  const u = unit(b);
+  const s = u[0] < 0 || (u[0] === 0 && u[1] < 0) ? -1 : 1;
+  const normal = [s * u[1], u[0] === 0 ? 0 : -s * u[0]];
+  const foot = project(a, b);
+  const beside = (p) => p.map((v, i) => v + offset * normal[i]);
+  const bar = dot(a, b) === 0 ? null : [beside([0, 0]), beside(foot)];
+  const side = s * (a[0] * b[1] - a[1] * b[0]);   // > 0: a is on the bar's side; 0: a lies on b's line
+  const drop = side === 0 ? null : [a, side < 0 && bar ? bar[1] : foot];
+  return { normal, bar, drop };
+}
+
+/** Shortest distance from the segment p–q to a box { x, y, w, h } given by its centre and half sizes; 0 when they touch. */
+export function boxToSegment({ x, y, w, h }, [p, q]) {
+  const d = [q[0] - p[0], q[1] - p[1]];
+  const gap = (t) => Math.hypot(Math.max(0, Math.abs(p[0] + t * d[0] - x) - w), Math.max(0, Math.abs(p[1] + t * d[1] - y) - h));
+  // The distance to a convex box along a line is convex, so a ternary search finds the minimum.
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 40; i++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (gap(a) <= gap(b)) hi = b; else lo = a; }
+  return Math.min(gap(0), gap(1), gap((lo + hi) / 2));
+}
+
 /** Points on the unit "circle" of the L1 or L2 norm (every point has norm 1), `count` of them. */
 export function unitBall(p, count = 64) {
   const pts = [];

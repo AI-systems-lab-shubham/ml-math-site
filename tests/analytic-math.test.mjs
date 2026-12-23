@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   norm1, norm2, distance, dot, isZero, unit, cosineSimilarity, angleBetween, toDegrees, toRadians, dotFromAngle,
-  dotSign, isOrthogonal, work, polar, project, projectionCoefficient, leftover, shadowLength, unitBall,
+  dotSign, isOrthogonal, work, polar, project, projectionCoefficient, leftover, shadowLength, shadowBar, boxToSegment, unitBall,
   clampCosine, rawCosine, seededRandom, drawUnit, simulateDotVariance, exactCoinDotStats, dotVarianceFormula, attentionScale, baseDK,
 } from "../assets/js/analytic-math.mjs";
 
@@ -281,6 +281,72 @@ test("the shadow length is (a·b)/‖b‖ and matches ‖a‖cos θ; it is negat
   close(shadowLength([3, 4], [2, 0]), norm2([3, 4]) * Math.cos(angleBetween([3, 4], [2, 0])), 1e-9);
   close(shadowLength([-3, 4], [2, 0]), -3);
   assert.equal(shadowLength([1, 2], [0, 0]), null);
+});
+
+const OFF = 13 / 30;
+test("shadowBar: a above b's line, the perpendicular crosses the line and goes on to the bar below it", () => {
+  const { normal, bar, drop } = shadowBar([3, 2], [4, 0], OFF);
+  assert.deepEqual(normal, [0, -1]);
+  assert.deepEqual(bar, [[0, -OFF], [3, -OFF]]);
+  assert.deepEqual(drop, [[3, 2], [3, -OFF]]);
+});
+test("shadowBar: a below b's line (the bar's side), the perpendicular stops on the line", () => {
+  assert.deepEqual(shadowBar([3, -2], [4, 0], OFF).drop, [[3, -2], [3, 0]]);
+});
+test("shadowBar: a negative shadow runs backwards from the origin; reversing b does not move the bar", () => {
+  assert.deepEqual(shadowBar([-3, 2], [4, 0], OFF).bar, [[0, -OFF], [-3, -OFF]]);
+  assert.deepEqual(shadowBar([-3, 2], [-4, 0], OFF).bar, [[0, -OFF], [-3, -OFF]]);
+});
+test("shadowBar: b vertical puts the bar on the right", () => {
+  for (const b of [[0, 4], [0, -4]]) {
+    const r = shadowBar([-2, 3], b, OFF);
+    assert.deepEqual(r.bar.map((p) => p[0]), [OFF, OFF]);
+    close(r.bar[1][1], 3);
+    assert.deepEqual(r.drop[1], r.bar[1]);
+  }
+});
+test("shadowBar: a on b's line has a bar and no perpendicular; a zero shadow and b = 0 have no bar", () => {
+  const on = shadowBar([2, 4], [1, 2], OFF);
+  assert.equal(on.drop, null);
+  assert.ok(on.bar);
+  const right = shadowBar([0, 3], [4, 0], OFF);
+  assert.equal(right.bar, null);
+  assert.deepEqual(right.drop, [[0, 3], [0, 0]]);       // ends on the line, not beyond it
+  assert.deepEqual(shadowBar([0, 0], [4, 0], OFF), { normal: [0, -1], bar: null, drop: null });
+  assert.deepEqual(shadowBar([3, 2], [0, 0], OFF), { normal: null, bar: null, drop: null });
+});
+test("shadowBar: every slider position keeps the bar parallel, the right length, on the lower side, and the drop perpendicular and reaching the line", () => {
+  const R = Array.from({ length: 11 }, (_, i) => i - 5);
+  for (const a0 of R) for (const a1 of R) for (const b0 of R) for (const b1 of R) {
+    const a = [a0, a1], b = [b0, b1];
+    const { normal, bar, drop } = shadowBar(a, b, OFF);
+    if (isZero(b)) { assert.ok(!normal && !bar && !drop); continue; }
+    close(norm2(normal), 1); close(dot(normal, b), 0);
+    assert.ok(normal[1] < 0 || (b0 === 0 && normal[0] === 1), `lower side for b = ${b}`);
+    assert.equal(bar === null, dot(a, b) === 0);
+    const foot = project(a, b);
+    if (bar) {
+      const v = bar[1].map((x, i) => x - bar[0][i]);
+      v.forEach((x, i) => close(x, foot[i]));
+      close(dot(v, unit(b)), shadowLength(a, b));
+      for (const p of bar) close(dot(p, normal), OFF);
+    }
+    const height = dot(a, normal);
+    assert.equal(drop === null, Math.abs(height) < 1e-9);
+    if (drop) {
+      const v = drop[1].map((x, i) => x - a[i]);
+      close(dot(v, b), 0, 1e-8);
+      close(dot(drop[1], normal), height < 0 && bar ? OFF : 0);   // on the line, or past it to the bar from the other side
+    }
+  }
+});
+
+test("boxToSegment: gap between a label box and a line", () => {
+  const box = { x: 0, y: 0, w: 2, h: 1 };
+  close(boxToSegment(box, [[-9, 5], [9, 5]]), 4, 1e-6);
+  close(boxToSegment(box, [[-9, -9], [9, 9]]), 0, 1e-6);
+  close(boxToSegment(box, [[5, 5], [9, 9]]), 5, 1e-6);
+  close(boxToSegment(box, [[4, 0], [4, 0]]), 2, 1e-6);
 });
 
 test("projecting onto the zero vector is undefined, not NaN", () => {
