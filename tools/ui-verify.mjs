@@ -136,8 +136,23 @@ const probes = {
     return out.slice(0, 8);
   },
 
-  clipped() {
+  // moduleName: "Module N: Title" on a concept page, else null. Two breadcrumb items are exempt (DESIGN.md, Top of a concept page):
+  // the module link when it is shortened with "…" and keeps its full name for screen readers, and the current page's name
+  // while it is visually hidden on phones. Everything else in the breadcrumb is checked like any other text.
+  clipped(moduleName) {
     const out = [];
+    const shortened = (el, cs) => {
+      if (!moduleName || !el.matches(".page-bar .breadcrumb li:nth-child(2):not(:last-child) > a[href]") || cs.textOverflow !== "ellipsis" || cs.whiteSpace !== "nowrap") return false;
+      if (el.closest('[aria-hidden="true"]') || !el.checkVisibility({ checkVisibilityCSS: true })) return false;
+      const ids = el.getAttribute("aria-labelledby");
+      const name = ids ? ids.split(/\s+/).map((i) => document.getElementById(i)?.textContent ?? "").join(" ") : el.getAttribute("aria-label") || el.textContent;
+      return name.replace(/\s+/g, " ").trim().includes(moduleName);
+    };
+    const hiddenOnPhones = (el) => {
+      if (innerWidth >= 768 || !el.matches('.page-bar .breadcrumb li:last-child > [aria-current="page"]')) return false;
+      const li = el.parentElement, s = getComputedStyle(li), r = li.getBoundingClientRect();
+      return s.position === "absolute" && s.overflow === "hidden" && s.clipPath === "inset(50%)" && r.width <= 1 && r.height <= 1;
+    };
     for (const el of document.querySelectorAll("body *")) {
       if (!el.checkVisibility?.() || el.closest("svg, .sr-only, .katex") || el.matches(".sr-only")) continue;
       const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -145,7 +160,8 @@ const probes = {
       const cs = getComputedStyle(el);
       const clips = (v) => v === "hidden" || v === "clip";
       const xClip = clips(cs.overflowX), yClip = clips(cs.overflowY);
-      if (xClip && el.scrollWidth > el.clientWidth + 1) out.push(`${probes.describe(el)} cuts text horizontally (${el.scrollWidth} > ${el.clientWidth})`);
+      if (hiddenOnPhones(el)) continue;
+      if (xClip && el.scrollWidth > el.clientWidth + 1 && !shortened(el, cs)) out.push(`${probes.describe(el)} cuts text horizontally (${el.scrollWidth} > ${el.clientWidth})`);
       else if (yClip && el.scrollHeight > el.clientHeight + 1) out.push(`${probes.describe(el)} cuts text vertically (${el.scrollHeight} > ${el.clientHeight})`);
     }
     return out.slice(0, 8);
@@ -421,7 +437,7 @@ async function runPage(pg) {
     if (want("console")) { for (const e of [...new Set(consoleErrors)].slice(0, 6)) add("console", pg, width, e); ran.add("console"); }
     if (want("hscroll")) { for (const e of await run(page, "hscroll")) add("hscroll", pg, width, e); ran.add("hscroll"); }
     if (want("overlap")) { for (const e of await run(page, "overlap", probes.interactiveSel)) add("overlap", pg, width, e); ran.add("overlap"); }
-    if (want("clipped")) { for (const e of await run(page, "clipped")) add("clipped", pg, width, e); ran.add("clipped"); }
+    if (want("clipped")) { for (const e of await run(page, "clipped", pg.concept ? `Module ${course.modules.indexOf(pg.module)}: ${pg.module.title}` : null)) add("clipped", pg, width, e); ran.add("clipped"); }
     if (want("tap-target")) { for (const e of await run(page, "targets", probes.interactiveSel, MIN_TARGET)) add("tap-target", pg, width, e); ran.add("tap-target"); }
     if (want("small-text")) { for (const e of await run(page, "smallText", MIN_TEXT)) add("small-text", pg, width, e); ran.add("small-text"); }
     if (want("headings") && width === WIDTHS[WIDTHS.length - 1]) { for (const e of await run(page, "headings")) add("headings", pg, "all", e, e.replace(/"[^"]*"/, "")); ran.add("headings"); }

@@ -120,8 +120,42 @@ export function initPageNav(shell) {
 // ---------------------------------------------------------------------------
 const ELIGIBLE = "main details.teach-it, main details.eq-symbols";
 
+// The "···" page menu beside the breadcrumb. Same keys as the outline's status menu (status-menu.mjs): click, Enter, Space or
+// an up/down arrow opens it; arrows (wrapping), Home and End move; Esc closes with focus back on the button; Tab closes and moves on.
+function initPageMenu(tools) {
+  const btn = tools?.querySelector("[data-page-menu]");
+  const menu = tools?.querySelector('[role="menu"]');
+  if (!btn || !menu) return;
+  const items = [...menu.querySelectorAll('[role="menuitem"]')];
+  let tabbing = false;   // Tab was pressed inside the menu: close when focus leaves, wherever it goes
+  const open = () => { tabbing = false; menu.hidden = false; btn.setAttribute("aria-expanded", "true"); items[0].focus(); };
+  const close = (returnFocus = false) => {
+    if (menu.hidden) return;
+    if (returnFocus) btn.focus();
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  };
+  btn.addEventListener("click", () => (menu.hidden ? open() : close(true)));
+  btn.addEventListener("keydown", (ev) => { if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); open(); } });
+  menu.addEventListener("keydown", (ev) => {
+    const i = items.indexOf(document.activeElement);
+    const go = (n) => { ev.preventDefault(); items[(n + items.length) % items.length].focus(); };
+    if (ev.key === "ArrowDown") go(i + 1);
+    else if (ev.key === "ArrowUp") go(i - 1);
+    else if (ev.key === "Home") go(0);
+    else if (ev.key === "End") go(items.length - 1);
+    else if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); close(true); }
+    else if (ev.key === "Tab") tabbing = true;
+  });
+  menu.addEventListener("click", (ev) => { if (ev.target.closest('[role="menuitem"]')) close(true); });
+  menu.addEventListener("focusout", (ev) => { const to = ev.relatedTarget; if (tabbing || (to && !menu.contains(to) && to !== btn)) close(); });
+  document.addEventListener("pointerdown", (ev) => { if (!menu.contains(ev.target) && !btn.contains(ev.target)) close(); });
+  addEventListener("resize", () => close());
+}
+
 export function initSections() {
   const tools = document.querySelector("[data-page-tools]");
+  initPageMenu(tools);
   const keyed = () => {
     const seen = new Map();
     return [...document.querySelectorAll(ELIGIBLE)].map((d) => {

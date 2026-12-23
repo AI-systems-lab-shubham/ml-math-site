@@ -25,6 +25,9 @@ async function open(width, url, { height = 800, ctxOpts = {}, init } = {}) {
   return { ctx, page };
 }
 
+// Expand all and Collapse all live in the page menu beside the breadcrumb.
+const fromMenu = async (page, item) => { await page.click("[data-page-menu]"); await page.click(item); };
+
 // 1. Every concept page is on the lesson template and holds only its own concept.
 for (const c of concepts) {
   const { ctx, page } = await open(1280, c.path);
@@ -217,7 +220,7 @@ for (const [name, url] of [["equations", EQ], ["vectors", VEC], ["matmul", MATMU
   const count = (sel) => page.evaluate((s) => [...document.querySelectorAll(s)].filter((d) => d.open).length, sel);
   const total = await page.evaluate(() => document.querySelectorAll("main details.teach-it, main details.eq-symbols").length);
   check(total >= 1 && await count("main details") === 0, `${name}: starts with everything closed (${total} collapsibles)`);
-  await page.click("[data-expand-all]");
+  await fromMenu(page, "[data-expand-all]");
   check(await count("main details.teach-it, main details.eq-symbols") === total, `${name}: Expand all opens all ${total}`);
   check(await count("main details.reveal") === 0, `${name}: Expand all leaves the answer reveals closed`);
   check((await page.locator("[data-tools-status]").innerText()) === `Expanded ${total} section${total === 1 ? "" : "s"}.`, `${name}: status line says what happened (got "${await page.locator("[data-tools-status]").innerText()}")`);
@@ -230,7 +233,7 @@ for (const [name, url] of [["equations", EQ], ["vectors", VEC], ["matmul", MATMU
   check(await count("main details.teach-it, main details.eq-symbols") === total, `${name}: open state survives a reload`);
   await page.evaluate(() => { const r = document.querySelector("main details.reveal"); if (r) r.open = true; });
   await page.waitForTimeout(100);
-  await page.click("[data-collapse-all]");
+  await fromMenu(page, "[data-collapse-all]");
   check(await count("main details.teach-it, main details.eq-symbols") === 0, `${name}: Collapse all closes them`);
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(300);
@@ -240,10 +243,76 @@ for (const [name, url] of [["equations", EQ], ["vectors", VEC], ["matmul", MATMU
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(300);
   check(await count("main details") === 1 && await page.evaluate(() => document.querySelector("main details.teach-it").open), `${name}: a single manual open is remembered`);
-  await page.locator("[data-expand-all]").focus();
+  await page.locator("[data-page-menu]").focus();
+  await page.keyboard.press("Enter");
   await page.keyboard.press("Enter");
   check(await count("main details.teach-it, main details.eq-symbols") === total, `${name}: Expand all works from the keyboard`);
   await ctx.close();
+}
+
+// 5b. The page menu: same keys as the outline's status menu.
+{
+  const { ctx, page } = await open(1280, EQ);
+  await page.waitForTimeout(300);
+  const st = () => page.evaluate(() => { const b = document.querySelector("[data-page-menu]"), m = document.getElementById("page-menu"), a = document.activeElement; return { open: !m.hidden && b.getAttribute("aria-expanded") === "true", shut: m.hidden && b.getAttribute("aria-expanded") === "false", onButton: a === b, item: m.contains(a) ? a.textContent.trim() : null }; });
+  const btn = page.locator("[data-page-menu]");
+  const names = await page.evaluate(() => { const b = document.querySelector("[data-page-menu]"); return [b.getAttribute("aria-label"), b.getAttribute("aria-haspopup"), b.getAttribute("aria-controls"), document.querySelectorAll('#page-menu[role="menu"] [role="menuitem"]').length]; });
+  check(names.join() === "Page options,menu,page-menu,2", `page menu: names and roles (got ${names})`);
+  check((await st()).shut, "page menu: starts closed");
+  for (const key of ["Enter", "Space", "ArrowDown", "ArrowUp"]) {
+    await btn.focus();
+    await page.keyboard.press(key);
+    let s = await st();
+    check(s.open && s.item === "Expand all", `page menu: ${key} opens it on the first item (got ${JSON.stringify(s)})`);
+    await page.keyboard.press("Escape");
+    s = await st();
+    check(s.shut && s.onButton, `page menu: Esc closes it and returns focus (after ${key})`);
+  }
+  await page.keyboard.press("Enter");
+  for (const [key, want] of [["ArrowDown", "Collapse all"], ["ArrowDown", "Expand all"], ["ArrowUp", "Collapse all"], ["Home", "Expand all"], ["End", "Collapse all"]]) {
+    await page.keyboard.press(key);
+    check((await st()).item === want, `page menu: ${key} moves to ${want}`);
+  }
+  await page.keyboard.press("Tab");
+  let s = await st();
+  check(s.shut && !s.onButton && await page.evaluate(() => document.activeElement.classList.contains("first-hint-close")), "page menu: Tab closes it and focus carries on to the next control");
+  await btn.click();
+  check((await st()).open, "page menu: a click opens it");
+  await btn.click();
+  check((await st()).shut, "page menu: a second click closes it");
+  await btn.click();
+  await page.mouse.click(700, 600);
+  check((await st()).shut, "page menu: a click elsewhere closes it");
+  await btn.click();
+  await page.click("[data-expand-all]");
+  s = await st();
+  check(s.shut && s.onButton, "page menu: choosing an item closes it and returns focus");
+  await ctx.close();
+}
+
+// 5c. The top of every concept page on a first visit: one row with the breadcrumb and the menu, nothing overlapping or scrolling sideways.
+async function checkTop(c) {
+  const { ctx, page } = await open(390, c.path, { height: 844 });
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const o = await page.evaluate(() => {
+      const box = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, mid: r.top + r.height / 2 }; };
+      const links = [...document.querySelectorAll(".page-bar .breadcrumb a")];
+      return { toc: box(".page-toc"), crumb: box(".page-bar .breadcrumb"), last: links.at(-1).getBoundingClientRect().right, menu: box("[data-page-menu]"), hint: box(".first-hint"), card: box("article.concept-card"), h1: box("h1").t,
+        name: links.at(-1).textContent.trim(), hidden: links.at(-1).closest("[aria-hidden]") !== null, aria: links.at(-1).getAttribute("aria-label"), sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    const mod = course.modules.find((m) => m.concepts.includes(c));
+    check(o.sideways <= 0 && o.menu.r <= width && o.hint.r <= width, `${c.id} at ${width}: no sideways scroll (${o.sideways})`);
+    check(Math.abs(o.menu.mid - o.crumb.mid) < 2 && o.crumb.b - o.crumb.t < 60 && o.last <= o.menu.l, `${c.id} at ${width}: breadcrumb and menu button share one line without touching`);
+    check(o.toc.b <= o.crumb.t && o.crumb.b <= o.hint.t && o.menu.b <= o.hint.t && o.hint.b <= o.card.t, `${c.id} at ${width}: bar, breadcrumb, hint and card do not overlap`);
+    check(o.name === `Module ${course.modules.indexOf(mod)}: ${mod.title}` && !o.hidden && o.aria === null, `${c.id} at ${width}: the full module name is there for screen readers (got "${o.name}")`);
+    if (width === 390) check(o.h1 < 300, `${c.id}: h1 within the top 300 px at 390x844 on a first visit (got ${Math.round(o.h1)})`);
+  }
+  await ctx.close();
+}
+{ // two pages at a time
+  const queue = [...concepts];
+  await Promise.all([0, 1].map(async () => { while (queue.length) await checkTop(queue.shift()); }));
 }
 
 // 6. A link to an anchor inside a closed section opens it (load, click, toc); everything opens in print.
@@ -298,7 +367,7 @@ for (const how of ["click", "expand-all", "hash"]) {
   await page.waitForTimeout(300);
   check(await page.evaluate(() => document.getElementById("probe-widget").dataset.lazy) === "pending", `${how}: a widget in a closed section stays pending`);
   if (how === "click") await page.locator("#concept-variables details.teach-it > summary").click();
-  if (how === "expand-all") await page.click("[data-expand-all]");
+  if (how === "expand-all") await fromMenu(page, "[data-expand-all]");
   if (how === "hash") await page.evaluate(() => { location.hash = "#probe-widget"; });
   await page.waitForFunction(() => document.getElementById("probe-widget").dataset.lazy === "mounted", null, { timeout: 3000 }).catch(() => {});
   check(await page.evaluate(() => document.getElementById("probe-widget").dataset.lazy) === "mounted", `${how}: opening the section mounts the widget inside it`);

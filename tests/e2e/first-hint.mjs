@@ -20,6 +20,7 @@ const hints = (page) => page.locator(".first-hint").count();
 const go = (page, url) => page.goto(base + url, { waitUntil: "networkidle" });
 
 const ui = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY);
+const moreShown = (page) => page.locator(".first-hint-more").isVisible();
 const link = (page) => page.locator("#site-nav a[data-show-hint]");
 
 { // automatic: first two different concept pages, then hidden
@@ -28,6 +29,9 @@ const link = (page) => page.locator("#site-nav a[data-show-hint]");
   const page = await ctx.newPage();
   await go(page, A);
   check(await hints(page) === 1, "first concept page: exactly one hint");
+  check(!(await moreShown(page)) && await page.locator(".first-hint button").getAttribute("aria-label") === "Dismiss hint", "on its own the hint is one sentence with a named Dismiss button");
+  await link(page).click();
+  check(await hints(page) === 1 && await moreShown(page), "the link turns a compact hint already on the page into the full one");
   await page.reload({ waitUntil: "networkidle" });
   check(await hints(page) === 1, "reloading the first page does not use up the second slot");
   await go(page, B);
@@ -44,6 +48,7 @@ const link = (page) => page.locator("#site-nav a[data-show-hint]");
   check(await link(page).count() === 1 && (await link(page).getAttribute("href")).endsWith("/index.html#how"), "outline footer link to How to use this site, with the home page as its fallback target");
   await link(page).click();
   check(await hints(page) === 1, "the link shows the hint on a concept page");
+  check(await moreShown(page) && /in the “···” page menu/.test(await page.locator(".first-hint").innerText()), "opened from the link it shows the full text and says where Expand all is");
   check(await page.evaluate(() => document.activeElement?.classList.contains("first-hint")), "focus moves to the hint");
   check(JSON.stringify(await ui(page)) === before, "showing it again changes nothing saved");
 
@@ -68,7 +73,7 @@ const link = (page) => page.locator("#site-nav a[data-show-hint]");
   check(await page.locator("#site-nav.is-open").count() === 1, "phone: the outline drawer opens");
   await link(page).click();
   check(await page.locator("#site-nav.is-open").count() === 0, "phone: the link closes the drawer");
-  check(await hints(page) === 1 && await page.locator(".first-hint").isVisible(), "phone: the hint is shown");
+  check(await hints(page) === 1 && await page.locator(".first-hint").isVisible() && await moreShown(page), "phone: the full hint is shown");
   await ctx.close();
 }
 { // not a concept page: the link goes to the home page's How this course works

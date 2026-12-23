@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const HOWTO = {
   terms: "Terms with a dotted underline are a tap or hover away from a plain-language and a mathematical definition.",
   oldNote: "Opens or closes every Teach it panel and symbol list on this page. Answer reveals stay closed.",
-  note: "Expand all and Collapse all open or close every Teach it panel and symbol list on a page. Answer reveals stay closed.",
+  note: "Expand all and Collapse all, in the “···” page menu, open or close every Teach it panel and symbol list on a page. Answer reveals stay closed.",
 };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -170,16 +170,21 @@ ${navHtml(course, dir, c.id)}
 ${TOC}
 
   <div class="column page-hero">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+    <div class="page-bar">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
       <li><a href="${toRoot}index.html">Course</a></li>
       <li><a href="${rel(dir, m.path)}">${esc(modTitle)}</a></li>
       <li><span aria-current="page">${esc(c.title)}</span></li></ol></nav>
-    <script src="${toRoot}assets/js/first-hint.js"></script>
-    <div class="page-tools" data-page-tools>
-      <button class="button-secondary button-small" type="button" data-expand-all>Expand all</button>
-      <button class="button-secondary button-small" type="button" data-collapse-all>Collapse all</button>
-      <p class="page-tools-status" role="status" data-tools-status></p>
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
     </div>
+    <script src="${toRoot}assets/js/first-hint.js"></script>
   </div>
 
   ${art}

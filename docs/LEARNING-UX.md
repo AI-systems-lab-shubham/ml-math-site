@@ -71,7 +71,7 @@ Injected by `assets/js/shell.mjs` from `course.json` so there is no duplicated m
 
 ## 5. Collapsibles and accordions
 - Per page (one concept each). Use native `<details>`/`<summary>` for derivations, "go deeper", FAQs and the Teach it panel. One consistent chevron, a 44px minimum hit area, and a visible focus ring.
-- **Expand all / Collapse all** per page (Teach it panels and symbol lists; predict-then-reveal answers are excluded and never remembered). Open state is remembered on `mlmath:ui:v1` (`sectionsOpen`). A link to an anchor inside a closed section opens it, and opening a section mounts the lazy widgets inside it. In print, everything opens.
+- **Expand all / Collapse all** in the "⋯" page menu beside the breadcrumb (Teach it panels and symbol lists; predict-then-reveal answers are excluded and never remembered). Open state is remembered on `mlmath:ui:v1` (`sectionsOpen`). A link to an anchor inside a closed section opens it, and opening a section mounts the lazy widgets inside it. In print, everything opens.
 - Respect `prefers-reduced-motion` (no height animation when set).
 
 ## 6. Course home page (`index.html`)

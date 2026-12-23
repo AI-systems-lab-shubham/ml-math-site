@@ -86,7 +86,7 @@ const mutants = {
   "a number changed": (i, k) => { i.conceptHtmls[k] = i.conceptHtmls[k].replace(/<\/article>/, "<p>extra 7</p></article>"); },
   "overview loses the lede": (i) => { i.overviewHtml = i.overviewHtml.replace(/<p class="lede">[\s\S]*?<\/p>/, ""); },
   "overview keeps the how-to text": (i) => { i.overviewHtml = i.overviewHtml.replace("</main>", "<p>Terms with a dotted underline are a tap or hover away from a plain-language and a mathematical definition.</p></main>"); },
-  "home page loses the note": (i) => { i.homeHtml = i.homeHtml.replace(/Expand all and Collapse all open or close[^<]*/, ""); },
+  "home page loses the note": (i) => { i.homeHtml = i.homeHtml.replace(/Expand all and Collapse all, in the[^<]*/, ""); },
   "hint loses the sentence": (i) => { i.hintJs = i.hintJs.replace("Terms with a dotted underline are a tap or hover away from a plain-language and a mathematical definition.", ""); },
 };
 const withCallout = built.find((m) => readOld(`${m.path}index.html`).includes('<div class="callout">'));
