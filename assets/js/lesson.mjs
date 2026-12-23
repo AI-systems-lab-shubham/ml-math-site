@@ -52,7 +52,7 @@ export function initLesson(shell) {
   const builds = needs.length
     ? `Before this: ${needs.map((n) => `<a href="${hrefTo(n.concept.path)}">${esc(n.concept.title)}</a>`).join(", ")}`
     : "Needs only high-school maths";
-  header.append(el(`<p class="lesson-meta"><span>About ${c.minutes} min</span><span>${c.size === "full" ? "Full card" : "Compact card"}</span><span>${builds}</span></p>`));
+  header.append(el(`<p class="lesson-meta"><span>About ${c.minutes} min</span><span>${builds}</span></p>`));
 
   if (c.objectives.length) {
     header.append(el(`<div class="outcomes"><h2 class="box-title">By the end of this card you’ll be able to…</h2>

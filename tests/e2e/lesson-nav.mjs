@@ -33,6 +33,7 @@ for (const c of concepts) {
     return {
       cards: document.querySelectorAll("article.concept-card").length, id: card.id,
       h1: [...document.querySelectorAll("h1")].map((h) => h.textContent.trim()),
+      eyebrow: card.querySelector(".eyebrow")?.textContent ?? "", metaText: card.querySelector(".lesson-meta")?.textContent ?? "", size: card.dataset.size,
       meta: !!card.querySelector(".lesson-meta"), outcomes: card.querySelectorAll(".outcomes li").length, takeaways: card.querySelectorAll(".takeaways li").length,
       stages: [...card.querySelectorAll(":scope > section[data-stage]")].map((s) => s.dataset.stage).join(), teach: !!card.querySelector(":scope > details.teach-it"),
       control: !!card.querySelector(".status-control"), pagers: [...document.querySelectorAll(".pager a")].map((a) => a.getAttribute("rel")),
@@ -58,6 +59,9 @@ for (const c of concepts) {
   const heads = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4")].map((h) => h.textContent.trim()));
   const leaks = heads.filter((h) => others.includes(h));
   check(leaks.length === 0, `${c.id}: no other concept's heading on the page (got ${leaks})`);
+  const inModule = mod.concepts.filter((x) => x.status === "built");
+  check(o.eyebrow === `Concept ${inModule.indexOf(c) + 1} of ${inModule.length} in this module`, `${c.id}: label says where the concept is in its module (got "${o.eyebrow}")`);
+  check(!/(full|compact) card/i.test(o.eyebrow + o.metaText) && o.size === c.size, `${c.id}: card size is only in data-size (got "${o.size}")`);
   check(o.breadcrumbs === 1 && o.breadcrumb.join(" > ") === `Course > Module ${course.modules.indexOf(mod)}: ${mod.title} > ${c.title}`, `${c.id}: breadcrumb Course > Module > Concept (got ${o.breadcrumb.join(" > ")})`);
   check(!o.legacyPanel && o.footer && !o.modLine, `${c.id}: no legacy panel, shared footer, no module-wide progress line`);
   check(o.title === `${c.title} - ${mod.title} - ML Math` && o.desc.length > 20, `${c.id}: unique title and a description (got "${o.title}")`);
