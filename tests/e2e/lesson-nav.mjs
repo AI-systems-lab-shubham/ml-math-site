@@ -34,7 +34,7 @@ for (const c of concepts) {
       cards: document.querySelectorAll("article.concept-card").length, id: card.id,
       h1: [...document.querySelectorAll("h1")].map((h) => h.textContent.trim()),
       eyebrow: card.querySelector(".eyebrow")?.textContent ?? "", metaText: card.querySelector(".lesson-meta")?.textContent ?? "", size: card.dataset.size,
-      meta: !!card.querySelector(".lesson-meta"), outcomes: card.querySelectorAll(".outcomes li").length, takeaways: card.querySelectorAll(".takeaways li").length,
+      metas: document.querySelectorAll(".lesson-meta").length, boxes: document.querySelectorAll(".outcomes").length, outcomes: card.querySelectorAll(".outcomes li").length, takeaways: card.querySelectorAll(".takeaways li").length,
       stages: [...card.querySelectorAll(":scope > section[data-stage]")].map((s) => s.dataset.stage).join(), teach: !!card.querySelector(":scope > details.teach-it"),
       control: !!card.querySelector(".status-control"), pagers: [...document.querySelectorAll(".pager a")].map((a) => a.getAttribute("rel")),
       pagerText: document.querySelector(".pager")?.textContent ?? "", mainText: document.querySelector("main").textContent,
@@ -47,7 +47,7 @@ for (const c of concepts) {
   const mod = course.modules.find((m) => c.id.startsWith(m.id));
   check(o.cards === 1 && o.id === c.anchor, `${c.id}: one card, id ${c.anchor} (got ${o.cards}, ${o.id})`);
   check(o.h1.length === 1 && o.h1[0] === c.title, `${c.id}: one h1 that is the concept title (got ${o.h1})`);
-  check(o.meta && o.outcomes >= 2 && o.outcomes <= 3, `${c.id}: meta and 2 to 3 objectives (got ${o.outcomes})`);
+  check(o.metas === 1 && o.boxes === 1 && o.outcomes >= 2 && o.outcomes <= 3, `${c.id}: one meta line, one objectives box, 2 to 3 objectives (got ${o.metas}, ${o.boxes}, ${o.outcomes})`);
   check(o.takeaways >= 3 && o.takeaways <= 4, `${c.id}: 3 to 4 takeaways (got ${o.takeaways})`);
   check(o.stages === "meaning,picture,real-life,worked-example,why-when,how-to-arrive,in-an-llm", `${c.id}: seven stages in order`);
   check(o.teach && o.control, `${c.id}: Teach it and status control`);
@@ -66,6 +66,42 @@ for (const c of concepts) {
   check(!o.legacyPanel && o.footer && !o.modLine, `${c.id}: no legacy panel, shared footer, no module-wide progress line`);
   check(o.title === `${c.title} - ${mod.title} - ML Math` && o.desc.length > 20, `${c.id}: unique title and a description (got "${o.title}")`);
   await ctx.close();
+}
+// 1b. The meta line and the objectives box are static (tools/lesson-top.mjs): without JavaScript they read the same, and
+// with it the links go where course.json says and every term opens from the keyboard.
+{
+  const read = () => {
+    const card = document.querySelector("article.concept-card");
+    const flat = (el) => el.innerText.replace(/\s+/g, " ").trim();
+    return { top: [".lesson-meta", ".outcomes"].map((s) => (card.querySelector(s)?.checkVisibility() ? flat(card.querySelector(s)) : null)), links: [...card.querySelectorAll(".lesson-meta a")].map((a) => a.href) };
+  };
+  const plain = (s) => s.replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/[_^]\{([^}]*)\}/g, "$1").replace(/\^(-1|T)/g, "$1").replace(/\s+/g, "");
+  const checkStatic = async (c) => {
+    const off = await browser.newContext({ viewport: { width: 375, height: 800 }, javaScriptEnabled: false });
+    const bare = await off.newPage();
+    await bare.goto(base + c.path, { waitUntil: "load" });
+    const without = await bare.evaluate(read);
+    await off.close();
+    const on = await open(375, c.path);
+    const withJs = await on.page.evaluate(read);
+    const terms = await on.page.evaluate(() => [...document.querySelectorAll(".outcomes [data-term]")].map((t) => !!t.dataset.ready).join());
+    const needs = c.requires.map((id) => concepts.find((x) => x.id === id));
+    const meta = `About ${c.minutes} min ${needs.length ? `Before this: ${needs.map((n) => n.title).join(", ")}` : "Needs only high-school maths"}`;
+    check(without.top[0] === meta, `${c.id}: without JavaScript the meta line reads "${meta}" (got "${without.top[0]}")`);
+    check(c.objectives.every((t) => without.top[1]?.replace(/\s+/g, "").includes(plain(t))), `${c.id}: without JavaScript every objective is readable (got "${without.top[1]}")`);
+    check(JSON.stringify(without) === JSON.stringify(withJs), `${c.id}: the top is the same with and without JavaScript`);
+    check(withJs.links.join() === needs.map((n) => new URL(n.path, base).href).join(), `${c.id}: Before this links go to the earlier cards (got ${withJs.links})`);
+    check(!terms.includes("false"), `${c.id}: every glossary term in the objectives is wired`);
+    const term = on.page.locator('.outcomes [data-term][role="button"]').first();
+    if (await term.count()) {
+      await term.focus();
+      await on.page.keyboard.press("Enter");
+      check(await on.page.locator(".glossary-popover:not([hidden])").count() === 1, `${c.id}: a term in the objectives opens its definition`);
+    }
+    await on.ctx.close();
+  };
+  const queue = [...concepts];   // two pages at a time
+  await Promise.all([0, 1].map(async () => { while (queue.length) await checkStatic(queue.shift()); }));
 }
 {
   const titles = new Set();

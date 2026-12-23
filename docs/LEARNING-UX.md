@@ -61,7 +61,7 @@ Injected by `assets/js/shell.mjs` from `course.json` so there is no duplicated m
 ## 4. Lesson template (every concept page section)
 1. Breadcrumb: Course › Module › Concept.
 2. Title, then meta: estimated minutes, level, prerequisites (soft signposts that link to the earlier concept, never locks).
-3. **"By the end of this card you'll be able to…"** box: two or three verifiable outcomes (use verbs like compute, explain, identify).
+3. **"By the end of this card you'll be able to…"** box: two or three verifiable outcomes (use verbs like compute, explain, identify). This box and the meta line are static HTML, generated from `course.json` by `tools/lesson-top.mjs`, so they are in the first paint and read without JavaScript.
 4. The seven Concept Card stages (see `docs/CONCEPT-CARD.md`).
 5. **Key takeaways** box: three or four lines.
 6. Teach it panel.

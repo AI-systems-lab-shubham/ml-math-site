@@ -4,9 +4,11 @@
 // Tokens are compared as SETS per category (wording may repeat a number more or fewer times); count changes are
 // reported separately as notes, never as failures.
 import { textOf } from "./html-text.mjs";
+import { stripTop } from "../lesson-top.mjs";
 
 const norm = (s) => String(s).replace(/−/g, "-").replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
-const article = (html) => html.match(/<article class="concept-card"[\s\S]*?<\/article>/)?.[0] ?? html;
+// The generated lesson top is left out: its objectives are already compared through the card's course.json entry.
+const article = (html) => stripTop(html.match(/<article class="concept-card"[\s\S]*?<\/article>/)?.[0] ?? html);
 const decode = (s) => textOf(`<x>${s}</x>`);
 
 /** Flatten the data entries (course concept + checks items) into plain strings, with [[text|term]] markup split out. */

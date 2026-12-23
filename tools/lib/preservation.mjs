@@ -2,9 +2,11 @@
 // the old long module page, apart from the hero parts that moved on purpose (see HOWTO in tools/split-modules.mjs).
 import { textOf, firstDiff } from "./html-text.mjs";
 import { rewrittenAnchors } from "./rewritten.mjs";
+import { stripTop } from "../lesson-top.mjs";
 import { parseOld, splitDotted, HOWTO } from "../split-modules.mjs";
 
-const article = (html) => html?.match(/<article class="concept-card"[\s\S]*?<\/article>/)?.[0] ?? "";
+// The generated lesson top is not part of the old page; tools/lesson-top.mjs --check protects it.
+const article = (html) => stripTop(html?.match(/<article class="concept-card"[\s\S]*?<\/article>/)?.[0] ?? "");
 const calloutOf = (html) => html.match(/<div class="callout">[\s\S]*?<\/div>/)?.[0] ?? null;
 
 // oldHtml: the old module page. conceptHtmls: the new concept pages in course order. overviewHtml: the new overview.

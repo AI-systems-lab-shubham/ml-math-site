@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, posix } from "node:path";
 import { rewrittenAnchors } from "./lib/rewritten.mjs";
+import { insertTop } from "./lesson-top.mjs";
 import { editArticle, editOverviewPart, isDroppedLeftover } from "./lib/post-split-edits.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -189,7 +190,7 @@ ${TOC}
 </html>
 `;
       // A card whose voice was deliberately rewritten is hand-owned now: never regenerate it (see tools/lib/rewritten.mjs).
-      if (keepRewritten || !rewrittenAnchors().has(c.anchor)) files.set(`${dir}index.html`, page);
+      if (keepRewritten || !rewrittenAnchors().has(c.anchor)) files.set(`${dir}index.html`, insertTop(page, course, c));
     });
 
     // Overview: title, lede, time, outcomes, the primary button and the list of built concepts. Nothing else.

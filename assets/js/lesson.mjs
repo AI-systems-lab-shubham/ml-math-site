@@ -1,5 +1,5 @@
-// Lesson template for a concept page: meta, outcomes, takeaways, the four-option status control, the one primary
-// button and a Previous link. A page holds one concept, and nothing on it previews what comes next.
+// Lesson template for a concept page: takeaways, the four-option status control, the one primary button and a Previous
+// link. The meta line and the objectives box are static HTML (tools/lesson-top.mjs). A page holds one concept, and nothing on it previews what comes next.
 // The status control is cheap, so it is built here, eagerly, and never inside a lazy [data-widget] placeholder.
 import { findConcept, neighbours, continueTarget, renderInline } from "./course.mjs";
 import { hrefTo } from "./shell.mjs";
@@ -42,22 +42,10 @@ export function initLesson(shell) {
   const mod = hit.module;
   const toast = createToast();
 
-  const header = card.querySelector(":scope > header");
   const heading = card.querySelector(":scope > header h1");
   heading?.setAttribute("tabindex", "-1");
   const { prev } = neighbours(course, c.id);
   const target = continueTarget(course, c.id);
-
-  const needs = (c.requires ?? []).map((id) => findConcept(course, id)).filter(Boolean);
-  const builds = needs.length
-    ? `Before this: ${needs.map((n) => `<a href="${hrefTo(n.concept.path)}">${esc(n.concept.title)}</a>`).join(", ")}`
-    : "Needs only high-school maths";
-  header.append(el(`<p class="lesson-meta"><span>About ${c.minutes} min</span><span>${builds}</span></p>`));
-
-  if (c.objectives.length) {
-    header.append(el(`<div class="outcomes"><h2 class="box-title">By the end of this card you’ll be able to…</h2>
-      <ul>${c.objectives.map((o) => `<li>${renderInline(o)}</li>`).join("")}</ul></div>`));
-  }
 
   const teach = card.querySelector(":scope > details.teach-it");
   const footer = card.querySelector(":scope > footer");
