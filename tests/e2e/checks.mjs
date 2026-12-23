@@ -1,6 +1,7 @@
 // E2E: the questions drawn from data/checks/<concept-id>.json work in the browser.
 //  - Predict: the right number gives a green "Yes", a wrong one gives an amber "Not quite" that states the answer; Hint toggles;
-//  - Spot it: the correct choice gives "That's it", any other gives "Not quite" with its own reason;
+//  - Spot it: after Check my answer the correct choice gives "That's it", any other gives "Not quite" with its own reason
+//    (options are found by their text: their order is random; tests/e2e/quiz.mjs covers the order and the saving);
 //  - reveal: the reasoning is hidden until the details element is opened;
 //  - Explain it back: the model answer stays hidden until something is written, then shows;
 //  - no console errors, and no slot is left empty or showing the "could not be loaded" message.
@@ -57,8 +58,10 @@ for (const f of files) {
       const box = page.locator(".spot-it", { hasText: it.prompt.slice(0, 40) });
       check(await box.count() === 1, `${at} ${it.id}: one Spot it block`);
       for (const [j, c] of it.choices.entries()) {
-        await box.locator("input[type=radio]").nth(j).check();
+        await box.locator(".radio-row").filter({ has: page.getByText(c.text, { exact: true }) }).locator("input").check();
         const fb = box.locator(".feedback");
+        check(await fb.count() === 0, `${at} ${it.id}: choosing ${j + 1} shows no feedback yet`);
+        await box.locator("[data-check]").click();
         check(await fb.evaluate((e, cls) => e.classList.contains(cls), c.correct ? "ok" : "try") && (await fb.innerText()).includes(c.why), `${at} ${it.id}: choice ${j + 1} gives ${c.correct ? "ok" : "amber"} with its reason`);
       }
     }

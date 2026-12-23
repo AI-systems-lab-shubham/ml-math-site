@@ -7,7 +7,7 @@ import path from "node:path";
 
 // Files whose effect is not visible from the graph alone (behaviour shared by every page): they always escalate.
 export const CORE = new Set([
-  "assets/css/site.css", "assets/js/shell.mjs", "assets/js/widgets.mjs", "assets/js/progress.mjs", "assets/js/course.mjs",
+  "assets/css/site.css", "assets/js/shell.mjs", "assets/js/widgets.mjs", "assets/js/quiz.mjs", "assets/js/quiz-core.mjs", "assets/js/progress.mjs", "assets/js/course.mjs",
   "assets/js/store.mjs", "assets/js/lesson.mjs", "assets/js/page-nav.mjs", "assets/js/rail-init.js", "assets/js/state-icons.mjs",
   "assets/js/status-menu.mjs", "assets/js/glossary.mjs", "assets/js/math-render.mjs",
 ]);
@@ -114,7 +114,7 @@ export function e2eFor(pages) {
   for (const k of pages) kinds.add(k === "home" ? "home" : k === "404" ? "404" : /^m\d+$/.test(k) ? "overview" : "concept");
   const names = new Set();
   if (kinds.size) names.add("numbers");   // float-noise scan of every rendered page
-  if (kinds.has("concept")) ["e2e-structure", "e2e-redirects", "e2e-lesson-nav", "e2e-first-hint", "e2e-a11y-names", "e2e-symbols", "e2e-widget-inputs", "e2e-readout", "e2e-widgets", "e2e-checks"].forEach((n) => names.add(n));
+  if (kinds.has("concept")) ["e2e-structure", "e2e-redirects", "e2e-lesson-nav", "e2e-first-hint", "e2e-a11y-names", "e2e-symbols", "e2e-widget-inputs", "e2e-readout", "e2e-widgets", "e2e-checks", "e2e-quiz"].forEach((n) => names.add(n));
   if (kinds.has("overview")) ["e2e-structure", "e2e-lesson-nav", "e2e-switcher"].forEach((n) => names.add(n));
   if (kinds.has("home")) ["e2e-structure", "e2e-nav", "e2e-progress-menu"].forEach((n) => names.add(n));
   if (kinds.has("404")) names.add("e2e-404");

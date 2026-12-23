@@ -234,6 +234,12 @@ svg .label { font-size: calc(14.5px * var(--ts, 1)); font-weight: 600; }
 .check legend { font-weight: 600; margin-bottom: var(--s2); padding: 0; }
 .check h3 { font-size: 1.1rem; margin-bottom: var(--s2); }
 .check .row { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; margin-bottom: var(--s2); }
+/* Spot it: a script adds the Check my answer row (mountSpotIt). Its height is reserved until then, so nothing moves. */
+.spot-it, [data-checks="spot"] { --check-row: calc(max(44px, 1.125rem + 2 * var(--s2) + 2px) + 2 * var(--s2)); }
+.spot-it .row { margin-top: var(--s2); }
+.spot-it:not(.is-ready)::after { content: ""; display: block; height: var(--check-row); }
+[data-checks="spot"]:empty { min-height: var(--check-row); }
+@media (scripting: none) { .spot-it:not(.is-ready)::after { display: none; } [data-checks="spot"]:empty { min-height: 0; } }
 .feedback { margin: var(--s3) 0 0; padding: var(--s3) var(--s4); border-radius: 8px; border-left: 4px solid; }
 .feedback[hidden] { display: none; }
 .feedback.ok { background: var(--ok-tint); border-color: var(--ok); }

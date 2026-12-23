@@ -9,8 +9,9 @@ import {
   cosSinDegrees, forceComponents, positionEncodingPair, entryAt, pH,
 } from "./foundations-math.mjs";
 import {
-  svg, slider, radios, widgetShell, drawAxes, axisNames, makeScale, fmt, minusSign, mountStepper, mountWhenNeeded, mountPredict, mountSpotIt, mountExplain,
+  svg, slider, radios, widgetShell, drawAxes, axisNames, makeScale, fmt, minusSign, mountStepper, mountWhenNeeded,
 } from "./widgets.mjs";
+import { mountQuestions } from "./quiz.mjs";
 import { renderMath } from "./math-render.mjs";
 import { initGlossary, prepare } from "./glossary.mjs";
 import { initShell } from "./shell.mjs";
@@ -631,12 +632,11 @@ const widgetMounts = { variables: variablesWidget, equations: equationsWidget, f
 async function boot() {
   document.querySelectorAll("[data-widget]").forEach((h) => mountWhenNeeded(h, widgetMounts[h.dataset.widget]));
   document.querySelectorAll("[data-stepper]").forEach((h) => mountStepper(h, stepperData[h.dataset.stepper]()));
-  document.querySelectorAll("[data-predict]").forEach((h) => mountPredict(h, predictions[h.dataset.predict]));
-  document.querySelectorAll(".spot-it").forEach(mountSpotIt);
-  document.querySelectorAll(".explain-back").forEach(mountExplain);
+  const questions = mountQuestions(predictions);
   document.querySelectorAll("[data-calc]").forEach((el) => { el.textContent = minusSign(calcs[el.dataset.calc]()); });
   renderMath();
   const shell = await initShell({ moduleId: document.querySelector('meta[name="module-id"]')?.content, conceptId: document.querySelector('meta[name="concept-id"]')?.content });
+  questions.connect(shell);
   initLesson(shell);
   renderMath();
   initPageNav(shell);

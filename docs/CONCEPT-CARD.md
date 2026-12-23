@@ -22,7 +22,7 @@ Give it wherever one genuinely exists (dot product as shadow, gradient as steepe
 
 ## Checks
 - **Predict-then-reveal:** the learner commits an answer first. Feedback explains why, in plain language. Wrong answers are information, never punishment (amber, not red).
-- **Spot it:** scenario to concept, as above.
+- **Spot it:** scenario to concept, as above. The learner chooses, then presses Check my answer; only then does the option's own feedback show. The shared script adds the button and shuffles the options, so never refer to an option by position ("the first one", "both of the above").
 - **Explain it back:** a free-text prompt with a model answer to compare against.
 
 ## The "Teach it" panel (end of every full card)

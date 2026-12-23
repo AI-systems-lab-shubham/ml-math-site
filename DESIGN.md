@@ -64,6 +64,7 @@ In dark, `--c-navy` (diagram ink) is a light indigo, not the cream text colour: 
 - **Glossary term**: dotted burgundy underline. Popover on hover, focus or tap (spec in `docs/GLOSSARY.md`).
 - **Provenance badge**: small pill, Derived (teal), Motivated (blue), Convention (ochre), each with an icon.
 - **Predict-then-reveal**: input first, then a Reveal button. Feedback in plain language with a hint option.
+- **Spot it**: choosing an option only selects it. Feedback comes with the secondary **Check my answer** button, is announced (`role="status"`), and clears when the selection changes. Focus stays on the button. Pressed with nothing chosen, it asks for a choice in the amber style.
 - **Worked-example stepper**: Back and Next buttons, one step visible at a time, numbers from tested code.
 - **"Teach it" panel**: 60-second script, an everyday analogy, a whiteboard sequence, and three questions learners usually ask.
 - **Equation with coloured symbols**: each symbol has a hover or tap definition and matches its colour in the diagram (Norman's mapping).

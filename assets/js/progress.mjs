@@ -4,7 +4,9 @@
 // Each concept has one of four statuses and the time it was set: { status, statusAt }.
 // Opening a concept promotes only "not-started" to "in-progress". "complete" and "revisit"
 // are set by the learner. Two tabs merge by the latest statusAt per concept.
+// `quiz` holds the first attempt at each Predict and Spot it question; there the earliest one wins.
 import { chain, builtConcepts, findModule } from "./course.mjs";
+import { attemptKey, cleanAttempt, cleanQuiz, mergeQuiz } from "./quiz-core.mjs";
 
 export const STORAGE_KEY = "mlmath:progress:v1";
 export const VERSION = 2;            // shape of the data inside the key (v1 had visited/done records)
@@ -41,7 +43,7 @@ export function readState(raw) {
     out.last = { id: raw.last.id, at: raw.last.at };
   }
   if (isPlain(raw.open)) for (const [k, v] of Object.entries(raw.open)) if (v === true) out.open[k] = true;
-  if (isPlain(raw.quiz)) out.quiz = raw.quiz;
+  out.quiz = cleanQuiz(raw.quiz);   // a bad record is dropped; it never costs the learner the rest
   return { state: out };
 }
 
@@ -49,7 +51,7 @@ export function readState(raw) {
 export const validateState = (raw) => readState(raw)?.state ?? null;
 
 // Per concept the later statusAt wins; a tie goes to `stored`. `last` follows the same rule.
-// open and quiz come from `stored`, the copy other tabs also see.
+// open comes from `stored`, the copy other tabs also see. In quiz the earliest first attempt wins per item.
 export function mergeStates(local, stored) {
   const out = emptyState();
   for (const id of new Set([...Object.keys(local.concepts), ...Object.keys(stored.concepts)])) {
@@ -61,7 +63,7 @@ export function mergeStates(local, stored) {
   const s = stored.last;
   out.last = !l ? s : !s ? l : ms(l.at) > ms(s.at) ? l : s;
   out.open = { ...stored.open };
-  out.quiz = stored.quiz;
+  out.quiz = mergeQuiz(local.quiz, stored.quiz);
   return out;
 }
 
@@ -205,6 +207,21 @@ export function createProgress({ course, storage = defaultStorage(), now = () =>
       return { total, done, revisit, percent: total === 0 ? 0 : Math.round((100 * done) / total) };
     },
 
+    // The first submitted answer to a question: { correct, hint, at }. Later tries are ignored (returns false), whatever
+    // the clock says, and so is anything malformed.
+    recordAttempt(conceptId, itemId, attempt) {
+      const key = attemptKey(conceptId, itemId);
+      const rec = cleanAttempt(key, { at: now(), ...attempt });
+      if (!rec || !known(conceptId)) return false;
+      refresh();
+      if (state.quiz[key]) return false;
+      state.quiz[key] = rec;
+      save();
+      return true;
+    },
+    // The saved first attempt, or null.
+    firstAttempt(conceptId, itemId) { const r = state.quiz[attemptKey(conceptId, itemId)]; return r ? { ...r } : null; },
+
     isOpen(key) { return state.open[key] === true; },
     setOpen(key, open) { change(() => { if (open) state.open[key] = true; else delete state.open[key]; }); },
 
@@ -212,23 +229,26 @@ export function createProgress({ course, storage = defaultStorage(), now = () =>
     exportJSON() { return JSON.stringify({ app: "mlmath", version: VERSION, progress: state }, null, 2); },
 
     // Accepts files exported by the previous version (1) and this one (2).
+    // Statuses are replaced. First attempts are merged with the saved ones, the earliest winning per item; `exact` (undoing
+    // an import) puts back precisely what the text holds instead.
     // Returns { ok: true } or { ok: false, error }. Existing progress is untouched on failure.
-    importJSON(text) {
+    importJSON(text, { exact = false } = {}) {
       let data;
       try { data = JSON.parse(text); } catch { return { ok: false, error: "That file is not valid JSON." }; }
       if (!isPlain(data) || data.app !== "mlmath") return { ok: false, error: "That file is not an ML Math progress export." };
       if (data.version > VERSION) return { ok: false, error: "That file was saved by a newer version of the site. Reload this page to update, then try again." };
       if (data.version !== 1 && data.version !== VERSION) return { ok: false, error: `Unsupported progress version: ${String(data.version)}.` };
-      if (newer) return { ok: false, error: "Saved progress is from a newer version of the site. Reload this page to update first." };
       const parsed = readState(data.progress);
       if (!parsed?.state || data.progress.v !== data.version) return { ok: false, error: "The progress data in that file is malformed." };
-      state = parsed.state;
+      refresh();   // another tab may have saved attempts, or newer data, since
+      if (newer) return { ok: false, error: "Saved progress is from a newer version of the site. Reload this page to update first." };
+      state = exact ? parsed.state : { ...parsed.state, quiz: mergeQuiz(parsed.state.quiz, state.quiz) };
       recovered = false;
       save();
       return { ok: true };
     },
 
-    // Clears every status. Records stay as "not-started" so another tab's older ones cannot come back in a merge.
+    // Clears every status (first attempts stay). Records stay as "not-started" so another tab's older ones cannot come back in a merge.
     reset() {
       change(() => {
         for (const id of Object.keys(state.concepts)) state.concepts[id] = { status: "not-started", statusAt: stampFor(id) };

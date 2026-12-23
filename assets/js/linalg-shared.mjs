@@ -1,5 +1,6 @@
 // Shared by the Module 1 pages: small formatters, the plane drawing helpers and the page boot sequence.
-import { svg, html, fmt, minusSign, nextId, mountStepper, mountWhenNeeded, mountPredict, mountSpotIt, mountExplain } from "./widgets.mjs";
+import { svg, html, fmt, minusSign, nextId, mountStepper, mountWhenNeeded } from "./widgets.mjs";
+import { mountQuestions } from "./quiz.mjs";
 import { renderMath } from "./math-render.mjs";
 import { initGlossary } from "./glossary.mjs";
 import { initShell } from "./shell.mjs";
@@ -143,13 +144,12 @@ export const fieldGroup = (legend, ...fields) =>
 export async function bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs }) {
   document.querySelectorAll("[data-widget]").forEach((h) => mountWhenNeeded(h, widgetMounts[h.dataset.widget]));
   document.querySelectorAll("[data-stepper]").forEach((h) => mountStepper(h, stepperData[h.dataset.stepper]()));
-  document.querySelectorAll("[data-predict]").forEach((h) => mountPredict(h, predictions[h.dataset.predict]));
-  document.querySelectorAll(".spot-it").forEach(mountSpotIt);
-  document.querySelectorAll(".explain-back").forEach(mountExplain);
+  const questions = mountQuestions(predictions);
   document.querySelectorAll("[data-calc]").forEach((el) => { el.textContent = minusSign(calcs[el.dataset.calc]()); });
   document.querySelectorAll("[data-tex-calc]").forEach((el) => { el.dataset.tex = texCalcs[el.dataset.texCalc](); });
   renderMath();
   const shell = await initShell({ moduleId: document.querySelector('meta[name="module-id"]')?.content, conceptId: document.querySelector('meta[name="concept-id"]')?.content });
+  questions.connect(shell);
   initLesson(shell);
   renderMath();
   initPageNav(shell);

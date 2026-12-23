@@ -134,9 +134,9 @@ if (shell) {
     const r = progress.importJSON(await f.text());
     file.value = "";
     if (!r.ok) { msg.textContent = `Nothing was changed. ${r.error} Choose a file saved with Export progress.`; return; }
-    msg.textContent = "Progress imported. It replaced the progress saved in this browser. ";
+    msg.textContent = "Progress imported. Card statuses in this browser were replaced; for each question, the earliest first answer was kept. ";
     const undo = Object.assign(document.createElement("button"), { type: "button", className: "button-secondary button-small transfer-undo", textContent: "Undo import" });
-    undo.addEventListener("click", () => { progress.importJSON(before); paintSyllabus(); msg.textContent = "Import undone. Your earlier progress is back."; });
+    undo.addEventListener("click", () => { progress.importJSON(before, { exact: true }); paintSyllabus(); msg.textContent = "Import undone. Your earlier progress is back."; });
     msg.append(undo);
     paintSyllabus();
   });

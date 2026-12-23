@@ -20,6 +20,7 @@ Not planned work. Nothing here is committed to; it is a place to keep ideas so t
 - A **prerequisite map** of the modules.
 
 ## Quality
+- **Layout shift on a mid-page reload.** A fresh load scores 0, but reloading while a Spot it question is in view shifts: up to 0.558 on Trace at 375 px and 0.198 at 1280 px, and 0.12 to 0.16 on Systems at 1280 px, depending on the scroll position (measured 2026-12-23, before the Check my answer button). Every Module 3 page does it (0.15 to 0.61), because its questions load after first paint into empty slots; reserving each slot's height would be the likely fix.
 - Run the browser tests in **Safari (WebKit) and Firefox** engines as well as Chromium.
 - **GitHub Actions** to run `tools/verify.mjs` on every push.
 - **Lighthouse** runs for performance and accessibility.

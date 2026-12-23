@@ -1,5 +1,6 @@
 // Small helpers shared by every module: SVG drawing, controls, stepper, checks.
 import { renderTex } from "./math-render.mjs";
+import { seedFor, shuffled } from "./quiz-core.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -266,23 +267,27 @@ export function mountStepper(host, steps) {
 }
 
 /* ---------- checks ---------- */
+const feedbackText = (ok, lead, text) => html("p", {}, html("span", { class: "tag", text: `${ok ? "✓" : "◐"} ${lead} ` }), text);
+const feedbackBox = (ok, lead, text) => html("div", { class: `feedback ${ok ? "ok" : "try"}` }, feedbackText(ok, lead, text));
+
 function feedback(host, ok, lead, text) {
   let box = host.querySelector(".feedback");
   if (!box) { box = html("div", { class: "feedback", role: "status" }); host.append(box); }
   box.className = `feedback ${ok ? "ok" : "try"}`;
   box.hidden = false;
-  box.replaceChildren(html("p", {}, html("span", { class: "tag", text: `${ok ? "✓" : "◐"} ${lead} ` }), text));
+  box.replaceChildren(feedbackText(ok, lead, text));
 }
 
 /**
  * Predict-then-reveal. The learner types a number first; the expected value and
  * the explanation come from tested code via `resolve()`.
  */
-export function mountPredict(host, resolve) {
+export function mountPredict(host, resolve, onAttempt = () => {}) {
   const input = host.querySelector("input");
   const check = host.querySelector("[data-check]");
   const hint = host.querySelector("[data-hint]");
   const hintText = host.querySelector(".hint-text");
+  let hintOpened = false;
   check.addEventListener("click", () => {
     if (input.validity.badInput) { feedback(host, false, "That is not a number yet.", "Please type digits, like 3 or -2."); input.focus(); return; }
     if (input.value.trim() === "") { feedback(host, false, "Commit to a guess first.", "Type a number, even if you are unsure. Guessing before the reveal is what makes the answer stick."); input.focus(); return; }
@@ -293,18 +298,41 @@ export function mountPredict(host, resolve) {
     const { expected, explain } = result;
     if (Number.isInteger(expected) && !Number.isInteger(guess)) { feedback(host, false, "Whole numbers only here.", `${guess} is not a whole number. Please try one, like 3 or -2.`); input.focus(); return; }
     const ok = Math.abs(guess - expected) < 1e-9;
+    onAttempt(host.dataset.predict, ok, hintOpened);
     feedback(host, ok, ok ? "Yes." : `Not quite: the answer is ${fmt(expected, 4)}.`, explain);
   });
-  hint?.addEventListener("click", () => { hintText.hidden = !hintText.hidden; });
+  hint?.addEventListener("click", () => { hintText.hidden = !hintText.hidden; hintOpened = true; });
 }
 
-/** Spot it: choose a concept; each option carries its own plain-language feedback. */
-export function mountSpotIt(host) {
-  host.querySelectorAll("input[type=radio]").forEach((r) => {
-    r.addEventListener("change", () => {
-      const ok = r.hasAttribute("data-correct");
-      feedback(host, ok, ok ? "That's it." : "Not quite.", r.dataset.why);
-    });
+/**
+ * Spot it: choose an option, then press Check my answer. Choosing (click, tap, arrows, Space) only selects; the option's own
+ * plain-language feedback comes with the button, and clears when the selection changes.
+ * The options are put in a random order once, here, by moving the real nodes, so reading and Tab order match what is seen.
+ * The CSS reserves the button's space until `is-ready` is set.
+ */
+export function mountSpotIt(host, { seed = 0, onAttempt = () => {} } = {}) {
+  const radios = [...host.querySelectorAll("input[type=radio]")];
+  const itemId = radios[0].name;
+  // Without this a browser may restore a choice by position after a reload, onto a different option.
+  radios.forEach((r) => r.setAttribute("autocomplete", "off"));
+  if (!host.contains(document.activeElement) && !radios.some((r) => r.checked)) {
+    const rows = radios.map((r) => r.closest(".radio-row"));
+    rows[0].parentElement.append(...shuffled(rows, seedFor(seed, itemId)));
+  }
+  const check = html("button", { class: "button-secondary button-small", type: "button", "data-check": "", text: "Check my answer" });
+  // In the page from the start, and empty: screen readers announce what is later put inside it.
+  const status = html("div", { role: "status" });
+  host.append(html("div", { class: "row" }, check), status);
+  host.classList.add("is-ready");
+
+  radios.forEach((r) => r.addEventListener("change", () => status.replaceChildren()));
+  check.addEventListener("click", () => {
+    const chosen = radios.find((r) => r.checked);
+    check.focus({ preventScroll: true });   // Safari does not focus a clicked button
+    if (!chosen) { status.replaceChildren(feedbackBox(false, "Choose an option first.", "Pick the one that seems to fit best, even if you are unsure.")); return; }
+    const ok = chosen.hasAttribute("data-correct");
+    onAttempt(itemId, ok, false);
+    status.replaceChildren(feedbackBox(ok, ok ? "That's it." : "Not quite.", chosen.dataset.why));
   });
 }
 

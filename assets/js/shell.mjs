@@ -264,7 +264,7 @@ function buildFooter({ course }) {
         <p>The interface follows ideas from <em>The Design of Everyday Things</em> by Don Norman.</p></section>
       <section aria-labelledby="f-use"><h2 id="f-use">How to use the site</h2>
         <p>Terms with a dotted underline open a plain-language and a mathematical definition on hover, focus or tap. Nothing is locked: the checklist is yours. Set a card to <strong>Complete</strong> when you could explain the idea to someone else, or to <strong>Revisit</strong> if you want to come back to it.</p>
-        <p>Progress is saved only in this browser. Use Export and Import on the <a href="${hrefTo("index.html#how")}">course home page</a> to move it between devices.</p></section>
+        <p>Progress is saved only in this browser: the status of each card, and whether your first answer to each Predict and Spot it question was right, when you gave it and whether you opened a hint. What you write in Explain it back is not saved. Use Export and Import on the <a href="${hrefTo("index.html#how")}">course home page</a> to move it between devices.</p></section>
       <section aria-labelledby="f-a11y"><h2 id="f-a11y">Accessibility</h2>
         <p>Everything works from the keyboard. Animations start only when you press a button, and they stay still if your system asks for reduced motion. Every diagram has a text description.</p></section>
       <section aria-labelledby="f-lic"><h2 id="f-lic">Licences</h2>
