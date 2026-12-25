@@ -29,6 +29,9 @@ test("writing changes nothing but the markers, and writing again changes nothing
     assert.deepEqual(checkPage(html, course, p, exists), [], fileOf(p));
   }
 });
+test("the pages in the repo are up to date", () => {
+  for (const p of pages) assert.deepEqual(checkPage(read(fileOf(p)), course, p, exists), [], fileOf(p));
+});
 test("the header has one source: the script's fallback is the same markup the pages ship", () => {
   assert.ok(headerHtml({ root: "../", terms: true }).includes(headerInner({ root: "../", terms: true })));
   assert.match(read("assets/js/shell.mjs"), /header\.innerHTML = headerInner\(/);
@@ -73,6 +76,9 @@ test("Concept N of M is checked against course.json and never rewritten", () => 
   const wrong = change(written(card), "Concept 2 of 6", "Concept 3 of 6");
   assert.match(checkPosition(wrong, card)[0], /Concept 3 of 6.*Concept 2 of 6/);
   assert.equal(writeChrome(wrong, course, card), wrong);
+  // Only built concepts count, plus the new page itself.
+  assert.match(skeleton(planned, ID, "calculus.mjs").html, /Concept 1 of 1 in this module/);
+  assert.match(skeleton(built, "m99-chain", "calculus.mjs").html, /Concept 2 of 2 in this module/);
   const next = structuredClone(course);
   next.modules[3].concepts.pop();
   assert.equal(checkPosition(written(card), { ...card, module: next.modules[3], concept: next.modules[3].concepts[1] }).length, 1);

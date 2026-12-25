@@ -107,12 +107,16 @@ export function checkChrome(html, course, page) {
 // Checks on hand-written text that repeats course.json. Reported, never rewritten.
 // ---------------------------------------------------------------------------
 
+// Its place among the module's built concepts (the same count tests/e2e/lesson-nav.mjs uses), counting itself as built.
+const positionText = ({ module, concept }) => {
+  const order = module.concepts.filter((c) => c.status === "built" || c.id === concept.id);
+  return `Concept ${order.findIndex((c) => c.id === concept.id) + 1} of ${order.length} in this module`;
+};
+
 /** "Concept N of M in this module" is part of the card (and of its recorded hash), so it is only checked. */
 export function checkPosition(html, page) {
-  const built = builtConcepts(page.module);
-  const n = built.findIndex((c) => c.id === page.concept.id) + 1;
-  if (!n) return [];
-  const want = `Concept ${n} of ${built.length} in this module`;
+  if (page.concept.status !== "built") return [];   // its number is settled when it is marked built
+  const want = positionText(page);
   const got = html.match(/<article class="concept-card"[\s\S]*?<p class="eyebrow">([\s\S]*?)<\/p>/)?.[1] ?? "nothing";
   return got === want ? [] : [`${page.path}index.html: says "${got}", course.json gives "${want}" (edit the card by hand; this changes its recorded hash)`];
 }
@@ -252,8 +256,6 @@ ${main}
 /** A concept page with everything but the lesson: seven empty stages and the four question slots. */
 export function conceptSkeleton(course, module, concept, script) {
   const page = { path: concept.path, module, concept }, root = rootOf(concept.path);
-  // Its place among the built concepts, counting it as built.
-  const order = module.concepts.filter((c) => c.status === "built" || c.id === concept.id);
   const slotIn = { "real-life": "spot", "worked-example": "predict", "how-to-arrive": "reveal", "in-an-llm": "explain" };
   const stages = STAGES.map(([id, name], i) => `    <section data-stage="${id}">
       <h2 class="stage-heading"><span class="stage-number">0${i + 1}</span> ${name}</h2>${slotIn[id] ? `\n      <div data-checks="${slotIn[id]}"></div>` : ""}
@@ -271,7 +273,7 @@ ${PAGE_TOOLS}
 
   <article class="concept-card" id="${concept.anchor}" data-size="${concept.size}">
     <header>
-      <p class="eyebrow">Concept ${order.indexOf(concept) + 1} of ${order.length} in this module</p>
+      <p class="eyebrow">${positionText(page)}</p>
       <h1>${esc(concept.title)}</h1>
       <p class="muted"></p>
     </header>
@@ -388,7 +390,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       problems.push(...checkPage(html, course, page, exists));
     }
     if (mode === "--write") console.log(`${written} of ${pages.length} pages written`);
-    if (problems.length) { console.error(problems.map((p) => `✗ ${p}`).join("\n") + (mode === "--check" ? "\nShared parts out of date: node tools/page-chrome.mjs --write. Everything else is edited by hand." : "")); process.exit(1); }
+    if (problems.length) { console.error(problems.map((p) => `✗ ${p}`).join("\n") + (problems.some((p) => /markers|shared parts/.test(p)) ? "\nFor the shared parts run: node tools/page-chrome.mjs --write" : "")); process.exit(1); }
     console.log(`page chrome OK on ${pages.length} pages`);
   } else usage();
 }

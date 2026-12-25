@@ -9,7 +9,7 @@ import { dirname, join, posix } from "node:path";
 import { rewrittenAnchors } from "./lib/rewritten.mjs";
 import { insertTop } from "./lesson-top.mjs";
 import { headerHtml } from "../assets/js/header-html.mjs";
-import { outlineHtml, breadcrumbHtml, noscriptNotice, PAGE_TOC, PAGE_TOOLS } from "./page-chrome.mjs";
+import { outlineHtml, breadcrumbHtml, noscriptNotice, writeChrome, PAGE_TOC, PAGE_TOOLS } from "./page-chrome.mjs";
 import { editArticle, editOverviewPart, isDroppedLeftover } from "./lib/post-split-edits.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -152,7 +152,7 @@ ${PAGE_TOOLS}
 </html>
 `;
       // A card whose voice was deliberately rewritten is hand-owned now: never regenerate it (see tools/lib/rewritten.mjs).
-      if (keepRewritten || !rewrittenAnchors().has(c.anchor)) files.set(`${dir}index.html`, insertTop(page, course, c));
+      if (keepRewritten || !rewrittenAnchors().has(c.anchor)) files.set(`${dir}index.html`, insertTop(writeChrome(page, course, { path: dir, module: m, concept: c }), course, c));
     });
 
     // Overview: title, lede, time, outcomes, the primary button and the list of built concepts. Nothing else.
@@ -193,7 +193,7 @@ ${built.map((c) => `      <li><a href="${rel(dir, c.path)}" data-cid="${c.id}"><
 </body>
 </html>
 `;
-    files.set(`${dir}index.html`, overview);
+    files.set(`${dir}index.html`, writeChrome(overview, course, { path: dir, module: m }));
   }
   return { files, links };
 }
