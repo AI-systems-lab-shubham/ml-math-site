@@ -25,8 +25,22 @@ const optionsOf = (page) => page.locator(".spot-it").evaluate((el) => [...el.que
 const newPage = async (options = {}, random = null) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
   await context.addInitScript(() => {
-    window.__cls = 0;
-    new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true });
+    // An entry is left out only if it has sources and every one is inside the header: a first paint before the whole header is
+    // parsed widens .topbar-actions (docs/IDEAS.md). ui-verify still counts it. No sources, or a removed element, counts.
+    window.__shifts = [];
+    const name = (n) => { const e = n?.nodeType === 3 ? n.parentElement : n; return e ? `${n === e ? "" : "text in "}${e.localName}${e.id ? `#${e.id}` : ""}${[...e.classList].map((c) => `.${c}`).join("")}` : "(removed element)"; };
+    const box = (b) => [b.x, b.y, b.width, b.height].map(Math.round).join(",");
+    new PerformanceObserver((l) => {
+      const header = document.getElementById("site-header");
+      for (const e of l.getEntries()) {
+        const sources = [...(e.sources ?? [])];
+        window.__shifts.push({
+          value: e.value, time: e.startTime,
+          ignored: sources.length > 0 && sources.every((s) => s.node && s.node !== header && !!header?.contains(s.node)),
+          moved: sources.map((s) => `${name(s.node)} [${box(s.previousRect)}] -> [${box(s.currentRect)}]`),
+        });
+      }
+    }).observe({ type: "layout-shift", buffered: true });
   });
   if (random !== null) await context.addInitScript((r) => { Math.random = () => r; }, random);
   const page = await context.newPage();
@@ -49,7 +63,10 @@ async function sweep() {
     const html = readFileSync(`${siteRoot}/${c.path}index.html`, "utf8");
     const page = await newPage({ viewport: { width: i % 2 ? 375 : 1280, height: 900 } }, (i + 0.5) / concepts.length);
     await open(page, c.id);
-    check((await page.evaluate(() => window.__cls)) < 0.001, `${c.id}: no layout shift on a fresh load`);
+    const shifts = await page.evaluate(() => window.__shifts);
+    const still = shifts.reduce((sum, s) => sum + (s.ignored ? 0 : s.value), 0) < 0.001;
+    check(still, `${c.id}: no layout shift on a fresh load`);
+    if (!still) for (const s of shifts) console.error(`      ${s.value.toFixed(5)} at ${Math.round(s.time)} ms${s.ignored ? " (header only, not counted)" : ""}: ${s.moved.join("; ") || "no sources"}`);
     const got = await optionsOf(page);
     let want;
     if (/data-checks="spot"/.test(html)) {

@@ -21,6 +21,7 @@ Not planned work. Nothing here is committed to; it is a place to keep ideas so t
 
 ## Quality
 - **Layout shift on a mid-page reload.** A fresh load scores 0, but reloading while a Spot it question is in view shifts: up to 0.558 on Trace at 375 px and 0.198 at 1280 px, and 0.12 to 0.16 on Systems at 1280 px, depending on the scroll position (measured 2026-12-23, before the Check my answer button). Every Module 3 page does it (0.15 to 0.61), because its questions load after first paint into empty slots; reserving each slot's height would be the likely fix.
+- **Header jump on a slow first paint** (small fix). If the browser paints before the whole header has been parsed, `.topbar-actions` widens as its last buttons arrive and scores about 0.003. `tests/e2e/quiz.mjs` leaves out shifts that are only inside the header; `ui-verify` still counts them against its 0.1 limit. Reserving the width of the header's buttons would be the likely fix; then remove the exception from the test.
 - Run the browser tests in **Safari (WebKit) and Firefox** engines as well as Chromium.
 - **GitHub Actions** to run `tools/verify.mjs` on every push.
 - **Lighthouse** runs for performance and accessibility.
