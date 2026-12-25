@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join, posix } from "node:path";
 import { rewrittenAnchors } from "./lib/rewritten.mjs";
 import { insertTop } from "./lesson-top.mjs";
+import { headerHtml } from "../assets/js/header-html.mjs";
+import { outlineHtml, breadcrumbHtml, noscriptNotice, PAGE_TOC, PAGE_TOOLS } from "./page-chrome.mjs";
 import { editArticle, editOverviewPart, isDroppedLeftover } from "./lib/post-split-edits.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -61,37 +63,6 @@ export function splitDotted(dotted) {
   return isDroppedLeftover(rest) ? "" : rest;
 }
 
-const headerHtml = (toRoot, withTerms) => `<header class="topbar" id="site-header">
-  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
-  <a class="brand" translate="no" href="${toRoot}index.html">ML Math</a>
-  <div class="topbar-actions">
-    <a class="topbar-progress" href="${toRoot}index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>${withTerms ? `
-      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>` : ""}
-    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
-  </div>
-</header>
-<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="${toRoot}index.html">Course home</a></p></noscript>`;
-
-// The no-script outline: module links go to overviews, concept links to concept pages; planned items are plain text.
-function navHtml(course, here, conceptId) {
-  const dir = here;
-  const items = course.modules.map((m, i) => {
-    const label = `${i} · ${esc(m.title)}`;
-    if (m.status !== "built") return `    <li><span class="soon">${label}</span></li>`;
-    const cur = m.path === dir.replace(/[^/]+\/$/, "") || m.path === dir;
-    const open = cur ? m.concepts.filter((c) => c.status === "built") : null;
-    const modCur = m.path === dir ? ' aria-current="page"' : "";
-    const sub = open ? `\n      <ul class="sub">\n${open.map((c) => `        <li><a href="${rel(dir, c.path)}"${c.id === conceptId ? ' aria-current="page"' : ""}>${esc(c.title)}</a></li>`).join("\n")}\n      </ul>\n    ` : "";
-    return `    <li>${open ? "\n      " : ""}<a href="${rel(dir, m.path)}"${modCur}>${label}</a>${sub}</li>`;
-  }).join("\n");
-  return `<nav class="site-nav" id="site-nav" aria-label="Course outline">
-  <p class="outline-heading">Modules</p>
-  <ol>
-${items}
-  </ol>
-</nav>`;
-}
-
 function headFor(oldHead, { toRoot, title, description, moduleId, conceptId = null, script, katex }) {
   let h = oldHead.replace(/"\.\.\/\.\.\//g, `"${toRoot}`);
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
@@ -109,11 +80,6 @@ function headFor(oldHead, { toRoot, title, description, moduleId, conceptId = nu
   }
   return h + "</head>";
 }
-
-const TOC = `  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
-    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
-    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
-  </nav>`;
 
 // Cross-card links inside an article: rewritten to the concept's own page. Returned in `changes` for the report.
 export function rewriteLinks(articleHtml, course, fromConceptPath) {
@@ -161,28 +127,19 @@ export function buildPages(course, readSource = readOld, { keepRewritten = false
       const page = `${headFor(old.head, { toRoot, title: `${c.title} - ${m.title} - ML Math`, description, moduleId: m.id, conceptId: c.id, script: old.head.match(/assets\/js\/([a-z]+\.mjs)"/)[1], katex: true })}
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-${headerHtml(toRoot, true)}
+${headerHtml({ root: toRoot, terms: true })}
+${noscriptNotice(toRoot)}
 
 <div class="layout">
-${navHtml(course, dir, c.id)}
+${outlineHtml(course, { path: dir, module: m, concept: c })}
 
 <main id="main">
-${TOC}
+${PAGE_TOC}
 
   <div class="column page-hero">
     <div class="page-bar">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
-      <li><a href="${toRoot}index.html">Course</a></li>
-      <li><a href="${rel(dir, m.path)}">${esc(modTitle)}</a></li>
-      <li><span aria-current="page">${esc(c.title)}</span></li></ol></nav>
-      <div class="page-tools" data-page-tools>
-        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
-        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
-          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
-          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
-        </div>
-        <p class="sr-only" role="status" data-tools-status></p>
-      </div>
+      ${breadcrumbHtml(course, { path: dir, module: m, concept: c })}
+${PAGE_TOOLS}
     </div>
     <script src="${toRoot}assets/js/first-hint.js"></script>
   </div>
@@ -206,16 +163,15 @@ ${TOC}
     const overview = `${headFor(old.head, { toRoot, title: `${modTitle} - ML Math`, description: m.summary, moduleId: m.id, script: "overview.mjs", katex: false }).replace("</head>", `  <script type="application/json" id="old-links">${oldLinks}</script>\n  <script type="module" src="${toRoot}assets/js/old-links.mjs"></script>\n</head>`)}
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-${headerHtml(toRoot, false)}
+${headerHtml({ root: toRoot })}
+${noscriptNotice(toRoot)}
 
 <div class="layout">
-${navHtml(course, dir, null)}
+${outlineHtml(course, { path: dir, module: m })}
 
 <main id="main">
   <div class="column page-hero overview">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
-      <li><a href="${toRoot}index.html">Course</a></li>
-      <li><span aria-current="page">${esc(modTitle)}</span></li></ol></nav>
+    ${breadcrumbHtml(course, { path: dir, module: m })}
     <p class="eyebrow">${eyebrow}</p>
     <h1>${esc(m.title)}</h1>
     <p class="lede">${old.lede}</p>${leftover ? `\n    <p class="muted">${leftover}</p>` : ""}

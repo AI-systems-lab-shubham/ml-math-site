@@ -7,7 +7,7 @@ import path from "node:path";
 
 // Files whose effect is not visible from the graph alone (behaviour shared by every page): they always escalate.
 export const CORE = new Set([
-  "assets/css/site.css", "assets/js/shell.mjs", "assets/js/widgets.mjs", "assets/js/quiz.mjs", "assets/js/quiz-core.mjs", "assets/js/progress.mjs", "assets/js/course.mjs",
+  "assets/css/site.css", "assets/js/shell.mjs", "assets/js/header-html.mjs", "assets/js/widgets.mjs", "assets/js/quiz.mjs", "assets/js/quiz-core.mjs", "assets/js/progress.mjs", "assets/js/course.mjs",
   "assets/js/store.mjs", "assets/js/lesson.mjs", "assets/js/page-nav.mjs", "assets/js/rail-init.js", "assets/js/state-icons.mjs",
   "assets/js/status-menu.mjs", "assets/js/glossary.mjs", "assets/js/math-render.mjs",
 ]);
