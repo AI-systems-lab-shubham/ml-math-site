@@ -10,7 +10,7 @@ Build every concept that `docs/CURRICULUM.md` lists for the module, in one sessi
 ## 0. Resume (when the session starts on a half-built module)
 1. `git status` and `git log --oneline -10`: find the last `Module N:` checkpoint commit and any uncommitted work.
 2. Compare `docs/CURRICULUM.md` and `data/course.json` with the pages on disk: which concepts have a page, which have tests, which have CLAIMS lines.
-3. Run `node tools/verify.mjs --fast`. Fix what it reports before adding anything.
+3. Run `node tools/verify.mjs --fast`. Fix what it reports before adding anything. "Unfinished" lines from `page-chrome` name the card that was in progress: finish that one first.
 4. Tell the user in three lines where things stand, then continue at the first missing item. Do not redo finished cards.
 
 ## 1. Read
@@ -26,16 +26,22 @@ Under the table list: the checkpoints (four or five, each a commit), the maths c
 
 ## 3. Build
 - **Maths first, tests first.** Write each piece of maths code and its test in `tests/` before the page that uses it. Every number on a page or in a widget comes from tested code; never type a result by hand.
-- **One card at a time** with the `new-concept-card` skill. Seven stages for every card, compact or full. Follow `DESIGN.md`; widgets are keyboard-operable and labelled.
+- **One card at a time** with the `new-concept-card` skill, in this order. `--fast` fails while a skeleton is unfinished, so never have two.
+  1. Once, at the start: add all the module's concepts to `data/course.json` as `planned` (the module stays `planned` too). Nothing links to them yet.
+  2. `node tools/page-chrome.mjs --new <concept-id>` (the module's first card also needs `--script <name>.mjs`, its script in `assets/js`).
+  3. Finish the card. `node tools/page-chrome.mjs --check` lists what is left.
+  4. Mark it built: `status` in `course.json`, the module's `minutes` (the sum of its built concepts), its `docs/CARD-BRIEFS.md` entry (a test wants one per built card and none for planned ones), its row on the module overview, and "Concept N of M" on the module's earlier cards (M counts built concepts). `--check` names every line that is out of step. For the first card, do the wiring below as well.
+  5. `node tools/page-chrome.mjs --write`, `node tools/lesson-top.mjs --write`, then `node tools/verify.mjs --fast`. Only then start the next card.
+- Seven stages for every card, compact or full. Follow `DESIGN.md`; widgets are keyboard-operable and labelled.
 - **Links point backwards only.** A card may say "builds on" an earlier concept. It never previews, names or links a later concept, and the page shows no "Up next". Its only forward action is the single primary button.
 - **"In an LLM".** Every claim is from publicly documented knowledge with a source, or is labelled conceptual. No insider claims about any company's systems. Add a CLAIMS line for each in `docs/CLAIMS.md` in its format `page · claim · basis`, where the basis is a source, "conceptual", or `Test: <function>` for a computed number.
 - **Questions as data (from Module 3 on).** Write each concept's Predict, Spot it and Explain it back items in `data/checks/<concept-id>.json` (prompt, type, choices or a numeric answer computed by tested code, hint, explanation) and render them with a shared script; do not hand-write them into pages. Include these files in the preservation and claims checks. At the end of the module, offer a script to convert earlier cards.
 - **Glossary.** Every technical term has an entry in `data/glossary.json`, plain and mathematical definitions, with no circular definitions (a term is never defined using itself, or in a loop of two or three terms). Run the check.
-- **Wiring the module in.** Do these once, at the early course.json checkpoint below:
-  - add the module's concepts to `data/course.json` (path, size, minutes, objectives, takeaways, status);
-  - update the previous module's last concept so Continue goes to this module's overview, and the Continue-flow tests with it;
-  - add the home page card and check the progress totals. Totals are derived from `course.json`; never type them;
-  - add the module overview page and its Start or Continue wiring.
+- **Wiring the module in.** At the early course.json checkpoint below, add the module's concepts (path, anchor, size, minutes, voice, objectives, takeaways, `requires`; all `planned`) and its outcomes. The rest happens once, when the first card is marked built:
+  - set the module to `built` too (a built module needs a built concept, and a built concept a built module). Every outline and breadcrumb then follows from `page-chrome.mjs --write`; never edit them by hand;
+  - `node tools/page-chrome.mjs --new <module-id>` writes the overview from the title, summary, outcomes and built concepts. Write its real lede; rows for later cards are added by hand (`--check` prints them);
+  - on the home page turn the module's card into a link, and add its outcomes and its syllabus row (`check-course` and `page-chrome --check` name what is missing). Progress totals are derived from `course.json`; never type them;
+  - Continue from the previous module's last concept now goes to this overview by itself. Update the tests that pin the course's size or its last concept (`course-flow`, `progress`, `check-course` and `checks` in `tests/`, `tests/e2e/nav-reachable.mjs`), here and as later cards are marked built.
 
 ## 4. Checkpoints and verification
 Four or five checkpoints (for example: wiring and course.json; first third of the cards; second third; last cards and module polish; final audit). At each, commit as `Module N: <summary>` and do not push. End commit messages with the attribution lines in the session's system reminder.
@@ -47,7 +53,7 @@ Four or five checkpoints (for example: wiring and course.json; first third of th
 | Each later checkpoint | `node tools/verify.mjs --changed` (it escalates to full by itself when a shared file changed or the marker is stale) |
 | Last step | `node tools/verify.mjs --full --timings` once, then `node tools/ui-verify.mjs` output reviewed by the `ui-reviewer` agent, a keyboard-only pass over popovers, sliders and collapsibles, and the `web-design-guidelines` skill on the files changed |
 
-Anything FAIL, or a browser step that is SKIPPED, counts as a failure. The email check may be SKIPPED while NOREPLY_EMAIL is unset; that is not a failure. Add glossary entries in the same early checkpoint as course.json, so the full run happens once. If the user's prompt gives a different check plan for this session, follow the prompt. Fix each real finding and re-run; stop after two fix rounds and list what is still open. Never loosen an allow-list or a budget to make a check pass; if a check looks wrong, say so and let the user decide. If `ui-reviewer` cannot view images, say so and treat visual judgement as unverified.
+Anything FAIL, or a browser step that is SKIPPED, counts as a failure. The email check may be SKIPPED while NOREPLY_EMAIL is unset; that is not a failure. Add glossary entries in the same early checkpoint as course.json. Marking a card built edits `course.json`, so `--changed` runs the full check at every checkpoint that includes a newly built card. If the user's prompt gives a different check plan for this session, follow the prompt. Fix each real finding and re-run; stop after two fix rounds and list what is still open. Never loosen an allow-list or a budget to make a check pass; if a check looks wrong, say so and let the user decide. If `ui-reviewer` cannot view images, say so and treat visual judgement as unverified.
 
 Finally tick the module in `docs/CURRICULUM.md` and commit.
 
