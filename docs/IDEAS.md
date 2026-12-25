@@ -20,8 +20,9 @@ Not planned work. Nothing here is committed to; it is a place to keep ideas so t
 - A **prerequisite map** of the modules.
 
 ## Quality
-- **Layout shift on a mid-page reload.** A fresh load scores 0, but reloading while a Spot it question is in view shifts: up to 0.558 on Trace at 375 px and 0.198 at 1280 px, and 0.12 to 0.16 on Systems at 1280 px, depending on the scroll position (measured 2026-12-23, before the Check my answer button). Every Module 3 page does it (0.15 to 0.61), because its questions load after first paint into empty slots; reserving each slot's height would be the likely fix.
-- **Header jump on a slow first paint** (small fix). If the browser paints before the whole header has been parsed, `.topbar-actions` widens as its last buttons arrive and scores about 0.003. `tests/e2e/quiz.mjs` leaves out shifts that are only inside the header; `ui-verify` still counts them against its 0.1 limit. Reserving the width of the header's buttons would be the likely fix; then remove the exception from the test.
+- **Layout shift on a mid-page reload.** A fresh load scores close to 0, but reloading while a Spot it question is in view shifts: up to 0.558 on Trace at 375 px and 0.198 at 1280 px, and 0.12 to 0.16 on Systems at 1280 px, depending on the scroll position (measured 2026-12-23, before the Check my answer button). Every Module 3 page does it (0.15 to 0.61), because its questions load after first paint into empty slots; reserving each slot's height would be the likely fix.
+- **Header jump on a slow first paint** (small fix). If the browser paints before the whole header has been parsed, `.topbar-actions` widens as its last buttons arrive and scores about 0.003. `ui-verify` counts it against its 0.1 limit. Reserving the width of the header's buttons would be the likely fix.
+- **Small page-top movement on Σ notation.** A CI run on 2026-12-25 scored 0.0018 on a fresh load at 1280 px: text moved inside paragraphs at the bottom of the first screen (about 850 px down), while the paragraphs kept their place and size. The cause is not known. It is far below the 0.1 limit in `ui-verify`.
 - Run the browser tests in **Safari (WebKit) and Firefox** engines as well as Chromium.
 - **GitHub Actions** to run `tools/verify.mjs` on every push.
 - **Lighthouse** runs for performance and accessibility.

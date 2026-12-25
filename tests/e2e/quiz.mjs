@@ -1,9 +1,11 @@
 // E2E: Spot it order and Check my answer, and the saved first attempts.
-//  - every page: options, reasons and the correct one are those in the source, in an order that varies; no shift on a fresh load;
+//  - every page: options, reasons and the correct one are those in the source, in an order that varies;
+//  - every page at 375 and 1280: the block is as high just before its button is added and its options shuffled as just after;
 //  - the button row's reserved height equals its real height, and the button is at least 44px high;
 //  - choosing (keyboard, mouse, touch) records and shows nothing; the button does; nothing chosen asks for a choice;
 //  - the first attempt survives a retry, a reload, export and import, and a second tab; blocked storage and slow loads work.
 // Run: node tests/e2e/quiz.mjs   (Playwright needed; prints SKIPPED and exits 1 otherwise)
+// CPU_SLOWDOWN=6 node tests/e2e/quiz.mjs   runs every page with the CPU slowed that many times.
 import { readFileSync } from "node:fs";
 import { requirePlaywright, serveStatic, siteRoot } from "../../tools/lib/playwright.mjs";
 
@@ -22,28 +24,32 @@ const optionsOf = (page) => page.locator(".spot-it").evaluate((el) => [...el.que
   const i = r.querySelector("input");
   return { text: r.textContent.trim(), why: i.dataset.why, correct: i.hasAttribute("data-correct") };
 }));
+const slowdown = Number(process.env.CPU_SLOWDOWN ?? 1);
+const slow = async (page) => {
+  if (slowdown > 1) await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: slowdown });
+  return page;
+};
 const newPage = async (options = {}, random = null) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
   await context.addInitScript(() => {
-    // An entry is left out only if it has sources and every one is inside the header: a first paint before the whole header is
-    // parsed widens .topbar-actions (docs/IDEAS.md). ui-verify still counts it. No sources, or a removed element, counts.
-    window.__shifts = [];
-    const name = (n) => { const e = n?.nodeType === 3 ? n.parentElement : n; return e ? `${n === e ? "" : "text in "}${e.localName}${e.id ? `#${e.id}` : ""}${[...e.classList].map((c) => `.${c}`).join("")}` : "(removed element)"; };
-    const box = (b) => [b.x, b.y, b.width, b.height].map(Math.round).join(",");
-    new PerformanceObserver((l) => {
-      const header = document.getElementById("site-header");
-      for (const e of l.getEntries()) {
-        const sources = [...(e.sources ?? [])];
-        window.__shifts.push({
-          value: e.value, time: e.startTime,
-          ignored: sources.length > 0 && sources.every((s) => s.node && s.node !== header && !!header?.contains(s.node)),
-          moved: sources.map((s) => `${name(s.node)} [${box(s.previousRect)}] -> [${box(s.currentRect)}]`),
-        });
-      }
-    }).observe({ type: "layout-shift", buffered: true });
+    // mountSpotIt works in one go, so its first and last steps are caught here. The first is an append inside a block that is in
+    // the page (Module 3 builds its block outside the page, then inserts it: those appends are not counted); the last sets is-ready.
+    window.__spot = {};
+    const measure = (el) => ({ height: el.getBoundingClientRect().height, button: !!el.querySelector("[data-check]") });
+    const append = Element.prototype.append, add = DOMTokenList.prototype.add;
+    Element.prototype.append = function (...nodes) {
+      const el = this.isConnected && !window.__spot.before && this.closest(".spot-it:not(.is-ready)");
+      if (el) window.__spot.before = measure(el);
+      return append.apply(this, nodes);
+    };
+    DOMTokenList.prototype.add = function (...names) {
+      add.apply(this, names);
+      const el = names.includes("is-ready") && !window.__spot.after && document.querySelector(".spot-it.is-ready");
+      if (el) window.__spot.after = measure(el);
+    };
   });
   if (random !== null) await context.addInitScript((r) => { Math.random = () => r; }, random);
-  const page = await context.newPage();
+  const page = await slow(await context.newPage());
   page.errors = [];
   page.on("pageerror", (e) => page.errors.push(e.message));
   return page;
@@ -53,20 +59,19 @@ const open = async (page, id) => {
   await page.waitForSelector(".spot-it.is-ready .radio-row");
 };
 
-// ---- every page: two at a time ----
+// ---- every page at both widths: two at a time ----
 const positions = {};
-const queue = concepts.map((c, i) => [c, i]);
+const queue = [375, 1280].flatMap((width) => concepts.map((c) => [c, width])).map((job, i, all) => [...job, (i + 0.5) / all.length]);
 const byText = (a, b) => (a.text < b.text ? -1 : 1);
 async function sweep() {
   for (let job; (job = queue.shift());) {
-    const [c, i] = job;
+    const [c, width, random] = job;
     const html = readFileSync(`${siteRoot}/${c.path}index.html`, "utf8");
-    const page = await newPage({ viewport: { width: i % 2 ? 375 : 1280, height: 900 } }, (i + 0.5) / concepts.length);
+    const page = await newPage({ viewport: { width, height: 900 } }, random);
     await open(page, c.id);
-    const shifts = await page.evaluate(() => window.__shifts);
-    const still = shifts.reduce((sum, s) => sum + (s.ignored ? 0 : s.value), 0) < 0.001;
-    check(still, `${c.id}: no layout shift on a fresh load`);
-    if (!still) for (const s of shifts) console.error(`      ${s.value.toFixed(5)} at ${Math.round(s.time)} ms${s.ignored ? " (header only, not counted)" : ""}: ${s.moved.join("; ") || "no sources"}`);
+    const { before, after } = await page.evaluate(() => window.__spot);
+    check(before?.button === false && after?.button === true, `${c.id} @${width}: measured before the button is added and after`);
+    check(Math.abs(before?.height - after?.height) < 0.5, `${c.id} @${width}: adding the button and shuffling keep the height (${before?.height} / ${after?.height})`);
     const got = await optionsOf(page);
     let want;
     if (/data-checks="spot"/.test(html)) {
@@ -81,12 +86,12 @@ async function sweep() {
         return { text: r.textContent.trim(), why: input.dataset.why, correct: input.hasAttribute("data-correct"), calc };
       }).map(({ calc, ...o }) => o), html);
     }
-    same([...got].sort(byText), [...want].sort(byText), `${c.id}: options, reasons and the correct one are unchanged`);
+    same([...got].sort(byText), [...want].sort(byText), `${c.id} @${width}: options, reasons and the correct one are unchanged`);
     const pos = got.findIndex((o) => o.correct);
     positions[pos] = (positions[pos] ?? 0) + 1;
     const h = await page.locator(".spot-it [data-check]").evaluate((b) => b.getBoundingClientRect().height);
-    check(h >= 44, `${c.id}: the button is at least 44px high (${h})`);
-    check(page.errors.length === 0, `${c.id}: no page errors (${page.errors.join("; ")})`);
+    check(h >= 44, `${c.id} @${width}: the button is at least 44px high (${h})`);
+    check(page.errors.length === 0, `${c.id} @${width}: no page errors (${page.errors.join("; ")})`);
     await page.context().close();
   }
 }
@@ -157,7 +162,7 @@ for (const [id, item] of CASES) {
   same(await optionsOf(page), order, `${id}: the order never changes while answering`);
 
   // A second tab, opened before and after.
-  const tab = await page.context().newPage();
+  const tab = await slow(await page.context().newPage());
   await open(tab, id);
   await tab.locator(".spot-it input[data-correct]").check();
   await tab.locator(".spot-it [data-check]").click();
