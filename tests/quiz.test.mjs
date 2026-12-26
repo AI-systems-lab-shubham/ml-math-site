@@ -43,6 +43,8 @@ test("seededRandom stays in [0, 1)", () => {
 });
 
 // ---- ids ----
+// The fixture is a safeguard, not a copy of course.json: a renamed id would orphan learners' saved first attempts. Add a new
+// card's ids to it when the card is built; never change an existing one.
 test("item ids are the pinned ones (never rename or drop one: saved attempts point at them) and unique per concept", () => {
   const pinned = JSON.parse(read("tests/fixtures/question-ids.json"));
   const seen = new Set();

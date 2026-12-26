@@ -38,20 +38,21 @@ test("Continue: each Module 3 concept continues to the next one", () => {
   assert.deepEqual(course.modules.find((m) => m.id === "m03").concepts.map((c) => c.id), ids);
   ids.slice(0, -1).forEach((id, i) => assert.equal(continueTarget(course, id).id, ids[i + 1]));
 });
-test("Continue: the last concept of the course so far (Low-rank approximation) has no target", () => {
-  assert.equal(continueTarget(course, "m03-low-rank"), null);
-  assert.equal(chain(course).at(-1).id, "m03-low-rank");
+test("Continue: the last built concept of the course has no target, and every other built concept has one", () => {
+  const ids = course.modules.filter((m) => m.status === "built").flatMap((m) => m.concepts).filter((c) => c.status === "built").map((c) => c.id);
+  assert.equal(continueTarget(course, ids.at(-1)), null);
+  assert.equal(chain(course).at(-1).id, ids.at(-1));
+  for (const id of ids.slice(0, -1)) assert.notEqual(continueTarget(course, id), null, id);
 });
-test("Continue: with Module 3 planned again, the Module 2 last concept is the end of the course", () => {
+test("Continue: with every module after Module 2 planned, the Module 2 last concept is the end of the course", () => {
   const partial = structuredClone(course);
-  partial.modules.find((m) => m.id === "m03").status = "planned";
+  for (const m of partial.modules.slice(3)) m.status = "planned";
   assert.equal(continueTarget(partial, "m02-sqrt-dk"), null);
 });
 test("Continue: with the last four Module 1 concepts planned again, Matrix multiplication is the end of the course", () => {
   const partial = structuredClone(course);
   for (const c of partial.modules[1].concepts.slice(4)) c.status = "planned";
-  partial.modules[2].status = "planned";   // Module 2 is not built yet in this scenario
-  partial.modules[3].status = "planned";
+  for (const m of partial.modules.slice(2)) m.status = "planned";   // nothing after Module 1 is built in this scenario
   assert.equal(continueTarget(partial, "m01-matmul"), null);
 });
 test("Continue: unknown id has no target", () => assert.equal(continueTarget(course, "nope"), null));
