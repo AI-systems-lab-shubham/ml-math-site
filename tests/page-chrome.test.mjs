@@ -76,9 +76,14 @@ test("Concept N of M is checked against course.json and never rewritten", () => 
   const wrong = change(written(card), "Concept 2 of 6", "Concept 3 of 6");
   assert.match(checkPosition(wrong, card)[0], /Concept 3 of 6.*Concept 2 of 6/);
   assert.equal(writeChrome(wrong, course, card), wrong);
-  // Only built concepts count, plus the new page itself.
-  assert.match(skeleton(planned, ID, "calculus.mjs").html, /Concept 1 of 1 in this module/);
-  assert.match(skeleton(built, "m99-chain", "calculus.mjs").html, /Concept 2 of 2 in this module/);
+  // Built and planned concepts count, so marking a card built changes no other card's line.
+  for (const c of [planned, built]) {
+    const { html } = skeleton(c, ID, "calculus.mjs");
+    assert.match(html, /Concept 1 of 2 in this module/);
+    assert.match(skeleton(c, "m99-chain", "calculus.mjs").html, /Concept 2 of 2 in this module/);
+    assert.deepEqual(checkPosition(html, pageIn(c)), []);
+    assert.equal(checkPosition(change(html, "Concept 1 of 2", "Concept 1 of 1"), pageIn(c)).length, 1);
+  }
   const next = structuredClone(course);
   next.modules[3].concepts.pop();
   assert.equal(checkPosition(written(card), { ...card, module: next.modules[3], concept: next.modules[3].concepts[1] }).length, 1);

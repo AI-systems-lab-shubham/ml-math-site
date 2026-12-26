@@ -27,10 +27,10 @@ Under the table list: the checkpoints (four or five, each a commit), the maths c
 ## 3. Build
 - **Maths first, tests first.** Write each piece of maths code and its test in `tests/` before the page that uses it. Every number on a page or in a widget comes from tested code; never type a result by hand.
 - **One card at a time** with the `new-concept-card` skill, in this order. `--fast` fails while a skeleton is unfinished, so never have two.
-  1. Once, at the start: add all the module's concepts to `data/course.json` as `planned` (the module stays `planned` too). Nothing links to them yet.
+  1. Once, at the start: add all the module's concepts to `data/course.json` as `planned` (the module stays `planned` too). "Concept N of M" counts them all, so list only what this module will build: "Going deeper" topics stay out until the user decides to build them. Nothing links to them yet.
   2. `node tools/page-chrome.mjs --new <concept-id>` (the module's first card also needs `--script <name>.mjs`, its script in `assets/js`).
   3. Finish the card. `node tools/page-chrome.mjs --check` lists what is left.
-  4. Mark it built: `status` in `course.json`, the module's `minutes` (the sum of its built concepts), its `docs/CARD-BRIEFS.md` entry (a test wants one per built card and none for planned ones), its row on the module overview, and "Concept N of M" on the module's earlier cards (M counts built concepts). `--check` names every line that is out of step. For the first card, do the wiring below as well.
+  4. Mark it built: `status` in `course.json`, the module's `minutes` (the sum of its built concepts), its `docs/CARD-BRIEFS.md` entry (a test wants one per built card and none for planned ones), and its row on the module overview. `--check` names every line that is out of step. For the first card, do the wiring below as well.
   5. `node tools/page-chrome.mjs --write`, `node tools/lesson-top.mjs --write`, then `node tools/verify.mjs --fast`. Only then start the next card.
 - Seven stages for every card, compact or full. Follow `DESIGN.md`; widgets are keyboard-operable and labelled.
 - **Links point backwards only.** A card may say "builds on" an earlier concept. It never previews, names or links a later concept, and the page shows no "Up next". Its only forward action is the single primary button.
@@ -58,7 +58,7 @@ Anything FAIL, or a browser step that is SKIPPED, counts as a failure. The email
 Finally tick the module in `docs/CURRICULUM.md` and commit.
 
 ## 5. Definition of done
-Every concept in CURRICULUM has its card with all seven stages, Real life, Spot it and In an LLM; every number comes from tested code written tests-first; CLAIMS lines exist; the glossary check passes; the previous module continues into this one; the home card and totals are right; `--full` passes on a clean tree; the module is ticked and committed.
+Every concept in CURRICULUM has its card with all seven stages, Real life, Spot it and In an LLM; every number comes from tested code written tests-first; CLAIMS lines exist; the glossary check passes; no concept of the module is still `planned` (never merge to `main` before that); the previous module continues into this one; the home card and totals are right; `--full` passes on a clean tree; the module is ticked and committed.
 
 ## 6. Final report
 Use exactly these four headings.

@@ -107,15 +107,12 @@ export function checkChrome(html, course, page) {
 // Checks on hand-written text that repeats course.json. Reported, never rewritten.
 // ---------------------------------------------------------------------------
 
-// Its place among the module's built concepts (the same count tests/e2e/lesson-nav.mjs uses), counting itself as built.
-const positionText = ({ module, concept }) => {
-  const order = module.concepts.filter((c) => c.status === "built" || c.id === concept.id);
-  return `Concept ${order.findIndex((c) => c.id === concept.id) + 1} of ${order.length} in this module`;
-};
+// Its place among all the module's concepts in course.json, built and planned (as tests/e2e/lesson-nav.mjs counts), so a
+// finished card's line does not change when a later card is marked built.
+const positionText = ({ module, concept }) => `Concept ${module.concepts.findIndex((c) => c.id === concept.id) + 1} of ${module.concepts.length} in this module`;
 
 /** "Concept N of M in this module" is part of the card (and of its recorded hash), so it is only checked. */
 export function checkPosition(html, page) {
-  if (page.concept.status !== "built") return [];   // its number is settled when it is marked built
   const want = positionText(page);
   const got = html.match(/<article class="concept-card"[\s\S]*?<p class="eyebrow">([\s\S]*?)<\/p>/)?.[1] ?? "nothing";
   return got === want ? [] : [`${page.path}index.html: says "${got}", course.json gives "${want}" (edit the card by hand; this changes its recorded hash)`];
