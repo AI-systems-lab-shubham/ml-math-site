@@ -2,7 +2,7 @@
 // with a polite message, never passes them on, never throws, and puts the last good value back on leaving.
 // Fields that accept decimals on purpose (none are number boxes today: shear k and the rotation angle are sliders)
 // would opt out with integer:false in numberField and are skipped here.
-// Run: node tests/e2e/widget-inputs.mjs   (Playwright needed; prints SKIPPED and exits 1 otherwise)
+// Run: node tests/e2e/widget-inputs.mjs [--pages m04-x,...]   (Playwright needed; prints SKIPPED and exits 1 otherwise)
 import { readFileSync } from "node:fs";
 import { requirePlaywright, serveStatic, siteRoot } from "../../tools/lib/playwright.mjs";
 
@@ -12,9 +12,12 @@ let failures = 0, checks = 0;
 const check = (ok, label) => { checks++; if (!ok) { failures++; console.error(`FAIL  ${label}`); } };
 const browser = await pw.chromium.launch();
 const course = JSON.parse(readFileSync(`${siteRoot}/data/course.json`, "utf8"));
-const m1 = course.modules.find((m) => m.id === "m01");
 const only = process.argv.includes("--pages") ? process.argv[process.argv.indexOf("--pages") + 1].split(",") : null;
-const PAGES = m1.concepts.filter((c) => c.status === "built" && (!only || only.includes(c.id))).map((c) => [c.id, c.path]);
+// Module 1 by default; --pages may name a built concept of any module (the per-card check of a module session).
+const PAGES = course.modules.filter((m) => m.status === "built" && (only || m.id === "m01")).flatMap((m) => m.concepts)
+  .filter((c) => c.status === "built" && (!only || only.includes(c.id))).map((c) => [c.id, c.path]);
+const unknown = (only ?? []).filter((id) => !PAGES.some(([name]) => name === id));
+check(unknown.length === 0, `--pages: no built concept called ${unknown.join(", ")}`);
 
 // Typed with real key presses, because a number box refuses most text before it reaches the page.
 const BAD = [
@@ -85,6 +88,8 @@ for (const [width, height] of SIZES) for (const [name, url] of PAGES) {
       await page.keyboard.type(type);
       await host.locator("[data-check]").click();
       const text = (await host.locator(".feedback").textContent()) ?? "";
+      // Outside Module 1 an answer may itself be a fraction; then a decimal is rightly graded.
+      if (what === "a decimal" && !name.startsWith("m01-") && (/^\S*\s*Yes/.test(text) || /answer is [-−]?\d+\.\d/.test(text))) continue;
       check(want.test(text) && !/answer is/.test(text), `${name} predict ${i + 1}, ${what}: expected a polite message, got "${text}"`);
     }
   }
