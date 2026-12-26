@@ -10,7 +10,8 @@ const browser = await pw.chromium.launch();
 const course = JSON.parse(readFileSync(`${siteRoot}/data/course.json`, "utf8"));
 const concepts = course.modules.flatMap((m) => m.concepts.filter((c) => c.status === "built" && m.status === "built"));
 const P = (id) => concepts.find((c) => c.id === id).path;
-const EQ = P("m00-equations"), VAR = P("m00-variables"), SLOPE = P("m00-slope"), VEC = P("m01-vectors"), COMB = P("m01-combine"), MATMUL = P("m01-matmul"), TRANSPOSE = P("m01-transpose"), TRANS = P("m01-transformations"), SQRT = P("m02-sqrt-dk"), LAST = P("m03-low-rank");
+const EQ = P("m00-equations"), VAR = P("m00-variables"), SLOPE = P("m00-slope"), VEC = P("m01-vectors"), COMB = P("m01-combine"), MATMUL = P("m01-matmul"), TRANSPOSE = P("m01-transpose"), TRANS = P("m01-transformations"), SQRT = P("m02-sqrt-dk");
+const END = concepts.at(-1), LAST = END.path;   // the last built concept of the course
 const M1 = "modules/01-linear-algebra/";
 
 let failures = 0, checks = 0;
@@ -62,8 +63,8 @@ for (const c of concepts) {
   const heads = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4")].map((h) => h.textContent.trim()));
   const leaks = heads.filter((h) => others.includes(h));
   check(leaks.length === 0, `${c.id}: no other concept's heading on the page (got ${leaks})`);
-  const inModule = mod.concepts.filter((x) => x.status === "built");
-  check(o.eyebrow === `Concept ${inModule.indexOf(c) + 1} of ${inModule.length} in this module`, `${c.id}: label says where the concept is in its module (got "${o.eyebrow}")`);
+  // Counts every concept course.json lists for the module, built and planned.
+  check(o.eyebrow === `Concept ${mod.concepts.findIndex((x) => x.id === c.id) + 1} of ${mod.concepts.length} in this module`, `${c.id}: label says where the concept is in its module (got "${o.eyebrow}")`);
   check(!/(full|compact) card/i.test(o.eyebrow + o.metaText) && o.size === c.size, `${c.id}: card size is only in data-size (got "${o.size}")`);
   check(o.breadcrumbs === 1 && o.breadcrumb.join(" > ") === `Course > Module ${course.modules.indexOf(mod)}: ${mod.title} > ${c.title}`, `${c.id}: breadcrumb Course > Module > Concept (got ${o.breadcrumb.join(" > ")})`);
   check(!o.legacyPanel && o.footer && !o.modLine, `${c.id}: no legacy panel, shared footer, no module-wide progress line`);
@@ -523,7 +524,7 @@ for (const w of [375, 768, 1280]) {
   check(page.url().endsWith("modules/03-matrix-decompositions/"), `Module 2 end: goes to the Module 3 overview (got ${page.url()})`);
   await ctx.close();
 }
-// 11d4. Course end: Module 3's last concept says "Mark complete" and offers "Back to course home"; nothing says continue.
+// 11d4. Course end: the last built concept says "Mark complete" and offers "Back to course home"; nothing says continue.
 {
   const { ctx, page } = await open(1280, LAST);
   check(await labelOf(page) === "Mark complete", `course end: label is "Mark complete" (got ${await labelOf(page)})`);
@@ -531,7 +532,7 @@ for (const w of [375, 768, 1280]) {
   check(await home.count() === 1 && /Back to course home/.test(await home.innerText()) && (await home.getAttribute("href")).endsWith("index.html"), "course end: a Back to course home link to the home page");
   await page.locator("[data-continue]").click();
   await page.waitForTimeout(400);
-  check(await statusOf(page, "m03-low-rank") === "complete" && page.url().endsWith(LAST), "course end: Mark complete marks it and stays on the page");
+  check(await statusOf(page, END.id) === "complete" && page.url().endsWith(LAST), "course end: Mark complete marks it and stays on the page");
   check(await page.locator("[data-continue]").isHidden() && await home.isVisible(), "course end: once complete the button goes and the home link stays");
   check(!/continue/i.test(await page.locator(".lesson-actions").innerText()), "course end: nothing says continue");
   await ctx.close();

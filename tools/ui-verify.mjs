@@ -74,6 +74,7 @@ const has404 = process.env.BASE_URL ? true : fs.existsSync(path.join(process.env
 if (has404) pages.push({ key: "404", kind: "404", label: "404", url: "404.html", concept: null, expect404: true });
 const picks = (key) => !ONLY_PAGES || ONLY_PAGES.some((k) => (k.endsWith("*") ? key.startsWith(k.slice(0, -1)) : k === key));
 const selected = pages.filter((p) => picks(p.key));
+if (!selected.length) { console.error(`--pages ${ONLY_PAGES}: no such page (a concept must be marked built)`); process.exit(2); }
 
 // ---------- findings ----------
 const findings = []; // { check, page, width, evidence }

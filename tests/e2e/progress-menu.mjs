@@ -6,7 +6,8 @@
 // Run: node tests/e2e/progress-menu.mjs   (Playwright needed; prints SKIPPED and exits 1 otherwise)
 import { readFileSync } from "node:fs";
 import { requirePlaywright, serveStatic, siteRoot } from "../../tools/lib/playwright.mjs";
-const TOTAL = JSON.parse(readFileSync(`${siteRoot}/data/course.json`, "utf8")).modules.filter((m) => m.status === "built").flatMap((m) => m.concepts).filter((c) => c.status === "built").length; // built concepts
+const BUILT = JSON.parse(readFileSync(`${siteRoot}/data/course.json`, "utf8")).modules.filter((m) => m.status === "built");
+const TOTAL = BUILT.flatMap((m) => m.concepts).filter((c) => c.status === "built").length; // built concepts
 
 const pw = await requirePlaywright("progress-menu e2e");
 const { base, close } = await serveStatic();
@@ -143,7 +144,7 @@ async function open(width, { url = M0, ctxOpts = {}, init } = {}) {
     if (!x.inNav) break;
     seen.add(x.id);
   }
-  check([...seen].every((id) => id === null || id.startsWith("m00") || id === "m01" || id === "m02" || id === "m03" || id.startsWith("ol-sub-")), `Tab in the outline should reach only module 0 rows and module headers (got ${[...seen]})`);
+  check([...seen].every((id) => id === null || id.startsWith("m00") || BUILT.some((m) => m.id === id) || id.startsWith("ol-sub-")), `Tab in the outline should reach only module 0 rows and module headers (got ${[...seen]})`);
   check([...seen].some((id) => id === "m00-notation"), "Tab reaches the last built row of the open module");
 
   // 6. Closes when the module collapses or the row is removed. Each wait is for the event itself (no fixed pause).

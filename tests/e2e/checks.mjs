@@ -20,6 +20,8 @@ let failures = 0, checks = 0;
 const check = (ok, label) => { checks++; if (!ok) { failures++; console.error(`FAIL  ${label}`); } };
 
 const files = readdirSync(`${siteRoot}/data/checks`).filter((f) => f.endsWith(".json"));
+const unknown = (only ?? []).filter((id) => !files.includes(`${id}.json`));
+check(unknown.length === 0, `--pages: no data/checks file for ${unknown.join(", ")}`);
 for (const f of files) {
   const id = f.replace(/\.json$/, "");
   if (only && !only.includes(id)) continue;

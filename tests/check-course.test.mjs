@@ -185,15 +185,19 @@ test("briefs: text before the first Module heading and after Count is not parsed
   assert.deepEqual(parseBriefs("**Not an entry**\n## Module 0\n**Card** (c1). Mode A.\n## Count\n**Also not**\n").errors, []);
 });
 
-test("the real course: 9 A, 15 AB, 7 B, and the pilot cards are Variables = A and Eigenvalues = AB", () => {
-  const built = real.modules.flatMap((m) => m.concepts).filter((c) => c.status === "built");
+const builtCards = real.modules.filter((m) => m.status === "built").flatMap((m) => m.concepts).filter((c) => c.status === "built");
+const realBriefs = () => parseBriefs(readFileSync(new URL("docs/CARD-BRIEFS.md", root), "utf8"));
+// A fixed record on purpose: the modes were decided card by card, and a mode changed in both files would pass every other
+// check. It covers the finished Modules 0 to 3 only, so a new module does not touch it.
+test("the voice modes decided for Modules 0 to 3: 9 A, 15 AB, 7 B, and the pilot cards are Variables = A and Eigenvalues = AB", () => {
+  const built = builtCards.filter((c) => /^m0[0-3]-/.test(c.id));
   const n = (v) => built.filter((c) => c.voice === v).length;
   assert.deepEqual([n("A"), n("AB"), n("B"), built.length], [9, 15, 7, 31]);
   assert.equal(built.find((c) => c.id === "m00-variables").voice, "A");
   assert.equal(built.find((c) => c.id === "m03-eigenvectors").voice, "AB");
 });
-test("the real briefs file parses with no heading errors and one entry per built card", () => {
-  const { entries, errors } = parseBriefs(readFileSync(new URL("docs/CARD-BRIEFS.md", root), "utf8"));
+test("the real briefs file parses with no heading errors and one entry per built card, with its mode", () => {
+  const { entries, errors } = realBriefs();
   assert.deepEqual(errors, []);
-  assert.equal(entries.size, 31);
+  assert.deepEqual([...entries].map(([id, b]) => `${id} ${b.mode}`).sort(), builtCards.map((c) => `${c.id} ${c.voice}`).sort());
 });

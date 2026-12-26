@@ -18,6 +18,8 @@ const browser = await pw.chromium.launch();
 const course = JSON.parse(readFileSync(`${siteRoot}/data/course.json`, "utf8"));
 const only = process.argv.includes("--pages") ? process.argv[process.argv.indexOf("--pages") + 1].split(",") : null;
 const PAGES = course.modules.flatMap((m) => m.concepts.filter((c) => m.status === "built" && c.status === "built" && (!only || only.includes(c.id))).map((c) => [c.id, c.path]));
+const unknown = (only ?? []).filter((id) => !PAGES.some(([name]) => name === id));
+check(unknown.length === 0, `--pages: no built concept called ${unknown.join(", ")}`);
 // Holds back the scroll-triggered mount, so the page stays in its placeholder state until the test acts.
 const NO_SCROLL_MOUNT = () => { window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} }; };
 const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';

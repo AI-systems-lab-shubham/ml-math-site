@@ -6,6 +6,7 @@ import { stateIcon, stateLabel, statusButtonName } from "./state-icons.mjs";
 import { createStatusMenu } from "./status-menu.mjs";
 import { cleanUi } from "./ui-state.mjs";
 import { wireTheme } from "./theme.mjs";
+import { headerInner } from "./header-html.mjs";
 
 export { stateIcon };
 
@@ -38,7 +39,7 @@ async function loadCourse() {
 export async function initShell({ moduleId = null, conceptId = null } = {}) {
   // The header, Menu button and rail toggle come first so navigation works even if course.json fails to load.
   const nav = prepareNav();
-  const header = mountHeader(moduleId);
+  const header = mountHeader(!!conceptId);
   const shell = { course: null, progress: null, moduleId, conceptId, revealCurrent: () => {}, closeStatusMenu: () => {} };
   if (nav && header) wireRail(header, nav, shell);
   if (header) wireTheme({ readUi, writeUi });
@@ -88,23 +89,13 @@ function prepareNav() {
   return nav;
 }
 
-const THEME_ICONS = '<svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>';
-const OUTLINE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-
 // Pages ship this header in their static HTML at its final size, so nothing moves when scripts run.
-// It is rebuilt here only for a page that does not ship it.
-function mountHeader(moduleId) {
+// It is rebuilt here, from the same source (header-html.mjs), only for a page that does not ship it.
+function mountHeader(withTerms) {
   const header = document.getElementById("site-header");
   if (!header) return null;
   if (!header.querySelector("[data-nav-toggle]")) {
-    header.innerHTML = `
-    <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline">${OUTLINE_ICON}<span class="outline-toggle-text">Outline</span></button>
-    <a class="brand" translate="no" href="${hrefTo("index.html")}">ML Math</a>
-    <div class="topbar-actions">
-      <a class="topbar-progress" href="${hrefTo("index.html#syllabus")}" data-course-progress aria-label="– of – complete, course progress">${ringSvg(0)}<span class="topbar-progress-text">– of – complete</span></a>
-      ${moduleId ? '<button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>' : ""}
-      <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">${THEME_ICONS}</button>
-    </div>`;
+    header.innerHTML = headerInner({ root: siteRoot.href, terms: withTerms });
   }
   return header;
 }
