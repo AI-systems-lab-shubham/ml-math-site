@@ -40,7 +40,8 @@ for (const f of files) {
     for (const it of data.items.filter((i) => i.slot === "predict")) {
       const box = page.locator(`[data-predict="${it.id}"]`);
       const input = box.locator("input"), feedback = box.locator(".feedback");
-      const right = resolveAnswer(it, answers);
+      const exact = resolveAnswer(it, answers), whole = Math.round(exact);
+      const right = Math.abs(exact - whole) < 1e-9 ? whole : exact;   // what a learner would type: 1, not 0.9999999999999998
       check(await box.locator("label").count() === 1 && await input.getAttribute("id") !== null, `${at} ${it.id}: the input has a label`);
       await box.locator("[data-check]").click();
       check(/Commit to a guess/.test(await feedback.innerText()), `${at} ${it.id}: an empty answer asks for a guess`);

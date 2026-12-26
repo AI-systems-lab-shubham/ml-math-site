@@ -278,6 +278,10 @@ function feedback(host, ok, lead, text) {
   box.replaceChildren(feedbackText(ok, lead, text));
 }
 
+/** How far a typed or computed answer may be from the exact one: computed answers carry rounding noise (0.9999999999999998 for 1). */
+const ANSWER_TOLERANCE = 1e-9;
+const isWholeAnswer = (n) => Math.abs(n - Math.round(n)) < ANSWER_TOLERANCE;
+
 /**
  * Predict-then-reveal. The learner types a number first; the expected value and
  * the explanation come from tested code via `resolve()`.
@@ -296,8 +300,8 @@ export function mountPredict(host, resolve, onAttempt = () => {}) {
     let result;
     try { result = resolve(); } catch { feedback(host, false, "Sorry, that could not be checked.", "Please try another number."); return; }
     const { expected, explain } = result;
-    if (Number.isInteger(expected) && !Number.isInteger(guess)) { feedback(host, false, "Whole numbers only here.", `${guess} is not a whole number. Please try one, like 3 or -2.`); input.focus(); return; }
-    const ok = Math.abs(guess - expected) < 1e-9;
+    if (isWholeAnswer(expected) && !Number.isInteger(guess)) { feedback(host, false, "Whole numbers only here.", `${guess} is not a whole number. Please try one, like 3 or -2.`); input.focus(); return; }
+    const ok = Math.abs(guess - expected) < ANSWER_TOLERANCE;
     onAttempt(host.dataset.predict, ok, hintOpened);
     feedback(host, ok, ok ? "Yes." : `Not quite: the answer is ${fmt(expected, 4)}.`, explain);
   });

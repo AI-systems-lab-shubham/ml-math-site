@@ -3,6 +3,8 @@
 //  - every page at 375 and 1280: the block is as high just before its button is added and its options shuffled as just after;
 //  - the button row's reserved height equals its real height, and the button is at least 44px high;
 //  - choosing (keyboard, mouse, touch) records and shows nothing; the button does; nothing chosen asks for a choice;
+//  - Predict, every question of every page: a whole answer refuses a decimal and saves nothing, and is still marked right;
+//    a decimal answer (none in the course today, so substituted here) still accepts decimals;
 //  - the first attempt survives a retry, a reload, export and import, and a second tab; blocked storage and slow loads work.
 // Run: node tests/e2e/quiz.mjs   (Playwright needed; prints SKIPPED and exits 1 otherwise)
 // CPU_SLOWDOWN=6 node tests/e2e/quiz.mjs   runs every page with the CPU slowed that many times.
@@ -226,6 +228,60 @@ for (const [id, item] of CASES) {
   await page.context().close();
 }
 
+// ---- Predict on every page: whole answers refuse decimals ----
+// The page's own resolvers are read (or replaced) through a copy of quiz.mjs that also puts them on window.
+const quizSource = readFileSync(`${siteRoot}/assets/js/quiz.mjs`, "utf8");
+const HOOK = "const conceptId =";
+check(quizSource.split(HOOK).length === 2, "quiz.mjs still has the one line the Predict checks hook into");
+const exposePredictions = (page, before = "") => page.route("**/assets/js/quiz.mjs", (r) => r.fulfill({
+  contentType: "text/javascript", body: quizSource.replace(HOOK, `${before} window.__predictions = predictions; ${HOOK}`),
+}));
+const isWhole = (n) => Math.abs(n - Math.round(n)) < 1e-9;
+let wholeQuestions = 0;
+const predictQueue = [...concepts];
+async function predictSweep() {
+  for (let c; (c = predictQueue.shift());) {
+    const page = await newPage();
+    await exposePredictions(page);
+    await open(page, c.id);
+    const questions = await page.evaluate(() => [...document.querySelectorAll("[data-predict]")].map((h) => [h.dataset.predict, window.__predictions[h.dataset.predict]().expected]));
+    check(questions.length > 0, `${c.id}: has a Predict question`);
+    for (const [id, expected] of questions) {
+      const box = page.locator(`[data-predict="${id}"]`), key = `${c.id}/${id}`;
+      const answer = async (value) => { await box.locator("input").fill(String(value)); await box.locator("[data-check]").click(); return box.locator(".feedback").innerText(); };
+      const saved = await quizOf(page);
+      if (isWhole(expected)) {
+        wholeQuestions++;
+        for (const decimal of [1.5, Math.round(expected) + 0.5]) {
+          const text = await answer(decimal);
+          check(/Whole numbers only here/.test(text), `${key} (answer ${expected}): ${decimal} is refused, got "${text}"`);
+          same(await quizOf(page), saved, `${key}: ${decimal} saves nothing`);
+        }
+      }
+      const text = await answer(isWhole(expected) ? Math.round(expected) : expected);
+      check(/Yes\./.test(text), `${key}: the right answer is marked right, got "${text}"`);
+      check((await quizOf(page))[key]?.correct === true, `${key}: the right answer is saved as a right first attempt`);
+    }
+    check(page.errors.length === 0, `${c.id}: no page errors while answering (${page.errors.join("; ")})`);
+    await page.context().close();
+  }
+}
+await Promise.all([predictSweep(), predictSweep()]);
+for (const [expected, typed, wrong] of [[2.5, "2.5", "2.4"], [0.1 + 0.2, "0.3", "0.5"], [2.000001, "2.000001", "2.5"]]) {
+  for (const [value, ok] of [[typed, true], [wrong, false]]) {
+    const page = await newPage();
+    await exposePredictions(page, `predictions = { slope: () => ({ expected: ${expected}, explain: "" }) };`);
+    await open(page, "m00-slope");
+    const box = page.locator("[data-predict]");
+    await box.locator("input").fill(value);
+    await box.locator("[data-check]").click();
+    const text = await box.locator(".feedback").innerText();
+    check((ok ? /Yes\./ : /Not quite/).test(text), `decimal answer ${expected}: ${value} is graded ${ok ? "right" : "wrong"}, got "${text}"`);
+    check((await quizOf(page))["m00-slope/slope"]?.correct === ok, `decimal answer ${expected}: ${value} is saved`);
+    await page.context().close();
+  }
+}
+
 // ---- blocked storage ----
 {
   const page = await newPage();
@@ -275,5 +331,5 @@ for (const how of ["focus", "check"]) {
 }
 
 await browser.close(); await close();
-console.log(`quiz e2e: ${checks - failures}/${checks} passed over ${concepts.length} pages; correct option by position ${JSON.stringify(positions)}`);
+console.log(`quiz e2e: ${checks - failures}/${checks} passed over ${concepts.length} pages, ${wholeQuestions} whole-number Predict questions; correct option by position ${JSON.stringify(positions)}`);
 process.exit(failures ? 1 : 0);
