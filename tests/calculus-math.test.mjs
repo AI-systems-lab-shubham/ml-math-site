@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   secantSlope, numericalDerivative, oneSidedSlopes, curves, polyValue, polyDerivative, polyText,
-  squaredMiss, lineLoss, lineLossGrad, numericalGradient, sliceInW, sliceInB, sample,
+  squaredMiss, lineLoss, lineLossGrad, numericalGradient, sliceInW, sliceInB, sample, chainSlopes, lineStep, squareStep, missChain,
 } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
@@ -126,4 +126,34 @@ test("x² + 3xy at (2, 1): 7 for x and 6 for y; adding y³ leaves the slope for 
     nearAll([sample.byX(x, y), sample.byY(x, y)], numericalGradient(([a, b]) => sample.fn(a, b), v), 1e-6);
     nearAll([2 * x + 3 * y, 3 * x + 3 * y * y], numericalGradient(([a, b]) => sample.fn(a, b) + b ** 3, v), 1e-6);
   }
+});
+
+/* ---------- Chain rule ---------- */
+const throughSteps = (steps) => (x) => steps.reduce((v, s) => s.fn(v), x);
+test("from w = 1: prediction 3, miss −2, squared miss 4; slopes 2, 1 and −4 multiply to −8, as on the slice", () => {
+  const c = chainSlopes(missChain(P, 1), 1);
+  assert.deepEqual(c, { values: [1, 3, -2, 4], slopes: [2, 1, -4], product: -8 });
+  assert.equal(c.product, polyValue(polyDerivative(sliceInW(P, 1)), 1));
+  assert.equal(chainSlopes(missChain(P, 1), 2).product === 0, true, "at w = 2 the miss is 0, so the whole product is 0");
+});
+test("a nudge of 0.01 in w: the prediction moves 0.02, the squared miss −0.0796; nudges settle on −8 as −8 + 4h", () => {
+  const L = throughSteps(missChain(P, 1));
+  near(3.02 - 3, 2 * 0.01, 1e-12); near(L(1.01) - L(1), -0.0796, 1e-12); near(-4 * 0.02, -0.08, 1e-12);
+  assert.deepEqual([0.01, 0.001].map((h) => secantSlope(L, 1, h)), [-7.96, -7.996]);
+  for (const h of [1, 0.5, 0.01, -0.3]) near((L(1 + h) - L(1)) / h, -8 + 4 * h, 1e-9);
+});
+test("(3x − 1)² has slope 12 at x = 1; gears 3 and 2 give 6; slopes 2 and 5 turn 0.01 into 0.1", () => {
+  assert.equal(chainSlopes([lineStep(3, -1), squareStep], 1).product, 12);
+  assert.equal(chainSlopes([lineStep(3, 0), lineStep(2, 0)], 1).product, 6);
+  near(chainSlopes([lineStep(2, 0), lineStep(5, 0)], 0.01).values.at(-1), 0.1, 1e-12);
+});
+test("the chain rule matches a numerical estimate for 200 random chains; adding the slopes, or using the wrong input, does not", () => {
+  const r = seededRandom(47);
+  for (let i = 0; i < 200; i++) {
+    const steps = [lineStep(r() * 4 - 2, r() * 2 - 1), squareStep, lineStep(r() * 4 - 2, r() * 2 - 1), ...(i % 2 ? [squareStep] : [])], x = r() * 2 - 1;
+    near(chainSlopes(steps, x).product, numericalDerivative(throughSteps(steps), x), 1e-5);
+  }
+  const est = numericalDerivative(throughSteps(missChain(P, 1)), 1);
+  assert.ok(Math.abs(2 + 1 - 4 - est) > 1, "a sum of slopes is caught");
+  assert.ok(Math.abs(2 * 1 * 2 * 1 - est) > 1, "the square's slope taken at w = 1 instead of the miss is caught");
 });

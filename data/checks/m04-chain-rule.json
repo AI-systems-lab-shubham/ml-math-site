@@ -1,0 +1,52 @@
+{
+  "concept": "m04-chain-rule",
+  "items": [
+    {
+      "id": "square-of-line",
+      "slot": "predict",
+      "prompt": "What is the slope of (3x − 1)² at x = 1?",
+      "answer": {
+        "fn": "slopeOfSquaredLine",
+        "args": [
+          3,
+          -1,
+          1
+        ]
+      },
+      "hint": "There are two steps: 3x − 1, then the square. Work out what reaches the square when x = 1, and take the square’s slope there.",
+      "explain": "The first step gives 3 × 1 − 1 = 2 and has slope 3. The square receives 2, so its slope is 2 × 2 = 4. Multiply: 4 × 3 = {answer}."
+    },
+    {
+      "id": "gears",
+      "slot": "spot",
+      "prompt": "For every turn of a crank, a middle gear turns 3 times. For every turn of the middle gear, the last gear turns 2 times. You turn the crank 1 turn per minute faster. What happens to the last gear?",
+      "choices": [
+        {
+          "text": "It gains 6 turns per minute: the rates multiply",
+          "why": "The middle gear gains 3 turns per minute, and each of those is worth 2 turns of the last gear. 3 × 2 = 6.",
+          "correct": true
+        },
+        {
+          "text": "It gains 5 turns per minute: the rates add up",
+          "why": "Adding would fit if the crank drove the last gear in two separate ways. Here the crank drives the middle gear, and only the middle gear drives the last one."
+        },
+        {
+          "text": "It gains 2 turns per minute: the last rate wins",
+          "why": "2 is what one extra turn of the middle gear gives. The middle gear gains 3 turns, not 1."
+        }
+      ]
+    },
+    {
+      "id": "why-multiply",
+      "slot": "reveal",
+      "prompt": "A nudge of 0.01 goes into a line of slope 2, and what comes out goes into a line of slope 5. Predict: how big is the nudge at the end, and what single slope would do the same job?",
+      "reasoning": "The first line turns 0.01 into 0.02. The second turns 0.02 into 0.1, which is 10 times the original nudge. So the pair acts like one line of slope 10, and 10 is 2 × 5. The second line never sees the 0.01. It scales a nudge that has already been scaled, and scaling twice is multiplying."
+    },
+    {
+      "id": "slopes-multiply",
+      "slot": "explain",
+      "prompt": "In your own words: why do slopes multiply along a chain, and at which number do you take each one?",
+      "model": "Each step scales the nudge that reaches it by its own slope, and passes the result on. Scaling something that has already been scaled is multiplying, so the slope of the whole chain is the product. Each slope is taken at the number that arrives at that step, not at the number the chain started with."
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m04">
+  <meta name="concept-id" content="m04-chain-rule">
+  <title>Chain rule - Vector calculus - ML Math</title>
+  <meta name="description" content="When one function feeds another, their slopes multiply. That is the chain rule.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/calculus.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li>
+      <a href="../">4 · Vector calculus</a>
+      <ul class="sub">
+        <li><a href="../derivatives/">Derivatives</a></li>
+        <li><a href="../partial-derivatives/">Partial derivatives</a></li>
+        <li><a href="./" aria-current="page">Chain rule</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">5 · Probability and distributions</span></li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 4: Vector calculus</a></li>
+      <li><span aria-current="page">Chain rule</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-chain-rule" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 3 of 5 in this module</p>
+      <h1>Chain rule</h1>
+      <p class="muted">One function feeds the next. How does a nudge at the start show up at the end?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 14 min</span>
+        <span>Before this: <a href="../derivatives/">Derivatives</a>, <a href="../partial-derivatives/">Partial derivatives</a>, <a href="../../00-foundations/functions/">Functions and graphs</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Split a nested function into steps</li>
+          <li>Multiply the slopes of the steps to get the slope of the whole</li>
+          <li>Check the result against a numerical estimate</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the machine from <a href="../../00-foundations/functions/">Functions and graphs</a>? A number goes in and a number comes out. Nothing stops you from feeding what comes out straight into another machine.</p>
+      <p>You’ve already used a row of machines like that. We’re still fitting a line to the one point (2, 5), with b held at 1. The first machine turns w into a prediction, 2w + 1. The second takes away the target, 5, which leaves the miss. The third squares the miss. Start with w = 1 and the numbers run 1, 3, −2, 4. (One data point, so the 4 is both the total and the average squared miss.)</p>
+      <p>Now nudge w up by 0.01 and follow the nudge.</p>
+      <ul>
+        <li>The first machine doubles it: the prediction moves by <span data-calc="nudgePred">0.02</span>.</li>
+        <li>The second passes it on unchanged: the miss moves by <span data-calc="nudgePred">0.02</span> too.</li>
+        <li>The third multiplies it by about −4, the slope of the square at a miss of −2. So the squared miss moves by about <span data-calc="nudgeLossGuess">−0.08</span>.</li>
+      </ul>
+      <p>A nudge of 0.01 went in and about −0.08 came out. That’s −8 times as much, and −8 is 2 × 1 × (−4). Each machine scales whatever reaches it, so the scalings multiply. This is the <span class="term" data-term="chain-rule">chain rule</span>: <strong>when one function feeds another, their slopes multiply.</strong></p>
+      <p>Which −4 is that, though? The slope of a square depends on where you stand. The squaring machine never sees w = 1. It sees the miss, −2, so its slope is 2 × (−2). Every slope is taken at the number that arrives at that step.</p>
+      <p>Write ŷ for the prediction (“y hat”), e for the miss and L for the squared miss. With b fixed, w is the only input left, so we can use the plain d again:</p>
+      <div class="math-display" data-tex-display="\frac{d\htmlData{sym=lossL}{L}}{d\htmlData{sym=w}{w}}=\frac{d\htmlData{sym=lossL}{L}}{d\htmlData{sym=missE}{e}}\cdot\frac{d\htmlData{sym=missE}{e}}{d\htmlData{sym=yhat}{\hat y}}\cdot\frac{d\htmlData{sym=yhat}{\hat y}}{d\htmlData{sym=w}{w}}=(-4)\cdot 1\cdot 2=-8">dL/dw = dL/de · de/dŷ · dŷ/dw = (−4) · 1 · 2 = −8</div>
+      <p>Read it aloud as “d L by d w equals d L by d e, times d e by d y hat, times d y hat by d w”. It’s written from the last machine back to the first. The order doesn’t change the product.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Here are the three machines as a <span class="term" data-term="computation-graph">computation graph</span>: a box for every value, and an arrow for every step. The slope of each step is written beside its arrow. The graph opens at w = 1, so read down the boxes and you’ll find 1, 3, −2 and 4 again, with the slopes 2, 1 and −4 between them.</p>
+      <p>Slide w and watch which slopes change. The first two belong to straight lines, so they never do. The last one follows the miss. Stop at w = 2, where the miss is 0, and see what a single slope of 0 does to the whole product.</p>
+      <div data-widget="chain">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Follow a nudge down the chain</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Four boxes in a column, joined by arrows pointing down: the weight w, the prediction, the miss and the squared miss. Each box shows its current value. Each arrow carries the slope of its own step, written in teal. Changing w changes the values; the first two slopes stay the same and the last one changes with the miss. The three slopes, their product and the result of a small nudge are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Rates get passed along a chain more often than you’d think.</p>
+      <ul>
+        <li>Bicycle gears. The pedals turn the chainring, the chain turns the sprocket and the sprocket turns the wheel. Each link has its own ratio.</li>
+        <li>Changing money twice, from pounds to euros and then to yen. One rate multiplies the other.</li>
+        <li>Driving. The pedal changes the speed, and the speed changes how fast fuel is used. How much fuel does a little more pedal cost?</li>
+        <li>Blowing up a balloon. Each breath adds air, and the added air widens the balloon: a lot at first, less and less as it grows.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If A changes B, and B changes C, and you’re asked how fast C changes with A, think chain rule: multiply the rates.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Now the same chain slowly, one slope per step, with a check at the end that doesn’t rely on the rule.</p>
+      <div data-stepper="chain"></div>
+      <p>If your product ever disagrees with the nudge, look first at the numbers you put into each slope. Using 2 × 1 for the square, because w is 1, gives 4 at the end where it should be −8.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>On the <a href="../partial-derivatives/">Partial derivatives</a> card we multiplied the square out and then took the derivative. That’s fine for one square. With ten machines in a row, the multiplied-out formula would be enormous. The chain rule never needs it. It asks for one small slope per step and a multiplication.</p>
+      <p>You reach for it when steps come <strong>one after another</strong>, each fed by the one before. Terms that sit side by side are a different case: in x² + 3x neither term feeds the other, so their slopes add.</p>
+      <p><strong>What a 0 does.</strong> If any slope along the chain is 0, the whole product is <span data-calc="chainAt2">0</span>: the nudge dies at that step and nothing after it can bring it back. At w = 2 the miss is 0, the square is flat there, and no small nudge to w makes much difference.</p>
+      <p><strong>When it doesn’t apply.</strong> Each step needs a derivative at the number that reaches it. Feed 0 into |x| and there isn’t one, so there’s nothing to multiply.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Let’s start with machines that are straight lines, where there’s nothing to approximate. Send a nudge h into a line of slope 2 and 2h comes out. Send that into a line of slope 5 and you get 5 × 2h.</p>
+      <div data-checks="reveal"></div>
+      <p>Curves bend, so does it still hold? Take our squaring machine. The miss starts at −2, and a nudge h to w moves it by 2h. The change in the square is (−2 + 2h)² − 4, which multiplies out to −8h + 4h². Divide by h:</p>
+      <div class="math-display" data-tex-display="\dfrac{(-2+2\htmlData{sym=stepH}{h})^2-4}{\htmlData{sym=stepH}{h}}=-8+4\htmlData{sym=stepH}{h}">((−2 + 2h)² − 4) / h = −8 + 4h</div>
+      <p>The −8 is the product of the slopes. The 4h is there because the curve bends, and it shrinks away with h. That’s the general pattern: over a short enough step a curve is nearly its tangent line, straight lines multiply exactly, and the leftover disappears in the limit.</p>
+      <p>For any inner function f and outer function g, the rule reads:</p>
+      <div class="math-display" data-tex-display="\frac{d}{dx}\,g(f(x))=g'(f(x))\cdot f'(x)">d/dx of g(f(x)) = g′(f(x)) · f′(x)</div>
+      <p>In words: the slope of the outer function, <em>taken at what the inner one hands it</em>, times the slope of the inner function.</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>A layered network is functions fed into functions: each <span class="term" data-term="layer">layer</span> takes what the one before it produced. So the slope of the <span class="term" data-term="loss">loss</span> for a <span class="term" data-term="weight">weight</span> in an early layer has to be carried through everything that comes after, and the chain rule is what carries it.</p>
+      <p>Rumelhart, Hinton and Williams (1986) do exactly this. They write the slope of the error for a weight as a product of slopes, one for each step between that weight and the error.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our chain has one number going into each step and one coming out. In a real network each step takes in many numbers and gives out many, so there’s more bookkeeping, but every piece of it is still a multiplication of slopes along a chain.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“Picture three machines in a row. I nudge the number going into the first one. It doubles the nudge. The second passes it along. The third multiplies it by minus 4. So what comes out at the end? Two times one times minus 4: minus 8 times my nudge. Slopes multiply because each machine scales what the previous one hands over. The only thing to watch is that each machine’s slope is measured at the number it actually receives.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Gears: each pair has a ratio, and the ratios multiply from the pedals to the wheel. <em>Where it breaks down:</em> a gear ratio is the same at every speed. The slope of a curve isn’t, so a chain of curves has different “ratios” at different inputs.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw four boxes in a column: w, prediction, miss, squared miss.</li><li>Fill them in from the top: 1, 3, −2, 4.</li><li>Beside each arrow write the slope of that step: 2, 1, −4.</li><li>Multiply down the side: −8.</li><li>Change w to 1.01, fill in the boxes again and compare the last one with the prediction from −8.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Do the d’s cancel like fractions?</strong> It looks that way, and it’s a good way to remember the pattern. But dL/de is one symbol for a slope. The reason the rule works is the scaling, not the cancelling.</p>
+      <p><strong>Does the order matter?</strong> Not for multiplying single numbers. It matters when you work out <em>where</em> each slope is taken, because you need the values from the earlier steps first.</p>
+      <p><strong>How long can the chain be?</strong> As long as you like: one slope per step.</p>
+      <h3>Common misconception</h3>
+      <p>“Take every slope at the original input.” Only the first machine receives the original input. Each later one gets whatever the machine before it produced.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.2.2 (the chain rule).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

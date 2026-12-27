@@ -48,3 +48,31 @@ export function drawSlices(canvas, panels) {
     text(canvas, (left + right) / 2, 28, p.title, { "text-anchor": "middle" });
   });
 }
+
+/** The part of a computation graph a phone shows: the middle of the drawing, so its text stays readable. */
+export const GRAPH_NARROW = "96 0 448 400";
+const ROWS = [32, 142, 252, 362], COLS = { left: 174, mid: 320, right: 466 }, HALF_W = 52, HALF_H = 29;
+/**
+ * A computation graph, top to bottom. nodes: { id: { row 0-3, col, name, value, on, slope, side } }; `value` null draws an empty box,
+ * `on` marks the box being worked on, `slope` is written below the box in teal, `side` is a word to its right.
+ * edges: [{ from, to, label }]: straight down, or sideways into the middle column; `label` is written beside a downward arrow.
+ */
+export function drawGraph(canvas, { nodes, edges }) {
+  canvas.replaceChildren();
+  const at = (id) => ({ x: COLS[nodes[id].col ?? "mid"], y: ROWS[nodes[id].row] });
+  for (const e of edges) {
+    const a = at(e.from), b = at(e.to), down = a.x === b.x, s = Math.sign(b.x - a.x);
+    const [x1, y1, x2, y2] = down ? [a.x, a.y + HALF_H, b.x, b.y - HALF_H - 2] : [a.x + s * HALF_W, a.y, b.x - s * (HALF_W + 2), b.y];
+    svg("line", { x1, y1, x2: x2 - s * 8, y2: down ? y2 - 8 : y2, style: stroke("navy", 2) }, canvas);
+    svg("polygon", { points: down ? `${x2},${y2} ${x2 - 6},${y2 - 11} ${x2 + 6},${y2 - 11}` : `${x2},${y2} ${x2 - s * 11},${y2 - 6} ${x2 - s * 11},${y2 + 6}`, style: fillOf("navy") }, canvas);
+    if (e.label) text(canvas, x1 + 14, (y1 + y2) / 2 + 6, e.label, { style: "fill:var(--c-teal)" });
+  }
+  for (const [id, n] of Object.entries(nodes)) {
+    const { x, y } = at(id);
+    svg("rect", { x: x - HALF_W, y: y - HALF_H, width: 2 * HALF_W, height: 2 * HALF_H, rx: 8, style: `fill:var(--paper);stroke:var(--c-${n.on ? "burgundy" : "navy"});stroke-width:${n.on ? 4 : 1.5}` }, canvas);
+    text(canvas, x, y - 6, n.name, { "text-anchor": "middle" });
+    if (n.value != null) text(canvas, x, y + 20, n.value, { "text-anchor": "middle", style: "font-weight:400" });
+    if (n.side) text(canvas, x + HALF_W + 10, y + 6, n.side, { style: "fill:var(--muted);font-weight:400" });
+    if (n.slope != null) text(canvas, n.col && n.col !== "mid" ? x : x + 14, y + HALF_H + 32, `slope ${n.slope}`, { "text-anchor": n.col && n.col !== "mid" ? "middle" : "start", style: "fill:var(--c-teal)" });
+  }
+}

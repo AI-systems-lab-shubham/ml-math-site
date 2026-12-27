@@ -86,7 +86,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Partial derivatives** (m04-partial-derivatives). Mode B. Basis: judgement (the derivative again, with the other inputs held still; no study was opened). Open with: the question “how fast, when there are two inputs?” and a recall of Functions and Derivatives. Trip-up: (find in reader test); the text names one on judgement, treating “held still” as “set to 0”. Don’t lean on: the limit formula before the two nudges.
 
+**Chain rule** (m04-chain-rule). Mode AB. Basis: judgement (joins functions feeding functions to rates that multiply; no study was opened). Open with: the machine from Functions and graphs, three of them in a row. Trip-up: (find in reader test); the text names one on judgement, taking every slope at the original input. Don’t lean on: “the d’s cancel”.
+
 ## Count
-9 A, 16 AB, 8 B = 33 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives.
+9 A, 17 AB, 8 B = 34 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

@@ -49,3 +49,15 @@ export const sliceInW = (p, b) => [(b - p.y) ** 2, 2 * p.x * (b - p.y), p.x ** 2
 export const sliceInB = (p, w) => [(w * p.x - p.y) ** 2, 2 * (w * p.x - p.y), 1];
 /** f(x, y) = x² + 3xy, the Partial derivatives question: its two partial derivatives, each from the polynomial with the other input held still. */
 export const sample = { fn: (x, y) => x * x + 3 * x * y, byX: (x, y) => polyValue(polyDerivative([0, 3 * y, 1]), x), byY: (x, y) => polyValue(polyDerivative([x * x, 3 * x]), y) };
+
+/** Run x through steps [{ fn, slope }], each fed by the one before. values has the input first; slopes[i] is taken at the value that reaches step i. */
+export function chainSlopes(steps, x) {
+  const values = [x], slopes = [];
+  for (const s of steps) { const v = values.at(-1); slopes.push(s.slope(v)); values.push(s.fn(v)); }
+  return { values, slopes, product: slopes.reduce((p, s) => p * s, 1) };
+}
+/** A line ax + b and the square, as steps for chainSlopes. */
+export const lineStep = (a, b) => ({ fn: (x) => a * x + b, slope: () => a });
+export const squareStep = { fn: (x) => x * x, slope: (x) => 2 * x };
+/** The squared miss at the data point p as three steps from w: the prediction, the miss, the square (b held still). */
+export const missChain = (p, b) => [lineStep(p.x, b), lineStep(1, -p.y), squareStep];

@@ -4,7 +4,7 @@ import {
   det2, trace, eigenvalues2, discriminant2, svd, rankFromSingular, storageTruncated, storageLoRA, storageFull,
   bestErrorFrobSq, bestErrorSpectral, powerViaEigen, traceOfProduct3, matMul, frobeniusSq, signedArea, unitSquareImage, shapeOf,
 } from "./decomposition-math.mjs";
-import { secantSlope, sample } from "./calculus-math.mjs";
+import { secantSlope, sample, chainSlopes, lineStep, squareStep } from "./calculus-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -28,4 +28,5 @@ export const answers = {
   // Module 4
   averageSlopeOfSquare: (x, h) => secantSlope((v) => v * v, x, h),
   partialXOfSample: (x, y) => sample.byX(x, y),
+  slopeOfSquaredLine: (a, b, x) => chainSlopes([lineStep(a, b), squareStep], x).product,
 };

@@ -3,12 +3,13 @@
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
 import {
   secantSlope, oneSidedSlopes, curves, polyValue, polyDerivative, polyText, squaredMiss, lineLossGrad, sliceInW, sliceInB,
+  chainSlopes, missChain,
 } from "./calculus-math.mjs";
 import { denoise } from "./analytic-math.mjs";
 import { fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { drawCurveWithTangent, drawSlices, spokenSlider } from "./calculus-shared.mjs";
+import { drawCurveWithTangent, drawSlices, drawGraph, GRAPH_NARROW, spokenSlider } from "./calculus-shared.mjs";
 
 const f4 = (x) => fmt(x, 4);
 
@@ -73,6 +74,37 @@ function slicesWidget(host) {
   draw();
 }
 
+/* ---------- 3. Chain rule ---------- */
+const CHAIN = missChain(POINT, 1), throughChain = (w) => chainSlopes(CHAIN, w).values.at(-1);
+function chainWidget(host) {
+  const g = widgetShell({
+    title: "Follow a nudge down the chain",
+    narrowViewBox: GRAPH_NARROW,
+    description: "Four boxes in a column, joined by arrows pointing down: the weight w, the prediction, the miss and the squared miss. Each box shows its current value. Each arrow carries the slope of its own step, written in teal. Changing w changes the values; the first two slopes stay the same and the last one changes with the miss. The three slopes, their product and the result of a small nudge are written below.",
+  });
+  let a = 1;
+  const draw = () => {
+    const { values: v, slopes: s, product } = chainSlopes(CHAIN, a);
+    drawGraph(g.canvas, {
+      nodes: {
+        w: { row: 0, name: "w", value: fmt(v[0]), side: "weight" },
+        p: { row: 1, name: "ŷ", value: fmt(v[1]), side: "prediction" },
+        e: { row: 2, name: "e", value: fmt(v[2]), side: "miss" },
+        L: { row: 3, name: "L", value: fmt(v[3]), side: "squared miss" },
+      },
+      edges: [["w", "p"], ["p", "e"], ["e", "L"]].map(([from, to], i) => ({ from, to, label: `slope ${fmt(s[i])}` })),
+    });
+    setReadoutRows(g.readout, [
+      `Slopes ${s.map((x) => fmt(x)).join(", ")}`,
+      `Multiplied: ${fmt(product)}`,
+      `Nudge 0.01 gives ${f4(secantSlope(throughChain, a, 0.01))}`,
+    ]);
+  };
+  g.controls.append(spokenSlider({ label: "Weight, w", min: 0, max: 4, step: 0.5, value: a, format: (v) => fmt(v), onInput: (v) => { a = v; draw(); } }).el);
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const sq = curves.square.fn;
 const at3 = (h) => {
@@ -103,6 +135,18 @@ const stepperData = {
       { title: "Start again with w held at 1", text: `This time w is the number and b is free. The bracket is b − 3, and its square is ${polyText(inB, "b")}.`, tex: `(b-3)^2=${t(inB, "b")}` },
       { title: "Take that derivative", text: `The slope is ${polyText(dB, "b")}, which is ${fmt(polyValue(dB, 1))} at b = 1.`, tex: `\\frac{\\partial L}{\\partial b}=${t(dB, "b")}=${polyValue(dB, 1)}` },
       { title: "Read the pair", text: `Both slopes are negative, so raising either input a little makes the miss smaller. The slope in w is twice the slope in b: w is multiplied by x = 2 before it reaches the prediction, so a nudge to w moves the prediction twice as far.`, tex: `\\frac{\\partial L}{\\partial w}=${polyValue(dW, 1)},\\quad\\frac{\\partial L}{\\partial b}=${polyValue(dB, 1)}` },
+    ];
+  },
+  chain() {
+    const { values: v, slopes: s, product } = chainSlopes(CHAIN, 1), q = s.map((x) => fmt(x));
+    const near = (h) => f4(secantSlope(throughChain, 1, h));
+    return [
+      { title: "Split it into steps", text: `Start at w = 1 with b held at 1. The prediction is 2 × 1 + 1 = ${fmt(v[1])}. The miss is ${fmt(v[1])} − 5 = ${fmt(v[2])}. The squared miss is ${fmt(v[3])}. Keep all of these, because the slopes will need them.`, tex: "w\\;\\to\\;\\hat y=2w+1\\;\\to\\;e=\\hat y-5\\;\\to\\;L=e^2" },
+      { title: "Slope of the first step", text: `2w + 1 is a line, so its slope is ${q[0]} wherever you stand.`, tex: `\\frac{d\\hat y}{dw}=${s[0]}` },
+      { title: "Slope of the second step", text: `Taking away 5 shifts the number and doesn’t stretch it. The slope is ${q[1]}: a nudge passes straight through.`, tex: `\\frac{de}{d\\hat y}=${s[1]}` },
+      { title: "Slope of the third step", text: `The slope of e² is 2e. What reaches this step is the miss, ${fmt(v[2])}, so the slope is 2 × (${fmt(v[2])}) = ${q[2]}.`, tex: `\\frac{dL}{de}=2e=${s[2]}` },
+      { title: "Multiply", text: `${q[0]} × ${q[1]} × (${q[2]}) = ${fmt(product)}. It’s the slope we found on the Partial derivatives card by multiplying the square out, and this time nothing had to be multiplied out.`, tex: `\\frac{dL}{dw}=${s[0]}\\cdot ${s[1]}\\cdot(${s[2]})=${product}` },
+      { title: "Check it with a nudge", text: `Raise w by 0.01, run all three steps again, and divide the change by 0.01: ${near(0.01)}. With 0.001 it’s ${near(0.001)}. The nudges are heading for ${fmt(product)}, so we can trust the product.`, tex: `\\dfrac{L(1.001)-L(1)}{0.001}=${texOf(near(0.001))}` },
     ];
   },
 };
@@ -142,9 +186,16 @@ Object.assign(calcs, {
   slopeWatB0: () => f4(lineLossGrad([POINT], 1, 0)[0]),
   slopeWatB3: () => f4(lineLossGrad([POINT], 1, 3)[0]),
 });
+Object.assign(calcs, {
+  nudgePred: () => f4(0.01 * chainSlopes(CHAIN, 1).slopes[0]),
+  nudgeLossGuess: () => f4(0.01 * chainSlopes(CHAIN, 1).product),
+  nudgeLossTrue: () => f4(throughChain(1.01) - throughChain(1)),
+  chainSlope: () => f4(chainSlopes(CHAIN, 1).product),
+  chainAt2: () => f4(chainSlopes(CHAIN, 2).product),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { secant: secantWidget, slices: slicesWidget };
+const widgetMounts = { secant: secantWidget, slices: slicesWidget, chain: chainWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

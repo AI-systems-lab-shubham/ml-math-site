@@ -814,7 +814,7 @@
       "path": "modules/04-vector-calculus/",
       "status": "built",
       "summary": "Derivatives, gradients, the chain rule and backpropagation.",
-      "minutes": 28,
+      "minutes": 42,
       "prerequisites": [
         "m00",
         "m01",
@@ -882,7 +882,7 @@
           "path": "modules/04-vector-calculus/chain-rule/",
           "size": "full",
           "minutes": 14,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Split a nested function into steps",

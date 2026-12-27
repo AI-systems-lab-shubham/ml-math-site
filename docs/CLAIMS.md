@@ -242,3 +242,9 @@ All computed numbers come from `assets/js/calculus-math.mjs` and are covered by 
 - Partial derivatives · LLM: to lower a network’s error by following slopes downhill you need the partial derivative of the error with respect to each weight · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, p. 534 (quoted under Derivatives). Checked.
 - Partial derivatives · LLM: GPT-3 has 175 billion parameters · Source: Brown et al., 2020, arXiv:2005.14165, abstract and Table 2.1. Checked. That this means 175 billion partial derivatives, and that nudging needs at least one loss calculation per weight, is arithmetic.
 - Partial derivatives · everyday examples (shower, hillside, heating bill, plant, baker) · Conceptual; no numbers claimed.
+- Chain rule · from w = 1 with b = 1 and one data point (2, 5): values 1, 3, −2, 4, slopes 2, 1, −4, product −8, the same as on the slice; 0 at w = 2 · Test: "from w = 1: prediction 3…".
+- Chain rule · a nudge of 0.01 moves the prediction by 0.02 and the squared miss by about −0.08 (exactly −0.0796); divided by the nudge, −7.96, and −7.996 for 0.001; in general −8 + 4h · Test: "a nudge of 0.01 in w…".
+- Chain rule · (3x − 1)² has slope 12 at x = 1; gear rates 3 and 2 give 6; slopes 2 and 5 give 10 · Test: `slopeOfSquaredLine` in "answers come from tested maths…", and "(3x − 1)² has slope 12…".
+- Chain rule · the product of slopes equals the slope of the whole for 200 random chains, and adding the slopes does not · Test: "the chain rule matches a numerical estimate…".
+- Chain rule · LLM: a layered network is functions fed into functions, and the 1986 paper uses the chain rule to get its slopes · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, p. 534, Eqs. 4 to 6. Checked.
+- Chain rule · everyday examples (gears, exchange rates, driving, balloon) · Conceptual; no measured numbers claimed.
