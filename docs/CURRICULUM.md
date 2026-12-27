@@ -9,8 +9,9 @@ One page per concept (`modules/NN-slug/<concept-slug>/`) and one overview per mo
 
 ## Build phases
 - **Phase 1:** design system, site shell, glossary engine, Module 0 (vertical slice for UX review).
-- **Phase 2:** Modules 1 to 8, one or two per session.
-- **Phase 3 (if usage allows):** Modules 9 and 10.
+- **Phase 2:** Modules 1 to 3, then the core path of Modules 4 to 7 (`docs/CORE-PLAN.md`).
+- **Phase 3:** Module 10, the capstone.
+- **Later (if usage allows):** the "Going deeper" topics of Modules 4 to 9.
 
 ---
 
@@ -58,30 +59,47 @@ _All six concepts built, one page each under `modules/03-matrix-decompositions/`
 - **SVD** (F): any matrix is rotate, stretch, rotate; singular values, rank tolerance, non-uniqueness. *LLM:* nothing specific to claim.
 - Low-rank approximation (F): Eckart–Young, storage k(m + n + 1). *LLM:* LoRA (Hu et al., 2021), related to low-rank approximation but it does not compute an SVD.
 
+## Core path, Modules 4 to 7
+Thirteen concepts, planned in `docs/CORE-PLAN.md` (examples, questions, sources). Everything else in Modules 4 to 9 is under "Going deeper (later)" below and stays out of `course.json` until we decide to build it.
+
 ## [ ] Module 4: Vector calculus. MML Ch 5
-- Functions and limits (C)
-- Derivatives as slope and rate of change (F)
+- Derivatives as slope and rate of change (F), with limits explained in plain words
 - Partial derivatives (F)
-- **Chain rule** (F). *LLM:* backpropagation is the chain rule applied through the layers.
-- **Gradients** (F): direction of steepest increase.
-- Jacobians (C). Hessians (C): curvature. *LLM:* second-order information is rarely used at LLM scale because it is expensive.
-- Taylor approximation (F): why a gradient step works locally.
-- Backpropagation and automatic differentiation (F): a small computation graph with every number computed by tested code.
+- **Chain rule** (F)
+- **Gradients** (F): direction of steepest increase
+- Backpropagation (F): a small computation graph with every number computed by tested code
 
 ## [ ] Module 5: Probability and distributions. MML Ch 6
 - Probability basics, events, rules (F)
 - Conditional probability and independence (F)
+- Categorical distributions and softmax (F)
+
+## [ ] Module 6: Continuous optimization. MML Ch 7
+- Loss (F)
+- **Gradient descent** (F): walking downhill in fog by feeling the slope
+- Learning rate (F): too high overshoots, too low crawls
+
+## [ ] Module 7: Information theory. **Outside MML**
+- Information as surprise, −log p (F): why a log is forced (rarer = more informative; independent events add)
+- **Cross-entropy** (F)
+
+## Going deeper (later): the rest of Modules 4 to 9
+Not scheduled.
+
+### Module 4. MML Ch 5
+- Jacobians (C). Hessians (C): curvature. *LLM:* second-order information is rarely used at LLM scale because it is expensive.
+- Taylor approximation (F): why a gradient step works locally.
+- Automatic differentiation in general, beyond the Backpropagation card
+
+### Module 5. MML Ch 6
 - **Bayes' theorem** (F), with natural frequencies. *LLM:* a language model is not literally Bayesian. It outputs P(next token | previous tokens), and the chain rule of probability gives P(sequence) = ∏ P(tokenₜ | earlier tokens).
 - Random variables (F); discrete vs continuous, PMF, PDF, CDF (C)
 - Expectation and variance (F)
-- Common distributions: Bernoulli, categorical, Gaussian (F). *LLM:* softmax outputs a categorical distribution.
+- Other common distributions: Bernoulli, Gaussian (F)
 - Covariance and correlation (F)
 - Sampling and estimation (F). *LLM:* temperature and top-p sampling draw from the next-token distribution.
 
-## [ ] Module 6: Continuous optimization. MML Ch 7
-- Objective and loss functions (F)
-- **Gradient descent** (F): walking downhill in fog by feeling the slope.
-- Learning rate (F): too high overshoots, too low crawls.
+### Module 6. MML Ch 7
 - Stochastic gradient descent and mini-batches (F)
 - Momentum (F)
 - Adam (F, **outside MML**). *LLM:* Adam-family optimisers are widely used to train transformers.
@@ -89,15 +107,13 @@ _All six concepts built, one page each under `modules/03-matrix-decompositions/`
 - Constrained optimisation and Lagrange multipliers (C)
 - Learning-rate schedules and warmup (C). *LLM:* the original Transformer paper used a warmup schedule.
 
-## [ ] Module 7: Information theory. **Outside MML**
-- Information as surprise, −log p (F): why a log is forced (rarer = more informative; independent events add).
+### Module 7. Outside MML
 - Entropy (F). *LLM:* temperature changes the entropy of the output distribution.
-- **Cross-entropy** (F). *LLM:* the training loss for next-token prediction.
 - KL divergence (F). Relation: H(p, q) = H(p) + KL(p‖q).
 - Mutual information (C). Information gain (F), used in decision trees.
 - Coding and Huffman codes (C). *LLM:* bits per token and perplexity.
 
-## [ ] Module 8: When models meet data. MML Ch 8
+### Module 8: When models meet data. MML Ch 8
 - Models as functions with parameters (F); the "From Math to ML" map (F)
 - Empirical risk and loss (F)
 - **Maximum likelihood** (F). *LLM:* minimising cross-entropy on next-token prediction is maximum likelihood.
@@ -106,7 +122,7 @@ _All six concepts built, one page each under `modules/03-matrix-decompositions/`
 - Train, validation, test; cross-validation (F). *LLM:* validation loss.
 - Bias and variance (C)
 
-## [ ] Module 9: Models. MML Ch 9 to 12, plus extras
+### Module 9: Models. MML Ch 9 to 12, plus extras
 - Linear regression (F), MML Ch 9: least squares equals maximum likelihood under Gaussian noise
 - PCA (F), MML Ch 10: variance maximisation equals low-rank approximation (SVD)
 - Gaussian mixture models and EM (F), MML Ch 11
@@ -115,6 +131,8 @@ _All six concepts built, one page each under `modules/03-matrix-decompositions/`
 - *LLM:* a mixture of experts is a different mechanism; do not conflate it with a GMM.
 
 ## [ ] Module 10: Capstone. **Outside MML**
+_Core, planned separately. `docs/CORE-PLAN.md` section 6 lists what it needs beyond Modules 4 to 7._
+- Slopes over several paths: when a number reaches the loss by more than one route, add the contributions (first card; p − y depends on it)
 - The neuron and the multilayer perceptron; activations (F)
 - Backpropagation through a small network, reusing the chain rule (F)
 - Softmax with cross-entropy and its gradient (p − y) (F)

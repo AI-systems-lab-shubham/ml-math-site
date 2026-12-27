@@ -84,7 +84,6 @@ Keep the seven stage names for navigation, but allow a short human subtitle unde
 5. **Lint (advisory only):** flag the words in section 8, "the learner", and process words on every page. A warning, not a failure.
 6. **Embed** this guide in the module-session and new-concept-card skills so new cards start in this voice.
 7. **Computed numbers** should be present in the static HTML, not only injected by script, so the first paint is not empty.
-8. **Module 4 waits** until the pilot is approved.
 
 ## 11. Per-card checklist
 - [ ] Opens with something the reader has experienced.
