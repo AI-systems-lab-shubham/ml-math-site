@@ -61,3 +61,19 @@ export const lineStep = (a, b) => ({ fn: (x) => a * x + b, slope: () => a });
 export const squareStep = { fn: (x) => x * x, slope: (x) => 2 * x };
 /** The squared miss at the data point p as three steps from w: the prediction, the miss, the square (b held still). */
 export const missChain = (p, b) => [lineStep(p.x, b), lineStep(1, -p.y), squareStep];
+
+/** Slope of a function along a direction of length 1: the dot product of its gradient with that direction. */
+export const directionalSlope = (grad, u) => denoise(grad.reduce((sum, g, i) => sum + g * u[i], 0));
+/** The direction of length 1 at an angle in degrees, measured anticlockwise from "straight across". */
+export const directionAt = (degrees) => [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+export const gradLength = (grad) => Math.hypot(...grad);
+/** Gradient of x² + y², the Gradients question. */
+export const bowlGrad = (x, y) => [2 * x, 2 * y];
+/** The points where the total squared miss of a line over `points` equals `level`: a closed loop round the lowest point (two or more points). */
+export function lossContour(points, [w0, b0], level, count = 120) {
+  const floor = lineLoss(points, w0, b0);
+  return Array.from({ length: count + 1 }, (_, i) => {
+    const [p, q] = directionAt((360 * i) / count), bend = lineLoss(points, w0 + p, b0 + q) - floor, r = Math.sqrt((level - floor) / bend);
+    return [w0 + r * p, b0 + r * q];
+  });
+}

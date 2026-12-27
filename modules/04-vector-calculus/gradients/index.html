@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m04">
+  <meta name="concept-id" content="m04-gradients">
+  <title>Gradients - Vector calculus - ML Math</title>
+  <meta name="description" content="The gradient collects every partial derivative into one vector. It points in the direction of steepest increase, and its length is the slope that way.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/calculus.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li>
+      <a href="../">4 · Vector calculus</a>
+      <ul class="sub">
+        <li><a href="../derivatives/">Derivatives</a></li>
+        <li><a href="../partial-derivatives/">Partial derivatives</a></li>
+        <li><a href="../chain-rule/">Chain rule</a></li>
+        <li><a href="./" aria-current="page">Gradients</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">5 · Probability and distributions</span></li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 4: Vector calculus</a></li>
+      <li><span aria-current="page">Gradients</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-gradients" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 4 of 5 in this module</p>
+      <h1>Gradients</h1>
+      <p class="muted">Put the partial derivatives in a list, draw the list as an arrow, and see where it points.</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 15 min</span>
+        <span>Before this: <a href="../partial-derivatives/">Partial derivatives</a>, <a href="../../02-analytic-geometry/dot-product/">Dot product</a>, <a href="../../02-analytic-geometry/angle-cosine/">Angle and cosine similarity</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Build a gradient from partial derivatives</li>
+          <li>Explain why the gradient points in the direction of steepest increase</li>
+          <li>Find the slope in any other direction with a dot product</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Think back to the hillside from <a href="../partial-derivatives/">Partial derivatives</a>, where the ground can be steep to the east and nearly flat to the north. That gives you two slopes. But you can walk in any direction, not only those two. Which way is steepest, and how steep is it?</p>
+      <p>Here’s the surprise: the two slopes already hold the answer. Write them side by side and you have a <span class="term" data-term="vector">vector</span>, and a vector is also an arrow (<a href="../../01-linear-algebra/vectors/">Vectors</a>). Lay that arrow on the map. It points straight uphill, along the steepest way, and its length is how steep that way is. This arrow is the <span class="term" data-term="gradient">gradient</span>.</p>
+      <p>Let’s see it on our line. So far we’ve fitted y = wx + b to the single point (2, 5). That landscape is a trough: every w and b with 2w + b = 5 hits the point exactly, so the bottom is a whole line of perfect answers. Add a second point, (0, 1), and score each guess by the <strong>total</strong> of the two squared misses. Now only w = 2, b = 1 is perfect, and the trough becomes a bowl with one lowest point.</p>
+      <p>Go back to the guess w = 1, b = 1. It hits the new point exactly and misses the old one by −2, so the total squared miss is still <span data-calc="totalMiss">4</span>. (The average over the two points would be <span data-calc="averageMiss">2</span>. Every squared miss from here on is a total.) The new point adds nothing to the slopes either, because its miss is 0. They’re the ones you know: <span data-calc="gradW">−8</span> in w and <span data-calc="gradB">−4</span> in b.</p>
+      <div class="math-display" data-tex-display="\htmlData{sym=gradL}{\nabla L}=\left(\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=w}{w}},\ \frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=b}{b}}\right)=(-8,\,-4)">grad L = (∂L/∂w, ∂L/∂b) = (−8, −4)</div>
+      <p>The upside-down triangle is read “grad”, so this says “grad L is minus 8, minus 4”. Both entries are negative, so the arrow points towards smaller w and smaller b. That way the total rises fastest. Turn right round, towards bigger w and bigger b, and it falls fastest.</p>
+      <p>What about any other direction? Take the <span class="term" data-term="dot-product">dot product</span> of the gradient with an arrow of length 1 pointing that way. For the direction (0.8, 0.6) it’s −8 × 0.8 + (−4) × 0.6 = <span data-calc="slopeFacing">−8.8</span>: steeply downhill.</p>
+      <p class="muted">You may know “gradient” as another word for the slope of a straight line. There it’s one number. Here it’s a vector, with one slope for each input.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>This is the bowl seen from above. Each oval is a <span class="term" data-term="contour-line">contour line</span>: everywhere on it the total squared miss is the same, and two of them carry their number. The small ring is the lowest point.</p>
+      <p>You’re standing at w = 1, b = 1. The burgundy arrow is the gradient. The teal arrow is the way you’re facing, and it opens on the direction we’ve just used, (0.8, 0.6), with a slope of <span data-calc="slopeFacing">−8.8</span>. Turn the teal arrow and hunt for the most negative slope. Then look for a direction where the slope is close to 0, and notice which line you’re facing along.</p>
+      <p>The arrows lie flat on the map. They tell you which way to walk, not how the ground tilts under your feet. Last, stand on the lowest point: the burgundy arrow disappears, because every slope there is 0.</p>
+      <div data-widget="gradient">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Turn around on the map</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A map seen from above, with w across and b up. Oval contour lines join places with the same total squared miss, and a small ring marks the lowest point, at w = 2 and b = 1. A round point marks where you stand, on a thicker contour line. A burgundy arrow from it shows the gradient, crossing the contour line at a right angle; it is drawn shorter than its real length. A teal arrow of length 1 shows the direction you face. The total, the gradient, your direction and the slope that way are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>A gradient turns up wherever a quantity changes from place to place and you care which way it changes fastest.</p>
+      <ul>
+        <li>A hiking map. Where contour lines crowd together the ground is steep, and straight uphill is straight across them.</li>
+        <li>Rain on a hillside. Water sets off down the steepest way, opposite to the gradient of the height.</li>
+        <li>A room with one radiator. At each spot there’s a direction in which the air warms up fastest.</li>
+        <li>A weather map. Pressure is drawn with contour lines too, and tightly packed lines mean strong wind.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If a number is spread over a map and someone asks “which way does it rise fastest, and how fast?”, think gradient.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s build the gradient of the total from its two points, and then use it to read off slopes.</p>
+      <div data-stepper="gradient"></div>
+      <p>A common mix-up is to follow the gradient when you want the total to shrink. It points <em>up</em>. For downhill, turn it round by flipping both signs.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>There are endlessly many directions to step in, and you’d never measure them all. For a smooth function you don’t have to: one vector holds the slope in every direction, and a dot product reads it out.</p>
+      <p>You reach for the gradient when you can move several inputs at once and want the most change for a short step. It fits any number of inputs. With a thousand of them you can’t draw the arrow, but the list has a thousand entries and the dot product works as before.</p>
+      <p><strong>What it doesn’t tell you.</strong> A gradient belongs to one point, and it only speaks for short steps. It says which way is steepest from here. It doesn’t say how far to go, and it doesn’t point at the lowest place. From our guess, straight downhill is the direction (8, 4), while the lowest point lies in the direction (1, 0).</p>
+      <p><strong>When it’s 0.</strong> If every partial derivative is 0 the arrow has no length and no direction. The ground is level there: the bottom of a bowl, the top of a hill, or a pass between two hills. The gradient alone can’t tell you which.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Why should two slopes be enough for every direction? Stand at w = 1, b = 1 and walk a distance t along an arrow (u₁, u₂) of length 1. Then w is 1 + u₁t and b is 1 + u₂t. Follow the two misses:</p>
+      <ul>
+        <li>At x = 0 the prediction is b, so the miss goes from 0 to u₂t.</li>
+        <li>At x = 2 the prediction is 2w + b, so the miss goes from −2 to −2 + (2u₁ + u₂)t.</li>
+      </ul>
+      <p>Square both and add. Now the total has only one input, t, so its slope at t = 0 is an ordinary derivative. The first square contributes 0, because its miss is 0 there. By the <a href="../chain-rule/">Chain rule</a>, the second contributes 2 × (−2) × (2u₁ + u₂):</p>
+      <div class="math-display" data-tex-display="-4\,(2\htmlData{sym=dirU}{u_1}+\htmlData{sym=dirU}{u_2})=(-8)\,\htmlData{sym=dirU}{u_1}+(-4)\,\htmlData{sym=dirU}{u_2}=\htmlData{sym=gradL}{\nabla L}\cdot\htmlData{sym=dirU}{\mathbf{u}}">−4(2u₁ + u₂) = (−8)u₁ + (−4)u₂ = grad L · u</div>
+      <p>There’s the dot product, and nobody put it in. It appears because, close up, the surface is nearly a flat, tilted sheet. On a sheet like that, a step across and a step up each add their own rise.</p>
+      <p>So which direction is steepest? On <a href="../../02-analytic-geometry/angle-cosine/">Angle and cosine similarity</a> you saw that a dot product is the two lengths times the cosine of the angle between the arrows. Our direction has length 1, so the slope is the length of the gradient times that cosine. A cosine is never more than 1, and it’s 1 only when the arrows point the same way. The steepest climb is along the gradient itself, and the slope there is its length, about <span data-calc="gradLen">8.94</span>.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>The <span class="term" data-term="loss">loss</span> of a language model has one partial derivative for each <span class="term" data-term="weight">weight</span>. Put them all in one list and you have the gradient of the loss, with one entry per weight. For a model with 175 billion of them, that’s a vector with 175 billion entries.</p>
+      <p>Nobody can draw that arrow, but nothing in its meaning changes. Each entry says how the loss responds to one weight. Together they give the direction, among all the ways of changing the weights at once, in which the loss rises fastest. The opposite direction is the one in which it falls fastest.</p>
+      <p class="muted">This link is conceptual: it follows from the definition of a gradient, not from a description of any particular model.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our bowl has one lowest point, and the way down is easy to see. The loss of a real network is a far more complicated surface, and it’s the average or the total over a very large number of tokens, not over two points.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“You’re on a hillside in fog. You test the slope to the east and the slope to the north, and that’s all you can measure. Write the two numbers as an arrow on your map. That arrow points straight uphill, and its length is how steep it is that way. Want another direction? Take the dot product of the arrow with a step of length 1 in that direction. Want to go down? Turn the arrow round. That arrow is the gradient.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A hiking map with contour lines: the gradient crosses them at right angles and points to higher ground. <em>Where it breaks down:</em> a hiking map has two directions to move in. A function can have thousands of inputs, and then there’s no picture, only the list.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw three ovals, one inside the other, and mark the lowest point in the middle.</li><li>Mark a point on the middle oval. Write its two slopes, −8 and −4, next to it.</li><li>Draw the arrow (−8, −4), shortened, from the point. Show that it crosses the oval at a right angle.</li><li>Draw the opposite arrow and label it “downhill”.</li><li>Draw a third arrow of length 1 and work out its slope with a dot product.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Why does it point up and not down?</strong> Each entry is positive when raising that input raises the output. So moving along the arrow pushes every input the way that increases the output.</p>
+      <p><strong>Does downhill lead straight to the lowest point?</strong> Not usually. It’s the steepest way from where you stand. On a round bowl it aims at the bottom; on a stretched one, like ours, it doesn’t.</p>
+      <p><strong>Would the average give a different arrow?</strong> With two points it’s half as long, because the average is half the total. It points the same way.</p>
+      <h3>Common misconception</h3>
+      <p>“The gradient is the slope.” It’s a vector. The slope in a direction is one number, and you get it from the gradient with a dot product.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.2 (partial differentiation and gradients) and Ch 7.1 (moving against the gradient).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

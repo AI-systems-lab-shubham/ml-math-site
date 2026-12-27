@@ -248,3 +248,12 @@ All computed numbers come from `assets/js/calculus-math.mjs` and are covered by 
 - Chain rule · the product of slopes equals the slope of the whole for 200 random chains, and adding the slopes does not · Test: "the chain rule matches a numerical estimate…".
 - Chain rule · LLM: a layered network is functions fed into functions, and the 1986 paper uses the chain rule to get its slopes · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, p. 534, Eqs. 4 to 6. Checked.
 - Chain rule · everyday examples (gears, exchange rates, driving, balloon) · Conceptual; no measured numbers claimed.
+- Gradients · both points (0, 1) and (2, 5), guess w = 1, b = 1: misses 0 and −2, total squared miss 4, average 2, gradient of the total (−8, −4), length √80 ≈ 8.94 · Test: "both points at w = 1, b = 1…".
+- Gradients · one data point gives a trough (every 2w + b = 5 is perfect); two give a bowl with one lowest point, (2, 1) · Test: "two points give a bowl…".
+- Gradients · the slope in the direction (0.8, 0.6) is −8.8 and straight downhill, about (0.89, 0.45), it is −8.94; along the contour it is 0 · Test: "slope along a direction…"; the widget opens at 37°, which gives the same numbers at two decimals.
+- Gradients · no direction is steeper than the gradient’s own, and its slope is the gradient’s length · Test: "no direction is steeper…".
+- Gradients · walking t along (u₁, u₂) gives the misses u₂t and −2 + (2u₁ + u₂)t, so the slope is −8u₁ − 4u₂ · Test: "the derivation on the card…".
+- Gradients · the gradient crosses each contour line at a right angle · Test: "every point of a drawn contour…".
+- Gradients · x² + y² at (3, 4) has gradient (6, 8) and steepest slope 10 · Test: `steepestSlopeOfBowl` in "answers come from tested maths…", and "x² + y² at (3, 4)…".
+- Gradients · LLM: the gradient of the loss has one entry per weight, and points where the loss rises fastest · Conceptual, from the definition, and labelled so on the card. The figure 175 billion is GPT-3’s parameter count: Brown et al., 2020, arXiv:2005.14165, abstract and Table 2.1. Checked.
+- Gradients · everyday examples (hiking map, rain, radiator, pressure map) · Conceptual; no numbers claimed.

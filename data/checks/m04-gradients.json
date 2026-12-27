@@ -1,0 +1,51 @@
+{
+  "concept": "m04-gradients",
+  "items": [
+    {
+      "id": "steepest",
+      "slot": "predict",
+      "prompt": "The function x² + y² has a bowl shape. How steep is its steepest uphill slope at the point x = 3, y = 4?",
+      "answer": {
+        "fn": "steepestSlopeOfBowl",
+        "args": [
+          3,
+          4
+        ]
+      },
+      "hint": "Find the two partial derivatives at that point first. The steepest slope is the length of the vector they make.",
+      "explain": "The partial derivatives are 2x = 6 and 2y = 8, so the gradient is (6, 8). Its length is the square root of 36 + 64 = 100, which is {answer}."
+    },
+    {
+      "id": "tent",
+      "slot": "spot",
+      "prompt": "On a hiking map the contour lines near your tent run from west to east, and the heights written on them grow as you go north. Which way does the gradient of the height point at your tent?",
+      "choices": [
+        {
+          "text": "North, straight across the contour lines",
+          "why": "Along a contour line the height doesn’t change, so the steepest way up is at a right angle to it, on the side where the numbers grow.",
+          "correct": true
+        },
+        {
+          "text": "East, along the nearest contour line",
+          "why": "Along a contour line the height stays the same, so the slope that way is 0. The gradient is never in that direction."
+        },
+        {
+          "text": "South, straight across the contour lines",
+          "why": "That’s the steepest way down. The gradient points the opposite way, to where the height grows."
+        }
+      ]
+    },
+    {
+      "id": "along-contour",
+      "slot": "reveal",
+      "prompt": "Now walk along a contour line. Predict: what is the slope in that direction, and what does that say about the angle between the contour line and the gradient?",
+      "reasoning": "The slope is 0, because the total stays the same all along a contour line. So the dot product of the gradient with that direction is 0, and a dot product of 0 means a right angle. That’s why the gradient always crosses the contour line at a right angle (as long as the gradient isn’t the zero vector)."
+    },
+    {
+      "id": "what-it-tells",
+      "slot": "explain",
+      "prompt": "In your own words: what do the direction and the length of a gradient tell you, and how do you get the slope in some other direction?",
+      "model": "The direction is the steepest way up from where you stand, and the length is the slope that way. For any other direction, take an arrow of length 1 pointing that way and work out its dot product with the gradient. Straight against the gradient is the steepest way down, and at a right angle to it the slope is 0."
+    }
+  ]
+}

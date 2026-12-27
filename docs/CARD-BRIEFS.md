@@ -88,7 +88,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Chain rule** (m04-chain-rule). Mode AB. Basis: judgement (joins functions feeding functions to rates that multiply; no study was opened). Open with: the machine from Functions and graphs, three of them in a row. Trip-up: (find in reader test); the text names one on judgement, taking every slope at the original input. Don’t lean on: “the d’s cancel”.
 
+**Gradients** (m04-gradients). Mode AB. Basis: judgement (joins a list of partial derivatives to an arrow on a map; no study was opened). Open with: the hillside from Partial derivatives and the question of which way is steepest. Trip-up: (find in reader test); the text names two on judgement, following the gradient when you want to go down, and expecting it to point at the lowest place. Don’t lean on: “gradient” as a synonym for the slope of a line.
+
 ## Count
-9 A, 17 AB, 8 B = 34 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives.
+9 A, 18 AB, 8 B = 35 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

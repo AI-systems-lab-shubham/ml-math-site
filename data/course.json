@@ -814,7 +814,7 @@
       "path": "modules/04-vector-calculus/",
       "status": "built",
       "summary": "Derivatives, gradients, the chain rule and backpropagation.",
-      "minutes": 42,
+      "minutes": 57,
       "prerequisites": [
         "m00",
         "m01",
@@ -907,7 +907,7 @@
           "path": "modules/04-vector-calculus/gradients/",
           "size": "full",
           "minutes": 15,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Build a gradient from partial derivatives",

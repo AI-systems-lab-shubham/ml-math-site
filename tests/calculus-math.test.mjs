@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   secantSlope, numericalDerivative, oneSidedSlopes, curves, polyValue, polyDerivative, polyText,
   squaredMiss, lineLoss, lineLossGrad, numericalGradient, sliceInW, sliceInB, sample, chainSlopes, lineStep, squareStep, missChain,
+  directionalSlope, directionAt, gradLength, bowlGrad, lossContour,
 } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
@@ -156,4 +157,69 @@ test("the chain rule matches a numerical estimate for 200 random chains; adding 
   const est = numericalDerivative(throughSteps(missChain(P, 1)), 1);
   assert.ok(Math.abs(2 + 1 - 4 - est) > 1, "a sum of slopes is caught");
   assert.ok(Math.abs(2 * 1 * 2 * 1 - est) > 1, "the square's slope taken at w = 1 instead of the miss is caught");
+});
+
+/* ---------- Gradients ---------- */
+const TWO = [{ x: 0, y: 1 }, { x: 2, y: 5 }];
+test("both points at w = 1, b = 1: misses 0 and −2, total 4, average 2, gradient of the total (−8, −4) with length 8.94", () => {
+  assert.deepEqual(TWO.map((p) => p.x * 1 + 1 - p.y), [0, -2]);
+  assert.equal(lineLoss(TWO, 1, 1), 4); assert.equal(lineLoss(TWO, 1, 1) / TWO.length, 2);
+  assert.deepEqual(lineLossGrad(TWO, 1, 1), [-8, -4]);
+  near(gradLength([-8, -4]), Math.sqrt(80), 1e-12); assert.equal(gradLength([-8, -4]).toFixed(2), "8.94");
+  assert.deepEqual(lineLossGrad(TWO, 3, 1), [8, 4]);
+});
+test("two points give a bowl with one lowest point, (2, 1); one point gives a trough: every (w, b) with 2w + b = 5 is perfect", () => {
+  assert.equal(lineLoss(TWO, 2, 1), 0); assert.deepEqual(lineLossGrad(TWO, 2, 1).map((v) => v + 0), [0, 0]);
+  const r = seededRandom(48);
+  for (let i = 0; i < 200; i++) {
+    const w = r() * 8 - 2, b = r() * 8 - 3;
+    if (Math.hypot(w - 2, b - 1) > 1e-6) assert.ok(lineLoss(TWO, w, b) > 0);
+    near(squaredMiss(P, w, 5 - 2 * w), 0, 1e-18);
+  }
+});
+test("slope along a direction: −8.8 for (0.8, 0.6), −8.94 straight downhill, 0 along the contour; the dot product matches walking a short way", () => {
+  const g = lineLossGrad(TWO, 1, 1), len = gradLength(g), down = g.map((v) => -v / len);
+  assert.equal(directionalSlope(g, [0.8, 0.6]), -8.8); near(Math.hypot(0.8, 0.6), 1, 1e-12);
+  near(-8 * 0.8, -6.4, 1e-12); near(-4 * 0.6, -2.4, 1e-12);
+  near(directionalSlope(g, down), -len, 1e-12); assert.deepEqual(down.map((v) => v.toFixed(2)), ["0.89", "0.45"]);
+  near(directionalSlope(g, [-4 / len, 8 / len]), 0, 1e-12);
+  // the widget opens at 37°, which reads the same as (0.8, 0.6) at two decimals; 27° reads as straight downhill
+  assert.deepEqual(directionAt(37).map((v) => v.toFixed(2)), ["0.80", "0.60"]); assert.equal(directionalSlope(g, directionAt(37)).toFixed(2), "-8.80");
+  assert.equal(directionalSlope(g, directionAt(27)).toFixed(2), "-8.94"); assert.equal(directionalSlope(g, directionAt(-153)).toFixed(2), "8.94");
+  assert.ok(Math.abs(directionalSlope(g, directionAt(117))) < 0.1 && Math.abs(directionalSlope(g, directionAt(-63))) < 0.1);
+  const r = seededRandom(49);
+  for (let i = 0; i < 200; i++) {
+    const w = r() * 6 - 1, b = r() * 6 - 2, u = directionAt(r() * 360);
+    near(directionalSlope(lineLossGrad(TWO, w, b), u), numericalDerivative((t) => lineLoss(TWO, w + t * u[0], b + t * u[1]), 0), 1e-5);
+  }
+});
+test("no direction is steeper than the gradient's own: all 360 whole degrees, at 20 seeded points", () => {
+  const r = seededRandom(50);
+  for (let i = 0; i < 20; i++) {
+    const g = lineLossGrad(TWO, r() * 6 - 1, r() * 6 - 2), len = gradLength(g);
+    for (let d = 0; d < 360; d++) assert.ok(directionalSlope(g, directionAt(d)) <= len + 1e-9);
+    near(directionalSlope(g, g.map((v) => v / len)), len, 1e-9);
+  }
+});
+test("the derivation on the card: along (u₁, u₂) from (1, 1) the misses are u₂t and −2 + (2u₁ + u₂)t, so the slope at t = 0 is −8u₁ − 4u₂", () => {
+  const r = seededRandom(51);
+  for (let i = 0; i < 100; i++) {
+    const u = directionAt(r() * 360), t = r() * 2 - 1;
+    near(lineLoss(TWO, 1 + u[0] * t, 1 + u[1] * t), (u[1] * t) ** 2 + (-2 + (2 * u[0] + u[1]) * t) ** 2, 1e-9);
+    near(directionalSlope([-8, -4], u), 2 * -2 * (2 * u[0] + u[1]), 1e-9);
+  }
+});
+test("every point of a drawn contour has its level, and the gradient is perpendicular to the contour there", () => {
+  for (const level of [1, 4, 9, 16]) {
+    const loop = lossContour(TWO, [2, 1], level, 720);
+    for (const [w, b] of loop) near(lineLoss(TWO, w, b), level, 1e-9);
+    for (let i = 1; i < 720; i += 40) {
+      const along = [loop[i + 1][0] - loop[i - 1][0], loop[i + 1][1] - loop[i - 1][1]], n = Math.hypot(...along), g = lineLossGrad(TWO, ...loop[i]);
+      assert.ok(Math.abs(directionalSlope(g, along.map((v) => v / n))) < 0.01 * gradLength(g));
+    }
+  }
+});
+test("x² + y² at (3, 4): gradient (6, 8), steepest slope 10", () => {
+  assert.deepEqual(bowlGrad(3, 4), [6, 8]); assert.equal(gradLength(bowlGrad(3, 4)), 10);
+  nearAll(bowlGrad(3, 4), numericalGradient(([x, y]) => x * x + y * y, [3, 4]), 1e-6);
 });

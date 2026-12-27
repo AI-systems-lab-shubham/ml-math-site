@@ -3,13 +3,13 @@
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
 import {
   secantSlope, oneSidedSlopes, curves, polyValue, polyDerivative, polyText, squaredMiss, lineLossGrad, sliceInW, sliceInB,
-  chainSlopes, missChain,
+  chainSlopes, missChain, lineLoss, directionalSlope, directionAt, gradLength, lossContour,
 } from "./calculus-math.mjs";
 import { denoise } from "./analytic-math.mjs";
 import { fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { drawCurveWithTangent, drawSlices, drawGraph, GRAPH_NARROW, spokenSlider } from "./calculus-shared.mjs";
+import { drawCurveWithTangent, drawSlices, drawGraph, GRAPH_NARROW, drawContourMap, spokenSlider } from "./calculus-shared.mjs";
 
 const f4 = (x) => fmt(x, 4);
 
@@ -97,10 +97,48 @@ function chainWidget(host) {
     setReadoutRows(g.readout, [
       `Slopes ${s.map((x) => fmt(x)).join(", ")}`,
       `Multiplied: ${fmt(product)}`,
-      `Nudge 0.01 gives ${f4(secantSlope(throughChain, a, 0.01))}`,
+      `Nudge check ${f4(secantSlope(throughChain, a, 0.01))}`,
     ]);
   };
   g.controls.append(spokenSlider({ label: "Weight, w", min: 0, max: 4, step: 0.5, value: a, format: (v) => fmt(v), onInput: (v) => { a = v; draw(); } }).el);
+  host.append(g.root);
+  draw();
+}
+
+/* ---------- 4. Gradients ---------- */
+const POINTS = [{ x: 0, y: 1 }, POINT], LOWEST = [2, 1];   // every squared miss here is the TOTAL over both points
+const STANDS = { guess: { at: [1, 1], label: "w = 1, b = 1 (our guess)" }, beyond: { at: [3, 1], label: "w = 3, b = 1" }, lowest: { at: LOWEST, label: "w = 2, b = 1 (the lowest point)" } };
+const START_ANGLE = 37;        // (0.8, 0.6) at two decimals, the direction in the text
+const ARROW_SCALE = 0.15;      // the gradient arrow is drawn shorter than its length, or it would leave the map
+function gradientWidget(host) {
+  const g = widgetShell({
+    title: "Turn around on the map",
+    narrowViewBox: GRAPH_NARROW,
+    description: "A map seen from above, with w across and b up. Oval contour lines join places with the same total squared miss, and a small ring marks the lowest point, at w = 2 and b = 1. A round point marks where you stand, on a thicker contour line. A burgundy arrow from it shows the gradient, crossing the contour line at a right angle; it is drawn shorter than its real length. A teal arrow of length 1 shows the direction you face. The total, the gradient, your direction and the slope that way are written below.",
+  });
+  let stand = "guess", angle = START_ANGLE;
+  const draw = () => {
+    const at = STANDS[stand].at, here = lineLoss(POINTS, ...at), grad = lineLossGrad(POINTS, ...at).map((v) => v + 0), u = directionAt(angle);
+    const levels = [1, 4, 9, 16, 25, 36];
+    drawContourMap(g.canvas, {
+      contours: levels.map((c) => ({ loop: lossContour(POINTS, LOWEST, c), label: c === 4 || c === 9 ? fmt(c) : "", strong: c === here })),
+      arrows: [
+        { from: at, to: at.map((v, i) => v + ARROW_SCALE * grad[i]), color: "burgundy", width: 4.5 },
+        { from: at, to: at.map((v, i) => v + u[i]), color: "teal" },
+      ],
+      at, lowest: LOWEST, names: { x: "w", y: "b" },
+    });
+    setReadoutRows(g.readout, [
+      `Total squared miss ${fmt(here)}`,
+      `Gradient (${fmt(grad[0])}, ${fmt(grad[1])})`,
+      `You face (${fmt(u[0])}, ${fmt(u[1])})`,
+      `Slope that way ${fmt(directionalSlope(grad, u))}`,
+    ]);
+  };
+  g.controls.append(
+    spokenSlider({ label: "Direction you face", min: -180, max: 180, step: 1, value: angle, format: (v) => `${fmt(v)}°`, onInput: (v) => { angle = v; draw(); } }).el,
+    radios({ legend: "Where you stand", name: "gradient-stand", value: stand, onChange: (v) => { stand = v; draw(); }, options: Object.entries(STANDS).map(([value, s]) => ({ value, label: s.label })) }),
+  );
   host.append(g.root);
   draw();
 }
@@ -149,6 +187,18 @@ const stepperData = {
       { title: "Check it with a nudge", text: `Raise w by 0.01, run all three steps again, and divide the change by 0.01: ${near(0.01)}. With 0.001 it’s ${near(0.001)}. The nudges are heading for ${fmt(product)}, so we can trust the product.`, tex: `\\dfrac{L(1.001)-L(1)}{0.001}=${texOf(near(0.001))}` },
     ];
   },
+  gradient() {
+    const miss = POINTS.map((p) => p.x + 1 - p.y), total = lineLoss(POINTS, 1, 1), gr = lineLossGrad(POINTS, 1, 1), u = [0.8, 0.6];
+    const parts = POINTS.map((p, i) => [2 * miss[i] * p.x + 0, 2 * miss[i]]), len = gradLength(gr), down = gr.map((v) => -v / len);
+    return [
+      { title: "Find the misses and the total", text: `At x = 0 the guess predicts 1 and the target is 1, so the miss is ${fmt(miss[0])}. At x = 2 it predicts 3 and the target is 5, so the miss is ${fmt(miss[1])}. The total squared miss is ${total}. (The average would be ${total / POINTS.length}. We’ll stay with the total.)`, tex: `L=${miss[0]}^2+(${miss[1]})^2=${total}` },
+      { title: "Slope of the total in w", text: `The chain rule gives each point 2 × miss × x, and the slopes of a sum add. The first point has no miss, so it adds ${fmt(parts[0][0])}. The second adds 2 × (−2) × 2 = ${fmt(parts[1][0])}.`, tex: `\\frac{\\partial L}{\\partial w}=${parts[0][0]}+(${parts[1][0]})=${gr[0]}` },
+      { title: "Slope of the total in b", text: `Raising b moves every prediction by the same amount, so here each point gives 2 × miss: ${fmt(parts[0][1])} from the first and ${fmt(parts[1][1])} from the second.`, tex: `\\frac{\\partial L}{\\partial b}=${parts[0][1]}+(${parts[1][1]})=${gr[1]}` },
+      { title: "Put them in one vector", text: `The gradient of the total is (${fmt(gr[0])}, ${fmt(gr[1])}). Both entries are negative, so the arrow points towards smaller w and smaller b. That way the total goes up fastest.`, tex: `\\nabla L=(${gr[0]},\\,${gr[1]})` },
+      { title: "Slope in another direction", text: `Face (0.8, 0.6). Its length is 1, because 0.64 + 0.36 = 1. Take the dot product with the gradient: −8 × 0.8 is ${fmt(gr[0] * u[0])}, −4 × 0.6 is ${fmt(gr[1] * u[1])}, and together they make ${fmt(directionalSlope(gr, u))}. This way is steeply downhill.`, tex: `(${gr[0]})(0.8)+(${gr[1]})(0.6)=${texOf(fmt(directionalSlope(gr, u)))}` },
+      { title: "Compare with straight downhill", text: `Exactly opposite the gradient is the direction (${fmt(down[0])}, ${fmt(down[1])}), rounded. The slope there is minus the gradient’s length: about ${fmt(directionalSlope(gr, down))}. A little steeper than ${fmt(directionalSlope(gr, u))}, and no direction beats it.`, tex: `-\\|\\nabla L\\|=-\\sqrt{(${gr[0]})^2+(${gr[1]})^2}=-\\sqrt{${fmt(gr[0] ** 2 + gr[1] ** 2)}}\\approx ${texOf(fmt(-len))}` },
+    ];
+  },
 };
 
 /* ---------- numbers quoted in the prose ---------- */
@@ -193,9 +243,18 @@ Object.assign(calcs, {
   chainSlope: () => f4(chainSlopes(CHAIN, 1).product),
   chainAt2: () => f4(chainSlopes(CHAIN, 2).product),
 });
+Object.assign(calcs, {
+  totalMiss: () => f4(lineLoss(POINTS, 1, 1)),
+  averageMiss: () => f4(lineLoss(POINTS, 1, 1) / POINTS.length),
+  gradW: () => f4(lineLossGrad(POINTS, 1, 1)[0]),
+  gradB: () => f4(lineLossGrad(POINTS, 1, 1)[1]),
+  gradLen: () => fmt(gradLength(lineLossGrad(POINTS, 1, 1))),
+  slopeFacing: () => f4(directionalSlope(lineLossGrad(POINTS, 1, 1), [0.8, 0.6])),
+  slopeDown: () => fmt(-gradLength(lineLossGrad(POINTS, 1, 1))),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { secant: secantWidget, slices: slicesWidget, chain: chainWidget };
+const widgetMounts = { secant: secantWidget, slices: slicesWidget, chain: chainWidget, gradient: gradientWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

@@ -330,3 +330,7 @@
 @container (min-width: 490px) { [data-widget="slices"] .widget-reserve { min-height: 227px; } }
 [data-widget="chain"] .widget-reserve { min-height: 227px; }
 @container (min-width: 264px) { [data-widget="chain"] .widget-reserve { min-height: 203px; } }
+[data-widget="gradient"] .widget-reserve { min-height: 418px; }
+@container (min-width: 302px) { [data-widget="gradient"] .widget-reserve { min-height: 409px; } }
+@container (min-width: 490px) { [data-widget="gradient"] .widget-reserve { min-height: 328px; } }
+@container (min-width: 586px) { [data-widget="gradient"] .widget-reserve { min-height: 319px; } }

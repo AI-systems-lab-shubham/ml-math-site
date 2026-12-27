@@ -76,3 +76,30 @@ export function drawGraph(canvas, { nodes, edges }) {
     if (n.slope != null) text(canvas, n.col && n.col !== "mid" ? x : x + 14, y + HALF_H + 32, `slope ${n.slope}`, { "text-anchor": n.col && n.col !== "mid" ? "middle" : "start", style: "fill:var(--c-teal)" });
   }
 }
+
+/** An arrow between two points in drawing units. */
+function drawnArrow(parent, [x0, y0], [x1, y1], color, width) {
+  const len = Math.hypot(x1 - x0, y1 - y0);
+  if (len < 1) return;
+  const ux = (x1 - x0) / len, uy = (y1 - y0) / len, head = 14, bx = x1 - ux * head, by = y1 - uy * head;
+  svg("line", { x1: x0, y1: y0, x2: bx, y2: by, style: stroke(color, width) }, parent);
+  svg("polygon", { points: `${x1},${y1} ${bx - uy * 6.5},${by + ux * 6.5} ${bx + uy * 6.5},${by - ux * 6.5}`, style: fillOf(color) }, parent);
+}
+/**
+ * A contour map with one scale on both axes, so right angles look right. contours: [{ loop: [[x, y], ...], label, strong }];
+ * arrows: [{ from, to, color, width }] in data units; `at` is the point you stand on, `lowest` gets a small ring.
+ */
+export function drawContourMap(canvas, { contours, arrows, at, lowest, names }) {
+  canvas.replaceChildren();
+  const win = { xMin: -1.5, xMax: 4.5, yMin: -2, yMax: 4, left: 152, right: 488, top: 24, bottom: 360 };
+  const s = drawAxes(canvas, win), { sx, sy, plot } = s, pt = ([x, y]) => [sx(x), sy(y)];
+  for (const c of contours) svg("polyline", { points: c.loop.map((p) => pt(p).join(",")).join(" "), style: stroke(c.strong ? "navy" : "blue", c.strong ? 3 : 1.5) }, plot);
+  for (const c of contours.filter((k) => k.label)) {
+    const low = c.loop.reduce((m, p) => (p[0] > lowest[0] - 0.05 && p[0] < lowest[0] + 0.05 && p[1] < m[1] ? p : m), lowest);
+    text(canvas, sx(lowest[0]), sy(low[1]) + 5, c.label, { "text-anchor": "middle", style: "fill:var(--c-blue);stroke:var(--paper);stroke-width:6;paint-order:stroke" });
+  }
+  svg("circle", { cx: sx(lowest[0]), cy: sy(lowest[1]), r: 5, style: `${stroke("ochre", 2.5)}` }, plot);
+  for (const a of arrows) drawnArrow(plot, pt(a.from), pt(a.to), a.color, a.width ?? 3.5);
+  svg("circle", { cx: sx(at[0]), cy: sy(at[1]), r: 6.5, style: `${fillOf("navy")};stroke:var(--paper);stroke-width:2` }, plot);
+  axisNames(canvas, s, win, names);
+}

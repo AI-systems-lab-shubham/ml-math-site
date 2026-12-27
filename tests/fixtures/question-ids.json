@@ -32,5 +32,6 @@
   "m03-trace": {"predict": ["tr-a", "tr-b"], "spot": ["spot-m03-trace-table"]},
   "m04-derivatives": {"predict": ["avg-square"], "spot": ["spot-m04-derivatives-speed"]},
   "m04-partial-derivatives": {"predict": ["x-of-two"], "spot": ["spot-m04-partial-derivatives-oven"]},
-  "m04-chain-rule": {"predict": ["square-of-line"], "spot": ["spot-m04-chain-rule-gears"]}
+  "m04-chain-rule": {"predict": ["square-of-line"], "spot": ["spot-m04-chain-rule-gears"]},
+  "m04-gradients": {"predict": ["steepest"], "spot": ["spot-m04-gradients-tent"]}
 }
