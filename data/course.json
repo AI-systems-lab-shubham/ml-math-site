@@ -813,7 +813,7 @@
       "title": "Vector calculus",
       "path": "modules/04-vector-calculus/",
       "status": "built",
-      "summary": "Derivatives, gradients, the chain rule and backpropagation.",
+      "summary": "Derivatives, partial derivatives, the chain rule, gradients and backpropagation: from the slope at one point to every slope in a small network.",
       "minutes": 73,
       "prerequisites": [
         "m00",

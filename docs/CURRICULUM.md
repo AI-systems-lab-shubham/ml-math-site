@@ -62,7 +62,8 @@ _All six concepts built, one page each under `modules/03-matrix-decompositions/`
 ## Core path, Modules 4 to 7
 Thirteen concepts, planned in `docs/CORE-PLAN.md` (examples, questions, sources). Everything else in Modules 4 to 9 is under "Going deeper (later)" below and stays out of `course.json` until we decide to build it.
 
-## [ ] Module 4: Vector calculus. MML Ch 5
+## [x] Module 4: Vector calculus. MML Ch 5
+_All five core concepts built, one page each under `modules/04-vector-calculus/` (the overview), following `docs/CORE-PLAN.md`. Partial derivatives to Backpropagation share the fit-a-line example; every loss number is labelled as a total or an average. Drawings shared with later modules are in `assets/js/calculus-shared.mjs`. Claims are in `docs/CLAIMS.md`._
 - Derivatives as slope and rate of change (F), with limits explained in plain words
 - Partial derivatives (F)
 - **Chain rule** (F)

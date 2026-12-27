@@ -41,6 +41,11 @@ test("Continue: each Module 3 concept continues to the next one", () => {
 test("Continue: Low-rank approximation, the last concept of Module 3, continues to the Module 4 overview", () => {
   assert.deepEqual(continueTarget(course, "m03-low-rank"), { kind: "module", path: "modules/04-vector-calculus/", title: "Vector calculus", id: "m04" });
 });
+test("Continue: each Module 4 concept continues to the next one", () => {
+  const ids = ["m04-derivatives", "m04-partial-derivatives", "m04-chain-rule", "m04-gradients", "m04-backpropagation"];
+  assert.deepEqual(course.modules.find((m) => m.id === "m04").concepts.map((c) => c.id), ids);
+  ids.slice(0, -1).forEach((id, i) => assert.equal(continueTarget(course, id).id, ids[i + 1]));
+});
 test("Continue: the last built concept of the course has no target, and every other built concept has one", () => {
   const ids = course.modules.filter((m) => m.status === "built").flatMap((m) => m.concepts).filter((c) => c.status === "built").map((c) => c.id);
   assert.equal(continueTarget(course, ids.at(-1)), null);
