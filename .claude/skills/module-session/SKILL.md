@@ -60,7 +60,7 @@ node tests/e2e/widget-inputs.mjs --pages <id>    # its number boxes, if it has a
 node tests/e2e/checks.mjs --pages <id>           # its questions from data/checks
 node tests/e2e/quiz.mjs                          # Spot it order and saved answers (always every page)
 ```
-A new or changed widget first needs `node tools/measure-widgets.mjs --write`. These commands do not cover other pages: if a card needed a change to a shared file (`site.css`, `shell.mjs`, `widgets.mjs`, ...), say so and let the user choose between a `--full` then and waiting for the one at the end. CI runs `--full` again on the pull request, which is opened only when no concept of the module is still planned.
+A new or changed widget first needs `node tools/measure-widgets.mjs --write --pages <id>`. These commands do not cover other pages: if a card needed a change to a shared file (`site.css`, `shell.mjs`, `widgets.mjs`, ...), say so and let the user choose between a `--full` then and waiting for the one at the end. CI runs `--full` again on the pull request, which is opened only when no concept of the module is still planned.
 
 Anything FAIL, or a browser step that is SKIPPED, counts as a failure. The email check may be SKIPPED while NOREPLY_EMAIL is unset; that is not a failure. If the user's prompt gives a different check plan for this session, follow the prompt. Fix each real finding and re-run; stop after two fix rounds and list what is still open. Never loosen an allow-list or a budget to make a check pass; if a check looks wrong, say so and let the user decide. If `ui-reviewer` cannot view images, say so and treat visual judgement as unverified.
 
