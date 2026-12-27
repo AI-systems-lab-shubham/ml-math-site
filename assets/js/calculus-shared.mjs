@@ -44,13 +44,13 @@ export function drawSlices(canvas, panels) {
   canvas.replaceChildren();
   panels.forEach((p, i) => {
     const left = i === 0 ? 48 : 368, right = left + 248;
-    drawCurveWithTangent(canvas, { ...p, win: { ...p.win, left, right, top: 62 }, h: 0, clear: false });
+    drawCurveWithTangent(canvas, { ...p, win: { ...p.win, left, right, top: 80 }, h: 0, clear: false });
     text(canvas, (left + right) / 2, 28, p.title, { "text-anchor": "middle" });
   });
 }
 
-/** The part of a computation graph a phone shows: the middle of the drawing, so its text stays readable. */
-export const GRAPH_NARROW = "96 0 448 400";
+/** What a phone shows of a drawing that uses only its middle, so the text stays readable; a computation graph gets some air above and below. */
+export const MIDDLE_VIEW = "96 0 448 400", GRAPH_VIEW = "0 -12 640 424", GRAPH_NARROW = "96 -12 448 424";
 const ROWS = [32, 142, 252, 362], COLS = { left: 174, mid: 320, right: 466 }, HALF_W = 52, HALF_H = 29;
 /**
  * A computation graph, top to bottom. nodes: { id: { row 0-3, col, name, value, on, slope, side } }; `value` null draws an empty box,
@@ -80,16 +80,16 @@ export function drawGraph(canvas, { nodes, edges }) {
 }
 
 /** An arrow between two points in drawing units. */
-function drawnArrow(parent, [x0, y0], [x1, y1], color, width) {
+function drawnArrow(parent, [x0, y0], [x1, y1], color, width, dash = "") {
   const len = Math.hypot(x1 - x0, y1 - y0);
   if (len < 1) return;
   const ux = (x1 - x0) / len, uy = (y1 - y0) / len, head = 14, bx = x1 - ux * head, by = y1 - uy * head;
-  svg("line", { x1: x0, y1: y0, x2: bx, y2: by, style: stroke(color, width) }, parent);
+  svg("line", { x1: x0, y1: y0, x2: bx, y2: by, style: stroke(color, width, dash && `stroke-dasharray:${dash}`) }, parent);
   svg("polygon", { points: `${x1},${y1} ${bx - uy * 6.5},${by + ux * 6.5} ${bx + uy * 6.5},${by - ux * 6.5}`, style: fillOf(color) }, parent);
 }
 /**
  * A contour map with one scale on both axes, so right angles look right. contours: [{ loop: [[x, y], ...], label, strong }];
- * arrows: [{ from, to, color, width }] in data units; `at` is the point you stand on, `lowest` gets a small ring.
+ * arrows: [{ from, to, color, width, dash }] in data units; `at` is the point you stand on, `lowest` gets a small ring.
  */
 export function drawContourMap(canvas, { contours, arrows, at, lowest, names }) {
   canvas.replaceChildren();
@@ -101,7 +101,9 @@ export function drawContourMap(canvas, { contours, arrows, at, lowest, names }) 
     text(canvas, sx(lowest[0]), sy(low[1]) + 5, c.label, { "text-anchor": "middle", style: "fill:var(--c-blue);stroke:var(--paper);stroke-width:6;paint-order:stroke" });
   }
   svg("circle", { cx: sx(lowest[0]), cy: sy(lowest[1]), r: 5, style: `${stroke("ochre", 2.5)}` }, plot);
-  for (const a of arrows) drawnArrow(plot, pt(a.from), pt(a.to), a.color, a.width ?? 3.5);
+  for (const a of arrows) drawnArrow(plot, pt(a.from), pt(a.to), a.color, a.width ?? 3.5, a.dash);
   svg("circle", { cx: sx(at[0]), cy: sy(at[1]), r: 6.5, style: `${fillOf("navy")};stroke:var(--paper);stroke-width:2` }, plot);
   axisNames(canvas, s, win, names);
+  // Contour lines can pass behind the two names just added: a halo keeps them readable.
+  for (const t of [...canvas.children].slice(-2)) t.setAttribute("style", "stroke:var(--paper);stroke-width:6;paint-order:stroke");
 }

@@ -10,7 +10,7 @@ import { denoise } from "./analytic-math.mjs";
 import { fmt, html, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { drawCurveWithTangent, drawSlices, drawGraph, GRAPH_NARROW, drawContourMap, spokenSlider } from "./calculus-shared.mjs";
+import { drawCurveWithTangent, drawSlices, drawGraph, GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, drawContourMap, spokenSlider } from "./calculus-shared.mjs";
 
 const f4 = (x) => fmt(x, 4);
 
@@ -80,7 +80,7 @@ const CHAIN = missChain(POINT, 1), throughChain = (w) => chainSlopes(CHAIN, w).v
 function chainWidget(host) {
   const g = widgetShell({
     title: "Follow a nudge down the chain",
-    narrowViewBox: GRAPH_NARROW,
+    viewBox: GRAPH_VIEW, narrowViewBox: GRAPH_NARROW,
     description: "Four boxes in a column, joined by arrows pointing down: the weight w, the prediction, the miss and the squared miss. Each box shows its current value. Each arrow carries the slope of its own step, written in teal. Changing w changes the values; the first two slopes stay the same and the last one changes with the miss. The three slopes, their product and the result of a small nudge are written below.",
   });
   let a = 1;
@@ -98,7 +98,7 @@ function chainWidget(host) {
     setReadoutRows(g.readout, [
       `Slopes ${s.map((x) => fmt(x)).join(", ")}`,
       `Multiplied: ${fmt(product)}`,
-      `Nudge check ${f4(secantSlope(throughChain, a, 0.01))}`,
+      `Slope from a nudge ${f4(secantSlope(throughChain, a, 0.01))}`,
     ]);
   };
   g.controls.append(spokenSlider({ label: "Weight, w", min: 0, max: 4, step: 0.5, value: a, format: (v) => fmt(v), onInput: (v) => { a = v; draw(); } }).el);
@@ -114,8 +114,8 @@ const ARROW_SCALE = 0.15;      // the gradient arrow is drawn shorter than its l
 function gradientWidget(host) {
   const g = widgetShell({
     title: "Turn around on the map",
-    narrowViewBox: GRAPH_NARROW,
-    description: "A map seen from above, with w across and b up. Oval contour lines join places with the same total squared miss, and a small ring marks the lowest point, at w = 2 and b = 1. A round point marks where you stand, on a thicker contour line. A burgundy arrow from it shows the gradient, crossing the contour line at a right angle; it is drawn shorter than its real length. A teal arrow of length 1 shows the direction you face. The total, the gradient, your direction and the slope that way are written below.",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "A map seen from above, with w across and b up. Oval contour lines join places with the same total squared miss, and a small ring marks the lowest point, at w = 2 and b = 1. A round point marks where you stand, on a thicker contour line. A burgundy arrow from it shows the gradient, crossing the contour line at a right angle; it is drawn shorter than its real length. A dashed teal arrow of length 1 shows the direction you face. The total, the gradient, your direction and the slope that way are written below.",
   });
   let stand = "guess", angle = START_ANGLE;
   const draw = () => {
@@ -125,7 +125,7 @@ function gradientWidget(host) {
       contours: levels.map((c) => ({ loop: lossContour(POINTS, LOWEST, c), label: c === 4 || c === 9 ? fmt(c) : "", strong: c === here })),
       arrows: [
         { from: at, to: at.map((v, i) => v + ARROW_SCALE * grad[i]), color: "burgundy", width: 4.5 },
-        { from: at, to: at.map((v, i) => v + u[i]), color: "teal" },
+        { from: at, to: at.map((v, i) => v + u[i]), color: "teal", dash: "7 5" },
       ],
       at, lowest: LOWEST, names: { x: "w", y: "b" },
     });
@@ -136,9 +136,11 @@ function gradientWidget(host) {
       `Slope that way ${fmt(directionalSlope(grad, u))}`,
     ]);
   };
+  g.controls.before(html("p", { class: "muted map-legend" },
+    ...["Solid arrow: gradient, shortened", "Dashed arrow: the way you face", "Ring: the lowest point"].map((t) => html("span", { text: t }))));
   g.controls.append(
-    spokenSlider({ label: "Direction you face", min: -180, max: 180, step: 1, value: angle, format: (v) => `${fmt(v)}°`, onInput: (v) => { angle = v; draw(); } }).el,
     radios({ legend: "Where you stand", name: "gradient-stand", value: stand, onChange: (v) => { stand = v; draw(); }, options: Object.entries(STANDS).map(([value, s]) => ({ value, label: s.label })) }),
+    spokenSlider({ label: "Direction you face", min: -180, max: 180, step: 1, value: angle, format: (v) => `${fmt(v)}°`, onInput: (v) => { angle = v; draw(); } }).el,
   );
   host.append(g.root);
   draw();
@@ -149,7 +151,7 @@ const NET = { ...POINT, w1: 4, w2: 0.25, b: 1 };   // the weight w = 1, split in
 function backpropWidget(host) {
   const g = widgetShell({
     title: "Forwards, then backwards",
-    narrowViewBox: GRAPH_NARROW,
+    viewBox: GRAPH_VIEW, narrowViewBox: GRAPH_NARROW,
     description: "A small network as a column of boxes joined by arrows: the input x, then h, then the prediction, then the squared miss L. The first weight feeds h from the left; the second weight and b feed the prediction from the left and the right. Going forwards, the empty boxes fill with values from the top down. Going backwards, the slope of the loss appears under one box after another, starting at the prediction and ending at the first weight. The box being worked on has a thick outline. The calculation of each step is written below.",
   });
   const f = forwardBackward(NET), s = f.slopes, t = NET.y;

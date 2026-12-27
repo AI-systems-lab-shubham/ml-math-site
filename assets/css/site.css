@@ -227,7 +227,7 @@ svg .label { font-size: calc(14.5px * var(--ts, 1)); font-weight: 600; }
 .stepper-body .step-title { font-weight: 600; margin-bottom: var(--s2); }
 .stepper-nav { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s3); }
 .stepper-count { color: var(--muted); font-size: .9375rem; }
-.stepper button:disabled, .button:disabled { opacity: .45; cursor: not-allowed; }
+.stepper button:disabled, .button:disabled, .button-secondary:disabled { opacity: .45; cursor: not-allowed; }
 
 .check { border: 1px solid var(--rule); background: var(--bone); border-radius: 12px; padding: var(--s4); margin: 0 0 var(--s4); max-width: 68ch; }
 .check fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -694,3 +694,7 @@ main:focus { outline: none; }
 @container (min-width: 318px) { [data-widget="angle"] .readout-row:nth-child(3) { --lines: 4; } }
 @container (min-width: 362px) { [data-widget="angle"] .readout-row:nth-child(3) { --lines: 3; } }
 @container (min-width: 490px) { [data-widget="angle"] .readout-row:nth-child(3) { --lines: 2; } }
+
+/* Module 4, the contour map: one short line per mark, so the height never depends on how text wraps. */
+.map-legend { margin: var(--s3) 0 0; font-size: .9375rem; }
+.map-legend span { display: block; white-space: nowrap; }
