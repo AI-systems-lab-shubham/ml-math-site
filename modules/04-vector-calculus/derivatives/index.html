@@ -121,7 +121,7 @@
         <li>a step of 0.1 gives <span data-calc="avg01">6.1</span></li>
         <li>a step of 0.01 gives <span data-calc="avg001">6.01</span></li>
       </ul>
-      <p>The averages are settling on <span data-calc="slope3">6</span>. “Settling” has an exact meaning. Pick any gap around 6, as small as you like. Once the step is short enough, every average slope stays inside that gap, whether you step to the right or to the left. The number they settle on is called their <span class="term" data-term="limit">limit</span>.</p>
+      <p>The averages get as close to <span data-calc="slope3">6</span> as you like, from either side, and the number they settle on is called their <span class="term" data-term="limit">limit</span>.</p>
       <p>Why not set the step to 0 and be done? Because then the rise is 0 and the run is 0, and 0 ÷ 0 has no answer. A limit gets around that. It tells us where the averages are heading, and we never have to arrive.</p>
       <p>That limit is the <span class="term" data-term="derivative">derivative</span>: the slope of the curve at one point. We write f′(3) = 6 and read it as “f prime of 3 is 6”. For any <span class="term" data-term="function">function</span> f and any point x:</p>
       <div class="math-display" data-tex-display="\htmlData{sym=derivAtX}{f'(x)}=\lim_{\htmlData{sym=stepH}{h}\to 0}\dfrac{f(x+\htmlData{sym=stepH}{h})-f(x)}{\htmlData{sym=stepH}{h}}">f′(x) = lim (h → 0) of (f(x + h) − f(x)) / h</div>
@@ -132,7 +132,7 @@
     <section data-stage="picture">
       <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
       <p>The round point stays put and the diamond is the borrowed one. The solid blue line runs through both. It’s called a <span class="term" data-term="secant-line">secant line</span>, and its slope is the average slope. The dashed teal line has the slope of the curve at the round point itself. That one is the <span class="term" data-term="tangent-line">tangent line</span>.</p>
-      <p>Slide the step towards 0 and watch the blue line turn until it lies on the teal one. Then try a step of exactly 0, and after that a negative step. Move the point to 3 and you’ll see the numbers from above. When you’re ready, switch to |x| with the point at 0 and compare the two sides.</p>
+      <p>Slide the step towards 0 and watch the blue line turn until it lies on the teal one. The widget opens on the first line of that list: the point at x = 3, a step of 1 and an average slope of <span data-calc="avg1">7</span>. Shorten the step and you’ll meet the other numbers. Then try a step of exactly 0, and after that a negative step. When you’re ready, switch to |x| with the point at 0 and compare the two sides.</p>
       <div data-widget="secant">
         <div class="widget widget-placeholder">
           <p class="widget-title">Slide the second point in</p>
@@ -167,7 +167,7 @@
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
       <p>An average hides things. A ride that averages 15 km/h may include a slow climb and a fast descent, and the average can’t tell you which one you’re in. You reach for a derivative when the rate itself keeps changing and you need it at one place.</p>
       <p>A derivative is also a good short-range forecast. At x = 3 the slope is 6, so a step of 0.1 should lift x² from 9 to about <span data-calc="nearGuess">9.6</span>. The true value is <span data-calc="nearTrue">9.61</span>. Push the same forecast out to a step of 2 and it says <span data-calc="farGuess">21</span>, when the true value is <span data-calc="farTrue">25</span>. The slope is only promised at the point, and the curve bends away from it.</p>
-      <p><strong>When there isn’t one.</strong> Stand at the corner of |x|, at x = 0. Every step to the right has an average slope of <span data-calc="cornerRight">1</span>. Every step to the left has <span data-calc="cornerLeft">−1</span>. However short the steps get, the two sides never agree, so there’s no single number to settle on and no derivative at that point. A sudden jump in a curve causes the same trouble.</p>
+      <p><strong>When there isn’t one.</strong> Stand at the corner of |x|, at x = 0. Every step to the right has an average slope of <span data-calc="cornerRight">1</span>. Every step to the left has <span data-calc="cornerLeft">−1</span>. However short the steps get, the two sides never agree, so there’s no single number to settle on and no derivative at that point. There’s no derivative at a sudden jump in a curve either.</p>
       <p>And if your data only exists at separate points, such as a shop’s sales for each day, there’s nothing between Monday and Tuesday to shrink the step into. Use the average slope from one day to the next.</p>
     </section>
 
@@ -180,6 +180,7 @@
         <li><strong>Agree on one tiny step.</strong> With 0.01 the answer at x = 3 is <span data-calc="avg001">6.01</span>. With 0.001 it’s <span data-calc="avg0001">6.001</span>. Now the slope depends on a step somebody picked, not only on the curve.</li>
         <li><strong>Use what all the short steps agree on.</strong> The number they settle on doesn’t depend on anyone’s choice. On a straight line every step already gives the same slope, so this gives that slope back.</li>
       </ol>
+      <p>“Settle on” has an exact meaning. Pick any gap around 6, as small as you like. Once the step is short enough, every average slope stays inside that gap, whether you step to the right or to the left.</p>
       <p>Now let’s find it for x² at every point at once, and not only at 3. Step from x to x + h. The new height is (x + h)², which multiplies out to x² + 2xh + h². Take away the old height, x², and the rise is 2xh + h². Divide by the run, h. We’re allowed to, because the step is never 0:</p>
       <div class="math-display" data-tex-display="\dfrac{(x+\htmlData{sym=stepH}{h})^2-x^2}{\htmlData{sym=stepH}{h}}=\dfrac{2x\htmlData{sym=stepH}{h}+\htmlData{sym=stepH}{h}^2}{\htmlData{sym=stepH}{h}}=2x+\htmlData{sym=stepH}{h}">((x + h)² − x²) / h = (2xh + h²) / h = 2x + h</div>
       <div data-checks="reveal"></div>
@@ -191,6 +192,7 @@
         <li>Multiply a function by a number and its derivative is multiplied by that number.</li>
         <li>Add two functions and their derivatives add.</li>
       </ul>
+      <p>Here’s one function that needs all four: <span data-calc="rulesFn">3x² + 5x + 2</span>. The x² part has derivative 2x, and 3 copies of it give 6x. The line 5x gives 5. The constant 2 gives 0. Add them up and the derivative is <span data-calc="rulesSlope">6x + 5</span>.</p>
     </section>
 
     <section data-stage="in-an-llm">

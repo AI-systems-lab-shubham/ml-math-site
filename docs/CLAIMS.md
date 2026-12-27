@@ -227,6 +227,7 @@ All computed numbers come from `assets/js/calculus-math.mjs` and are covered by 
 - Derivatives · the average slope of x² from x to x + h is 2x + h, so the derivative is 2x (6 at 3, −4 at −2, 0 at 0, −6 at −3) · Test: "for x² the average slope…", "every derivative formula in curves…", "the numbers typed in…".
 - Derivatives · |x| at 0 has average slope 1 on the right and −1 on the left, so no derivative · Test: "|x| at 0…".
 - Derivatives · the derivative of a constant is 0 and of mx + b is m; multiples and sums carry over · Test: "polynomials: constant, line, multiple and sum rules…".
+- Derivatives · 3x² + 5x + 2 has derivative 6x + 5 · Test: "the four rules together…".
 - Derivatives · as a forecast from x = 3, a step of 0.1 gives 9.6 (true 9.61) and a step of 2 gives 21 (true 25) · Test: "the slope as a local forecast…".
 - Derivatives · the average slope of x² from 2 to 2.5 is 4.5 (rise 2.25); 30 km in 2 hours is 15 km/h · Test: `averageSlopeOfSquare` in "answers come from tested maths…", and "secantSlope is rise over run…". The 41 km/h is invented.
 - Derivatives · the squared miss (p − 5)² = p² − 10p + 25 is 4 at p = 3 with slope 2p − 10 = −4; one data point, so total and average are the same · Test: "the squared miss…".

@@ -23,3 +23,13 @@ export const curves = {
 /** A polynomial as its coefficients, constant first: [25, -10, 1] is 25 − 10x + x². */
 export const polyValue = (c, x) => c.reduceRight((acc, a) => acc * x + a, 0);
 export const polyDerivative = (c) => (c.length < 2 ? [0] : c.slice(1).map((a, i) => a * (i + 1)));
+
+/** The polynomial as it is written, highest power first: [2, 5, 3] is "3x² + 5x + 2". Powers up to 3. */
+export function polyText(c) {
+  const terms = c.map((a, i) => ({ a, power: ["", "x", "x²", "x³"][i] })).filter((t) => t.a !== 0).reverse();
+  if (!terms.length) return "0";
+  return terms.map(({ a, power }, k) => {
+    const size = Math.abs(a) === 1 && power ? power : `${Math.abs(a)}${power}`;
+    return k === 0 ? `${a < 0 ? "−" : ""}${size}` : `${a < 0 ? " − " : " + "}${size}`;
+  }).join("");
+}

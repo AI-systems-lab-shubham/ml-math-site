@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { secantSlope, numericalDerivative, oneSidedSlopes, curves, polyValue, polyDerivative } from "../assets/js/calculus-math.mjs";
+import { secantSlope, numericalDerivative, oneSidedSlopes, curves, polyValue, polyDerivative, polyText } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ""} ${a} vs ${b}`);
@@ -68,4 +68,14 @@ test("the numbers typed in the Derivatives card's Teach it panel: at −3 the he
   assert.equal(sq(-3), 9);
   assert.equal(curves.square.slope(-3), -6);
   for (const h of [1, 0.5, 0.1, 0.01, -0.1]) near(secantSlope(sq, 3, h), 6 + h, 1e-9);
+});
+test("the four rules together: 3x² + 5x + 2 has derivative 6x + 5, and polynomials print the way the card writes them", () => {
+  const c = [2, 5, 3];
+  assert.equal(polyText(c), "3x² + 5x + 2");
+  assert.deepEqual(polyDerivative(c), [5, 6]);
+  assert.equal(polyText(polyDerivative(c)), "6x + 5");
+  assert.equal(polyText([25, -10, 1]), "x² − 10x + 25");
+  assert.equal(polyText([0, -1]), "−x");
+  assert.equal(polyText([0]), "0");
+  for (const x of [-2, 0, 1.5, 3]) near(polyValue([5, 6], x), numericalDerivative((v) => polyValue(c, v), x), 1e-6);
 });

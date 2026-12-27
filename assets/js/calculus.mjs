@@ -1,7 +1,7 @@
 // Module 4 (vector calculus): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from calculus-math.mjs (tests/calculus-math.test.mjs). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
-import { secantSlope, oneSidedSlopes, curves, polyValue, polyDerivative } from "./calculus-math.mjs";
+import { secantSlope, oneSidedSlopes, curves, polyValue, polyDerivative, polyText } from "./calculus-math.mjs";
 import { denoise } from "./analytic-math.mjs";
 import { fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage } from "./linalg-shared.mjs";
@@ -18,7 +18,7 @@ function secantWidget(host) {
     title: "Slide the second point in",
     description: "A curve with a round point on it and a diamond a short step away. The step across is drawn in ochre and the rise in burgundy. A solid blue line runs through the two points; its slope is the average slope. A dashed teal line shows the slope the curve has at the round point itself. As the step shrinks, the blue line turns until it lies on the teal one. At the corner of |x| there is no teal line. The step, the rise, the average slope and the number it settles on are written below.",
   });
-  let name = "square", x = 1, h = 1;
+  let name = "square", x = 3, h = 1;   // the first average slope in the text
   const draw = () => {
     const c = curves[name], avg = secantSlope(c.fn, x, h), own = c.slope(x);
     drawCurveWithTangent(w.canvas, { curve: c, win: WINDOWS[name], x, h, names: { x: "x", y: c.label } });
@@ -81,6 +81,8 @@ const calcs = {
   nearTrue: () => f4(sq(3.1)),
   farGuess: () => f4(forecast(2)),
   farTrue: () => f4(sq(5)),
+  rulesFn: () => polyText([2, 5, 3]),
+  rulesSlope: () => polyText(polyDerivative([2, 5, 3])),
   miss3: () => f4(polyValue(missCurve, 3)),
   missSlope3: () => f4(polyValue(polyDerivative(missCurve), 3)),
 };
