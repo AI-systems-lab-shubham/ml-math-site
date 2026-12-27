@@ -1,0 +1,56 @@
+{
+  "concept": "m04-backpropagation",
+  "items": [
+    {
+      "id": "second-weight",
+      "slot": "predict",
+      "prompt": "Split the weight differently: w₁ = 2 and w₂ = ½, with x = 2, b = 1 and target 5 as before. What is the slope of the squared miss for w₂?",
+      "answer": {
+        "fn": "slopeForSecondWeight",
+        "args": [
+          {
+            "x": 2,
+            "y": 5,
+            "w1": 2,
+            "w2": 0.5,
+            "b": 1
+          }
+        ]
+      },
+      "hint": "Run it forwards first to find h and the prediction. Then take the slope for the prediction, and multiply it by what w₂ is multiplied with.",
+      "explain": "Forwards: h = 2 × 2 = 4, and the prediction is ½ × 4 + 1 = 3, the same as before. So the slope for the prediction is still −4. A nudge to w₂ is multiplied by h = 4, which gives −4 × 4 = {answer}."
+    },
+    {
+      "id": "cake-line",
+      "slot": "spot",
+      "prompt": "On a cake line, dough is mixed, filled and boxed. The finished boxes are a little too heavy, and you want to know how much each station adds to that. Which plan works like backpropagation?",
+      "choices": [
+        {
+          "text": "Start at the finished box and pass the finding back, station by station",
+          "why": "One result, and each station’s share is worked out from the finding handed back by the station after it. Nothing is worked out twice.",
+          "correct": true
+        },
+        {
+          "text": "Start at the mixer and follow its effect to the box, then do each station",
+          "why": "That gives an answer, but the later stations are followed again for every station you test. The shared part is repeated."
+        },
+        {
+          "text": "Change every station a little at the same time, then weigh the box again",
+          "why": "You’d get one number for all the changes together, and it couldn’t tell you which station did what."
+        }
+      ]
+    },
+    {
+      "id": "start-at-loss",
+      "slot": "reveal",
+      "prompt": "You could also start at a weight and follow its nudge forwards to the loss. Predict: how many trips would that take for our two weights, and how many does it take when you start at the loss?",
+      "reasoning": "Two trips forwards, one for each weight, because each nudge starts somewhere else. Starting at the loss takes one trip: both chains end there, so the first slope serves both, and you collect the slopes for the weights as you pass them. With a million weights it’s a million trips against one."
+    },
+    {
+      "id": "reuse",
+      "slot": "explain",
+      "prompt": "In your own words: what does the forward pass keep, what does the backward pass reuse, and why does that save work?",
+      "model": "The forward pass keeps the value at every step, because the slopes are taken at those values. The backward pass starts with the slope of the loss for the prediction and hands it back step by step. Each step multiplies what it’s given by its own slope and passes the result on, so the part of the chain nearest the loss is worked out once and shared by every weight before it."
+    }
+  ]
+}

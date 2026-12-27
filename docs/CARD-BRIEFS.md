@@ -90,7 +90,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Gradients** (m04-gradients). Mode AB. Basis: judgement (joins a list of partial derivatives to an arrow on a map; no study was opened). Open with: the hillside from Partial derivatives and the question of which way is steepest. Trip-up: (find in reader test); the text names two on judgement, following the gradient when you want to go down, and expecting it to point at the lowest place. Don’t lean on: “gradient” as a synonym for the slope of a line.
 
+**Backpropagation** (m04-backpropagation). Mode B. Basis: judgement (the chain rule plus reuse; no study was opened). Open with: the question “do we have to start again for every weight?” and a recall of the Chain rule and Gradients cards. Trip-up: (find in reader test); the text names two on judgement, multiplying by the weight itself and thinking that backpropagation changes the weights. Don’t lean on: matrix notation.
+
 ## Count
-9 A, 18 AB, 8 B = 35 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives.
+9 A, 18 AB, 9 B = 36 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

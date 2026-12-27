@@ -814,7 +814,7 @@
       "path": "modules/04-vector-calculus/",
       "status": "built",
       "summary": "Derivatives, gradients, the chain rule and backpropagation.",
-      "minutes": 57,
+      "minutes": 73,
       "prerequisites": [
         "m00",
         "m01",
@@ -932,7 +932,7 @@
           "path": "modules/04-vector-calculus/backpropagation/",
           "size": "full",
           "minutes": 16,
-          "status": "planned",
+          "status": "built",
           "voice": "B",
           "objectives": [
             "Run a small network forwards and keep the value at every step",

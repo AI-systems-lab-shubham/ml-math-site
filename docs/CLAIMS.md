@@ -257,3 +257,10 @@ All computed numbers come from `assets/js/calculus-math.mjs` and are covered by 
 - Gradients · x² + y² at (3, 4) has gradient (6, 8) and steepest slope 10 · Test: `steepestSlopeOfBowl` in "answers come from tested maths…", and "x² + y² at (3, 4)…".
 - Gradients · LLM: the gradient of the loss has one entry per weight, and points where the loss rises fastest · Conceptual, from the definition, and labelled so on the card. The figure 175 billion is GPT-3’s parameter count: Brown et al., 2020, arXiv:2005.14165, abstract and Table 2.1. Checked.
 - Gradients · everyday examples (hiking map, rain, radiator, pressure map) · Conceptual; no numbers claimed.
+- Backpropagation · the weight 1 split into 4 × ¼, with x = 2, b = 1, target 5: forward 8, 3, 4 (one data point, so total and average are the same); slopes −4 (ŷ), −4 (b), −32 (w₂), −1 (h), −2 (w₁) · Test: "the two-layer example…"; each slope is compared with a numerical estimate in "every backward slope matches…".
+- Backpropagation · cross-check with the single weight: −8 × ¼ = −2 and −8 × 4 = −32 · Test: "cross-check: the pair acts like one weight…".
+- Backpropagation · with w₁ = 2 and w₂ = ½ the slope for w₂ is −16 · Test: `slopeForSecondWeight` in "answers come from tested maths…", and "w₁ = 2 and w₂ = ½…".
+- Backpropagation · 100 one-weight layers need 5050 multiplications from scratch and 199 in one backward pass, given the slope for the prediction · Test: "the count of multiplications…".
+- Backpropagation · several paths from a weight to the loss are added; two layers with only multiplication between them collapse into one · Conceptual, mathematics; stated as simplifications next to the worked example.
+- Backpropagation · LLM: a forward pass computes the states, then a backward pass carries the slopes back from the output, layer by layer; changing the weights is a separate step, in the simplest version by an amount proportional to the slope · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, pp. 534–535 (Eqs. 4 to 8). Checked.
+- Backpropagation · everyday examples (production line, trains, price of a loaf) · Conceptual; no numbers claimed.

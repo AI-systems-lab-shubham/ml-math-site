@@ -4,6 +4,7 @@ import {
   secantSlope, numericalDerivative, oneSidedSlopes, curves, polyValue, polyDerivative, polyText,
   squaredMiss, lineLoss, lineLossGrad, numericalGradient, sliceInW, sliceInB, sample, chainSlopes, lineStep, squareStep, missChain,
   directionalSlope, directionAt, gradLength, bowlGrad, lossContour,
+  forwardBackward, productsFromScratch, productsBackward,
 } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
@@ -222,4 +223,38 @@ test("every point of a drawn contour has its level, and the gradient is perpendi
 test("x² + y² at (3, 4): gradient (6, 8), steepest slope 10", () => {
   assert.deepEqual(bowlGrad(3, 4), [6, 8]); assert.equal(gradLength(bowlGrad(3, 4)), 10);
   nearAll(bowlGrad(3, 4), numericalGradient(([x, y]) => x * x + y * y, [3, 4]), 1e-6);
+});
+
+/* ---------- Backpropagation ---------- */
+const NET = { x: 2, y: 5, w1: 4, w2: 0.25, b: 1 };
+test("the two-layer example: forward 8, 3, −2, 4; backward −4, −4, −32, −1, −2", () => {
+  assert.deepEqual(forwardBackward(NET), { h: 8, yhat: 3, miss: -2, loss: 4, slopes: { yhat: -4, b: -4, w2: -32, h: -1, w1: -2 } });
+});
+test("cross-check: the pair acts like one weight w = 4 × ¼ = 1, whose slope is −8, so −8 × ¼ = −2 and −8 × 4 = −32", () => {
+  assert.equal(NET.w1 * NET.w2, 1);
+  const [gw, gb] = lineLossGrad([P], NET.w1 * NET.w2, NET.b), { slopes } = forwardBackward(NET);
+  assert.equal(gw, -8); assert.equal(slopes.w1, gw * NET.w2); assert.equal(slopes.w2, gw * NET.w1); assert.equal(slopes.b, gb);
+});
+test("every backward slope matches a numerical estimate, at the example and at 200 seeded points; swapping the two weights' slopes does not", () => {
+  const r = seededRandom(52), close = (net) => {
+    const { slopes, h, yhat } = forwardBackward(net);
+    for (const k of ["w1", "w2", "b"]) near(slopes[k], numericalDerivative((v) => forwardBackward({ ...net, [k]: v }).loss, net[k]), 1e-4, k);
+    near(slopes.yhat, numericalDerivative((v) => (v - net.y) ** 2, yhat), 1e-5); near(slopes.h, numericalDerivative((v) => (net.w2 * v + net.b - net.y) ** 2, h), 1e-5);
+  };
+  close(NET);
+  for (let i = 0; i < 200; i++) close({ x: r() * 4 - 2, y: r() * 4 - 2, w1: r() * 4 - 2, w2: r() * 4 - 2, b: r() * 4 - 2 });
+  assert.ok(Math.abs(forwardBackward(NET).slopes.w1 - numericalDerivative((v) => forwardBackward({ ...NET, w2: v }).loss, NET.w2)) > 1);
+});
+test("w₁ = 2 and w₂ = ½: h is 4, the prediction is still 3, and the slope for w₂ is −16", () => {
+  const f = forwardBackward({ ...NET, w1: 2, w2: 0.5 });
+  assert.equal(f.h, 4); assert.equal(f.yhat, 3); assert.equal(f.slopes.yhat, -4); assert.equal(f.slopes.w2, -16);
+});
+test("the count of multiplications: 100 layers need 5050 from scratch and 199 in one backward pass", () => {
+  for (const n of [1, 2, 3, 10, 100]) {
+    let scratch = 0, backward = 0;
+    for (let k = 1; k <= n; k++) scratch += k;                    // the k-th weight from the end: the slope of ŷ, k − 1 weights, and what it multiplies
+    for (let k = 1; k <= n; k++) backward += k < n ? 2 : 1;       // one for the weight, one to pass the slope back (not needed after the first layer)
+    assert.equal(productsFromScratch(n), scratch); assert.equal(productsBackward(n), backward);
+  }
+  assert.equal(productsFromScratch(100), 5050); assert.equal(productsBackward(100), 199);
 });

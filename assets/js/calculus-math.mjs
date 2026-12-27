@@ -77,3 +77,17 @@ export function lossContour(points, [w0, b0], level, count = 120) {
     return [w0 + r * p, b0 + r * q];
   });
 }
+
+/**
+ * The two-layer example h = w1·x, ŷ = w2·h + b, L = (ŷ − y)², run forwards and then backwards. The slopes are those of L, worked out
+ * from the loss back, each from the one after it. Every weight has a single path to the loss; there is no activation.
+ */
+export function forwardBackward({ x, y, w1, w2, b }) {
+  const h = w1 * x, yhat = w2 * h + b, miss = yhat - y, loss = miss ** 2;
+  const dYhat = 2 * miss, dB = dYhat, dW2 = dYhat * h, dH = dYhat * w2, dW1 = dH * x;
+  return { h, yhat, miss, loss, slopes: { yhat: dYhat, b: dB, w2: dW2, h: dH, w1: dW1 } };
+}
+/** Multiplications to get the slope for every weight in a row of n one-weight layers, given the loss's slope for the prediction:
+ *  each weight's product worked out from scratch, or one backward pass that passes its result on. */
+export const productsFromScratch = (n) => (n * (n + 1)) / 2;
+export const productsBackward = (n) => 2 * n - 1;

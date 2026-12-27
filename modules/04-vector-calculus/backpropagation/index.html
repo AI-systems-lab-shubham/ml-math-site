@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m04">
+  <meta name="concept-id" content="m04-backpropagation">
+  <title>Backpropagation - Vector calculus - ML Math</title>
+  <meta name="description" content="Backpropagation finds the slope of the loss for every weight in one trip backwards through the network, reusing each result on the way.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/calculus.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li>
+      <a href="../">4 · Vector calculus</a>
+      <ul class="sub">
+        <li><a href="../derivatives/">Derivatives</a></li>
+        <li><a href="../partial-derivatives/">Partial derivatives</a></li>
+        <li><a href="../chain-rule/">Chain rule</a></li>
+        <li><a href="../gradients/">Gradients</a></li>
+        <li><a href="./" aria-current="page">Backpropagation</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">5 · Probability and distributions</span></li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 4: Vector calculus</a></li>
+      <li><span aria-current="page">Backpropagation</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-backpropagation" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 5 of 5 in this module</p>
+      <h1>Backpropagation</h1>
+      <p class="muted">One trip forwards, one trip backwards, and every weight has its slope.</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 16 min</span>
+        <span>Before this: <a href="../chain-rule/">Chain rule</a>, <a href="../gradients/">Gradients</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Run a small network forwards and keep the value at every step</li>
+          <li>Run it backwards to find the slope of the loss for every weight</li>
+          <li>Say which results are reused, and why that saves work</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>A network has many <span class="term" data-term="weight">weights</span>, and each one needs its own slope. Do we have to start again for every weight? You already have two tools: the <a href="../chain-rule/">Chain rule</a>, which multiplies slopes along a chain, and the <a href="../gradients/">gradient</a>, which is the list we want to fill. The missing piece is the order to work in.</p>
+      <p>Take the line’s single weight, w = 1, and split it into two weights in a row: first w₁ = 4, then w₂ = ¼. Between them sits a new number, h. This is a very small network with two <span class="term" data-term="layer">layers</span>. We’ll use the one data point (2, 5) again, so the total and the average squared miss are the same number.</p>
+      <p><strong>Forwards.</strong> Send x = 2 through and keep every result. h is 4 × 2 = <span data-calc="netH">8</span>. The prediction ŷ is ¼ × 8 + 1 = <span data-calc="netPred">3</span>. The squared miss is <span data-calc="netLoss">4</span>. This is the <span class="term" data-term="forward-pass">forward pass</span>.</p>
+      <p><strong>Backwards.</strong> Now write down the chain of slopes for each weight, starting from the loss:</p>
+      <ul>
+        <li>For w₂: the loss responds to the prediction with slope −4, and the prediction responds to w₂ with slope 8. That’s −4 × 8 = <span data-calc="netDW2">−32</span>.</li>
+        <li>For w₁: −4 again, then ¼ from the prediction back to h, then 2 from h back to w₁. That’s −4 × ¼ × 2 = <span data-calc="netDW1">−2</span>.</li>
+      </ul>
+      <p>Both chains begin with the same −4. So work it out once, hand it back one step, and multiply on from there. That’s <span class="term" data-term="backpropagation">backpropagation</span>: run the chain rule from the loss towards the input, and reuse each slope for everything that lies before it. The trip itself is called the <span class="term" data-term="backward-pass">backward pass</span>.</p>
+      <div class="math-display" data-tex-display="\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=w}{w_2}}=\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=yhat}{\hat y}}\cdot \htmlData{sym=hVal}{h},\qquad\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=w}{w_1}}=\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=yhat}{\hat y}}\cdot \htmlData{sym=w}{w_2}\cdot x">∂L/∂w₂ = ∂L/∂ŷ · h, ∂L/∂w₁ = ∂L/∂ŷ · w₂ · x</div>
+      <p>Read the first as “partial L by partial w-two equals partial L by partial y hat, times h”. The second starts with the same slope and goes on for two more steps.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Here’s the network as a computation graph, with x = 2, w₁ = 4, w₂ = 0.25 and b = 1 already in place. Press Next step and the forward pass fills the empty boxes from the top down. When it reaches L, it turns round, and the slopes appear in teal from the bottom up.</p>
+      <p>On the way back, read the last line under the drawing. It names the number each step reuses. Then find the two forward values that come back into play.</p>
+      <div data-widget="backprop">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Forwards, then backwards</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A small network as a column of boxes joined by arrows: the input x, then h, then the prediction, then the squared miss L. The first weight feeds h from the left; the second weight and b feed the prediction from the left and the right. Going forwards, the empty boxes fill with values from the top down. Going backwards, the slope of the loss appears under one box after another, starting at the prediction and ending at the first weight. The box being worked on has a thick outline. The calculation of each step is written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Working back from a result to everything that shaped it is a familiar habit.</p>
+      <ul>
+        <li>A production line. A finished box is too heavy, so you start at the scales and pass the finding back, one station at a time.</li>
+        <li>A late arrival. The last train was late because its connection was late, and that one because of a signal earlier on.</li>
+        <li>The price of a loaf. How much does the shelf price move if flour goes up a little? Go back from shop to bakery to mill, and reuse the shop’s mark-up for flour, salt and yeast alike.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If there’s one final result, many things that fed into it, and you want to know how much each one matters, work backwards from the result and share what you’ve found.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s run both passes in full. The numbers are the ones from the line, so there’s a known answer to check against.</p>
+      <div data-stepper="backprop"></div>
+      <div class="callout simplified"><p><strong>Simplified: one path each.</strong> In this network every weight reaches the loss along a single path. In a real network a weight can reach the loss along many paths, and the contributions of all those paths are added. Our two layers also have nothing between them but multiplication, so they collapse into one: 4 × ¼ is the single weight 1. Real networks put a curved function between layers, so that they don’t.</p></div>
+      <p>Watch which number you multiply by. The slope for w₂ uses what w₂ is multiplied <em>with</em>, h = <span data-calc="netH">8</span>, and not w₂ itself. Going back to h it’s the other way round: there you multiply by w₂.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>Reuse sounds like a small saving with two weights. Now picture 100 layers in a row with one weight each. Working out every weight’s chain from scratch, once you have the slope for the prediction, takes <span data-calc="scratch100">5050</span> multiplications. One backward pass takes <span data-calc="backward100">199</span>, about two for each layer, and the longer the network the bigger the gap.</p>
+      <p>It works this well because there’s <strong>one loss and many weights</strong>. All the chains end in the same place, so they share their last steps. If you had one input and many outputs, the chains would share their first steps, and it’d make more sense to work forwards.</p>
+      <p><strong>What it costs.</strong> Memory. The backward pass needs values from the forward pass, such as h = 8, so they have to be kept until it gets back to them.</p>
+      <p><strong>What it isn’t.</strong> Backpropagation doesn’t change any weight. It tells you the slope for each one. What you do with the slopes is a separate step.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span> from the chain rule</p>
+      <p>We want the slope of one loss for every weight. Let’s try the obvious ways first.</p>
+      <ol>
+        <li><strong>Nudge each weight and run the network again.</strong> It works, but it takes one extra run for every weight, and each answer is only an estimate.</li>
+        <li><strong>Write out the chain for each weight.</strong> Now the slopes are exact. But look at the chains side by side: −4 × 8 and −4 × ¼ × 2. The −4 is worked out twice, and in a longer network whole stretches are repeated.</li>
+        <li><strong>Work out the shared part once.</strong> The chains share the end nearest the loss. So start there, and give each box the slope of the loss for <em>its</em> value before you go further back.</li>
+      </ol>
+      <div data-checks="reveal"></div>
+      <p>What does each step have to do? Take a box that computes w × h + b, and suppose the slope of the loss for its result is s. A nudge to b goes straight through, so b gets s. A nudge to w is multiplied by h, so w gets s × h. A nudge to h is multiplied by w, so h gets s × w, and that becomes the s for the box before. Three small rules, repeated until you reach the input.</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>Rumelhart, Hinton and Williams (1986) describe this procedure for networks with many layers. A forward pass computes the state of every unit. A backward pass then starts at the output and carries the slopes of the error back, layer by layer, until every weight has one. The title of their paper describes it: “Learning representations by back-propagating errors”.</p>
+      <p>Training repeats two separate steps. The backward pass <strong>finds</strong> the slopes. Then another rule <strong>changes</strong> the weights, using those slopes. In the paper’s simplest version, each weight moves by an amount proportional to its slope, in the downhill direction.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> A language model passes long lists of numbers between its layers, not one number, and its weights reach the <span class="term" data-term="loss">loss</span> along many paths whose contributions are added. The order is the same: forwards to the loss, then backwards, reusing as you go.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“A network is a chain of steps that ends in one number, the loss. First run it forwards and keep every result. Now ask how the loss responds to the last step. That’s one slope. Use it to get the slope for the step before, and that one for the step before it. Each weight you pass on the way gets its slope with one more multiplication. You never start from scratch, because everything after a weight has already been dealt with. That’s backpropagation.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Tracing a fault back along a production line: each station receives a finding, works out its own share and passes the rest back. <em>Where it breaks down:</em> an inspector is looking for the one station at fault. Backpropagation doesn’t blame a single weight. It gives every one of them a slope.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw x, h, ŷ and L in a column, with w₁ feeding h, and w₂ and b feeding ŷ.</li><li>Fill in the values from the top: 2, 8, 3, 4.</li><li>Write −4 under ŷ, in another colour.</li><li>From that −4, get the slopes for b (−4), w₂ (−32) and h (−1).</li><li>From the −1, get the slope for w₁ (−2). Circle every number that was used twice.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Is it different from the chain rule?</strong> The maths is the chain rule. Backpropagation is the order you do it in, so that nothing is worked out twice.</p>
+      <p><strong>Why is the slope for w₂ so much bigger than for w₁?</strong> A nudge to w₂ is multiplied by h = 8 on its way to the prediction. A nudge to w₁ is multiplied by 2 and then by ¼, which halves it.</p>
+      <p><strong>Why do we need the slope for h, if nobody can turn h?</strong> It’s the stepping stone. Everything before h affects the loss only through h.</p>
+      <h3>Common misconception</h3>
+      <p>“Backpropagation is how the network learns.” It’s half of it. It finds the slopes; a separate step uses them to change the weights.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.6 (backpropagation and automatic differentiation).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

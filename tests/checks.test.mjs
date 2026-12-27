@@ -64,6 +64,7 @@ test("answers come from tested maths: the registry returns the values the tests 
   assert.equal(r("partialXOfSample", 2, 1), 7);
   assert.equal(r("slopeOfSquaredLine", 3, -1, 1), 12);
   assert.equal(r("steepestSlopeOfBowl", 3, 4), 10);
+  assert.equal(r("slopeForSecondWeight", { x: 2, y: 5, w1: 2, w2: 0.5, b: 1 }), -16);
   const s = svd(pattern16()).s;
   assert.ok(Math.abs(r("errorFrobSq", pattern16(), 3) - s.slice(3).reduce((t, v) => t + v * v, 0)) < 1e-9);
   assert.ok(Math.abs(r("errorSpectral", pattern16(), 3) - s[3]) < 1e-12);

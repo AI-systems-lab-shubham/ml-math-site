@@ -73,7 +73,9 @@ export function drawGraph(canvas, { nodes, edges }) {
     text(canvas, x, y - 6, n.name, { "text-anchor": "middle" });
     if (n.value != null) text(canvas, x, y + 20, n.value, { "text-anchor": "middle", style: "font-weight:400" });
     if (n.side) text(canvas, x + HALF_W + 10, y + 6, n.side, { style: "fill:var(--muted);font-weight:400" });
-    if (n.slope != null) text(canvas, n.col && n.col !== "mid" ? x : x + 14, y + HALF_H + 32, `slope ${n.slope}`, { "text-anchor": n.col && n.col !== "mid" ? "middle" : "start", style: "fill:var(--c-teal)" });
+    // A side box's slope sits higher than the middle one's: on a phone the two are wide enough to meet.
+    const aside = n.col && n.col !== "mid";
+    if (n.slope != null) text(canvas, aside ? x : x + 14, y + HALF_H + (aside ? 20 : 44), `slope ${n.slope}`, { "text-anchor": aside ? "middle" : "start", style: "fill:var(--c-teal)" });
   }
 }
 

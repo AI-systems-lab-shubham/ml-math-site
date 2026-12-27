@@ -4,9 +4,10 @@
 import {
   secantSlope, oneSidedSlopes, curves, polyValue, polyDerivative, polyText, squaredMiss, lineLossGrad, sliceInW, sliceInB,
   chainSlopes, missChain, lineLoss, directionalSlope, directionAt, gradLength, lossContour,
+  forwardBackward, productsFromScratch, productsBackward,
 } from "./calculus-math.mjs";
 import { denoise } from "./analytic-math.mjs";
-import { fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
+import { fmt, html, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
 import { drawCurveWithTangent, drawSlices, drawGraph, GRAPH_NARROW, drawContourMap, spokenSlider } from "./calculus-shared.mjs";
@@ -143,6 +144,62 @@ function gradientWidget(host) {
   draw();
 }
 
+/* ---------- 5. Backpropagation ---------- */
+const NET = { ...POINT, w1: 4, w2: 0.25, b: 1 };   // the weight w = 1, split into 4 × ¼
+function backpropWidget(host) {
+  const g = widgetShell({
+    title: "Forwards, then backwards",
+    narrowViewBox: GRAPH_NARROW,
+    description: "A small network as a column of boxes joined by arrows: the input x, then h, then the prediction, then the squared miss L. The first weight feeds h from the left; the second weight and b feed the prediction from the left and the right. Going forwards, the empty boxes fill with values from the top down. Going backwards, the slope of the loss appears under one box after another, starting at the prediction and ending at the first weight. The box being worked on has a thick outline. The calculation of each step is written below.",
+  });
+  const f = forwardBackward(NET), s = f.slopes, t = NET.y;
+  const STEPS = [
+    { row: "x = 2, target 5", note: "Forward pass next" },
+    { on: "h", row: `h = ${fmt(NET.w1)} × ${fmt(NET.x)} = ${fmt(f.h)}`, note: "Keep the 8" },
+    { on: "p", row: `ŷ = ${fmt(NET.w2)} × ${fmt(f.h)} + ${fmt(NET.b)} = ${fmt(f.yhat)}`, note: "Keep the 3" },
+    { on: "L", row: `L = (${fmt(f.yhat)} − ${t})² = ${fmt(f.loss)}`, note: "Backward pass next" },
+    { on: "p", row: `ŷ: 2 × (${fmt(f.yhat)} − ${t}) = ${fmt(s.yhat)}`, note: "Starts at the loss" },
+    { on: "b", row: `b: ${fmt(s.yhat)} × 1 = ${fmt(s.b)}`, note: `Reuses ${fmt(s.yhat)} from ŷ` },
+    { on: "w2", row: `w₂: ${fmt(s.yhat)} × ${fmt(f.h)} = ${fmt(s.w2)}`, note: `Reuses ${fmt(s.yhat)} from ŷ` },
+    { on: "h", row: `h: ${fmt(s.yhat)} × ${fmt(NET.w2)} = ${fmt(s.h)}`, note: `Reuses ${fmt(s.yhat)} from ŷ` },
+    { on: "w1", row: `w₁: ${fmt(s.h)} × ${fmt(NET.x)} = ${fmt(s.w1)}`, note: `Reuses ${fmt(s.h)} from h` },
+  ];
+  const last = STEPS.length - 1;
+  const back = html("button", { type: "button", class: "button-secondary button-small", text: "Back" });
+  const next = html("button", { type: "button", class: "button-secondary button-small", text: "Next step" });
+  let i = 0;
+  const draw = () => {
+    const value = (from, v) => (i >= from ? fmt(v) : null), slope = (from, v) => (i >= from ? fmt(v) : null);
+    const on = STEPS[i].on;
+    drawGraph(g.canvas, {
+      nodes: {
+        x: { row: 0, name: "x", value: fmt(NET.x), side: "input" },
+        w1: { row: 1, col: "left", name: "w₁", value: fmt(NET.w1), slope: slope(8, s.w1), on: on === "w1" },
+        h: { row: 1, name: "h", value: value(1, f.h), slope: slope(7, s.h), on: on === "h" },
+        w2: { row: 2, col: "left", name: "w₂", value: fmt(NET.w2), slope: slope(6, s.w2), on: on === "w2" },
+        p: { row: 2, name: "ŷ", value: value(2, f.yhat), slope: slope(4, s.yhat), on: on === "p" },
+        b: { row: 2, col: "right", name: "b", value: fmt(NET.b), slope: slope(5, s.b), on: on === "b" },
+        L: { row: 3, name: "L", value: value(3, f.loss), side: "squared miss", on: on === "L" },
+      },
+      edges: [["x", "h"], ["w1", "h"], ["h", "p"], ["w2", "p"], ["b", "p"], ["p", "L"]].map(([from, to]) => ({ from, to })),
+    });
+    setReadoutRows(g.readout, [`Step ${i} of ${last}: ${i === 0 ? "ready" : i <= 3 ? "forward" : "backward"}`, STEPS[i].row, STEPS[i].note]);
+    // Enable first, hand keyboard focus over, then disable: a disabled button cannot keep focus.
+    const focused = document.activeElement;
+    back.disabled = next.disabled = false;
+    if (i === last && focused === next) back.focus();
+    if (i === 0 && focused === back) next.focus();
+    back.disabled = i === 0; next.disabled = i === last;
+  };
+  const go = (d) => () => { i = Math.min(last, Math.max(0, i + d)); draw(); };
+  back.addEventListener("click", go(-1));
+  next.addEventListener("click", go(1));
+  g.controls.append(html("div", { class: "control" },
+    html("span", { class: "control-label", text: "Step through both passes" }), html("div", { class: "button-row" }, back, next)));
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const sq = curves.square.fn;
 const at3 = (h) => {
@@ -199,6 +256,18 @@ const stepperData = {
       { title: "Compare with straight downhill", text: `Exactly opposite the gradient is the direction (${fmt(down[0])}, ${fmt(down[1])}), rounded. The slope there is minus the gradient’s length: about ${fmt(directionalSlope(gr, down))}. A little steeper than ${fmt(directionalSlope(gr, u))}, and no direction beats it.`, tex: `-\\|\\nabla L\\|=-\\sqrt{(${gr[0]})^2+(${gr[1]})^2}=-\\sqrt{${fmt(gr[0] ** 2 + gr[1] ** 2)}}\\approx ${texOf(fmt(-len))}` },
     ];
   },
+  backprop() {
+    const f = forwardBackward(NET), s = f.slopes, one = lineLossGrad([POINT], NET.w1 * NET.w2, NET.b)[0];
+    return [
+      { title: "Forwards through the first layer", text: `x is ${NET.x} and the first weight is ${NET.w1}, so h = ${NET.w1} × ${NET.x} = ${fmt(f.h)}. We’ll need that ${fmt(f.h)} again on the way back, so keep it.`, tex: `h=w_1x=${f.h}` },
+      { title: "Forwards to the loss", text: `The second weight is ¼, so the prediction is ¼ × ${fmt(f.h)} + ${NET.b} = ${fmt(f.yhat)}. The target is ${NET.y}, the miss is ${fmt(f.miss)}, and the squared miss is ${fmt(f.loss)}.`, tex: `\\hat y=w_2h+b=${f.yhat},\\quad L=(${f.yhat}-${NET.y})^2=${f.loss}` },
+      { title: "Turn round at the loss", text: `First question: how fast does L change with the prediction? The slope of the square is 2 × the miss, 2 × (${fmt(f.miss)}) = ${fmt(s.yhat)}. Everything that follows uses this number.`, tex: `\\frac{\\partial L}{\\partial \\hat y}=${s.yhat}` },
+      { title: "One step back: b and the second weight", text: `A nudge to b reaches the prediction unchanged, so its slope is ${fmt(s.yhat)} × 1 = ${fmt(s.b)}. A nudge to w₂ is multiplied by h on the way, so its slope is ${fmt(s.yhat)} × ${fmt(f.h)} = ${fmt(s.w2)}.`, tex: `\\frac{\\partial L}{\\partial b}=${s.b},\\quad\\frac{\\partial L}{\\partial w_2}=(${s.yhat})\\cdot ${f.h}=${s.w2}` },
+      { title: "One step back: h", text: `h isn’t something we can turn, but the slope has to pass through it to reach the first weight. A nudge to h is multiplied by w₂ = ¼, so its slope is ${fmt(s.yhat)} × ¼ = ${fmt(s.h)}.`, tex: `\\frac{\\partial L}{\\partial h}=(${s.yhat})\\cdot\\tfrac14=${s.h}` },
+      { title: "Last step back: the first weight", text: `A nudge to w₁ is multiplied by x = ${NET.x} before it reaches h. We already have the slope for h, so one multiplication is enough: ${fmt(s.h)} × ${NET.x} = ${fmt(s.w1)}.`, tex: `\\frac{\\partial L}{\\partial w_1}=(${s.h})\\cdot ${NET.x}=${s.w1}` },
+      { title: "Check it against the single weight", text: `Together the two weights act like one weight, w = 4 × ¼ = 1, and its slope is ${fmt(one)}. Raise w₁ by a little and w rises by ¼ of that: ${fmt(one)} × ¼ = ${fmt(one * NET.w2)}. Raise w₂ by a little and w rises by 4 times that: ${fmt(one)} × 4 = ${fmt(one * NET.w1)}. Both agree.`, tex: `${one}\\cdot\\tfrac14=${one * NET.w2},\\quad ${one}\\cdot 4=${one * NET.w1}` },
+    ];
+  },
 };
 
 /* ---------- numbers quoted in the prose ---------- */
@@ -252,9 +321,21 @@ Object.assign(calcs, {
   slopeFacing: () => f4(directionalSlope(lineLossGrad(POINTS, 1, 1), [0.8, 0.6])),
   slopeDown: () => fmt(-gradLength(lineLossGrad(POINTS, 1, 1))),
 });
+Object.assign(calcs, {
+  netH: () => f4(forwardBackward(NET).h),
+  netPred: () => f4(forwardBackward(NET).yhat),
+  netLoss: () => f4(forwardBackward(NET).loss),
+  netDPred: () => f4(forwardBackward(NET).slopes.yhat),
+  netDB: () => f4(forwardBackward(NET).slopes.b),
+  netDW2: () => f4(forwardBackward(NET).slopes.w2),
+  netDH: () => f4(forwardBackward(NET).slopes.h),
+  netDW1: () => f4(forwardBackward(NET).slopes.w1),
+  scratch100: () => f4(productsFromScratch(100)),
+  backward100: () => f4(productsBackward(100)),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { secant: secantWidget, slices: slicesWidget, chain: chainWidget, gradient: gradientWidget };
+const widgetMounts = { secant: secantWidget, slices: slicesWidget, chain: chainWidget, gradient: gradientWidget, backprop: backpropWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });
