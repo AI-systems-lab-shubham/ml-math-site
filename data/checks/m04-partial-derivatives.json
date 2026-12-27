@@ -1,0 +1,51 @@
+{
+  "concept": "m04-partial-derivatives",
+  "items": [
+    {
+      "id": "x-of-two",
+      "slot": "predict",
+      "prompt": "For f(x, y) = x² + 3xy, what is the partial derivative for x at the point x = 2, y = 1?",
+      "answer": {
+        "fn": "partialXOfSample",
+        "args": [
+          2,
+          1
+        ]
+      },
+      "hint": "Hold y at 1 first, so the function becomes x² + 3x. Then take the ordinary derivative and put in x = 2.",
+      "explain": "With y held at 1 the function is x² + 3x, and its derivative is 2x + 3. At x = 2 that’s {answer}. The 3 is there because y was held at 1; at another y it would be a different number."
+    },
+    {
+      "id": "oven",
+      "slot": "spot",
+      "prompt": "A baker makes the same loaf three times. The dough and the baking time stay the same; only the oven temperature changes a little. What do the three loaves help to estimate?",
+      "choices": [
+        {
+          "text": "How browning changes with temperature, at that baking time",
+          "why": "Only one input moved, so this is the slope in temperature with the time held still. At a different baking time the answer could be different.",
+          "correct": true
+        },
+        {
+          "text": "How browning changes when the time and temperature both rise",
+          "why": "The baking time never moved, so these loaves say nothing about what a longer bake would do."
+        },
+        {
+          "text": "How browning changes with temperature, whatever the time",
+          "why": "The loaves were all baked for one length of time. The effect of temperature may be stronger or weaker for a longer bake."
+        }
+      ]
+    },
+    {
+      "id": "no-x",
+      "slot": "reveal",
+      "prompt": "Add a term: f(x, y) = x² + 3xy + y³. Predict: what does the y³ add to the partial derivative for x?",
+      "reasoning": "Nothing: it adds 0. While only x moves, y³ is a fixed number, and a constant has derivative 0. The 3xy term is different, because x is in it: with y held still, 3y is the number multiplying x, so that term gives 3y. The whole partial derivative for x is 2x + 3y."
+    },
+    {
+      "id": "hold-still",
+      "slot": "explain",
+      "prompt": "In your own words: what does ∂L/∂w tell you, and what happens to b while you work it out?",
+      "model": "It tells you how fast L changes when w moves a little and nothing else does. While I work it out, b keeps its current value and is treated as a plain number. It isn’t set to 0 and it isn’t ignored: a different b can give a different slope."
+    }
+  ]
+}

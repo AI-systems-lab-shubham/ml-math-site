@@ -1,12 +1,14 @@
 // Module 4 (vector calculus): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from calculus-math.mjs (tests/calculus-math.test.mjs). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
-import { secantSlope, oneSidedSlopes, curves, polyValue, polyDerivative, polyText } from "./calculus-math.mjs";
+import {
+  secantSlope, oneSidedSlopes, curves, polyValue, polyDerivative, polyText, squaredMiss, lineLossGrad, sliceInW, sliceInB,
+} from "./calculus-math.mjs";
 import { denoise } from "./analytic-math.mjs";
 import { fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { drawCurveWithTangent, spokenSlider } from "./calculus-shared.mjs";
+import { drawCurveWithTangent, drawSlices, spokenSlider } from "./calculus-shared.mjs";
 
 const f4 = (x) => fmt(x, 4);
 
@@ -40,6 +42,37 @@ function secantWidget(host) {
   draw();
 }
 
+/* ---------- 2. Partial derivatives ---------- */
+const POINT = { x: 2, y: 5 };   // the one data point; its squared miss is both the total and the average
+const SLICE_WIN = { xMin: -1.4, xMax: 6.4, yMin: -6, yMax: 38, xStep: 2, yStep: 10 };
+function slicesWidget(host) {
+  const w = widgetShell({
+    title: "Two slices through one landscape",
+    description: "Two curves side by side, both showing the squared miss. In the left one b is held still and w runs across; in the right one w is held still and b runs across. Each is a valley-shaped curve with a round point at the current w and b, and a dashed teal line with the curve’s slope at that point. Moving w slides the left point along its curve and changes the right curve. The squared miss and the two slopes are written below.",
+  });
+  let a = 1, b = 1;
+  const slice = (coeffs) => ({ fn: (v) => polyValue(coeffs, v), slope: (v) => polyValue(polyDerivative(coeffs), v) });
+  const draw = () => {
+    const [gw, gb] = lineLossGrad([POINT], a, b);
+    drawSlices(w.canvas, [
+      { title: `b held at ${fmt(b)}`, curve: slice(sliceInW(POINT, b)), win: SLICE_WIN, x: a, names: { x: "w", y: "miss²" } },
+      { title: `w held at ${fmt(a)}`, curve: slice(sliceInB(POINT, a)), win: SLICE_WIN, x: b, names: { x: "b", y: "miss²" } },
+    ]);
+    setReadoutRows(w.readout, [
+      `Predicts ${fmt(a * POINT.x + b)}, target ${POINT.y}`,
+      `Squared miss ${f4(squaredMiss(POINT, a, b))}`,
+      `Slope in w: ${f4(gw)}`,
+      `Slope in b: ${f4(gb)}`,
+    ]);
+  };
+  w.controls.append(
+    spokenSlider({ label: "Weight, w", min: 0, max: 3, step: 0.5, value: a, format: (v) => fmt(v), onInput: (v) => { a = v; draw(); } }).el,
+    spokenSlider({ label: "Intercept, b", min: -1, max: 3, step: 0.5, value: b, format: (v) => fmt(v), onInput: (v) => { b = v; draw(); } }).el,
+  );
+  host.append(w.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const sq = curves.square.fn;
 const at3 = (h) => {
@@ -58,6 +91,18 @@ const stepperData = {
       { title: "Keep shrinking", text: `A step of ${c.h} gives ${c.slope}. A step of ${d.h} gives ${d.slope}. The changes are getting smaller, and the numbers are closing in on something.`, tex: stepTex(d) },
       { title: "Come from the other side", text: `Now step to the left, because the answer shouldn't depend on which way we walk. A step of ${l.h} gives ${l.slope}, and ${m.h} gives ${m.slope}. These climb towards the same place.`, tex: stepTex(m) },
       { title: "Read off the limit", text: `From the right the slopes come down to 6, and from the left they climb to 6. So the derivative of x² at x = 3 is ${curves.square.slope(3)}: at that point, the output is rising 6 times as fast as the input.`, tex: `f'(3)=${curves.square.slope(3)}` },
+    ];
+  },
+  slices() {
+    const inW = sliceInW(POINT, 1), inB = sliceInB(POINT, 1), dW = polyDerivative(inW), dB = polyDerivative(inB);
+    const t = (c, v) => texOf(polyText(c, v)).replaceAll("²", "^2");
+    return [
+      { title: "Write down the squared miss", text: `The line predicts w × 2 + b at x = 2, and the target is 5. So the squared miss is (2w + b − 5)². At w = 1, b = 1 it’s (3 − 5)² = ${fmt(squaredMiss(POINT, 1, 1))}.`, tex: "L=(2w+b-5)^2" },
+      { title: "Hold b at 1", text: `Now b isn’t an input any more. It’s the number 1, so the bracket becomes 2w − 4. Squaring it gives ${polyText(inW, "w")}: an ordinary curve with one input, w.`, tex: `(2w-4)^2=${t(inW, "w")}` },
+      { title: "Take its derivative", text: `The rules from the Derivatives card do the rest. The w² term gives 8w, the w term gives −16, and the constant gives 0. At w = 1 the slope is ${fmt(polyValue(dW, 1))}.`, tex: `\\frac{\\partial L}{\\partial w}=${t(dW, "w")}=${polyValue(dW, 1)}` },
+      { title: "Start again with w held at 1", text: `This time w is the number and b is free. The bracket is b − 3, and its square is ${polyText(inB, "b")}.`, tex: `(b-3)^2=${t(inB, "b")}` },
+      { title: "Take that derivative", text: `The slope is ${polyText(dB, "b")}, which is ${fmt(polyValue(dB, 1))} at b = 1.`, tex: `\\frac{\\partial L}{\\partial b}=${t(dB, "b")}=${polyValue(dB, 1)}` },
+      { title: "Read the pair", text: `Both slopes are negative, so raising either input a little makes the miss smaller. The slope in w is twice the slope in b: w is multiplied by x = 2 before it reaches the prediction, so a nudge to w moves the prediction twice as far.`, tex: `\\frac{\\partial L}{\\partial w}=${polyValue(dW, 1)},\\quad\\frac{\\partial L}{\\partial b}=${polyValue(dB, 1)}` },
     ];
   },
 };
@@ -86,9 +131,20 @@ const calcs = {
   miss3: () => f4(polyValue(missCurve, 3)),
   missSlope3: () => f4(polyValue(polyDerivative(missCurve), 3)),
 };
+Object.assign(calcs, {
+  oneMiss: () => f4(squaredMiss(POINT, 1, 1)),
+  oneMissW: () => f4(squaredMiss(POINT, 1.01, 1)),
+  oneMissB: () => f4(squaredMiss(POINT, 1, 1.01)),
+  nudgeW: () => f4(secantSlope((v) => squaredMiss(POINT, v, 1), 1, 0.01)),
+  nudgeB: () => f4(secantSlope((v) => squaredMiss(POINT, 1, v), 1, 0.01)),
+  slopeW: () => f4(lineLossGrad([POINT], 1, 1)[0]),
+  slopeB: () => f4(lineLossGrad([POINT], 1, 1)[1]),
+  slopeWatB0: () => f4(lineLossGrad([POINT], 1, 0)[0]),
+  slopeWatB3: () => f4(lineLossGrad([POINT], 1, 3)[0]),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { secant: secantWidget };
+const widgetMounts = { secant: secantWidget, slices: slicesWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

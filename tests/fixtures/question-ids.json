@@ -30,5 +30,6 @@
   "m03-low-rank": {"predict": ["store-a", "err-a", "lora-a"], "spot": ["spot-m03-low-rank-photo"]},
   "m03-svd": {"predict": ["svd-a", "svd-b", "svd-c"], "spot": ["spot-m03-svd-semi"]},
   "m03-trace": {"predict": ["tr-a", "tr-b"], "spot": ["spot-m03-trace-table"]},
-  "m04-derivatives": {"predict": ["avg-square"], "spot": ["spot-m04-derivatives-speed"]}
+  "m04-derivatives": {"predict": ["avg-square"], "spot": ["spot-m04-derivatives-speed"]},
+  "m04-partial-derivatives": {"predict": ["x-of-two"], "spot": ["spot-m04-partial-derivatives-oven"]}
 }

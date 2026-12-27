@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { secantSlope, numericalDerivative, oneSidedSlopes, curves, polyValue, polyDerivative, polyText } from "../assets/js/calculus-math.mjs";
+import {
+  secantSlope, numericalDerivative, oneSidedSlopes, curves, polyValue, polyDerivative, polyText,
+  squaredMiss, lineLoss, lineLossGrad, numericalGradient, sliceInW, sliceInB, sample,
+} from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ""} ${a} vs ${b}`);
@@ -78,4 +81,49 @@ test("the four rules together: 3x² + 5x + 2 has derivative 6x + 5, and polynomi
   assert.equal(polyText([0, -1]), "−x");
   assert.equal(polyText([0]), "0");
   for (const x of [-2, 0, 1.5, 3]) near(polyValue([5, 6], x), numericalDerivative((v) => polyValue(c, v), x), 1e-6);
+});
+
+/* ---------- Partial derivatives ---------- */
+const P = { x: 2, y: 5 };
+const nearAll = (a, b, tol, msg) => { assert.equal(a.length, b.length); a.forEach((v, i) => near(v, b[i], tol, msg)); };
+test("one data point (2, 5) and the guess w = 1, b = 1: squared miss 4, slopes −8 in w and −4 in b", () => {
+  assert.equal(squaredMiss(P, 1, 1), 4);
+  assert.equal(lineLoss([P], 1, 1), 4, "one point: the total is that one squared miss");
+  assert.deepEqual(lineLossGrad([P], 1, 1), [-8, -4]);
+  assert.deepEqual(lineLossGrad([P], 1, 3), [0, 0]);          // a perfect answer: both slopes are 0
+  assert.equal(lineLossGrad([P], 1, 0)[0], -12);               // "held still" is not "set to 0"
+});
+test("nudging one input at a time settles on the same slopes", () => {
+  const inW = (w) => squaredMiss(P, w, 1), inB = (b) => squaredMiss(P, 1, b);
+  assert.deepEqual([0.1, 0.01].map((h) => secantSlope(inW, 1, h)), [-7.6, -7.96]);
+  assert.deepEqual([0.1, 0.01].map((h) => secantSlope(inB, 1, h)), [-3.9, -3.99]);
+  near(inW(1.01), 3.9204, 1e-12); near(inB(1.01), 3.9601, 1e-12);
+});
+test("the slices are the polynomials on the card, and their slopes are the partial derivatives", () => {
+  assert.deepEqual(sliceInW(P, 1), [16, -16, 4]); assert.deepEqual(sliceInB(P, 1), [9, -6, 1]);
+  assert.equal(polyText(sliceInW(P, 1), "w"), "4w² − 16w + 16"); assert.equal(polyText(polyDerivative(sliceInW(P, 1)), "w"), "8w − 16");
+  assert.equal(polyText(sliceInB(P, 1), "b"), "b² − 6b + 9"); assert.equal(polyText(polyDerivative(sliceInB(P, 1)), "b"), "2b − 6");
+  const r = seededRandom(44);
+  for (let i = 0; i < 200; i++) {
+    const w = r() * 6 - 3, b = r() * 6 - 3, [gw, gb] = lineLossGrad([P], w, b);
+    near(polyValue(sliceInW(P, b), w), squaredMiss(P, w, b), 1e-9); near(polyValue(sliceInB(P, w), b), squaredMiss(P, w, b), 1e-9);
+    near(polyValue(polyDerivative(sliceInW(P, b)), w), gw, 1e-9); near(polyValue(polyDerivative(sliceInB(P, w)), b), gb, 1e-9);
+  }
+});
+test("lineLossGrad matches a numerical estimate at 200 seeded points, for one, two and three data points; a wrong one does not", () => {
+  const r = seededRandom(45);
+  for (let i = 0; i < 200; i++) {
+    const points = Array.from({ length: 1 + (i % 3) }, () => ({ x: r() * 6 - 3, y: r() * 6 - 3 })), v = [r() * 4 - 2, r() * 4 - 2];
+    nearAll(lineLossGrad(points, ...v), numericalGradient(([w, b]) => lineLoss(points, w, b), v), 1e-5);
+  }
+  assert.ok(Math.abs(-4 - numericalGradient(([w, b]) => squaredMiss(P, w, b), [1, 1])[0]) > 1, "leaving out the factor x is caught");
+});
+test("x² + 3xy at (2, 1): 7 for x and 6 for y; adding y³ leaves the slope for x alone and gives 3x + 3y² for y", () => {
+  assert.equal(sample.byX(2, 1), 7); assert.equal(sample.byY(2, 1), 6);
+  const r = seededRandom(46);
+  for (let i = 0; i < 200; i++) {
+    const v = [r() * 6 - 3, r() * 6 - 3], [x, y] = v;
+    nearAll([sample.byX(x, y), sample.byY(x, y)], numericalGradient(([a, b]) => sample.fn(a, b), v), 1e-6);
+    nearAll([2 * x + 3 * y, 3 * x + 3 * y * y], numericalGradient(([a, b]) => sample.fn(a, b) + b ** 3, v), 1e-6);
+  }
 });

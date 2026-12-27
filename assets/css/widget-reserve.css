@@ -326,3 +326,5 @@
 [data-widget="secant"] .widget-reserve { min-height: 500px; }
 @container (min-width: 490px) { [data-widget="secant"] .widget-reserve { min-height: 409px; } }
 @container (min-width: 726px) { [data-widget="secant"] .widget-reserve { min-height: 319px; } }
+[data-widget="slices"] .widget-reserve { min-height: 317px; }
+@container (min-width: 490px) { [data-widget="slices"] .widget-reserve { min-height: 227px; } }

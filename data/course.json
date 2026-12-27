@@ -814,7 +814,7 @@
       "path": "modules/04-vector-calculus/",
       "status": "built",
       "summary": "Derivatives, gradients, the chain rule and backpropagation.",
-      "minutes": 16,
+      "minutes": 28,
       "prerequisites": [
         "m00",
         "m01",
@@ -860,7 +860,7 @@
           "path": "modules/04-vector-calculus/partial-derivatives/",
           "size": "full",
           "minutes": 12,
-          "status": "planned",
+          "status": "built",
           "voice": "B",
           "objectives": [
             "Compute a partial derivative by holding the other input fixed",

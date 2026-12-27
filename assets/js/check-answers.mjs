@@ -4,7 +4,7 @@ import {
   det2, trace, eigenvalues2, discriminant2, svd, rankFromSingular, storageTruncated, storageLoRA, storageFull,
   bestErrorFrobSq, bestErrorSpectral, powerViaEigen, traceOfProduct3, matMul, frobeniusSq, signedArea, unitSquareImage, shapeOf,
 } from "./decomposition-math.mjs";
-import { secantSlope } from "./calculus-math.mjs";
+import { secantSlope, sample } from "./calculus-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -27,4 +27,5 @@ export const answers = {
   errorSpectral: (A, k) => bestErrorSpectral(svd(A).s, k),
   // Module 4
   averageSlopeOfSquare: (x, h) => secantSlope((v) => v * v, x, h),
+  partialXOfSample: (x, y) => sample.byX(x, y),
 };

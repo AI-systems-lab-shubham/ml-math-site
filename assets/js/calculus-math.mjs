@@ -24,12 +24,28 @@ export const curves = {
 export const polyValue = (c, x) => c.reduceRight((acc, a) => acc * x + a, 0);
 export const polyDerivative = (c) => (c.length < 2 ? [0] : c.slice(1).map((a, i) => a * (i + 1)));
 
-/** The polynomial as it is written, highest power first: [2, 5, 3] is "3x² + 5x + 2". Powers up to 3. */
-export function polyText(c) {
-  const terms = c.map((a, i) => ({ a, power: ["", "x", "x²", "x³"][i] })).filter((t) => t.a !== 0).reverse();
+/** The polynomial as it is written, highest power first: [2, 5, 3] is "3x² + 5x + 2". Powers up to 3; `v` names the variable. */
+export function polyText(c, v = "x") {
+  const terms = c.map((a, i) => ({ a, power: ["", v, `${v}²`, `${v}³`][i] })).filter((t) => t.a !== 0).reverse();
   if (!terms.length) return "0";
   return terms.map(({ a, power }, k) => {
     const size = Math.abs(a) === 1 && power ? power : `${Math.abs(a)}${power}`;
     return k === 0 ? `${a < 0 ? "−" : ""}${size}` : `${a < 0 ? " − " : " + "}${size}`;
   }).join("");
 }
+
+/** The squared miss of the line y = wx + b at one data point { x, y }. */
+export const squaredMiss = (p, w, b) => (w * p.x + b - p.y) ** 2;
+/** TOTAL squared miss of the line over a list of data points (not the average). */
+export const lineLoss = (points, w, b) => points.reduce((sum, p) => sum + squaredMiss(p, w, b), 0);
+/** The two partial derivatives of that total, [for w, for b]. */
+export const lineLossGrad = (points, w, b) =>
+  points.reduce(([gw, gb], p) => { const miss = w * p.x + b - p.y; return [gw + 2 * miss * p.x, gb + 2 * miss]; }, [0, 0]);
+/** Central-difference estimate of every partial derivative of f(v), one input moved at a time. */
+export const numericalGradient = (f, v, h = 1e-5) =>
+  v.map((_, i) => numericalDerivative((t) => f(v.map((a, j) => (j === i ? t : a))), v[i], h));
+/** The squared miss at one data point as a polynomial in one input, the other held still (coefficients, constant first). */
+export const sliceInW = (p, b) => [(b - p.y) ** 2, 2 * p.x * (b - p.y), p.x ** 2];
+export const sliceInB = (p, w) => [(w * p.x - p.y) ** 2, 2 * (w * p.x - p.y), 1];
+/** f(x, y) = x² + 3xy, the Partial derivatives question: its two partial derivatives, each from the polynomial with the other input held still. */
+export const sample = { fn: (x, y) => x * x + 3 * x * y, byX: (x, y) => polyValue(polyDerivative([0, 3 * y, 1]), x), byY: (x, y) => polyValue(polyDerivative([x * x, 3 * x]), y) };

@@ -84,7 +84,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Derivatives** (m04-derivatives). Mode AB. Basis: judgement (two representations to join: the slope of a curve at a point, and a rate of change; no study was opened). Open with: the Slope card's ramp, swapped for a hill that gets steeper. Trip-up: (find in reader test); the text names two on judgement, "slope needs two points" and mixing up the height with the slope. Don't lean on: the limit formula before the settling numbers.
 
+**Partial derivatives** (m04-partial-derivatives). Mode B. Basis: judgement (the derivative again, with the other inputs held still; no study was opened). Open with: the question “how fast, when there are two inputs?” and a recall of Functions and Derivatives. Trip-up: (find in reader test); the text names one on judgement, treating “held still” as “set to 0”. Don’t lean on: the limit formula before the two nudges.
+
 ## Count
-9 A, 16 AB, 7 B = 32 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank.
+9 A, 16 AB, 8 B = 33 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

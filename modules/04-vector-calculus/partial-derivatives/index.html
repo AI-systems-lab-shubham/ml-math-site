@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m04">
+  <meta name="concept-id" content="m04-partial-derivatives">
+  <title>Partial derivatives - Vector calculus - ML Math</title>
+  <meta name="description" content="A partial derivative is the slope in one input while every other input is held still.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/calculus.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li>
+      <a href="../">4 · Vector calculus</a>
+      <ul class="sub">
+        <li><a href="../derivatives/">Derivatives</a></li>
+        <li><a href="./" aria-current="page">Partial derivatives</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">5 · Probability and distributions</span></li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 4: Vector calculus</a></li>
+      <li><span aria-current="page">Partial derivatives</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-partial-derivatives" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 2 of 5 in this module</p>
+      <h1>Partial derivatives</h1>
+      <p class="muted">Two inputs, one output. How fast does the output change when only one of them moves?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 12 min</span>
+        <span>Before this: <a href="../derivatives/">Derivatives</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute a partial derivative by holding the other input fixed</li>
+          <li>Read a partial derivative as the slope of one slice of a surface</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>What does “how fast does the output change?” mean when a function has two inputs? You already have two tools: a <span class="term" data-term="function">function</span> (<a href="../../00-foundations/functions/">Functions and graphs</a>), which can take more than one number in, and the <span class="term" data-term="derivative">derivative</span> (<a href="../derivatives/">Derivatives</a>), which gives the slope at one point. The new move is small. Hold every input still except one.</p>
+      <p>Let’s try it. We want a line, y = wx + b, through the point (2, 5), and we start from a guess: w = 1 and b = 1. At x = 2 the guess predicts 3. The target is 5, so the miss is −2 and the squared miss is <span data-calc="oneMiss">4</span>. (There’s one data point, so that 4 is both the total and the average.) Two inputs set this number: w and b.</p>
+      <ul>
+        <li><strong>Move w and leave b at 1.</strong> Raise w by 0.01 and the squared miss goes from 4 to <span data-calc="oneMissW">3.9204</span>. That’s an average slope of <span data-calc="nudgeW">−7.96</span>, and shorter steps settle on <span data-calc="slopeW">−8</span>.</li>
+        <li><strong>Put w back and move b.</strong> Raise b by 0.01 and the squared miss goes from 4 to <span data-calc="oneMissB">3.9601</span>. That’s an average slope of <span data-calc="nudgeB">−3.99</span>, and shorter steps settle on <span data-calc="slopeB">−4</span>.</li>
+      </ul>
+      <p>Each result is a <span class="term" data-term="partial-derivative">partial derivative</span>: the slope in one input while the others are held still. “Partial” is honest. Each one tells part of the story, what this input does by itself.</p>
+      <p>Call the squared miss L. Then we write the two slopes like this:</p>
+      <div class="math-display" data-tex-display="\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=w}{w}}=-8,\qquad\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=b}{b}}=-4">∂L/∂w = −8, ∂L/∂b = −4</div>
+      <p>Read the first aloud as “partial L by partial w is minus 8”. The curly ∂ is a d with a bent back. It’s there to remind you that something else is being held still. Both values belong to the point w = 1, b = 1.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Drawn in full, the squared miss would be a landscape: w runs one way across the ground, b runs the other way, and the height is the squared miss. Hold b still and you cut straight through that landscape. The cut edge is an ordinary curve, called a slice, and it has an ordinary slope.</p>
+      <p>The left drawing is the slice with b held still. The right one is the slice with w held still. It opens at our guess, w = 1 and b = 1, so the two dashed teal lines have the slopes you’ve just read: <span data-calc="slopeW">−8</span> and <span data-calc="slopeB">−4</span>.</p>
+      <p>Move w. On the left the point slides along its curve, and on the right the whole curve changes, because you’re now cutting somewhere else. Then look for a setting where both slopes are 0. There’s more than one.</p>
+      <div data-widget="slices">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Two slices through one landscape</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Two curves side by side, both showing the squared miss. In the left one b is held still and w runs across; in the right one w is held still and b runs across. Each is a valley-shaped curve with a round point at the current w and b, and a dashed teal line with the curve’s slope at that point. Moving w slides the left point along its curve and changes the right curve. The squared miss and the two slopes are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Any time you’ve changed one thing and left the rest alone to see what it does, you were after a partial derivative.</p>
+      <ul>
+        <li>A shower with two taps. Open the hot one slightly, leave the cold one, and feel how fast the temperature climbs.</li>
+        <li>A path across a hillside. Walking due east may be steep while walking due north from the same spot is nearly flat.</li>
+        <li>A heating bill. It depends on the thermostat and on the weather, so “what does one more degree cost?” only has an answer for given weather.</li>
+        <li>A plant that gets light and water. More water helps a lot in a sunny window and hardly at all in a dark one.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If several things affect a result and the question says “with everything else the same”, think partial derivative.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Nudging gave us −8 and −4. Let’s get the same two numbers exactly, one slice at a time.</p>
+      <div data-stepper="slices"></div>
+      <p>One slip is easy to make here: treating “held still” as “set to 0”. We held b at 1, and that 1 stayed in the sum. With b at 0 the slope in w would have been <span data-calc="slopeWatB0">−12</span>, which is the right answer to a different question.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>When two inputs move at once, one number for “the change” mixes their effects and you can’t tell which one did what. Partial derivatives separate them.</p>
+      <p><strong>Say where you are.</strong> The slope in one input usually depends on where the others are held. At w = 1 the slope in w is <span data-calc="slopeW">−8</span> when b is 1, and <span data-calc="slopeWatB3">0</span> when b is 3, because then the prediction is already exactly 5. A partial derivative without its point is half an answer.</p>
+      <p><strong>When to be careful.</strong> Sometimes the inputs can’t move separately. The length and the area of a square photo are tied together, so “more area, same length” describes no real photo. You can still write a formula and take the partial derivative, but it answers a question nobody can act out.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span> the definition <span class="badge badge-derived">✓ Derived</span> the values</p>
+      <p>We have a function of two inputs and want to say how fast it changes at a point. What are the options?</p>
+      <ol>
+        <li><strong>Move both inputs by the same step.</strong> You get one slope, but it blends two effects. It can even come out as 0 when one input pushes up as hard as the other pushes down.</li>
+        <li><strong>Move both, in some other mix.</strong> Now the answer depends on the mix somebody picked.</li>
+        <li><strong>Move one at a time.</strong> Each slope belongs to one input. And nothing new is needed, because with the others held still there’s only one input left.</li>
+      </ol>
+      <p>That third choice is the definition. For a function f of x and y, it’s the <span class="term" data-term="limit">limit</span> you know, with y the same in both places:</p>
+      <div class="math-display" data-tex-display="\frac{\partial f}{\partial x}=\lim_{\htmlData{sym=stepH}{h}\to 0}\dfrac{f(x+\htmlData{sym=stepH}{h},\,y)-f(x,\,y)}{\htmlData{sym=stepH}{h}}">∂f/∂x = lim (h → 0) of (f(x + h, y) − f(x, y)) / h</div>
+      <p>So there are no new rules to learn. Treat the other letters as if they were numbers, and use the rules for one input.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>A model’s <span class="term" data-term="loss">loss</span> is a function with one input for every <span class="term" data-term="weight">weight</span>. Each weight has its own partial derivative: if this weight moves a little and all the others stay put, how fast does the loss change?</p>
+      <p>Rumelhart, Hinton and Williams (1986) state the need in those terms: to lower a network’s error by following slopes downhill, you need the partial derivative of the error with respect to each weight. GPT-3 has 175 billion <span class="term" data-term="parameter">parameters</span> (Brown et al., 2020), so for a model of that size it means 175 billion partial derivatives.</p>
+      <p>Nudging the weights one at a time, as we did above, would take at least one fresh calculation of the loss per weight. It’s a good way to check a slope and a hopeless way to find 175 billion of them.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our example has two inputs, w and b, one data point and a squared miss. A language model has billions of inputs of this kind, and its loss is built from the probabilities it gives to tokens. The meaning of each partial derivative is the same.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“Suppose a result depends on two dials. How fast does it change? That isn’t one question, it’s two. So leave the second dial alone and turn the first one a little. Now there’s only one input, and you know how to find its slope. Put the first dial back and do the same with the second. Those two slopes are the partial derivatives. Each one says what its own dial does while the other holds still.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A shower with a hot tap and a cold tap: turn one, leave the other, feel the change. <em>Where it breaks down:</em> in some houses, opening one tap lowers the pressure in the other, so the second input doesn’t hold still. In a partial derivative it does, by definition.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw a valley-shaped landscape and mark one spot on it.</li><li>Cut through the spot in the w direction. Draw the slice next to it as an ordinary curve.</li><li>Draw the line with the slope at the spot and label it −8.</li><li>Cut through the same spot in the b direction. Draw that slice and label its slope −4.</li><li>Write ∂L/∂w = −8 and ∂L/∂b = −4 under the two slices.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Is ∂ different from the d in df/dx?</strong> It’s the same kind of slope. The curly form tells the reader that there are other inputs and that they’re being held still.</p>
+      <p><strong>How many partial derivatives does a function have?</strong> One for each input, at every point where they exist.</p>
+      <p><strong>Can one be 0 while the other isn’t?</strong> Yes. The ground can be level to the east and steep to the north.</p>
+      <h3>Common misconception</h3>
+      <p>“Holding b still means b doesn’t matter.” Its value still counts: it decides which slice you’re on, and different slices have different slopes.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.2 (partial differentiation and gradients).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

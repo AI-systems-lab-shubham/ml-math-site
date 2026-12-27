@@ -1,6 +1,6 @@
 // Drawings shared by the calculus cards. The numbers come from calculus-math.mjs.
 import { svg, drawAxes, axisNames, slider } from "./widgets.mjs";
-import { stroke, fillOf } from "./linalg-shared.mjs";
+import { stroke, fillOf, text } from "./linalg-shared.mjs";
 import { secantSlope } from "./calculus-math.mjs";
 
 const line = (plot, { sx, sy }, win, [x0, y0], slope, style) =>
@@ -9,10 +9,10 @@ const line = (plot, { sx, sy }, win, [x0, y0], slope, style) =>
 /**
  * A curve, a fixed point on it and a second point a step h away: the run and rise between them, the straight line through both
  * (solid), and the line with the curve's own slope at the point (dashed), which is left out where there is no derivative.
- * curve: { fn, slope(x) or null }.
+ * A step h of 0 draws the point and the dashed line only. curve: { fn, slope(x) or null }. `clear: false` adds to what is drawn.
  */
-export function drawCurveWithTangent(canvas, { curve, win, x, h, names }) {
-  canvas.replaceChildren();
+export function drawCurveWithTangent(canvas, { curve, win, x, h, names, clear = true }) {
+  if (clear) canvas.replaceChildren();
   const s = drawAxes(canvas, win), { sx, sy, plot } = s;
   const y = curve.fn(x), x2 = x + h, y2 = curve.fn(x2);
   const N = 160, pts = Array.from({ length: N + 1 }, (_, i) => win.xMin + ((win.xMax - win.xMin) * i) / N);
@@ -37,4 +37,14 @@ export function spokenSlider(options) {
   const say = () => s.input.setAttribute("aria-valuetext", (options.format ?? String)(Number(s.input.value)));
   say();
   return s;
+}
+
+/** Two curves side by side, each with its point and the dashed line of its own slope there. panels: [{ title, curve, win, x, names }]. */
+export function drawSlices(canvas, panels) {
+  canvas.replaceChildren();
+  panels.forEach((p, i) => {
+    const left = i === 0 ? 48 : 368, right = left + 248;
+    drawCurveWithTangent(canvas, { ...p, win: { ...p.win, left, right, top: 62 }, h: 0, clear: false });
+    text(canvas, (left + right) / 2, 28, p.title, { "text-anchor": "middle" });
+  });
 }
