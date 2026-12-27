@@ -171,9 +171,9 @@ All full size. Every voice mode rests on judgement; no learner study was opened 
 
 **Cross-entropy** · `m07-cross-entropy` · B (an average of surprises) · 15 min
 - Objectives: compute it for one known answer; average it over tokens; compare two sets of predictions.
-- Worked: true shares ½, ¼, ⅛, ⅛ cost 1.75 bits with matching predictions and 2.625 with reversed ones. The best score is not 0, because the next word really is uncertain. Equal predictions cost 2 bits: put that **after** the Predict question, whose answer is also 2.
-- Widget: adjustable predictions against fixed true shares. It must not open on an average of 2.
-- Predict: average for tokens given ½, ¼, ¼ and ⅛ (**2** bits). The surprise of ¼ is also 2 bits, so this card needs a reasoned exception in the scan. Spot: a confident wrong forecast. Reveal: why only the actual token counts.
+- Worked: true shares ½, ¼, ⅛, ⅛ cost 1.75 bits with matching predictions and 2.625 with reversed ones. The best score is not 0, because the next word really is uncertain. Equal predictions cost 2 bits.
+- Widget: adjustable predictions against fixed true shares. It must not open on an average of 1.5, the Predict answer.
+- Predict: average for tokens given ½, ½, ¼ and ¼ (**1.5** bits: 1, 1, 2 and 2). 1.5 must not appear above the question; no exception to the scan. Spot: a confident wrong forecast. Reveal: why only the actual token counts.
 - Needs: Surprise, Softmax, Loss.
 - LLM: Radford et al. 2018, Eq. 1: use the Loss card's wording (a sum, maximised). **Checked.** The original Transformer also used label smoothing of 0.1. Vaswani et al. 2017, §5.4. **Checked.**
 
