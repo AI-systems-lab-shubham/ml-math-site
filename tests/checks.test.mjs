@@ -102,3 +102,27 @@ test("every data/checks/<concept-id>.json is valid, and matches its page's slots
     if (/data-checks="/.test(readFileSync(p, "utf8"))) assert.ok(files.includes(`${c.id}.json`), `${c.path} has check slots but no data/checks/${c.id}.json`);
   }
 });
+
+// ---- rules for question files ----
+const allChecks = () => {
+  const dir = new URL("../data/checks/", import.meta.url);
+  return readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+};
+/** Marking allows 1e-9, so an answer must be something a learner can type exactly: whole, or at most 3 decimal places. */
+const typeable = (x) => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-7;
+test("every Predict answer can be typed exactly: a whole number or at most 3 decimal places", () => {
+  assert.ok(typeable(2) && typeable(-16) && typeable(0.875) && typeable(0.9999999999999998));
+  assert.ok(!typeable(5 / 3) && !typeable(0.0625), "5/3 and a 4-place decimal are caught");
+  for (const d of allChecks()) for (const it of itemsFor(d, "predict")) assert.ok(typeable(resolveAnswer(it, answers)), `${d.concept} ${it.id}: ${resolveAnswer(it, answers)}`);
+});
+/** From Module 4 on the correct option may not be clearly the longest or the shortest. Wording still needs a person to read it. */
+const standsOut = (choices) => {
+  const right = choices.find((c) => c.correct).text.length, others = choices.filter((c) => !c.correct).map((c) => c.text.length);
+  return right > Math.max(...others) * 1.1 || right < Math.min(...others) / 1.1;
+};
+test("Spot it, from Module 4 on: the correct option does not stand out by its length", () => {
+  const c = (n, correct) => ({ text: "x".repeat(n), correct });
+  assert.ok(standsOut([c(60, true), c(40), c(42)]) && standsOut([c(20, true), c(40), c(42)]));
+  assert.ok(!standsOut([c(41, true), c(40), c(42)]));
+  for (const d of allChecks().filter((x) => Number(x.concept.slice(1, 3)) >= 4)) for (const it of itemsFor(d, "spot")) assert.ok(!standsOut(it.choices), `${d.concept} ${it.id}`);
+});

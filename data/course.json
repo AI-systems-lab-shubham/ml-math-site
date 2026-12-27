@@ -817,10 +817,139 @@
       "minutes": 0,
       "prerequisites": [
         "m00",
-        "m01"
+        "m01",
+        "m02"
       ],
-      "outcomes": [],
-      "concepts": []
+      "outcomes": [
+        "Say what a derivative measures, and find one by shrinking a step",
+        "Find the slope in one input while the other inputs hold still",
+        "Multiply slopes through a chain of functions",
+        "Read a gradient as the direction of steepest increase, and find the slope in any other direction",
+        "Work out every slope in a small network by going backwards from the loss"
+      ],
+      "concepts": [
+        {
+          "id": "m04-derivatives",
+          "title": "Derivatives",
+          "anchor": "concept-derivatives",
+          "path": "modules/04-vector-calculus/derivatives/",
+          "size": "full",
+          "minutes": 16,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Compute the average slope of a curve between two points, and say what it leaves out",
+            "Say in plain words what a [[limit|limit]] is, and why the step never becomes 0",
+            "Find the [[derivative|derivative]] of x² at a point, and read it both as a slope and as a rate of change"
+          ],
+          "takeaways": [
+            "Rise over run between two points of a curve gives an average slope. It says nothing about what happens in between.",
+            "Shrink the step and the average slopes settle on one number, their [[limit|limit]]. That number is the [[derivative|derivative]]: the slope at a single point.",
+            "The derivative of x² is 2x, so at x = 3 the output is rising 6 times as fast as the input.",
+            "At a corner, such as |x| at 0, the two sides settle on different numbers, so there is no derivative there."
+          ],
+          "requires": [
+            "m00-slope",
+            "m00-functions"
+          ]
+        },
+        {
+          "id": "m04-partial-derivatives",
+          "title": "Partial derivatives",
+          "anchor": "concept-partial-derivatives",
+          "path": "modules/04-vector-calculus/partial-derivatives/",
+          "size": "full",
+          "minutes": 12,
+          "status": "planned",
+          "voice": "B",
+          "objectives": [
+            "Compute a partial derivative by holding the other input fixed",
+            "Read a partial derivative as the slope of one slice of a surface"
+          ],
+          "takeaways": [
+            "A partial derivative is an ordinary derivative with every other input held still.",
+            "Holding an input still cuts a slice through the surface; the partial derivative is the slope of that slice.",
+            "A function of two inputs has two partial derivatives at each point, and they are usually different."
+          ],
+          "requires": [
+            "m04-derivatives"
+          ]
+        },
+        {
+          "id": "m04-chain-rule",
+          "title": "Chain rule",
+          "anchor": "concept-chain-rule",
+          "path": "modules/04-vector-calculus/chain-rule/",
+          "size": "full",
+          "minutes": 14,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Split a nested function into steps",
+            "Multiply the slopes of the steps to get the slope of the whole",
+            "Check the result against a numerical estimate"
+          ],
+          "takeaways": [
+            "When one function feeds another, their slopes multiply.",
+            "Each slope is taken at the value that actually arrives at that step.",
+            "A tiny change in the input checks the answer: change in output over change in input."
+          ],
+          "requires": [
+            "m04-derivatives",
+            "m04-partial-derivatives",
+            "m00-functions"
+          ]
+        },
+        {
+          "id": "m04-gradients",
+          "title": "Gradients",
+          "anchor": "concept-gradients",
+          "path": "modules/04-vector-calculus/gradients/",
+          "size": "full",
+          "minutes": 15,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Build a gradient from partial derivatives",
+            "Explain why the gradient points in the direction of steepest increase",
+            "Find the slope in any other direction with a dot product"
+          ],
+          "takeaways": [
+            "The gradient lists every partial derivative at a point, as one vector.",
+            "It points in the direction of steepest increase, and its length is the slope in that direction.",
+            "The slope in any other direction is the dot product of the gradient with that unit direction."
+          ],
+          "requires": [
+            "m04-partial-derivatives",
+            "m02-dot-product",
+            "m02-angle-cosine"
+          ]
+        },
+        {
+          "id": "m04-backpropagation",
+          "title": "Backpropagation",
+          "anchor": "concept-backpropagation",
+          "path": "modules/04-vector-calculus/backpropagation/",
+          "size": "full",
+          "minutes": 16,
+          "status": "planned",
+          "voice": "B",
+          "objectives": [
+            "Run a small network forwards and keep the value at every step",
+            "Run it backwards to find the slope of the loss for every weight",
+            "Say which results are reused, and why that saves work"
+          ],
+          "takeaways": [
+            "The forward pass computes and keeps the value at every step.",
+            "The backward pass starts at the loss and multiplies slopes, one step at a time.",
+            "Each slope is worked out once and reused by everything before it."
+          ],
+          "requires": [
+            "m04-chain-rule",
+            "m04-gradients"
+          ]
+        }
+      ]
     },
     {
       "id": "m05",

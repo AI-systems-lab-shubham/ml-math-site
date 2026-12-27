@@ -1,0 +1,25 @@
+// Maths for Module 4 (vector calculus). Pure functions, no DOM; covered by tests/calculus-math.test.mjs.
+import { denoise } from "./analytic-math.mjs";
+
+/** Average slope of f between x and x + h. A step of 0 would be 0/0, which has no answer: null. Rounding noise is removed. */
+export function secantSlope(f, x, h) {
+  if (h === 0) return null;
+  return Math.round(denoise((f(x + h) - f(x)) / h) * 1e9) / 1e9;
+}
+
+/** Central-difference estimate of a derivative. Used to check formulas; it hides corners, so test those one side at a time. */
+export const numericalDerivative = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
+
+/** The average slopes just to the left and just to the right of x. */
+export const oneSidedSlopes = (f, x, h) => ({ left: secantSlope(f, x, -h), right: secantSlope(f, x, h) });
+
+/** Curves with their derivatives. slope(x) is null where there is no derivative. */
+export const curves = {
+  square: { label: "x²", fn: (x) => x * x, slope: (x) => 2 * x },
+  doublePlusOne: { label: "2x + 1", fn: (x) => 2 * x + 1, slope: () => 2 },
+  absolute: { label: "|x|", fn: (x) => Math.abs(x), slope: (x) => (x === 0 ? null : Math.sign(x)) },
+};
+
+/** A polynomial as its coefficients, constant first: [25, -10, 1] is 25 − 10x + x². */
+export const polyValue = (c, x) => c.reduceRight((acc, a) => acc * x + a, 0);
+export const polyDerivative = (c) => (c.length < 2 ? [0] : c.slice(1).map((a, i) => a * (i + 1)));
