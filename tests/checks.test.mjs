@@ -59,6 +59,8 @@ test("answers come from tested maths: the registry returns the values the tests 
   assert.equal(r("storageTruncated", 512, 512, 8), 8200);
   assert.equal(r("storageLoRA", 512, 512, 8), 8192);
   assert.equal(r("storageFull", 512, 512), 262144);
+  assert.equal(r("averageSlopeOfSquare", 2, 0.5), 4.5);
+  assert.equal(2.5 ** 2 - 2 ** 2, 2.25);   // the rise quoted in its explanation
   const s = svd(pattern16()).s;
   assert.ok(Math.abs(r("errorFrobSq", pattern16(), 3) - s.slice(3).reduce((t, v) => t + v * v, 0)) < 1e-9);
   assert.ok(Math.abs(r("errorSpectral", pattern16(), 3) - s[3]) < 1e-12);

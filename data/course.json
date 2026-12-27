@@ -812,9 +812,9 @@
       "id": "m04",
       "title": "Vector calculus",
       "path": "modules/04-vector-calculus/",
-      "status": "planned",
+      "status": "built",
       "summary": "Derivatives, gradients, the chain rule and backpropagation.",
-      "minutes": 0,
+      "minutes": 16,
       "prerequisites": [
         "m00",
         "m01",
@@ -835,7 +835,7 @@
           "path": "modules/04-vector-calculus/derivatives/",
           "size": "full",
           "minutes": 16,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Compute the average slope of a curve between two points, and say what it leaves out",

@@ -80,7 +80,11 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Low-rank approximation** (m03-low-rank). Mode B. Basis: judgement. Open with: the question "how much of a big table can I throw away and keep the picture?" and a recall of SVD. Trip-up: (find in reader test).
 
+## Module 4
+
+**Derivatives** (m04-derivatives). Mode AB. Basis: judgement (two representations to join: the slope of a curve at a point, and a rate of change; no study was opened). Open with: the Slope card's ramp, swapped for a hill that gets steeper. Trip-up: (find in reader test); the text names two on judgement, "slope needs two points" and mixing up the height with the slope. Don't lean on: the limit formula before the settling numbers.
+
 ## Count
-9 A, 15 AB, 7 B = 31 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank.
+9 A, 16 AB, 7 B = 32 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

@@ -1,0 +1,45 @@
+{
+  "concept": "m04-derivatives",
+  "items": [
+    {
+      "id": "avg-square",
+      "slot": "predict",
+      "prompt": "What is the average slope of x² between x = 2 and x = 2.5?",
+      "answer": { "fn": "averageSlopeOfSquare", "args": [2, 0.5] },
+      "hint": "Work out 2.5² and 2² and subtract to get the rise. Then divide by the run, which is 0.5.",
+      "explain": "The rise is 6.25 − 4 = 2.25 and the run is 0.5, so the average slope is {answer}. It’s a little more than the derivative at x = 2, which is 4, because the curve keeps getting steeper along the step."
+    },
+    {
+      "id": "speed",
+      "slot": "spot",
+      "prompt": "A cyclist rides 30 km in 2 hours. Halfway down a hill, the bike computer shows 41 km/h. Which number is closest to being a derivative?",
+      "choices": [
+        {
+          "text": "41 km/h, the speed at one moment",
+          "why": "It says how fast the distance is growing right then. A real bike computer averages over a very short time, so it’s very close to the derivative and not exactly equal to it.",
+          "correct": true
+        },
+        {
+          "text": "15 km/h, the speed over the ride",
+          "why": "That’s 30 km divided by 2 hours: an average slope over one long step. It can’t tell the climb from the descent."
+        },
+        {
+          "text": "30 km, the distance of the ride",
+          "why": "That’s how far the distance grew in total. A derivative is a rate, so it needs “per hour” in its units."
+        }
+      ]
+    },
+    {
+      "id": "shrink-h",
+      "slot": "reveal",
+      "prompt": "The average slope of x² from x to x + h is 2x + h. Predict: what does it settle on as the step h shrinks?",
+      "reasoning": "It settles on 2x, so the derivative of x² is 2x. The h shrinks away, from either side, and the 2x stays where it is. At x = 3 that gives 6, the number we found by shrinking the step."
+    },
+    {
+      "id": "one-point",
+      "slot": "explain",
+      "prompt": "In your own words: slope needs two points, so how can a curve have a slope at a single point?",
+      "model": "Take a second point a short step away and work out the average slope between the two. Make the step shorter and shorter, on both sides. If the average slopes settle on one number, that number is the slope at the point. The step never becomes 0: we only ask where the slopes are heading."
+    }
+  ]
+}

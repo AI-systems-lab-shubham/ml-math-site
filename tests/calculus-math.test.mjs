@@ -64,3 +64,8 @@ test("the slope as a local forecast: at x = 3 it is close for a step of 0.1 and 
   near(guess(0.1), 9.6, 1e-12); near(sq(3.1), 9.61, 1e-12);
   assert.equal(guess(2), 21); assert.equal(sq(5), 25);
 });
+test("the numbers typed in the Derivatives card's Teach it panel: at −3 the height of x² is 9 and the slope is −6; at 3 a step of h gives 6 + h", () => {
+  assert.equal(sq(-3), 9);
+  assert.equal(curves.square.slope(-3), -6);
+  for (const h of [1, 0.5, 0.1, 0.01, -0.1]) near(secantSlope(sq, 3, h), 6 + h, 1e-9);
+});

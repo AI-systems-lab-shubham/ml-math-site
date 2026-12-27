@@ -4,6 +4,7 @@
 //    (options are found by their text: their order is random; tests/e2e/quiz.mjs covers the order and the saving);
 //  - reveal: the reasoning is hidden until the details element is opened;
 //  - Explain it back: the model answer stays hidden until something is written, then shows;
+//  - from Module 4 on, a Predict answer is not shown anywhere above its question (text, every worked-example step, the widget as it opens);
 //  - no console errors, and no slot is left empty or showing the "could not be loaded" message.
 // Run: node tests/e2e/checks.mjs [--pages m03-svd,...]   (Playwright needed; prints SKIPPED and exits 1 otherwise)
 import { readFileSync, readdirSync } from "node:fs";
@@ -18,6 +19,27 @@ const course = JSON.parse(readFileSync(`${siteRoot}/data/course.json`, "utf8"));
 const only = process.argv.includes("--pages") ? process.argv[process.argv.indexOf("--pages") + 1].split(",") : null;
 let failures = 0, checks = 0;
 const check = (ok, label) => { checks++; if (!ok) { failures++; console.error(`FAIL  ${label}`); } };
+
+// Predict answers that may appear above their question, each with the reason. Key: "<concept id> <item id>".
+const SHOWN_ABOVE_OK = {};
+/** Everything a learner has seen above a question: the card's text, plus every step of the steppers before it. Navigation, the
+ *  "Concept N of M" line, the minutes and the stage numbers are left out. Numbers are compared whole, so 4.5 is not found in 14.5. */
+async function numbersAbove(page, itemId) {
+  const text = await page.evaluate(async (id) => {
+    const q = document.querySelector(`[data-predict="${id}"]`), above = (el) => el.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING;
+    const out = [];
+    for (const s of [...document.querySelectorAll("[data-stepper]")].filter(above)) {
+      const [back, next] = s.querySelectorAll(".stepper-nav button");
+      for (out.push(s.querySelector(".stepper-body").innerText); !next.disabled;) { next.click(); out.push(s.querySelector(".stepper-body").innerText); }
+      while (!back.disabled) back.click();
+    }
+    const skip = ".eyebrow, .lesson-meta, .stage-number, .katex-mathml, .stepper, script";
+    const walk = document.createTreeWalker(document.querySelector("article"), NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (above(e) && !e.contains(q) && !e.closest(skip)) out.push(walk.currentNode.data); }
+    return out.join("\n");
+  }, itemId);
+  return (text.replaceAll("−", "-").match(/(?<![\w.])-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+}
 
 const files = readdirSync(`${siteRoot}/data/checks`).filter((f) => f.endsWith(".json"));
 const unknown = (only ?? []).filter((id) => !files.includes(`${id}.json`));
@@ -37,6 +59,14 @@ for (const f of files) {
     const at = `${id} @${width}`;
     check(await page.locator("[data-checks]").evaluateAll((els) => els.every((e) => e.children.length > 0 && !/could not be loaded/.test(e.textContent))), `${at}: every slot is filled`);
 
+    if (Number(id.slice(1, 3)) >= 4) {
+      await page.evaluate(async () => (await import(new URL("assets/js/widgets.mjs", new URL(document.querySelector('meta[name="site-root"]').content, document.baseURI)))).mountAllLazy());
+      for (const it of data.items.filter((i) => i.slot === "predict")) {
+        const seen = await numbersAbove(page, it.id), answer = resolveAnswer(it, answers);
+        check(seen.length > 0, `${at} ${it.id}: the scan above the question found some numbers`);
+        check(!seen.some((n) => Math.abs(n - answer) < 1e-9) || SHOWN_ABOVE_OK[`${id} ${it.id}`], `${at} ${it.id}: the answer (${answer}) is not shown above its question`);
+      }
+    }
     for (const it of data.items.filter((i) => i.slot === "predict")) {
       const box = page.locator(`[data-predict="${it.id}"]`);
       const input = box.locator("input"), feedback = box.locator(".feedback");

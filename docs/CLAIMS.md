@@ -219,3 +219,18 @@ All computed numbers come from `assets/js/decomposition-math.mjs` and are covere
 - Low-rank approximation · the update can be merged into the frozen weights with no added inference latency · Source: Hu et al., 2021, arXiv:2106.09685. Merge shape tested: "LoRA-shaped update…".
 - Low-rank approximation · LoRA is related to low-rank approximation but does not compute an SVD; it learns the factors by training · Conceptual, from the paper's method.
 - Signposts · "Builds on" links in Module 3 cards: Trace → Norms (Module 2, weight decay); Eigendecomposition → Orthogonality (Module 2); all backward only · Basis: cross-references in the card text; `check-course` fails on any forward link.
+
+## Module 4 (vector calculus)
+All computed numbers come from `assets/js/calculus-math.mjs` and are covered by `tests/calculus-math.test.mjs`, where every derivative is compared with a numerical estimate. "Checked" means the paper was opened on 2026-12-27 and the passage supports the card's wording (`docs/CORE-PLAN.md` section 4).
+- Derivatives · for x² at x = 3, steps of 1, 0.5, 0.1, 0.01 and 0.001 give average slopes 7, 6.5, 6.1, 6.01 and 6.001; −0.1 and −0.01 give 5.9 and 5.99; a step of 0 has no answer · Test: "secantSlope is rise over run…".
+- Derivatives · the averages settle on 6: for any gap, short enough steps on either side stay inside it · Test: "the limit in plain words…"; it follows from the average slope being exactly 6 + h.
+- Derivatives · the average slope of x² from x to x + h is 2x + h, so the derivative is 2x (6 at 3, −4 at −2, 0 at 0, −6 at −3) · Test: "for x² the average slope…", "every derivative formula in curves…", "the numbers typed in…".
+- Derivatives · |x| at 0 has average slope 1 on the right and −1 on the left, so no derivative · Test: "|x| at 0…".
+- Derivatives · the derivative of a constant is 0 and of mx + b is m; multiples and sums carry over · Test: "polynomials: constant, line, multiple and sum rules…".
+- Derivatives · as a forecast from x = 3, a step of 0.1 gives 9.6 (true 9.61) and a step of 2 gives 21 (true 25) · Test: "the slope as a local forecast…".
+- Derivatives · the average slope of x² from 2 to 2.5 is 4.5 (rise 2.25); 30 km in 2 hours is 15 km/h · Test: `averageSlopeOfSquare` in "answers come from tested maths…", and "secantSlope is rise over run…". The 41 km/h is invented.
+- Derivatives · the squared miss (p − 5)² = p² − 10p + 25 is 4 at p = 3 with slope 2p − 10 = −4; one data point, so total and average are the same · Test: "the squared miss…".
+- Derivatives · LLM: to lower a network's error by following slopes downhill you need the slope of the error for each weight · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, p. 534: "To minimize E by gradient descent it is necessary to compute the partial derivative of E with respect to each weight in the network." Checked.
+- Derivatives · LLM: GPT-3's training used slopes of this kind too · Source: Brown et al., 2020, arXiv:2005.14165, Appendix B: Adam, with "the global norm of the gradient" clipped at 1.0. Checked. The card says "slopes" because the gradient is the list of them.
+- Derivatives · LLM: a large language model has billions of weights and its loss is built from the probabilities it gives to tokens · Source: Brown et al., 2020, abstract and Table 2.1 (175 billion parameters); Radford et al., 2018, §3.1, Eq. 1 (a sum of log-probabilities, maximised). Checked.
+- Derivatives · everyday examples (speedometer, cooling tea, filling vase, road sign) · Conceptual; no numbers claimed.

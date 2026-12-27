@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m04">
+  <meta name="concept-id" content="m04-derivatives">
+  <title>Derivatives - Vector calculus - ML Math</title>
+  <meta name="description" content="A derivative is the slope of a curve at a single point: the number the average slopes settle on as the step between two points shrinks.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/calculus.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li>
+      <a href="../">4 · Vector calculus</a>
+      <ul class="sub">
+        <li><a href="./" aria-current="page">Derivatives</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">5 · Probability and distributions</span></li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 4: Vector calculus</a></li>
+      <li><span aria-current="page">Derivatives</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-derivatives" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 1 of 5 in this module</p>
+      <h1>Derivatives</h1>
+      <p class="muted">How steep is a curve at one single point?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 16 min</span>
+        <span>Before this: <a href="../../00-foundations/slope/">Slope and linear functions</a>, <a href="../../00-foundations/functions/">Functions and graphs</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute the average slope of a curve between two points, and say what it leaves out</li>
+          <li>Say in plain words what a <span class="term" data-term="limit">limit</span> is, and why the step never becomes 0</li>
+          <li>Find the <span class="term" data-term="derivative">derivative</span> of x² at a point, and read it both as a slope and as a rate of change</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the ramp from <a href="../../00-foundations/slope/">Slope and linear functions</a>? Every step forward lifted you by the same amount, so one number, the <span class="term" data-term="slope">slope</span>, described the whole climb. Now swap the ramp for a hill that starts out gentle and gets steeper as you go. How steep is it? The only fair reply is “where?”</p>
+      <p>Here’s where people stall. A slope is a rise divided by a run, and that takes two points. “How steep is it right here?” names one. So what could the slope at a single point even mean?</p>
+      <p>The way out is to borrow a second point a short step away. Two points have an ordinary slope between them: the <strong>average slope</strong> over that step. Then we shorten the step and watch what the average does. Take the curve x² and stand at x = 3:</p>
+      <ul>
+        <li>a step of 1 gives an average slope of <span data-calc="avg1">7</span></li>
+        <li>a step of 0.5 gives <span data-calc="avg05">6.5</span></li>
+        <li>a step of 0.1 gives <span data-calc="avg01">6.1</span></li>
+        <li>a step of 0.01 gives <span data-calc="avg001">6.01</span></li>
+      </ul>
+      <p>The averages are settling on <span data-calc="slope3">6</span>. “Settling” has an exact meaning. Pick any gap around 6, as small as you like. Once the step is short enough, every average slope stays inside that gap, whether you step to the right or to the left. The number they settle on is called their <span class="term" data-term="limit">limit</span>.</p>
+      <p>Why not set the step to 0 and be done? Because then the rise is 0 and the run is 0, and 0 ÷ 0 has no answer. A limit gets around that. It tells us where the averages are heading, and we never have to arrive.</p>
+      <p>That limit is the <span class="term" data-term="derivative">derivative</span>: the slope of the curve at one point. We write f′(3) = 6 and read it as “f prime of 3 is 6”. For any <span class="term" data-term="function">function</span> f and any point x:</p>
+      <div class="math-display" data-tex-display="\htmlData{sym=derivAtX}{f'(x)}=\lim_{\htmlData{sym=stepH}{h}\to 0}\dfrac{f(x+\htmlData{sym=stepH}{h})-f(x)}{\htmlData{sym=stepH}{h}}">f′(x) = lim (h → 0) of (f(x + h) − f(x)) / h</div>
+      <p>Read it aloud as “f prime of x is the limit, as h goes to 0, of f of x plus h, minus f of x, all over h”. The letter h is the step, so the top is the rise and the bottom is the run. You’ll also see the derivative written df/dx, read “d f by d x”. Treat that as one symbol, not as a fraction.</p>
+      <p>A derivative is a <span class="term" data-term="rate-of-change">rate of change</span> as much as a steepness. At x = 3, x² is growing 6 times as fast as x is. That second reading is the one to keep when the hill stops helping: if the curve shows a cup of tea cooling, nothing in the kitchen is steep, but the tea still loses so many degrees per minute.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>The round point stays put and the diamond is the borrowed one. The solid blue line runs through both. It’s called a <span class="term" data-term="secant-line">secant line</span>, and its slope is the average slope. The dashed teal line has the slope of the curve at the round point itself. That one is the <span class="term" data-term="tangent-line">tangent line</span>.</p>
+      <p>Slide the step towards 0 and watch the blue line turn until it lies on the teal one. Then try a step of exactly 0, and after that a negative step. Move the point to 3 and you’ll see the numbers from above. When you’re ready, switch to |x| with the point at 0 and compare the two sides.</p>
+      <div data-widget="secant">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Slide the second point in</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A curve with a round point on it and a diamond a short step away. The step across is drawn in ochre and the rise in burgundy. A solid blue line runs through the two points; its slope is the average slope. A dashed teal line shows the slope the curve has at the round point itself. As the step shrinks, the blue line turns until it lies on the teal one. At the corner of |x| there is no teal line. The step, the rise, the average slope and the number it settles on are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>You’ve met this already, any time you cared how fast something was changing <em>now</em> and not over the whole stretch.</p>
+      <ul>
+        <li>A car’s speedometer. The trip average describes the whole drive; the needle is about this moment.</li>
+        <li>A cup of tea. It cools quickly at first and slowly later, so “degrees per minute” depends on which minute you ask about.</li>
+        <li>A vase filling under a steady tap. The water climbs fast where the vase is narrow and slowly where it’s wide.</li>
+        <li>A hill road. A gradient sign describes a stretch of road, so it’s an average. The steepness under your front wheel is closer to a derivative.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If a rate keeps changing and the question says “right now” or “at this point”, think derivative. If it says “over the whole trip” or “between these two”, think average slope.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s find the slope of x² at x = 3 together, one step length at a time.</p>
+      <div data-stepper="secant"></div>
+      <p>This is where people trip: at x = 3 the curve’s height is <span data-calc="height3">9</span> and its slope is <span data-calc="slope3">6</span>. The height says where you are. The derivative says how fast that is changing.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>An average hides things. A ride that averages 15 km/h may include a slow climb and a fast descent, and the average can’t tell you which one you’re in. You reach for a derivative when the rate itself keeps changing and you need it at one place.</p>
+      <p>A derivative is also a good short-range forecast. At x = 3 the slope is 6, so a step of 0.1 should lift x² from 9 to about <span data-calc="nearGuess">9.6</span>. The true value is <span data-calc="nearTrue">9.61</span>. Push the same forecast out to a step of 2 and it says <span data-calc="farGuess">21</span>, when the true value is <span data-calc="farTrue">25</span>. The slope is only promised at the point, and the curve bends away from it.</p>
+      <p><strong>When there isn’t one.</strong> Stand at the corner of |x|, at x = 0. Every step to the right has an average slope of <span data-calc="cornerRight">1</span>. Every step to the left has <span data-calc="cornerLeft">−1</span>. However short the steps get, the two sides never agree, so there’s no single number to settle on and no derivative at that point. A sudden jump in a curve causes the same trouble.</p>
+      <p>And if your data only exists at separate points, such as a shop’s sales for each day, there’s nothing between Monday and Tuesday to shrink the step into. Use the average slope from one day to the next.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span> the definition <span class="badge badge-derived">✓ Derived</span> the rule for x²</p>
+      <p>We want a slope at one point of a curve. It should also agree with the slope we already have whenever the curve is a straight line.</p>
+      <ol>
+        <li><strong>Set the step to 0.</strong> Rise 0 over run 0 gives 0 ÷ 0, which has no answer.</li>
+        <li><strong>Agree on one tiny step.</strong> With 0.01 the answer at x = 3 is <span data-calc="avg001">6.01</span>. With 0.001 it’s <span data-calc="avg0001">6.001</span>. Now the slope depends on a step somebody picked, not only on the curve.</li>
+        <li><strong>Use what all the short steps agree on.</strong> The number they settle on doesn’t depend on anyone’s choice. On a straight line every step already gives the same slope, so this gives that slope back.</li>
+      </ol>
+      <p>Now let’s find it for x² at every point at once, and not only at 3. Step from x to x + h. The new height is (x + h)², which multiplies out to x² + 2xh + h². Take away the old height, x², and the rise is 2xh + h². Divide by the run, h. We’re allowed to, because the step is never 0:</p>
+      <div class="math-display" data-tex-display="\dfrac{(x+\htmlData{sym=stepH}{h})^2-x^2}{\htmlData{sym=stepH}{h}}=\dfrac{2x\htmlData{sym=stepH}{h}+\htmlData{sym=stepH}{h}^2}{\htmlData{sym=stepH}{h}}=2x+\htmlData{sym=stepH}{h}">((x + h)² − x²) / h = (2xh + h²) / h = 2x + h</div>
+      <div data-checks="reveal"></div>
+      <p>That works at every point, so the derivative is itself a function: put in a point and out comes the slope there. At x = −2 it’s <span data-calc="slopeNeg2">−4</span>, because the curve is going down as you move right. At x = 0 it’s <span data-calc="slope0">0</span>, because the bottom of the curve is flat.</p>
+      <p>The same steps give four small rules that save work later:</p>
+      <ul>
+        <li>A constant never changes, so its derivative is 0.</li>
+        <li>A line mx + b has derivative m everywhere: its slope.</li>
+        <li>Multiply a function by a number and its derivative is multiplied by that number.</li>
+        <li>Add two functions and their derivatives add.</li>
+      </ul>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>Training a language model means nudging its <span class="term" data-term="weight">weights</span> so that a <span class="term" data-term="loss">loss</span> gets smaller. For each weight there’s a derivative question to answer: if this one number goes up a little, how fast does the loss change?</p>
+      <p>Rumelhart, Hinton and Williams (1986) said it directly for neural networks: to lower the error by following slopes downhill, you need the slope of the error for each weight in the network. GPT-3’s training used slopes of this kind too (Brown et al., 2020, Appendix B).</p>
+      <p>Here’s a tiny version. A model predicts p and the right answer is 5. Score it with the squared miss, (p − 5)², which multiplies out to p² − 10p + 25. The four rules give its derivative: 2p − 10. At a prediction of 3 the squared miss is <span data-calc="miss3">4</span> and its slope is <span data-calc="missSlope3">−4</span>. The minus sign is the useful part. It says that raising the prediction a little makes the miss smaller.</p>
+      <p class="muted">That 4 comes from a single data point, so it’s both the total and the average squared miss.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Here one number moves and nothing else does, and the loss is a squared miss. A large language model has billions of weights, and its loss is built from the probabilities it gives to tokens.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“On a ramp the slope is the same everywhere. On a curved hill it depends on where you stand. But slope is rise over run, and that takes two points, so how can one point have a slope? Borrow a second point nearby and work out the average slope between them. Move it closer and do it again. The averages settle on one number. That number is the derivative: the slope right where you’re standing.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A speedometer against a trip average. The average needs a start and an end; the speedometer is about now. <em>Where it breaks down:</em> a real speedometer measures over a very short time, so it reads a very short average. The derivative is what those averages settle on.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw a curve that gets steeper and mark one point on it.</li><li>Mark a second point to its right and draw the line through both. Label the run and the rise.</li><li>Move the second point closer, twice, drawing the new line each time.</li><li>Draw the line that the others are turning towards.</li><li>Write 7, 6.5, 6.1, 6.01 and an arrow to 6.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Is the derivative a number or a function?</strong> At one point it’s a number, like 6. Do the same at every point and you have a function, like 2x.</p>
+      <p><strong>Do the averages ever reach 6?</strong> Not for this curve: a step of h gives exactly 6 + h. They get as close as you like, and that’s all a limit asks for.</p>
+      <p><strong>Can a derivative be negative or 0?</strong> Yes. Negative means the output falls as the input rises. Zero means the curve is flat at that point.</p>
+      <h3>Common misconception</h3>
+      <p>“A bigger output means a bigger derivative.” The height and the slope are separate. For x², the height at −3 is 9 and the slope there is −6.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.1 (differentiation of univariate functions).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
