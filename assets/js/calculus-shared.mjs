@@ -39,15 +39,18 @@ export function spokenSlider(options) {
   return s;
 }
 
-/** Two curves side by side, each with its point and the dashed line of its own slope there. panels: [{ title, curve, win, x, names }]. */
-export function drawSlices(canvas, panels) {
+/** Two curves side by side, or one above the other when `stacked`, each with its point and the dashed line of its own slope there. panels: [{ title, curve, win, x, names }]. */
+export function drawSlices(canvas, panels, stacked = false) {
   canvas.replaceChildren();
   panels.forEach((p, i) => {
-    const left = i === 0 ? 48 : 368, right = left + 248;
-    drawCurveWithTangent(canvas, { ...p, win: { ...p.win, left, right, top: 80 }, h: 0, clear: false });
-    text(canvas, (left + right) / 2, 28, p.title, { "text-anchor": "middle" });
+    const box = stacked ? { left: 48, right: 432, top: 34 + 230 * i, bottom: 200 + 230 * i } : { left: i === 0 ? 48 : 368, right: i === 0 ? 296 : 616, top: 80, bottom: 364 };
+    drawCurveWithTangent(canvas, { ...p, win: { ...p.win, ...box }, h: 0, clear: false });
+    text(canvas, (box.left + box.right) / 2, stacked ? 22 + 230 * i : 28, p.title, { "text-anchor": "middle" });
   });
 }
+/** The view of two stacked slices, each across the full width. widgetShell shows it while the drawing is narrower than SLICES_STACK_BELOW
+ *  (its own limit for narrow views); site.css gives the drawing the matching shape at the same width. */
+export const SLICES_STACKED = "0 0 448 460", SLICES_STACK_BELOW = 480;
 
 /** What a phone shows of a drawing that uses only its middle, so the text stays readable; a computation graph gets some air above and below. */
 export const MIDDLE_VIEW = "96 0 448 400", GRAPH_VIEW = "0 -12 640 424", GRAPH_NARROW = "96 -12 448 424";

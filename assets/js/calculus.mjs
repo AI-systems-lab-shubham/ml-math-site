@@ -10,7 +10,7 @@ import { denoise } from "./analytic-math.mjs";
 import { fmt, html, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { drawCurveWithTangent, drawSlices, drawGraph, GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, drawContourMap, spokenSlider } from "./calculus-shared.mjs";
+import { drawCurveWithTangent, drawSlices, SLICES_STACKED, SLICES_STACK_BELOW, drawGraph, GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, drawContourMap, spokenSlider } from "./calculus-shared.mjs";
 
 const f4 = (x) => fmt(x, 4);
 
@@ -50,16 +50,17 @@ const SLICE_WIN = { xMin: -1.4, xMax: 6.4, yMin: -6, yMax: 38, xStep: 2, yStep: 
 function slicesWidget(host) {
   const w = widgetShell({
     title: "Two slices through one landscape",
-    description: "Two curves side by side, both showing the squared miss. In the left one b is held still and w runs across; in the right one w is held still and b runs across. Each is a valley-shaped curve with a round point at the current w and b, and a dashed teal line with the curve’s slope at that point. Moving w slides the left point along its curve and changes the right curve. The squared miss and the two slopes are written below.",
+    narrowViewBox: SLICES_STACKED,
+    description: "Two curves, both showing the squared miss: side by side on a wide screen, one above the other on a narrow one. In the first, b is held still and w runs across; in the second, w is held still and b runs across. Each is a valley-shaped curve with a round point at the current w and b, and a dashed teal line with the curve’s slope at that point. Moving w slides the first point along its curve and changes the second curve; moving b does the reverse. The squared miss and the two slopes are written below.",
   });
-  let a = 1, b = 1;
+  let a = 1, b = 1, stacked = false;
   const slice = (coeffs) => ({ fn: (v) => polyValue(coeffs, v), slope: (v) => polyValue(polyDerivative(coeffs), v) });
   const draw = () => {
     const [gw, gb] = lineLossGrad([POINT], a, b);
     drawSlices(w.canvas, [
       { title: `b held at ${fmt(b)}`, curve: slice(sliceInW(POINT, b)), win: SLICE_WIN, x: a, names: { x: "w", y: "miss²" } },
       { title: `w held at ${fmt(a)}`, curve: slice(sliceInB(POINT, a)), win: SLICE_WIN, x: b, names: { x: "b", y: "miss²" } },
-    ]);
+    ], stacked);
     setReadoutRows(w.readout, [
       `Predicts ${fmt(a * POINT.x + b)}, target ${POINT.y}`,
       `Squared miss ${f4(squaredMiss(POINT, a, b))}`,
@@ -72,7 +73,10 @@ function slicesWidget(host) {
     spokenSlider({ label: "Intercept, b", min: -1, max: 3, step: 0.5, value: b, format: (v) => fmt(v), onInput: (v) => { b = v; draw(); } }).el,
   );
   host.append(w.root);
+  const isNarrow = () => w.figure.clientWidth > 0 && w.figure.clientWidth < SLICES_STACK_BELOW;
+  stacked = isNarrow();
   draw();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (isNarrow() !== stacked) { stacked = !stacked; draw(); } }).observe(w.figure);
 }
 
 /* ---------- 3. Chain rule ---------- */

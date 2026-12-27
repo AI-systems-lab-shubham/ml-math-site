@@ -698,3 +698,6 @@ main:focus { outline: none; }
 /* Module 4, the contour map: one short line per mark, so the height never depends on how text wraps. */
 .map-legend { margin: var(--s3) 0 0; font-size: .9375rem; }
 .map-legend span { display: block; white-space: nowrap; }
+
+/* Module 4, the two slices: stacked while the drawing is under 480px wide (host under 516px: 32px padding and 4px borders), as SLICES_STACK_BELOW. */
+@container (max-width: 515.98px) { [data-widget="slices"] .widget-draw { aspect-ratio: 448 / 460; } }
