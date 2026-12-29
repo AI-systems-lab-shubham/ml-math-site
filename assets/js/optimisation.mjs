@@ -1,12 +1,12 @@
 // Module 6 (optimisation): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from optimisation-math.mjs and calculus-math.mjs (tests of the same names). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs. Losses are TOTALS unless labelled as an average.
-import { DATA, missesOf, totalSquare, meanSquaredLoss, descentStep, descentPath } from "./optimisation-math.mjs";
+import { DATA, missesOf, totalSquare, meanSquaredLoss, descentStep, descentPath, slice } from "./optimisation-math.mjs";
 import { lineLoss, lineLossGrad, lossContour, gradLength } from "./calculus-math.mjs";
-import { svg, html, fmt, drawAxes, axisNames, widgetShell, setReadoutRows } from "./widgets.mjs";
+import { svg, html, fmt, drawAxes, axisNames, widgetShell, setReadoutRows, radios } from "./widgets.mjs";
 import { bootPage, stroke, fillOf, text } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { MIDDLE_VIEW, spokenSlider, drawContourMap } from "./calculus-shared.mjs";
+import { MIDDLE_VIEW, spokenSlider, drawContourMap, drawCurveWithTangent, SLICES_STACKED, SLICES_STACK_BELOW } from "./calculus-shared.mjs";
 
 const add = (list) => list.reduce((s, v) => s + v, 0);
 const f3 = (x) => fmt(x, 3);
@@ -123,6 +123,43 @@ function descentWidget(host) {
   walk.reset();
 }
 
+/* ---------- 3. Learning rate ---------- */
+const RATES = [0.01, 0.1, 0.25, 0.3], RATE_STEPS = 8;   // on the TOTAL squared miss, b held at 1, from w = 1
+const rateWalk = (rate) => descentPath(([w]) => [slice.slope(w)], [FIRST[0]], rate, RATE_STEPS).map(([w]) => w);
+const told = (x) => `${Math.abs(x - Number(x.toFixed(3))) < 1e-9 ? "=" : "≈"} ${f3(x)}`;   // a rounded value never reads as an exact one
+const RATE_WALKS = new Map(RATES.map((r) => [r, rateWalk(r)]));
+function rateWidget(host) {
+  const g = widgetShell({
+    title: "Four rates, one valley",
+    narrowViewBox: SLICES_STACKED,
+    description: "Two drawings, side by side on a wide screen and one above the other on a narrow one. The first is a valley-shaped curve, the total squared miss for each w, with its lowest point at w = 2. A large point starts at w = 1, with a dashed teal line showing the slope there; every step leaves a small dot, joined to the next by a line. The second drawing is a chart of the total after each step. Small rates move down one side, larger ones jump across the valley, and the largest climbs out of it. The step number, w, the total and the distance to 2 are written below.",
+  });
+  let rate = 0.1, i = 0, stacked = false;
+  const dots = (s, pts) => {
+    if (pts.length > 1) svg("polyline", { points: pts.map(([x, y]) => `${s.sx(x)},${s.sy(y)}`).join(" "), style: stroke("burgundy", 2.5) }, s.plot);
+    pts.forEach(([x, y], k) => svg("circle", { cx: s.sx(x), cy: s.sy(y), r: k === pts.length - 1 ? 6.5 : 4, style: k === pts.length - 1 ? `${fillOf("navy")};stroke:var(--paper);stroke-width:2` : fillOf("burgundy") }, s.plot));
+  };
+  const draw = () => {
+    const c = g.canvas, ws = RATE_WALKS.get(rate).slice(0, i + 1), w = ws.at(-1);
+    c.replaceChildren();
+    const boxes = stacked ? [{ left: 48, right: 432, top: 34, bottom: 200 }, { left: 48, right: 432, top: 264, bottom: 430 }] : [{ left: 48, right: 296, top: 80, bottom: 364 }, { left: 368, right: 616, top: 80, bottom: 364 }];
+    ["Total for each w", "Total after each step"].forEach((t, k) => text(c, (boxes[k].left + boxes[k].right) / 2, stacked ? boxes[k].top - 12 : 28, t, { "text-anchor": "middle" }));
+    const tall = { yMin: -2, yMax: 20, yStep: 5 };
+    dots(drawCurveWithTangent(c, { curve: slice.fn(w) > tall.yMax ? { ...slice, slope: () => null } : slice, win: { xMin: -1, xMax: 5, xStep: 1, ...tall, ...boxes[0] }, x: w, h: 0, names: { x: "w", y: "total" }, clear: false }), ws.map((v) => [v, slice.fn(v)]));
+    const win = { xMin: -0.8, xMax: 8.8, xStep: 2, ...tall, ...boxes[1] }, s = drawAxes(c, win);
+    dots(s, ws.map((v, k) => [k, slice.fn(v)]));
+    axisNames(c, s, win, { x: "step", y: "total" });
+    setReadoutRows(g.readout, [`Step ${i} of ${RATE_STEPS}`, `w ${told(w)}`, `Total ${told(slice.fn(w))}`, `Distance to 2 ${told(Math.abs(w - slice.lowest))}`]);
+  };
+  const walk = walkButtons(RATE_STEPS, (k) => { i = k; draw(); });
+  g.controls.append(radios({ legend: "Learning rate", name: "learning-rate", options: RATES.map((r) => ({ value: String(r), label: String(r) })), value: String(rate), columns: 2, onChange: (v) => { rate = Number(v); walk.reset(); } }), walk.el);
+  host.append(g.root);
+  const isNarrow = () => g.figure.clientWidth > 0 && g.figure.clientWidth < SLICES_STACK_BELOW;
+  stacked = isNarrow();
+  walk.reset();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (isNarrow() !== stacked) { stacked = !stacked; draw(); } }).observe(g.figure);
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   loss() {
@@ -147,6 +184,18 @@ const stepperData = {
       { title: "Feel again and take the second step", text: `The old gradient belongs to the old spot, so work out a new one from the new misses. For w it’s 2 × (${f3(m1[1])}) × 2 = ${fmt(g1[0])}. For b it’s 2 × ${f3(m1[0])} + 2 × (${f3(m1[1])}) = ${fmt(g1[1])}. Step: ${at(p2)}. The total is now about ${f3(totalAt(p2))}.`, tex: texOf(`w=${f3(p1[0])}-${STEP_SIZE}\\cdot${brackets(g1[0])}=${f3(p2[0])},\\quad b=${f3(p1[1])}-${STEP_SIZE}\\cdot${brackets(g1[1])}=${f3(p2[1])}`) },
       { title: "A third step", text: `The gradient has shrunk to (${fmt(g2[0])}, ${fmt(g2[1])}), and the step shrinks with it. We reach ${at(p3)}, with a total of about ${f3(totalAt(p3))}.`, tex: texOf(`w=${f3(p2[0])}-${STEP_SIZE}\\cdot${brackets(g2[0])}=${f3(p3[0])},\\quad b=${f3(p2[1])}-${STEP_SIZE}\\cdot${brackets(g2[1])}=${f3(p3[1])}`) },
       { title: "Look back along the path", text: `The totals run ${PATH.slice(0, 4).map((p) => f3(totalAt(p))).join(", ")}. The first step took off almost 3, the third less than 0.2. We’re closer to the lowest point, (2, 1), and the ground there is flatter.`, tex: PATH.slice(0, 4).map((p) => f3(totalAt(p))).join("\\;\\to\\;") },
+    ];
+  },
+  rate() {
+    const [a, b, c, d] = RATES.map((r) => RATE_WALKS.get(r)), T = (w) => f3(slice.fn(w)), S0 = slice.slope(1);
+    const line = (r, ws) => `1\\to ${f3(ws[1])}\\to ${f3(ws[2])}`.replaceAll("−", "-");
+    return [
+      { title: "The slope at the start", text: `At w = 1 the slope is 8 × (1 − 2) = ${fmt(S0)}, and the total is 4 × (1 − 2)² = ${T(1)}. All four walks begin here.`, tex: `8(1-2)=${S0}` },
+      { title: "Rate 0.01: it crawls", text: `The step is 0.01 × 8 = 0.08, so w = ${f3(a[1])}. There the slope is ${fmt(slice.slope(a[1]))}, and the second step takes us to about ${fmt(a[2])}. After two steps the total has only come down from 4 to about ${fmt(slice.fn(a[2]))}.`, tex: `1\\to ${f3(a[1])}\\to ${fmt(a[2])}` },
+      { title: "Rate 0.1: it settles", text: `Now the step is 0.8, so w = ${f3(b[1])}. The slope has shrunk to ${fmt(slice.slope(b[1]))}, so the next step is only 0.16, and w = ${f3(b[2])}. The total is about ${T(b[2])}.`, tex: line(0.1, b) },
+      { title: "Rate 0.25: it bounces for ever", text: `The step is 2, so we land on ${f3(c[1])}, as far to the right of the bottom as we were to the left. The slope there is +${fmt(slice.slope(c[1]))}, the same steepness the other way, and the next step brings us back to ${f3(c[2])}. The total is 4 every time.`, tex: `${line(0.25, c)}\\to\\cdots` },
+      { title: "Rate 0.3: it blows up", text: `The step is 2.4, so w = ${f3(d[1])}. That’s further from 2 than we were, and the slope is steeper: ${fmt(slice.slope(d[1]))}. The next step is 3.36 long and ends at ${f3(d[2])}. The totals are 4, ${T(d[1])} and about ${fmt(slice.fn(d[2]))}.`, tex: line(0.3, d) },
+      { title: "Compare", text: `After two steps the totals are about ${fmt(slice.fn(a[2]))}, ${T(b[2])}, ${T(c[2])} and ${fmt(slice.fn(d[2]))}. Same start, same slope, same rule. Of these four rates, 0.1 is the one to pick.`, tex: [a, b, c, d].map((ws) => fmt(slice.fn(ws[2]), ws === b ? 3 : 2)).join(",\\;") },
     ];
   },
 };
@@ -177,9 +226,17 @@ Object.assign(calcs, {
   len2: () => strideOf(1),
   len3: () => strideOf(2),
 });
+Object.assign(calcs, {
+  lrSlope: () => fmt(slice.slope(1)),
+  lrB1: () => f3(RATE_WALKS.get(0.1)[1]),
+  lrB1t: () => f3(slice.fn(RATE_WALKS.get(0.1)[1])),
+  lrD1: () => f3(RATE_WALKS.get(0.3)[1]),
+  lrD1t: () => f3(slice.fn(RATE_WALKS.get(0.3)[1])),
+  ...Object.fromEntries(["facA", "facB", "facC", "facD"].map((k, i) => [k, () => fmt(1 - slice.bend * RATES[i])])),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { loss: lossWidget, descent: descentWidget };
+const widgetMounts = { loss: lossWidget, descent: descentWidget, rate: rateWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

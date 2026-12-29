@@ -310,3 +310,13 @@ All computed numbers come from `assets/js/optimisation-math.mjs` and `assets/js/
 - Gradient descent · LLM: Adam starts from the gradient and uses running averages of recent gradients to set a separate step for each weight · Source: Kingma and Ba, 2015, "Adam: A Method for Stochastic Optimization", arXiv:1412.6980. Cited from memory. Verify.
 - Gradient descent · LLM: each update uses the gradient from only a part of the training text · Source: Vaswani et al., 2017, §5.1 (training batches). Cited from memory. Verify.
 - Gradient descent · everyday examples (binoculars, soup, picture, stream, shower) · Conceptual; no numbers claimed.
+- Learning rate · with b held at 1 the total squared miss is 4(w − 2)², with slope 8(w − 2) · Test: "with b held at 1…".
+- Learning rate · from w = 1: 0.01 gives 1.08, 1.15; 0.1 gives 1.8, 1.96; 0.25 gives 3, 1; 0.3 gives 3.4, 0.04, with the totals shown · Test: "the four rates from w = 1…".
+- Learning rate · each step multiplies the distance to 2 by 1 − 8η, so on this curve rates between 0 and 0.25 close in and rates above 0.25 move away · Test: "the distance to 2 is multiplied…".
+- Learning rate · one step of 0.2 from w = 1 gives 2.6; a rate of 0.125 lands on 2 in one step from anywhere · Test: "the Predict question and the reveal…", and `wAfterOneStep`.
+- Learning rate · for the average the limit doubles to 0.5; with b moving too, 0.2 blows up on the total · Test: "the limit belongs to the curve…", "with b moving too…".
+- Learning rate · LLM: the original Transformer raised its rate linearly for the first 4,000 steps, then lowered it in proportion to the inverse square root of the step number · Source: Vaswani et al., 2017, arXiv:1706.03762, §5.3, Eq. 3. Checked.
+- Learning rate · LLM: from step 4,000 to step 16,000 that rate halves · Arithmetic from the same equation: √(4,000 ÷ 16,000) = ½. Test: "the Transformer schedule…".
+- Learning rate · LLM: Adam rescales the gradient before the rate is applied, so its rates cannot be compared with ours · Source: Kingma and Ba, 2015, arXiv:1412.6980. Cited from memory. Verify.
+- Learning rate · people try several rates a few times apart and watch the loss · Common practice; no source claimed.
+- Learning rate · everyday examples (guitar, bread, radiator, steering) · Conceptual; no numbers claimed.

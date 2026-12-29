@@ -357,3 +357,9 @@
 [data-widget="descent"] .widget-reserve { min-height: 392px; }
 @container (min-width: 262px) { [data-widget="descent"] .widget-reserve { min-height: 340px; } }
 @container (min-width: 386px) { [data-widget="descent"] .widget-reserve { min-height: 288px; } }
+[data-widget="rate"] .widget-reserve { min-height: 469px; }
+@container (min-width: 262px) { [data-widget="rate"] .widget-reserve { min-height: 417px; } }
+@container (min-width: 386px) { [data-widget="rate"] .widget-reserve { min-height: 365px; } }
+@container (min-width: 490px) { [data-widget="rate"] .widget-reserve { min-height: 331px; } }
+@container (min-width: 505px) { [data-widget="rate"] .widget-reserve { min-height: 279px; } }
+@container (min-width: 753px) { [data-widget="rate"] .widget-reserve { min-height: 275px; } }

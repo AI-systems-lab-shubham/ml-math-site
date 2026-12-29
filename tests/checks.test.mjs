@@ -70,6 +70,7 @@ test("answers come from tested maths: the registry returns the values the tests 
   assert.ok(Math.abs(r("softmaxOfLogs", [3, 1], 0) - 0.75) < 1e-12);
   assert.equal(r("averageSquaredMiss", [1, -5]), 13);
   assert.ok(Math.abs(r("wAfterOneStep", 3, 1, 0.1) - 2.2) < 1e-12);
+  assert.ok(Math.abs(r("wAfterOneStep", 1, 1, 0.2) - 2.6) < 1e-12);
   const s = svd(pattern16()).s;
   assert.ok(Math.abs(r("errorFrobSq", pattern16(), 3) - s.slice(3).reduce((t, v) => t + v * v, 0)) < 1e-9);
   assert.ok(Math.abs(r("errorSpectral", pattern16(), 3) - s[3]) < 1e-12);

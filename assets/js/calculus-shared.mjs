@@ -9,7 +9,7 @@ const line = (plot, { sx, sy }, win, [x0, y0], slope, style) =>
 /**
  * A curve, a fixed point on it and a second point a step h away: the run and rise between them, the straight line through both
  * (solid), and the line with the curve's own slope at the point (dashed), which is left out where there is no derivative.
- * A step h of 0 draws the point and the dashed line only. curve: { fn, slope(x) or null }. `clear: false` adds to what is drawn.
+ * Returns the scales and the clipped plot, to draw more on it. A step h of 0 draws the point and the dashed line only. curve: { fn, slope(x) or null }. `clear: false` adds to what is drawn.
  */
 export function drawCurveWithTangent(canvas, { curve, win, x, h, names, clear = true }) {
   if (clear) canvas.replaceChildren();
@@ -29,6 +29,7 @@ export function drawCurveWithTangent(canvas, { curve, win, x, h, names, clear = 
   }
   svg("circle", { cx: sx(x), cy: sy(y), r: 6.5, style: `${fillOf("navy")};stroke:var(--paper);stroke-width:2` }, plot);
   axisNames(canvas, s, win, names);
+  return s;
 }
 
 /** A slider whose value is spoken with its real minus sign, the way it is shown. */

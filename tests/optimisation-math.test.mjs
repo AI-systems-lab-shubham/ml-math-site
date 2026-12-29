@@ -113,3 +113,13 @@ test("the Predict question and the reveal: a rate of 0.2 gives w = 2.6; a rate o
 test("the limit belongs to the curve: for the average the slope halves, so 0.3 settles and 0.5 bounces; a curve bent twice as much blows up at 0.2", () => {
   assert.equal(rateBehaviour(0.3, 4), "settles"); assert.equal(rateBehaviour(0.5, 4), "bounces"); assert.equal(rateBehaviour(0.2, 16), "blows up"); assert.equal(rateBehaviour(0.2), "settles");
 });
+test("with b moving too, a rate of 0.2 blows up on the total although it settles on the slice", () => {
+  const grad = ([w, b]) => lineLossGrad(DATA, w, b), end = descentPath(grad, [1, 1], 0.2, 60).at(-1);
+  assert.ok(lineLoss(DATA, ...end) > 1000);
+  assert.ok(Math.abs(walk(0.2, 60).at(-1) - 2) < 1e-9);
+});
+test("the Transformer schedule: rises in equal amounts to step 4,000, and has halved by step 16,000", () => {
+  const rate = (step) => Math.min(step ** -0.5, step * 4000 ** -1.5);
+  near(rate(2000), rate(4000) / 2, 1e-12); near(rate(16000), rate(4000) / 2, 1e-12);
+  assert.ok(rate(3999) < rate(4000) && rate(4001) < rate(4000));
+});

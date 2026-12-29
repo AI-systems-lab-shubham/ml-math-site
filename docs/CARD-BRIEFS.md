@@ -106,7 +106,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Gradient descent** (m06-gradient-descent). Mode AB. Basis: judgement (joins walking downhill in fog to the update rule; no study was opened). Open with: the bowl from Gradients, now in fog. Trip-up: (find in reader test); the text names two on judgement, taking the gradient itself as the next step and adding it when it should be subtracted. Don’t lean on: the update rule before the first step.
 
+**Learning rate** (m06-learning-rate). Mode B. Basis: judgement (one number in a rule the learner already has; no study was opened). Open with: how large should the number in front of the slope be? Trip-up: (find in reader test); the text names one on judgement, answering a climbing loss with more steps. Don’t lean on: limits given as if they held for every curve.
+
 ## Count
-11 A, 21 AB, 9 B = 41 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
+11 A, 21 AB, 10 B = 42 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

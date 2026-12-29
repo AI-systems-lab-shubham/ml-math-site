@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m06">
+  <meta name="concept-id" content="m06-learning-rate">
+  <title>Learning rate - Continuous optimisation - ML Math</title>
+  <meta name="description" content="The learning rate decides how far each step of gradient descent goes. See four rates crawl, settle, bounce and blow up on one curve.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/optimisation.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li>
+      <a href="../">6 · Continuous optimisation</a>
+      <ul class="sub">
+        <li><a href="../loss/">Loss</a></li>
+        <li><a href="../gradient-descent/">Gradient descent</a></li>
+        <li><a href="./" aria-current="page">Learning rate</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 6: Continuous optimisation</a></li>
+      <li><span aria-current="page">Learning rate</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-learning-rate" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 3 of 3 in this module</p>
+      <h1>Learning rate</h1>
+      <p class="muted">The slope tells you which way to step. Who decides how far?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 12 min</span>
+        <span>Before this: <a href="../gradient-descent/">Gradient descent</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Predict whether a [[learning-rate|learning rate]] will crawl, settle, bounce or blow up</li>
+          <li>Explain what overshooting is</li>
+          <li>Choose a sensible rate from a chart of the loss</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>How large should the small number in front of the slope be? Until now we’ve used 0.05 and moved on. But that number can decide whether the walk ends at the bottom or somewhere far up the hill.</p>
+      <p>You already have the two pieces. <a href="../gradient-descent/">Gradient descent</a> gave you the rule: new w = old w − step size × slope. <a href="../../04-vector-calculus/partial-derivatives/">Partial derivatives</a> gave you a way to look at one input alone: hold the other one still and study the slice.</p>
+      <p>So hold b at 1 and let only w move. With the points (0, 1) and (2, 5), the first miss is always 0 and the second is 2w + 1 − 5 = 2(w − 2). Square it, and the <strong>total</strong> squared miss is 4(w − 2)². That’s a valley with its lowest point at w = 2, and its slope is 8(w − 2).</p>
+      <p>In machine learning the step size has another name, the <span class="term" data-term="learning-rate">learning rate</span>. We keep the letter η (“eta”):</p>
+      <div class="math-display" data-tex-display="\htmlData{sym=w}{w}_{\text{new}}=\htmlData{sym=w}{w}-\htmlData{sym=eta}{\eta}\cdot 8(\htmlData{sym=w}{w}-2)">w new = w − η · 8(w − 2)</div>
+      <p>Start at w = 1, where the slope is <span data-calc="lrSlope">−8</span> and the total is 4. Now try two rates:</p>
+      <ul>
+        <li>With η = 0.1 the step is 0.8. You land on w = <span data-calc="lrB1">1.8</span>, close to the bottom, and the total falls to <span data-calc="lrB1t">0.16</span>.</li>
+        <li>With η = 0.3 the step is 2.4. You land on w = <span data-calc="lrD1">3.4</span>, on the other side of the valley, and the total <em>rises</em> to <span data-calc="lrD1t">7.84</span>.</li>
+      </ul>
+      <p>Going past the lowest point in one step is called <strong>overshooting</strong>. The direction was right both times. Only the distance was different.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>The first drawing is the slice, with your walk on it. The dashed line shows the slope where you stand. The second drawing records the total after every step, which is the chart people watch when they train a model.</p>
+      <p>The rate is set to 0.1, so your first step should land on w = <span data-calc="lrB1">1.8</span>. Walk on to step 8, then do the same with the other three rates. One of them leaves the total at exactly 4 however long you walk. Which one?</p>
+      <p>With 0.3 the point soon leaves the drawing. The numbers underneath carry on without it.</p>
+      <div data-widget="rate">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Four rates, one valley</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Two drawings, side by side on a wide screen and one above the other on a narrow one. The first is a valley-shaped curve, the total squared miss for each w, with its lowest point at w = 2. A large point starts at w = 1, with a dashed teal line showing the slope there; every step leaves a small dot, joined to the next by a line. The second drawing is a chart of the total after each step. Small rates move down one side, larger ones jump across the valley, and the largest climbs out of it. The step number, w, the total and the distance to 2 are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Whenever you correct something, you also choose how strongly to react.</p>
+      <ul>
+        <li>Tuning a guitar string. Tiny turns of the peg take all evening. Big ones swing from too low to too high and back.</li>
+        <li>Ordering bread for a small shop. Double the order after one busy day, halve it after one quiet day, and the shelves are never right.</li>
+        <li>Setting an old radiator. It answers slowly, so people turn it far up, get too hot, and turn it far down.</li>
+      </ul>
+      <p>The radiator differs from our rule in one respect: its effect arrives late. In gradient descent you see the new slope straight after the step, and overshooting comes from the size of the step alone.</p>
+      <p class="recognise"><strong>Recognition rule.</strong> Does a correction land on the far side of the target, and the next one on the near side again? The reaction is too strong for the situation. If each miss is larger than the last, it’s far too strong.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Four rates, two steps each, always from w = 1 with b held at 1. Every loss below is a total.</p>
+      <div data-stepper="rate"></div>
+      <p>People often meet a climbing loss with patience: more steps, and it will come down. With 0.3 it won’t, because every extra step makes it worse. Lower the rate first.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>Reading the chart.</strong> You can’t draw the landscape of a large model, but you can always plot its loss after each step. The shape tells you what to change:</p>
+      <ul>
+        <li><strong>It falls quickly, then levels off low down.</strong> Keep the rate.</li>
+        <li><strong>It falls, but hardly.</strong> The rate is probably too small. Try a larger one.</li>
+        <li><strong>It climbs.</strong> The rate is too large. Try a smaller one.</li>
+        <li><strong>It stays level from the start.</strong> Look at w before you decide. With 0.25, w leaps from side to side while the total stands still.</li>
+      </ul>
+      <p>In practice, people try a few rates that are several times apart, such as 0.01, 0.03 and 0.1. They keep one that falls fast without climbing.</p>
+      <p><strong>These limits belong to this curve only.</strong> On our slice every rate between 0 and 0.25 gets closer to the bottom with each step, and every rate above 0.25 gets further away. Change the curve and the limit moves. Use the average and not the total, and the curve is half as steep, so the limit doubles to 0.5. Let b move as well as w, and on the total even 0.2 blows up. So a rate that worked for one model promises nothing for the next.</p>
+      <p><strong>One rate need not last for ever.</strong> Many training runs change it along the way. Such a plan is called a schedule, and you’ll meet a real one below.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span> the limit on this curve <span class="badge badge-motivated">◆ Motivated</span> the choice of a rate</p>
+      <p>Where does 0.25 come from? Follow the distance to the bottom, not w itself.</p>
+      <ol>
+        <li><strong>Write down one step.</strong> w<sub>new</sub> = w − η · 8(w − 2).</li>
+        <li><strong>Subtract 2 on both sides.</strong> Now both sides measure how far you are from the lowest point: w<sub>new</sub> − 2 = (w − 2) − 8η(w − 2).</li>
+        <li><strong>Take out the common factor.</strong> w<sub>new</sub> − 2 = (1 − 8η)(w − 2). Each step multiplies the distance by the same number, 1 − 8η.</li>
+        <li><strong>Put in the four rates.</strong> The factors are <span data-calc="facA">0.92</span>, <span data-calc="facB">0.2</span>, <span data-calc="facC">−1</span> and <span data-calc="facD">−1.4</span>. Multiplying by 0.92 shrinks slowly and by 0.2 quickly. A minus sign means that you change sides. At −1 the distance stays the same, and at −1.4 it grows.</li>
+      </ol>
+      <p>So the walk closes in when the factor lies between −1 and 1, and that means a rate between 0 and 0.25. The 8 is a fact about this curve. The limit is as well.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>The original Transformer didn’t use one fixed learning rate. Its authors raised the rate in equal amounts for the first 4,000 training steps. After that they lowered it in proportion to 1 divided by the square root of the step number (Vaswani et al., 2017, section 5.3, equation 3). The rising part is called warm-up.</p>
+      <p>What does the second part mean in numbers? Between step 4,000 and step 16,000 the step number becomes 4 times as large. The square root of 4 is 2, so the rate is halved.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> That model was trained with Adam, which rescales the gradient before the rate is applied. So its rates can’t be compared with our 0.1, and our limit of 0.25 says nothing about it. What carries over is the question of how far to go in each step.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“The slope tells you which way is down and how steep it is. The learning rate turns that into a distance. Make it tiny, and you need a very long time to reach the bottom. Make it larger, and you get there in a few steps. Make it larger still, and you jump over the bottom to the other side. If you land higher than you started, the slope there is steeper, so the next jump is even longer, and you climb out of the valley. How large is too large? That depends on the valley, so you watch the loss.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Tuning a guitar string by turning the peg. <em>Where it breaks down:</em> you know the note you’re after and can hear how far off you are. Gradient descent only feels the slope and is never told where the bottom is.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw the valley 4(w − 2)² and mark w = 1 on its left side.</li><li>Write “slope −8” next to the point.</li><li>Rate 0.1: hop to 1.8. Rate 0.3: hop over the bottom to 3.4.</li><li>From 3.4, write “slope 11.2” and hop back to 0.04, higher than before.</li><li>Next to it, sketch the total by step for both rates: one falls, one climbs.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Is overshooting always bad?</strong> No. If you land on the other side but closer to the bottom, the loss still falls. It goes wrong when you land further away than you were.</p>
+      <p><strong>Isn’t the smallest rate the safest?</strong> It won’t blow up, but it may not get anywhere in the time you have. Every step of a large model costs a lot of computing.</p>
+      <p><strong>Does the model learn its own learning rate?</strong> Not in the rule here. You choose it before training starts, unlike the weights, which training changes.</p>
+      <h3>Common misconception</h3>
+      <p>“Twice the rate gets you there twice as fast.” Up to a point, a larger rate does help. Past it, each step wastes part of its length by going too far, and in the end the walk moves away from the bottom.</p>
+    </details>
+    <footer>Further reading: MML Ch 7.1 (optimisation using gradient descent).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

@@ -1046,7 +1046,7 @@
       "path": "modules/06-optimisation/",
       "status": "built",
       "summary": "Loss, gradient descent and the learning rate: how to score a guess, and how to improve it one step at a time.",
-      "minutes": 27,
+      "minutes": 39,
       "prerequisites": [
         "m04"
       ],
@@ -1112,7 +1112,7 @@
           "path": "modules/06-optimisation/learning-rate/",
           "size": "full",
           "minutes": 12,
-          "status": "planned",
+          "status": "built",
           "voice": "B",
           "objectives": [
             "Predict whether a [[learning-rate|learning rate]] will crawl, settle, bounce or blow up",

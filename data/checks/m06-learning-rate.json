@@ -1,0 +1,35 @@
+{
+  "concept": "m06-learning-rate",
+  "items": [
+    {
+      "id": "rate-one-step",
+      "slot": "predict",
+      "prompt": "Same slice: the total is 4(w − 2)², and its slope is 8(w − 2). You stand at w = 1 and take one step with a learning rate of 0.2. Where is w now?",
+      "answer": { "fn": "wAfterOneStep", "args": [1, 1, 0.2] },
+      "hint": "Work out the slope at w = 1 first. Then multiply it by the rate, and subtract the result from w.",
+      "explain": "The slope is 8 × (1 − 2) = −8, and 0.2 × (−8) = −1.6. Subtracting −1.6 adds 1.6, so w = 1 + 1.6 = {answer}. That is past the lowest point, but closer to it than before: the distance has gone from 1 to 0.6."
+    },
+    {
+      "id": "steering",
+      "slot": "spot",
+      "prompt": "A car has drifted a little to one side of its lane, and the driver steers back towards the middle again and again. Which driver behaves like a learning rate that makes the loss blow up?",
+      "choices": [
+        { "text": "Every correction crosses the middle and ends further out than the last one", "why": "Crossing the middle is overshooting, and ending further out each time means that the reaction grows with every mistake. That’s our rate of 0.3.", "correct": true },
+        { "text": "Every correction crosses the middle but ends closer to it than the last one", "why": "This driver overshoots too, but the distance shrinks each time, so the car settles in the middle after all." },
+        { "text": "Every correction is so slight that the car hardly gets closer to the middle", "why": "That’s a rate that is too small. Nothing gets worse, but it takes very long." }
+      ]
+    },
+    {
+      "id": "one-jump",
+      "slot": "reveal",
+      "prompt": "Is there a rate that lands exactly on the lowest point in a single step from w = 1? Predict: would the same rate also work from w = 3?",
+      "reasoning": "You want nothing to be left of the distance, so the factor 1 − 8η has to be 0. That gives η = 1/8 = 0.125. From w = 1 the step is 0.125 × 8 = 1, and you land on 2. From w = 3 the slope is 8, the step is 1 the other way, and you land on 2 again. It works from everywhere on this curve, because the slope is always 8 times the distance. A real loss doesn’t have one such number for all places and all weights, so there’s no perfect rate to look up."
+    },
+    {
+      "id": "four-behaviours",
+      "slot": "explain",
+      "prompt": "In your own words: what does the learning rate do, what is overshooting, and how can a chart of the loss tell you that the rate is too large?",
+      "model": "The learning rate multiplies the gradient, so it sets how far each step goes. Overshooting means stepping past the lowest point to the other side. If you land closer to the bottom than before, the loss still falls. If you land further away, the loss rises, the slope there is steeper, and the next step is longer still. On the chart you see the loss climb from step to step, and the cure is a smaller rate. How large is too large depends on the curve."
+    }
+  ]
+}
