@@ -299,3 +299,14 @@ All computed numbers come from `assets/js/optimisation-math.mjs` and `assets/js/
 - Loss · weather apps: off by 3 either way gives an average square of 9, within 1 degree gives at most 1 · Test: "the weather apps…". The apps are invented.
 - Loss · LLM: training makes the total of the log-probabilities as large as possible · Source: Radford et al., 2018, "Improving Language Understanding by Generative Pre-Training", Eq. 1 (a sum, maximised). Checked. Flipping the sign and dividing by the number of tokens is arithmetic; the paper is not said to use an average.
 - Loss · everyday examples (delivery times, scales, task estimates, darts, golf) · Conceptual; no measured numbers claimed.
+- Gradient descent · on the total from (1, 1) with step size 0.05: (1.4, 1.2), (1.6, 1.28), (1.704, 1.304), totals 4, 1.04, 0.349, 0.175, step lengths about 0.45, 0.22, 0.11 · Test: "steps of 0.05 on the total…".
+- Gradient descent · the total falls at every step shown and first drops below 0.1 at step 5; adding the gradient instead gives (0.6, 0.8) with total 9.04 · Test: "the total falls at every one of 12 steps…", "the total first falls below 0.1…".
+- Gradient descent · with two points the average has half the total’s gradient and the same lowest point · Test: "the gradient of the total is (−8, −4)…", "only w = 2, b = 1…".
+- Gradient descent · at the lowest point the gradient is 0 and a step goes nowhere; a stride of fixed length keeps passing the bottom · Test: "at the lowest point…", "a stride of a fixed length…".
+- Gradient descent · from w = 3 with b held at 1, one step of 0.1 on the total gives w = 2.2 · Test: `wAfterOneStep` in "answers come from tested maths…", and "the Predict question: one step of 0.1…".
+- Gradient descent · ten values for each of 100 weights makes 10¹⁰⁰ combinations · Arithmetic.
+- Gradient descent · LLM: in the simplest version each weight changes by an amount proportional to its slope, downhill · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, pp. 534–535. Checked.
+- Gradient descent · LLM: the original Transformer was trained with the Adam optimizer · Source: Vaswani et al., 2017, arXiv:1706.03762, §5.3. Checked.
+- Gradient descent · LLM: Adam starts from the gradient and uses running averages of recent gradients to set a separate step for each weight · Source: Kingma and Ba, 2015, "Adam: A Method for Stochastic Optimization", arXiv:1412.6980. Cited from memory. Verify.
+- Gradient descent · LLM: each update uses the gradient from only a part of the training text · Source: Vaswani et al., 2017, §5.1 (training batches). Cited from memory. Verify.
+- Gradient descent · everyday examples (binoculars, soup, picture, stream, shower) · Conceptual; no numbers claimed.

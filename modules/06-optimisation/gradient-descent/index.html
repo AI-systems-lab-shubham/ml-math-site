@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m06">
+  <meta name="concept-id" content="m06-gradient-descent">
+  <title>Gradient descent - Continuous optimisation - ML Math</title>
+  <meta name="description" content="Gradient descent lowers a loss step by step: find the gradient where you stand, move a little the opposite way, and repeat.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/optimisation.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li>
+      <a href="../">6 · Continuous optimisation</a>
+      <ul class="sub">
+        <li><a href="../loss/">Loss</a></li>
+        <li><a href="./" aria-current="page">Gradient descent</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 6: Continuous optimisation</a></li>
+      <li><span aria-current="page">Gradient descent</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-gradient-descent" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 2 of 3 in this module</p>
+      <h1>Gradient descent</h1>
+      <p class="muted">You can feel the slope under your feet, but you can’t see the valley. How do you get down?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 15 min</span>
+        <span>Before this: <a href="../loss/">Loss</a>, <a href="../../04-vector-calculus/gradients/">Gradients</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Carry out one update of [[gradient-descent|gradient descent]] by hand</li>
+          <li>Explain the minus sign in the update rule</li>
+          <li>Say why the steps shrink near the bottom</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the bowl on the map from <a href="../../04-vector-calculus/gradients/">Gradients</a>? Now a thick fog rolls in. The map is useless, the lowest point is out of sight, and all you can do is feel how the ground tilts where you stand. You can still get down. Feel for the steepest way down, take a small step that way, stop, and feel again.</p>
+      <p>That is <span class="term" data-term="gradient-descent">gradient descent</span>. The ground is a <a href="../loss/">loss</a>, and your position is the pair of numbers you’re allowed to change, w and b.</p>
+      <p>We’ll go back to the line y = wx + b, the points (0, 1) and (2, 5), and the guess w = 1, b = 1. As a score we use the <strong>total</strong> squared miss, not the average. Why the total? Because its <span class="term" data-term="gradient">gradient</span> at (1, 1) is the one you’ve already worked out, (<span data-calc="gw">−8</span>, <span data-calc="gb">−4</span>). With two points the average is half the total, so its gradient would be half as long. The lowest point would be in the same place.</p>
+      <p>Now for the part that causes trouble. The gradient is an arrow, but it’s not your next step, for two reasons:</p>
+      <ul>
+        <li><strong>It points uphill.</strong> We want to go down, so we go the opposite way. That’s a minus sign.</li>
+        <li><strong>Its length is a steepness, not a distance.</strong> A slope of 8 doesn’t mean “walk 8”. So we multiply it by a small number, the <strong>step size</strong>. Let’s use 0.05.</li>
+      </ul>
+      <p>For w the change is 0.05 × 8 = 0.4, and for b it’s 0.05 × 4 = 0.2. Both go up, because both slopes were negative. We land on w = <span data-calc="w1">1.4</span>, b = <span data-calc="b1">1.2</span>, and the total has dropped from 4 to <span data-calc="t1">1.04</span>.</p>
+      <p>As a rule, for either number:</p>
+      <div class="math-display" data-tex-display="\htmlData{sym=w}{w}_{\text{new}}=\htmlData{sym=w}{w}-\htmlData{sym=eta}{\eta}\,\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=w}{w}},\qquad \htmlData{sym=b}{b}_{\text{new}}=\htmlData{sym=b}{b}-\htmlData{sym=eta}{\eta}\,\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=b}{b}}">w new = w − η · ∂L/∂w, b new = b − η · ∂L/∂b</div>
+      <p>The letter η is Greek. It’s called “eta”, and it stands for the step size. Read the first rule as “the new w is the old w, minus eta times partial L by partial w”.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>The fog has lifted for a moment, so you can watch the walk from above. Each oval joins places with the same total squared miss, and the small ring marks the lowest point. You start at w = 1, b = 1, and every press of the button takes one step of size 0.05.</p>
+      <p>Take the first step and compare the numbers with the ones above: w = <span data-calc="w1">1.4</span>, b = <span data-calc="b1">1.2</span>, total <span data-calc="t1">1.04</span>. Then keep going until the total falls below 0.1 for the first time. Which step was it?</p>
+      <p>Look at the dots as you go. They crowd together, although the step size never changes.</p>
+      <div data-widget="descent">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Downhill, one step at a time</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A map seen from above, with w across and b up. Oval contour lines join places with the same total squared miss, and a small ring marks the lowest point, at w = 2 and b = 1. A large point starts at w = 1 and b = 1. Every step moves it against the gradient and leaves a dot behind, joined to the next by a line. The dots get closer together as they near the ring. The step number, w and b, the total and the gradient are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Small corrections, each one based on what you notice right now: people do this all day.</p>
+      <ul>
+        <li>Focusing binoculars. You turn the wheel, see whether it’s sharper, and turn a little more or a little back.</li>
+        <li>Salting a soup. Taste, add a pinch, taste again.</li>
+        <li>Hanging a picture straight. A big nudge first, then smaller ones as it gets close to level.</li>
+        <li>A stream finding its way down a hillside. At each spot the water follows the local tilt and knows nothing of the sea.</li>
+      </ul>
+      <p>These aren’t perfect matches. With the soup you can only add salt and never take it out, while gradient descent can always turn back.</p>
+      <p class="recognise"><strong>Recognition rule.</strong> Is something being improved again and again, with each change decided by the local slope? Then you’re looking at gradient descent or a close relative.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Three steps by hand, all with step size 0.05, all on the total squared miss.</p>
+      <div data-stepper="descent"></div>
+      <p>If a total ever goes up at your first step, look at the signs before anything else. Adding the gradient, and not subtracting it, sends you to (0.6, 0.8), where the total is <span data-calc="wrongWay">9.04</span>.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>For a line through two points you could solve two equations and be finished. A model with many <span class="term" data-term="weight">weights</span> usually leaves you with no such formula. Trying out every combination is hopeless as well: ten values for each of 100 weights already makes 10¹⁰⁰ combinations. Gradient descent needs one gradient per step, however many weights there are.</p>
+      <p><strong>The steps shrink by themselves.</strong> A step is the step size times the gradient. Near the bottom of a bowl the ground flattens out, the gradient gets shorter, and so does the step. Nobody has to slow it down. The first three steps have lengths of about <span data-calc="len1">0.45</span>, <span data-calc="len2">0.22</span> and <span data-calc="len3">0.11</span>.</p>
+      <p><strong>When it can disappoint.</strong> You only ever feel the ground under your feet. In a landscape with several valleys you may end up in one that isn’t the deepest. On a nearly flat plain you’ll barely move. And with steps that are too long, you can jump right over the bottom.</p>
+      <p><strong>When you can’t use it.</strong> The loss needs a slope. “How many answers were wrong?” is a loss that jumps from one whole number to the next and is flat in between, so there’s nothing to feel.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span> the direction <span class="badge badge-motivated">◆ Motivated</span> the length of the step</p>
+      <p>You’re at (1, 1) in the fog, and you have to decide where to put your foot.</p>
+      <ol>
+        <li><strong>Which way?</strong> The slope in any direction is the dot product of the gradient with that direction, and it’s most negative straight against the gradient. For a very short step, no other direction lowers the loss faster. That much is forced.</li>
+        <li><strong>How far? Always the same distance.</strong> A fixed stride of 0.5 starts out well. But once you’re 0.1 from the lowest point, it carries you past it, and back, and past it again.</li>
+        <li><strong>How far? In proportion to the slope.</strong> Long steps where it’s steep, short steps where it’s nearly flat. That’s the step size times the gradient. It’s a sensible choice, not a law, and there are refined versions of it.</li>
+      </ol>
+      <p>And how does the walk come to an end?</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>Training a network repeats two moves. <a href="../../04-vector-calculus/backpropagation/">Backpropagation</a> finds the slope of the loss for every weight, and then an update rule changes all the weights at once. In the simplest version described by Rumelhart, Hinton and Williams (1986), each weight moves against its own slope by an amount proportional to that slope. That’s the rule you’ve used here.</p>
+      <p>The original Transformer was trained with the Adam optimizer (Vaswani et al., 2017, section 5.3). Adam starts from the gradient too. It also keeps running averages of recent gradients and uses them to set a separate step for each weight.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our loss has two inputs and looks at all of its data, two points, at every step. A language model has far more weights and far more text, so each update uses the gradient from only a part of the text. That gradient is an estimate, and the walk is less smooth than ours.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“You’re on a hill in fog and you want to get to the bottom. You can’t see it, but you can feel the slope. So you feel which way is steepest up, turn round, and take a small step. Then you feel again. Where it’s steep your step is long, and where it’s nearly flat it’s short, because the step is a fixed small number times the slope. At the bottom there’s no slope, so you stop. Swap the hill for a loss and your position for the weights, and that’s how a model learns.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Walking downhill in fog. <em>Where it breaks down:</em> you’d feel the ground all along your step. Gradient descent only measures at the spots where it lands and doesn’t notice what it steps over.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw three ovals and a ring in the middle for the lowest point.</li><li>Mark (1, 1), and draw the gradient (−8, −4) as an arrow pointing away from the ring.</li><li>Draw the step the opposite way: 0.05 × (8, 4) = (0.4, 0.2).</li><li>Mark (1.4, 1.2). Write “total 4” and “total 1.04” next to the two dots.</li><li>Add the next two dots, closer together, and ask why they’re closer.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Do we change w first and then b?</strong> No, both at once. Work out the two slopes at the old position, and only then move.</p>
+      <p><strong>Why doesn’t the path run straight to the lowest point?</strong> It follows the steepest way down from each spot. On a stretched bowl that isn’t the direction of the lowest point, so the path bends.</p>
+      <p><strong>Does it ever arrive exactly?</strong> On this bowl it gets closer with every step without quite arriving. In practice you stop when the loss has nearly stopped falling.</p>
+      <h3>Common misconception</h3>
+      <p>“The gradient tells you how far to go.” It tells you the direction and the steepness. The step size, which you choose, turns that into a distance.</p>
+    </details>
+    <footer>Further reading: MML Ch 7.1 (optimisation using gradient descent).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

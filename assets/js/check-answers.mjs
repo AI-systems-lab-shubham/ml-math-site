@@ -4,9 +4,9 @@ import {
   det2, trace, eigenvalues2, discriminant2, svd, rankFromSingular, storageTruncated, storageLoRA, storageFull,
   bestErrorFrobSq, bestErrorSpectral, powerViaEigen, traceOfProduct3, matMul, frobeniusSq, signedArea, unitSquareImage, shapeOf,
 } from "./decomposition-math.mjs";
-import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bowlGrad, forwardBackward } from "./calculus-math.mjs";
+import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bowlGrad, forwardBackward, lineLossGrad } from "./calculus-math.mjs";
 import { BAG, EVENTS, unionProbability, conditional, softmax } from "./probability-math.mjs";
-import { meanSquare } from "./optimisation-math.mjs";
+import { DATA, meanSquare, descentStep } from "./optimisation-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -40,4 +40,6 @@ export const answers = {
   softmaxOfLogs: (list, i) => softmax(list.map(Math.log))[i],
   // Module 6
   averageSquaredMiss: (misses) => meanSquare(misses),
+  // w after one step on the TOTAL squared miss of the two points, with b held still
+  wAfterOneStep: (w, b, rate) => descentStep([w], [lineLossGrad(DATA, w, b)[0]], rate)[0],
 };

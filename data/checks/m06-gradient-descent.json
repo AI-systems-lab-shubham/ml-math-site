@@ -1,0 +1,52 @@
+{
+  "concept": "m06-gradient-descent",
+  "items": [
+    {
+      "id": "one-step-w",
+      "slot": "predict",
+      "prompt": "Same two points, (0, 1) and (2, 5), and the total squared miss. This time you stand at w = 3 and hold b at 1. Take one step of size 0.1 in w. Where is w now?",
+      "answer": {
+        "fn": "wAfterOneStep",
+        "args": [
+          3,
+          1,
+          0.1
+        ]
+      },
+      "hint": "You need the slope in w first. Which point has a miss, and how large is it?",
+      "explain": "At x = 0 the prediction is 1, so there is no miss. At x = 2 it is 7, a miss of 2. The slope in w is 2 × 2 × 2 = 8, and it is positive, so w has to come down: 3 − 0.1 × 8 = {answer}."
+    },
+    {
+      "id": "shower",
+      "slot": "spot",
+      "prompt": "The shower is too cold, and there’s one tap for the temperature. Which way of using it is most like gradient descent?",
+      "choices": [
+        {
+          "text": "Turn it towards warm, and turn it less the closer it feels to right",
+          "why": "What you feel now decides both the direction and the size of the next turn. Repeat it, and the turns get smaller as you get close.",
+          "correct": true
+        },
+        {
+          "text": "Turn it all the way to hot, then all the way back when it’s too hot",
+          "why": "The direction does come from what you feel, but the size of the turn never shrinks. You go from one extreme to the other."
+        },
+        {
+          "text": "Turn it to the mark that was right yesterday and leave it there",
+          "why": "That uses memory, not the slope. Nothing you feel now changes what you do next, and nothing is repeated."
+        }
+      ]
+    },
+    {
+      "id": "flat-ground",
+      "slot": "reveal",
+      "prompt": "Imagine that you land on a spot where the gradient is exactly (0, 0). Predict: what does the update rule do next, and are you sure to be at the lowest point?",
+      "reasoning": "The step is the step size times 0, so you stay where you are, however often you repeat it. On our bowl there is only one such spot, the lowest point, (2, 1). In a more complicated landscape the ground is also level on a hilltop, on a pass between two hills, or in a valley that isn’t the deepest one. So “it stopped moving” tells you that the ground is level there. It doesn’t tell you that you’ve found the best place."
+    },
+    {
+      "id": "update-rule",
+      "slot": "explain",
+      "prompt": "In your own words: what does one step of gradient descent do, why is there a minus sign, and why do the steps get shorter?",
+      "model": "Work out the gradient of the loss at the current numbers, multiply it by the step size, and subtract the result. The minus sign is there because the gradient points in the direction where the loss rises fastest, and we want it to fall. The step size stays the same, but the gradient gets shorter as the ground flattens out near the bottom, so the product gets shorter as well."
+    }
+  ]
+}

@@ -93,10 +93,11 @@ function drawnArrow(parent, [x0, y0], [x1, y1], color, width, dash = "") {
 /**
  * A contour map with one scale on both axes, so right angles look right. contours: [{ loop: [[x, y], ...], label, strong }];
  * arrows: [{ from, to, color, width, dash }] in data units; `at` is the point you stand on, `lowest` gets a small ring.
+ * trail (optional): the places visited so far, joined by a line with a small dot at each. view (optional): a closer window than the usual one.
  */
-export function drawContourMap(canvas, { contours, arrows, at, lowest, names }) {
+export function drawContourMap(canvas, { contours, arrows, at, lowest, names, trail = [], view = {} }) {
   canvas.replaceChildren();
-  const win = { xMin: -1.5, xMax: 4.5, yMin: -2, yMax: 4, left: 152, right: 488, top: 24, bottom: 360 };
+  const win = { xMin: -1.5, xMax: 4.5, yMin: -2, yMax: 4, left: 152, right: 488, top: 24, bottom: 360, ...view };
   const s = drawAxes(canvas, win), { sx, sy, plot } = s, pt = ([x, y]) => [sx(x), sy(y)];
   for (const c of contours) svg("polyline", { points: c.loop.map((p) => pt(p).join(",")).join(" "), style: stroke(c.strong ? "navy" : "blue", c.strong ? 3 : 1.5) }, plot);
   for (const c of contours.filter((k) => k.label)) {
@@ -104,6 +105,8 @@ export function drawContourMap(canvas, { contours, arrows, at, lowest, names }) 
     text(canvas, sx(lowest[0]), sy(low[1]) + 5, c.label, { "text-anchor": "middle", style: "fill:var(--c-blue);stroke:var(--paper);stroke-width:6;paint-order:stroke" });
   }
   svg("circle", { cx: sx(lowest[0]), cy: sy(lowest[1]), r: 5, style: `${stroke("ochre", 2.5)}` }, plot);
+  if (trail.length > 1) svg("polyline", { points: trail.map((p) => pt(p).join(",")).join(" "), style: stroke("burgundy", 2.5) }, plot);
+  for (const [cx, cy] of trail.map(pt)) svg("circle", { cx, cy, r: 4, style: fillOf("burgundy") }, plot);
   for (const a of arrows) drawnArrow(plot, pt(a.from), pt(a.to), a.color, a.width ?? 3.5, a.dash);
   svg("circle", { cx: sx(at[0]), cy: sy(at[1]), r: 6.5, style: `${fillOf("navy")};stroke:var(--paper);stroke-width:2` }, plot);
   axisNames(canvas, s, win, names);

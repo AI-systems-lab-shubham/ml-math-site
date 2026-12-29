@@ -104,7 +104,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Loss** (m06-loss). Mode A. Basis: judgement (a first meeting you can see: how far each prediction misses; no study was opened). Open with: two friends’ rules for taxi fares, held against two receipts. Trip-up: (find in reader test); the text names two on judgement, letting raw misses cancel and comparing totals over different amounts of data. Don’t lean on: the Σ formula before the two scores, or a loss number without the word total or average.
 
+**Gradient descent** (m06-gradient-descent). Mode AB. Basis: judgement (joins walking downhill in fog to the update rule; no study was opened). Open with: the bowl from Gradients, now in fog. Trip-up: (find in reader test); the text names two on judgement, taking the gradient itself as the next step and adding it when it should be subtracted. Don’t lean on: the update rule before the first step.
+
 ## Count
-11 A, 20 AB, 9 B = 40 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
+11 A, 21 AB, 9 B = 41 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

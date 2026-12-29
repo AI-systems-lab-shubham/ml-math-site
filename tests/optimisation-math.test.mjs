@@ -65,6 +65,15 @@ test("the total falls at every one of 12 steps of 0.05, and 200 steps end at (2,
   assert.ok(total(descentStep([1, 1], grad([1, 1]).map((g) => -g), 0.05)) > 4, "the minus sign matters");
   near(total([0.6, 0.8]), 0.2 ** 2 + 3 ** 2);   // that uphill step: misses −0.2 and −3
 });
+test("the total first falls below 0.1 at step 5; the first step takes off 2.96 and the third less than 0.2", () => {
+  const t = descentPath(grad, [1, 1], 0.05, 12).map(total);
+  assert.equal(t.findIndex((v) => v < 0.1), 5); near(t[0] - t[1], 2.96); assert.ok(t[2] - t[3] < 0.2 && t[2] - t[3] > 0.1);
+});
+test("a stride of a fixed length 0.5 passes the bottom again and again", () => {
+  let w = 1.9; const seen = [];
+  for (let i = 0; i < 6; i++) { w -= 0.5 * Math.sign(slice.slope(w)); seen.push(w > 2); }
+  assert.deepEqual(seen, [true, false, true, false, true, false]);
+});
 test("at the lowest point the gradient is 0 and a step goes nowhere", () => {
   nearAll(grad([2, 1]), [0, 0], 0); nearAll(descentStep([2, 1], grad([2, 1]), 0.05), [2, 1], 0);
 });

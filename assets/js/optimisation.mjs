@@ -1,14 +1,37 @@
 // Module 6 (optimisation): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from optimisation-math.mjs and calculus-math.mjs (tests of the same names). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs. Losses are TOTALS unless labelled as an average.
-import { DATA, missesOf, totalSquare, meanSquaredLoss } from "./optimisation-math.mjs";
-import { lineLoss } from "./calculus-math.mjs";
-import { svg, fmt, drawAxes, axisNames, widgetShell, setReadoutRows } from "./widgets.mjs";
+import { DATA, missesOf, totalSquare, meanSquaredLoss, descentStep, descentPath } from "./optimisation-math.mjs";
+import { lineLoss, lineLossGrad, lossContour, gradLength } from "./calculus-math.mjs";
+import { svg, html, fmt, drawAxes, axisNames, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage, stroke, fillOf, text } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { MIDDLE_VIEW, spokenSlider } from "./calculus-shared.mjs";
+import { MIDDLE_VIEW, spokenSlider, drawContourMap } from "./calculus-shared.mjs";
 
 const add = (list) => list.reduce((s, v) => s + v, 0);
+const f3 = (x) => fmt(x, 3);
+
+/** Buttons for a walk of up to `max` steps. onChange(i) gets the number of steps taken. reset() goes back to the start without moving focus. */
+function walkButtons(max, onChange) {
+  const button = (label) => html("button", { type: "button", class: "button-secondary button-small", text: label });
+  const next = button("Take a step"), back = button("Step back"), first = button("Start again");
+  let i = 0;
+  const show = () => {
+    onChange(i);
+    // Enable first, hand keyboard focus over, then disable: a disabled button cannot keep focus.
+    const focused = document.activeElement;
+    for (const b of [next, back, first]) b.disabled = false;
+    if (i === max && focused === next) back.focus();
+    if (i === 0 && (focused === back || focused === first)) next.focus();
+    next.disabled = i === max; back.disabled = first.disabled = i === 0;
+  };
+  const go = (to) => () => { i = to(); show(); };
+  next.addEventListener("click", go(() => Math.min(max, i + 1)));
+  back.addEventListener("click", go(() => Math.max(0, i - 1)));
+  first.addEventListener("click", go(() => 0));
+  const el = html("div", { class: "control" }, html("span", { class: "control-label", text: "Walk" }), html("div", { class: "button-row" }, next, back, first));
+  return { el, reset: () => { i = 0; show(); } };
+}
 
 /* ---------- 1. Loss ---------- */
 const FIRST = [1, 1], SECOND = [0, 3];   // the two friends' rules, [w, b]
@@ -77,6 +100,29 @@ function lossWidget(host) {
   draw();
 }
 
+/* ---------- 2. Gradient descent ---------- */
+const LOWEST = [2, 1], STEP_SIZE = 0.05, WALK = 12;   // on the TOTAL squared miss
+const totalAt = ([w, b]) => lineLoss(DATA, w, b), gradAt = ([w, b]) => lineLossGrad(DATA, w, b).map((v) => v + 0);
+const PATH = descentPath(gradAt, FIRST, STEP_SIZE, WALK);
+function descentWidget(host) {
+  const g = widgetShell({
+    title: "Downhill, one step at a time",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "A map seen from above, with w across and b up. Oval contour lines join places with the same total squared miss, and a small ring marks the lowest point, at w = 2 and b = 1. A large point starts at w = 1 and b = 1. Every step moves it against the gradient and leaves a dot behind, joined to the next by a line. The dots get closer together as they near the ring. The step number, w and b, the total and the gradient are written below.",
+  });
+  const view = { xMin: 0, xMax: 3, yMin: -0.75, yMax: 2.25, xStep: 0.5, yStep: 0.5 };   // closer than on the Gradients card: the later steps are short
+  const contours = [0.25, 1, 4, 9, 16].map((c) => ({ loop: lossContour(DATA, LOWEST, c), label: c === 1 || c === 4 ? fmt(c) : "" }));
+  const walk = walkButtons(WALK, (i) => {
+    const at = PATH[i], grad = gradAt(at);
+    drawContourMap(g.canvas, { contours, arrows: [], trail: PATH.slice(0, i + 1), at, lowest: LOWEST, names: { x: "w", y: "b" }, view });
+    setReadoutRows(g.readout, [`Step ${i} of ${WALK}`, `w = ${f3(at[0])}, b = ${f3(at[1])}`, `Total: ${f3(totalAt(at))}`, `Gradient (${fmt(grad[0])}, ${fmt(grad[1])})`]);
+  });
+  g.controls.before(html("p", { class: "muted map-legend" }, ...["Large point: where you are", "Ring: the lowest point"].map((t) => html("span", { text: t }))));
+  g.controls.append(walk.el);
+  host.append(g.root);
+  walk.reset();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   loss() {
@@ -88,6 +134,19 @@ const stepperData = {
       { title: "Second friend: the misses", text: `This rule says 3 coins for every ride. At 0 km that’s 3 − 1 = ${fmt(z.m[0])}, too high. At 2 km it’s 3 − 5 = ${fmt(z.m[1])}, too low.`, tex: `3-1=${z.m[0]},\\quad 3-5=${z.m[1]}` },
       { title: "Second friend: square and add", text: `Both squares are ${z.sq[0]}, so the total is ${z.sq[0]} + ${z.sq[1]} = ${z.total}. That’s ${z.total / a.total} times the first friend’s total.`, tex: `L_{\\text{total}}=${sumTex(z)}=${z.total}` },
       { title: "Turn both totals into averages", text: `There are ${DATA.length} receipts, so divide each total by ${DATA.length}. The averages are ${a.mean} and ${z.mean}. Both numbers have halved, and the first friend is still ahead.`, tex: `\\tfrac{${a.total}}{${DATA.length}}=${a.mean},\\qquad\\tfrac{${z.total}}{${DATA.length}}=${z.mean}` },
+    ];
+  },
+  descent() {
+    const [p0, p1, p2, p3] = PATH, g0 = gradAt(p0), g1 = gradAt(p1), g2 = gradAt(p2), m1 = missesOf(DATA, ...p1);
+    const at = (p) => `(${f3(p[0])}, ${f3(p[1])})`, brackets = (v) => (v < 0 ? `(${fmt(v)})` : fmt(v));
+    const texOf = (s) => String(s).replaceAll("−", "-");
+    return [
+      { title: "Feel the slope at the start", text: `At w = 1, b = 1 the misses are 0 and −2, and the total is ${f3(totalAt(p0))}. The gradient of the total is (${fmt(g0[0])}, ${fmt(g0[1])}), as on the Gradients card. (The gradient of the average would be half of that.)`, tex: `\\nabla L=(${g0[0]},\\,${g0[1]})` },
+      { title: "Take the first step", text: `Multiply each slope by ${STEP_SIZE} and subtract. For w: 1 − ${STEP_SIZE} × (${fmt(g0[0])}) = ${f3(p1[0])}. For b: 1 − ${STEP_SIZE} × (${fmt(g0[1])}) = ${f3(p1[1])}. Taking away a negative number adds, so both go up.`, tex: `w=1-${STEP_SIZE}\\cdot(${g0[0]})=${f3(p1[0])},\\quad b=1-${STEP_SIZE}\\cdot(${g0[1]})=${f3(p1[1])}` },
+      { title: "Did it help?", text: `The line now predicts ${f3(p1[1])} at x = 0 and ${f3(2 * p1[0] + p1[1])} at x = 2, so the misses are ${f3(m1[0])} and ${f3(m1[1])}. The total is ${f3(m1[0] ** 2)} + ${f3(m1[1] ** 2)} = ${f3(totalAt(p1))}, down from ${f3(totalAt(p0))}. The first miss got a little worse, and the second got much better.`, tex: texOf(`${f3(m1[0])}^2+(${f3(m1[1])})^2=${f3(totalAt(p1))}`) },
+      { title: "Feel again and take the second step", text: `The old gradient belongs to the old spot, so work out a new one from the new misses. For w it’s 2 × (${f3(m1[1])}) × 2 = ${fmt(g1[0])}. For b it’s 2 × ${f3(m1[0])} + 2 × (${f3(m1[1])}) = ${fmt(g1[1])}. Step: ${at(p2)}. The total is now about ${f3(totalAt(p2))}.`, tex: texOf(`w=${f3(p1[0])}-${STEP_SIZE}\\cdot${brackets(g1[0])}=${f3(p2[0])},\\quad b=${f3(p1[1])}-${STEP_SIZE}\\cdot${brackets(g1[1])}=${f3(p2[1])}`) },
+      { title: "A third step", text: `The gradient has shrunk to (${fmt(g2[0])}, ${fmt(g2[1])}), and the step shrinks with it. We reach ${at(p3)}, with a total of about ${f3(totalAt(p3))}.`, tex: texOf(`w=${f3(p2[0])}-${STEP_SIZE}\\cdot${brackets(g2[0])}=${f3(p3[0])},\\quad b=${f3(p2[1])}-${STEP_SIZE}\\cdot${brackets(g2[1])}=${f3(p3[1])}`) },
+      { title: "Look back along the path", text: `The totals run ${PATH.slice(0, 4).map((p) => f3(totalAt(p))).join(", ")}. The first step took off almost 3, the third less than 0.2. We’re closer to the lowest point, (2, 1), and the ground there is flatter.`, tex: PATH.slice(0, 4).map((p) => f3(totalAt(p))).join("\\;\\to\\;") },
     ];
   },
 };
@@ -106,9 +165,21 @@ const calcs = {
   oneBig: () => fmt(totalSquare([4])),
   fourSmall: () => fmt(totalSquare([1, 1, 1, 1])),
 };
+const strideOf = (i) => fmt(STEP_SIZE * gradLength(gradAt(PATH[i])));
+Object.assign(calcs, {
+  gw: () => fmt(gradAt(FIRST)[0]),
+  gb: () => fmt(gradAt(FIRST)[1]),
+  w1: () => f3(PATH[1][0]),
+  b1: () => f3(PATH[1][1]),
+  t1: () => f3(totalAt(PATH[1])),
+  wrongWay: () => f3(totalAt(descentStep(FIRST, gradAt(FIRST).map((v) => -v), STEP_SIZE))),
+  len1: () => strideOf(0),
+  len2: () => strideOf(1),
+  len3: () => strideOf(2),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { loss: lossWidget };
+const widgetMounts = { loss: lossWidget, descent: descentWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

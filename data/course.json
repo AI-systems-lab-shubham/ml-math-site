@@ -1046,7 +1046,7 @@
       "path": "modules/06-optimisation/",
       "status": "built",
       "summary": "Loss, gradient descent and the learning rate: how to score a guess, and how to improve it one step at a time.",
-      "minutes": 12,
+      "minutes": 27,
       "prerequisites": [
         "m04"
       ],
@@ -1088,7 +1088,7 @@
           "path": "modules/06-optimisation/gradient-descent/",
           "size": "full",
           "minutes": 15,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Carry out one update of [[gradient-descent|gradient descent]] by hand",

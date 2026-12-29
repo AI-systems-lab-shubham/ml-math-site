@@ -354,3 +354,6 @@
 @container (min-width: 522px) { [data-widget="softmax"] .widget-reserve { min-height: 203px; } }
 [data-widget="loss"] .widget-reserve { min-height: 317px; }
 @container (min-width: 490px) { [data-widget="loss"] .widget-reserve { min-height: 227px; } }
+[data-widget="descent"] .widget-reserve { min-height: 392px; }
+@container (min-width: 262px) { [data-widget="descent"] .widget-reserve { min-height: 340px; } }
+@container (min-width: 386px) { [data-widget="descent"] .widget-reserve { min-height: 288px; } }

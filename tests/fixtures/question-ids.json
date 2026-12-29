@@ -38,5 +38,6 @@
   "m05-probability-basics": {"predict": ["animal-or-t"], "spot": ["spot-m05-probability-basics-forecast"]},
   "m05-conditional-probability": {"predict": ["free-in-spam"], "spot": ["spot-m05-conditional-probability-near-home"]},
   "m05-softmax": {"predict": ["ln-three"], "spot": ["spot-m05-softmax-weather-list"]},
-  "m06-loss": {"predict": ["mean-of-two"], "spot": ["spot-m06-loss-weather-apps"]}
+  "m06-loss": {"predict": ["mean-of-two"], "spot": ["spot-m06-loss-weather-apps"]},
+  "m06-gradient-descent": {"predict": ["one-step-w"], "spot": ["spot-m06-gradient-descent-shower"]}
 }
