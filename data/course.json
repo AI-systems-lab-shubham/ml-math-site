@@ -979,7 +979,7 @@
           "objectives": [
             "Compute a [[probability|probability]] by counting equally likely outcomes",
             "Use the “not” rule and the “or” rule, with and without an overlap",
-            "Check that a [[probability-distribution|probability distribution]] adds up to 1"
+            "Check that a [[probability distribution|probability-distribution]] adds up to 1"
           ],
           "takeaways": [
             "When every outcome is equally likely, a probability is the outcomes you want divided by all the outcomes.",
@@ -1000,7 +1000,7 @@
           "status": "built",
           "voice": "AB",
           "objectives": [
-            "Compute a [[conditional-probability|conditional probability]] by keeping only part of a table of counts",
+            "Compute a [[conditional probability|conditional-probability]] by keeping only part of a table of counts",
             "Tell P(A | B) from P(B | A)",
             "Multiply conditional probabilities, and test whether two events are [[independent|independent]]"
           ],
@@ -1023,7 +1023,7 @@
           "status": "built",
           "voice": "AB",
           "objectives": [
-            "Describe a [[categorical-distribution|categorical distribution]] as a list of probabilities, one per option",
+            "Describe a [[categorical distribution|categorical-distribution]] as a list of probabilities, one per option",
             "Compute a [[softmax|softmax]] by hand from a short list of scores",
             "Explain why adding the same number to every score changes nothing"
           ],
@@ -1091,7 +1091,7 @@
           "status": "built",
           "voice": "AB",
           "objectives": [
-            "Carry out one update of [[gradient-descent|gradient descent]] by hand",
+            "Carry out one update of [[gradient descent|gradient-descent]] by hand",
             "Explain the minus sign in the update rule",
             "Say why the steps shrink near the bottom"
           ],
@@ -1115,7 +1115,7 @@
           "status": "built",
           "voice": "B",
           "objectives": [
-            "Predict whether a [[learning-rate|learning rate]] will crawl, settle, bounce or blow up",
+            "Predict whether a [[learning rate|learning-rate]] will crawl, settle, bounce or blow up",
             "Explain what overshooting is",
             "Choose a sensible rate from a chart of the loss"
           ],

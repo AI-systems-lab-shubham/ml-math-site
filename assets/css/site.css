@@ -699,8 +699,14 @@ main:focus { outline: none; }
 .map-legend { margin: var(--s3) 0 0; font-size: .9375rem; }
 .map-legend span { display: block; white-space: nowrap; }
 
-/* Modules 4 and 6, two drawings in one widget: stacked while the drawing is under 480px wide (host under 516px: 32px padding and 4px borders), as SLICES_STACK_BELOW. */
-@container (max-width: 515.98px) { :is([data-widget="slices"], [data-widget="rate"]) .widget-draw { aspect-ratio: 448 / 460; } }
+/* Module 4, the two slices: stacked while the drawing is under 480px wide (host under 516px: 32px padding and 4px borders), as SLICES_STACK_BELOW. */
+@container (max-width: 515.98px) { [data-widget="slices"] .widget-draw { aspect-ratio: 448 / 460; } }
+/* Module 6, the learning rate: the same limit, with taller charts, as RATE_STACKED. */
+@container (max-width: 515.98px) { [data-widget="rate"] .widget-draw { aspect-ratio: 448 / 600; } }
 
 /* Module 5, softmax: the four short sliders stay two to a row on a phone, so the bars and all of them fit on one screen. */
-[data-widget="softmax"] .widget-controls { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+[data-widget="softmax"] .widget-controls { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); column-gap: var(--s5); }
+/* Module 5, the bag: with the two events side by side, one option per line, so no option wraps. */
+@container (min-width: 492px) { [data-widget="bag"] .radio-grid { grid-template-columns: 1fr; } }
+/* Module 5, the table: "Whole table" has its own line, so the rows and the columns pair up below it. */
+[data-widget="table"] .radio-grid > legend + .radio-row { grid-column: 1 / -1; }

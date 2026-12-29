@@ -77,6 +77,7 @@ _All three core concepts built, one page each under `modules/05-probability/` (t
 - Categorical distributions and softmax (F)
 
 ## [x] Module 6: Continuous optimization. MML Ch 7
+_All three core concepts built, one page each under `modules/06-optimisation/` (the overview), following `docs/CORE-PLAN.md`. Loss gives the total first and then the average; Gradient descent and Learning rate use the total, on the line and points from Module 4. The contour map and the curve with its tangent are shared drawings in `assets/js/calculus-shared.mjs`. Claims are in `docs/CLAIMS.md`._
 - Loss (F)
 - **Gradient descent** (F): walking downhill in fog by feeling the slope
 - Learning rate (F): too high overshoots, too low crawls

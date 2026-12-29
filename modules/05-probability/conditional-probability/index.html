@@ -104,7 +104,7 @@
       <div class="outcomes">
         <h2 class="box-title">By the end of this card you’ll be able to…</h2>
         <ul>
-          <li>Compute a [[conditional-probability|conditional probability]] by keeping only part of a table of counts</li>
+          <li>Compute a <span class="term" data-term="conditional-probability">conditional probability</span> by keeping only part of a table of counts</li>
           <li>Tell P(A | B) from P(B | A)</li>
           <li>Multiply conditional probabilities, and test whether two events are <span class="term" data-term="independent">independent</span></li>
         </ul>
@@ -119,7 +119,7 @@
       <p>Before you look at your card, I whisper that it came from the “the” bag. That rules out eight cards in one go. Of the eight that are left, four say <em>cat</em>, so your chance is now 4/8 = <span data-calc="catGivenThe">0.5</span>. No card has changed. What you know has.</p>
       <p>A probability worked out after learning something is a <span class="term" data-term="conditional-probability">conditional probability</span>. We write P(cat | the) = ½. The upright bar is read “given”: the probability of cat, given the.</p>
       <p>Shrink the pile, then count. The trouble starts when the question is turned round. Suppose I whisper “it says <em>cat</em>”, and you want the chance that it came from the “the” bag. Now you keep the six <em>cat</em> cards, and four of those came from that bag: P(the | cat) = 4/6 ≈ <span data-calc="theGivenCat">0.667</span>. The four cards on top are the same as before. The pile you divide by isn’t.</p>
-      <div class="math-display" data-tex-display="P(\htmlData{sym=evA}{A}\mid \htmlData{sym=evB}{B})=\dfrac{\text{cases with both }\htmlData{sym=evA}{A}\text{ and }\htmlData{sym=evB}{B}}{\text{all cases with }\htmlData{sym=evB}{B}}">P(A | B) = cases with both A and B / all cases with B</div>
+      <div class="math-display" data-tex-display="\begin{aligned}&amp;P(\htmlData{sym=evA}{A}\mid \htmlData{sym=evB}{B})\\[4pt] &amp;\quad=\dfrac{\text{cases with both }\htmlData{sym=evA}{A}\text{ and }\htmlData{sym=evB}{B}}{\text{all cases with }\htmlData{sym=evB}{B}}\end{aligned}">P(A | B) = cases with both A and B / all cases with B</div>
       <p>In words: whatever stands after the bar is what you know, and it decides which cases go underneath.</p>
     </section>
 

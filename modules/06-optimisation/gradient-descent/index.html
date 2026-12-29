@@ -104,7 +104,7 @@
       <div class="outcomes">
         <h2 class="box-title">By the end of this card you’ll be able to…</h2>
         <ul>
-          <li>Carry out one update of [[gradient-descent|gradient descent]] by hand</li>
+          <li>Carry out one update of <span class="term" data-term="gradient-descent">gradient descent</span> by hand</li>
           <li>Explain the minus sign in the update rule</li>
           <li>Say why the steps shrink near the bottom</li>
         </ul>
@@ -124,7 +124,7 @@
       </ul>
       <p>For w the change is 0.05 × 8 = 0.4, and for b it’s 0.05 × 4 = 0.2. Both go up, because both slopes were negative. We land on w = <span data-calc="w1">1.4</span>, b = <span data-calc="b1">1.2</span>, and the total has dropped from 4 to <span data-calc="t1">1.04</span>.</p>
       <p>As a rule, for either number:</p>
-      <div class="math-display" data-tex-display="\htmlData{sym=w}{w}_{\text{new}}=\htmlData{sym=w}{w}-\htmlData{sym=eta}{\eta}\,\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=w}{w}},\qquad \htmlData{sym=b}{b}_{\text{new}}=\htmlData{sym=b}{b}-\htmlData{sym=eta}{\eta}\,\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=b}{b}}">w new = w − η · ∂L/∂w, b new = b − η · ∂L/∂b</div>
+      <div class="math-display" data-tex-display="\begin{gathered}\htmlData{sym=w}{w}_{\text{new}}=\htmlData{sym=w}{w}-\htmlData{sym=eta}{\eta}\,\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=w}{w}}\\[6pt] \htmlData{sym=b}{b}_{\text{new}}=\htmlData{sym=b}{b}-\htmlData{sym=eta}{\eta}\,\frac{\partial \htmlData{sym=lossL}{L}}{\partial \htmlData{sym=b}{b}}\end{gathered}">w new = w − η · ∂L/∂w, b new = b − η · ∂L/∂b</div>
       <p>The letter η is Greek. It’s called “eta”, and it stands for the step size. Read the first rule as “the new w is the old w, minus eta times partial L by partial w”.</p>
     </section>
 
