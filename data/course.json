@@ -961,8 +961,84 @@
       "prerequisites": [
         "m00"
       ],
-      "outcomes": [],
-      "concepts": []
+      "outcomes": [
+        "Work out the chance of an event from equally likely outcomes, and combine events with the “not” and “or” rules",
+        "Update a chance when you learn something, by shrinking a table of counts",
+        "Turn any list of scores into probabilities with a softmax"
+      ],
+      "concepts": [
+        {
+          "id": "m05-probability-basics",
+          "title": "Probability basics",
+          "anchor": "concept-probability-basics",
+          "path": "modules/05-probability/probability-basics/",
+          "size": "full",
+          "minutes": 14,
+          "status": "planned",
+          "voice": "A",
+          "objectives": [
+            "Compute a [[probability|probability]] by counting equally likely outcomes",
+            "Use the “not” rule and the “or” rule, with and without an overlap",
+            "Check that a [[probability-distribution|probability distribution]] adds up to 1"
+          ],
+          "takeaways": [
+            "When every outcome is equally likely, a probability is the outcomes you want divided by all the outcomes.",
+            "“Not”: subtract from 1. “Or”: add the two probabilities, then subtract the overlap once.",
+            "A probability distribution shares out exactly 1: nothing negative, nothing left over."
+          ],
+          "requires": [
+            "m00-ratios"
+          ]
+        },
+        {
+          "id": "m05-conditional-probability",
+          "title": "Conditional probability",
+          "anchor": "concept-conditional-probability",
+          "path": "modules/05-probability/conditional-probability/",
+          "size": "full",
+          "minutes": 15,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Compute a [[conditional-probability|conditional probability]] by keeping only part of a table of counts",
+            "Tell P(A | B) from P(B | A)",
+            "Multiply conditional probabilities, and test whether two events are [[independent|independent]]"
+          ],
+          "takeaways": [
+            "Learning B shrinks the world to the cases where B happened. P(A | B) is the share of those where A happened too.",
+            "P(A | B) and P(B | A) share the same top number but divide by different totals.",
+            "P(A and B) = P(B) × P(A | B). It equals P(A) × P(B) only when the two are independent."
+          ],
+          "requires": [
+            "m05-probability-basics"
+          ]
+        },
+        {
+          "id": "m05-softmax",
+          "title": "Categorical distributions and softmax",
+          "anchor": "concept-softmax",
+          "path": "modules/05-probability/softmax/",
+          "size": "full",
+          "minutes": 15,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Describe a [[categorical-distribution|categorical distribution]] as a list of probabilities, one per option",
+            "Compute a [[softmax|softmax]] by hand from a short list of scores",
+            "Explain why adding the same number to every score changes nothing"
+          ],
+          "takeaways": [
+            "A categorical distribution gives one probability to each option on a list, and they add up to 1.",
+            "Softmax raises e to each score, then divides by the total. Any scores will do, even negative ones.",
+            "Only the differences between scores matter: add 3 to all of them and the probabilities stay the same."
+          ],
+          "requires": [
+            "m05-probability-basics",
+            "m00-exponents",
+            "m00-logarithms"
+          ]
+        }
+      ]
     },
     {
       "id": "m06",
