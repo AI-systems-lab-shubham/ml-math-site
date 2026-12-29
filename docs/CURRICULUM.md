@@ -76,7 +76,7 @@ _All three core concepts built, one page each under `modules/05-probability/` (t
 - Conditional probability and independence (F)
 - Categorical distributions and softmax (F)
 
-## [ ] Module 6: Continuous optimization. MML Ch 7
+## [x] Module 6: Continuous optimization. MML Ch 7
 - Loss (F)
 - **Gradient descent** (F): walking downhill in fog by feeling the slope
 - Learning rate (F): too high overshoots, too low crawls

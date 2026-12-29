@@ -54,6 +54,14 @@ test("Continue: each Module 5 concept continues to the next one", () => {
   assert.deepEqual(course.modules.find((m) => m.id === "m05").concepts.map((c) => c.id), ids);
   ids.slice(0, -1).forEach((id, i) => assert.equal(continueTarget(course, id).id, ids[i + 1]));
 });
+test("Continue: Softmax, the last concept of Module 5, continues to the Module 6 overview", () => {
+  assert.deepEqual(continueTarget(course, "m05-softmax"), { kind: "module", path: "modules/06-optimisation/", title: "Continuous optimisation", id: "m06" });
+});
+test("Continue: each Module 6 concept continues to the next one", () => {
+  const ids = ["m06-loss", "m06-gradient-descent", "m06-learning-rate"];
+  assert.deepEqual(course.modules.find((m) => m.id === "m06").concepts.map((c) => c.id), ids);
+  ids.slice(0, -1).forEach((id, i) => assert.equal(continueTarget(course, id).id, ids[i + 1]));
+});
 test("Continue: the last built concept of the course has no target, and every other built concept has one", () => {
   const ids = course.modules.filter((m) => m.status === "built").flatMap((m) => m.concepts).filter((c) => c.status === "built").map((c) => c.id);
   assert.equal(continueTarget(course, ids.at(-1)), null);
