@@ -98,7 +98,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Conditional probability** (m05-conditional-probability). Mode AB. Basis: judgement (joins counts in a table to the notation P(A | B); no study was opened). Open with: the bag from Probability basics, tipped out together with a second bag. Trip-up: (find in reader test); the text names one on judgement, swapping P(A | B) and P(B | A). Don’t lean on: the ratio formula before the shrinking table, or Bayes’ theorem.
 
+**Categorical distributions and softmax** (m05-softmax). Mode AB. Basis: judgement (joins raw scores to probabilities; no study was opened). Open with: the bag from Probability basics written as a list, then scores with no bag behind them. Trip-up: (find in reader test); the text names one on judgement, dividing the scores by their total. Don’t lean on: the formula before the two moves.
+
 ## Count
-10 A, 19 AB, 9 B = 38 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
+10 A, 20 AB, 9 B = 39 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

@@ -701,3 +701,6 @@ main:focus { outline: none; }
 
 /* Module 4, the two slices: stacked while the drawing is under 480px wide (host under 516px: 32px padding and 4px borders), as SLICES_STACK_BELOW. */
 @container (max-width: 515.98px) { [data-widget="slices"] .widget-draw { aspect-ratio: 448 / 460; } }
+
+/* Module 5, softmax: the four short sliders stay two to a row on a phone, so the bars and all of them fit on one screen. */
+[data-widget="softmax"] .widget-controls { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }

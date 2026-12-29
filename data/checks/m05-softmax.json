@@ -1,0 +1,54 @@
+{
+  "concept": "m05-softmax",
+  "items": [
+    {
+      "id": "ln-three",
+      "slot": "predict",
+      "prompt": "Two options have the scores ln 3 and 0. What probability does softmax give to the first one? Give a decimal.",
+      "answer": {
+        "fn": "softmaxOfLogs",
+        "args": [
+          [
+            3,
+            1
+          ],
+          0
+        ]
+      },
+      "hint": "What do you get when you raise e to ln 3? And what is e to the power 0?",
+      "explain": "e to the power ln 3 is 3, and e to the power 0 is 1. The total is 4, so the first option gets 3 ÷ 4 = {answer} and the second gets the rest."
+    },
+    {
+      "id": "weather-list",
+      "slot": "spot",
+      "prompt": "A weather page gives a chance for sun, a chance for cloud and a chance for rain, and says that exactly one of them will happen. Which list could be its categorical distribution?",
+      "choices": [
+        {
+          "text": "0.5, 0.3 and 0.2",
+          "why": "No entry is negative and they add up to 1, so each of the three options has a proper share.",
+          "correct": true
+        },
+        {
+          "text": "0.7, 0.5 and −0.2",
+          "why": "These do add up to 1, but one of them is negative, and nothing can happen less often than never."
+        },
+        {
+          "text": "0.6, 0.3 and 0.3",
+          "why": "Each number could be a probability by itself, but together they make 1.2. With only one winner, the shares have to add up to 1."
+        }
+      ]
+    },
+    {
+      "id": "add-three",
+      "slot": "reveal",
+      "prompt": "Suppose you add 3 to every score: 2, 1, 0, 0 becomes 5, 4, 3, 3. Predict: what happens to the four probabilities?",
+      "reasoning": "Nothing at all. e to the power (s + 3) is e to the s, times e cubed. So every number on top is multiplied by e cubed, about 20. The total underneath is made of those same numbers, so it’s multiplied by e cubed too, and the two cancel. Only the gaps between scores matter. That’s also why you’re free to set one of the scores to 0."
+    },
+    {
+      "id": "score-to-chance",
+      "slot": "explain",
+      "prompt": "In your own words: how does softmax turn scores into probabilities, and why doesn’t it matter if every score goes up by the same amount?",
+      "model": "It raises e to each score, which makes every number positive and keeps the order. Then it divides each one by their total, so the results add up to 1. Adding a constant to all the scores multiplies every one of those positive numbers by the same factor, and the total as well, so the factor cancels in the division."
+    }
+  ]
+}

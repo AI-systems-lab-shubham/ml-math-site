@@ -67,6 +67,7 @@ test("answers come from tested maths: the registry returns the values the tests 
   assert.equal(r("slopeForSecondWeight", { x: 2, y: 5, w1: 2, w2: 0.5, b: 1 }), -16);
   assert.equal(r("bagEitherEvent", "animal", "t"), 0.875);
   assert.equal(r("shareOfGroup", 12, 20), 0.6);
+  assert.ok(Math.abs(r("softmaxOfLogs", [3, 1], 0) - 0.75) < 1e-12);
   const s = svd(pattern16()).s;
   assert.ok(Math.abs(r("errorFrobSq", pattern16(), 3) - s.slice(3).reduce((t, v) => t + v * v, 0)) < 1e-9);
   assert.ok(Math.abs(r("errorSpectral", pattern16(), 3) - s[3]) < 1e-12);

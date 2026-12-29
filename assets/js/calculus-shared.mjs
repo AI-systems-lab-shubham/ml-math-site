@@ -110,3 +110,19 @@ export function drawContourMap(canvas, { contours, arrows, at, lowest, names }) 
   // Contour lines can pass behind the two names just added: a halo keeps them readable.
   for (const t of [...canvas.children].slice(-2)) t.setAttribute("style", "stroke:var(--paper);stroke-width:6;paint-order:stroke");
 }
+
+/** Probability bars from 0 to 1, one per option, inside MIDDLE_VIEW: the value above each bar and the option's name below. items: [{ name, p, label }]. */
+export function drawProbabilityBars(canvas, items) {
+  canvas.replaceChildren();
+  const left = 150, right = 534, floor = 346, top = 46, y = (p) => floor - (floor - top) * p, step = (right - left) / items.length;
+  for (const p of [0, 0.5, 1]) {
+    svg("line", { class: p === 0 ? "axis" : "grid", x1: left, x2: right, y1: y(p), y2: y(p) }, canvas);
+    text(canvas, left - 8, y(p) + 5, String(p), { class: "tick-label", "text-anchor": "end" });
+  }
+  items.forEach(({ name, p, label }, i) => {
+    const mid = left + step * (i + 0.5);
+    svg("rect", { x: mid - 32, y: y(p), width: 64, height: floor - y(p), style: fillOf("teal") }, canvas);
+    text(canvas, mid, y(p) - 9, label, { "text-anchor": "middle", style: "stroke:var(--paper);stroke-width:6;paint-order:stroke" });
+    text(canvas, mid, floor + 28, name, { "text-anchor": "middle" });
+  });
+}

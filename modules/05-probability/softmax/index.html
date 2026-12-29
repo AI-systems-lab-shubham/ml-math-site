@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m05">
+  <meta name="concept-id" content="m05-softmax">
+  <title>Categorical distributions and softmax - Probability and distributions - ML Math</title>
+  <meta name="description" content="A categorical distribution gives each option a probability. Softmax makes one from any list of scores, and only the gaps between the scores matter.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/probability.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li>
+      <a href="../">5 · Probability and distributions</a>
+      <ul class="sub">
+        <li><a href="../probability-basics/">Probability basics</a></li>
+        <li><a href="../conditional-probability/">Conditional probability</a></li>
+        <li><a href="./" aria-current="page">Categorical distributions and softmax</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 5: Probability and distributions</a></li>
+      <li><span aria-current="page">Categorical distributions and softmax</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-softmax" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 3 of 3 in this module</p>
+      <h1>Categorical distributions and softmax</h1>
+      <p class="muted">A list of scores goes in, a list of probabilities comes out. What happens in between?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 15 min</span>
+        <span>Before this: <a href="../probability-basics/">Probability basics</a>, <a href="../../00-foundations/exponents/">Exponents, growth and decay</a>, <a href="../../00-foundations/logarithms/">Logarithms</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Describe a [[categorical-distribution|categorical distribution]] as a list of probabilities, one per option</li>
+          <li>Compute a <span class="term" data-term="softmax">softmax</span> by hand from a short list of scores</li>
+          <li>Explain why adding the same number to every score changes nothing</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Go back to the bag from <a href="../probability-basics/">Probability basics</a>, with its eight invented word cards. All you need to describe a draw from it is a short list: <em>cat</em> ½, <em>dog</em> ¼, <em>mat</em> ⅛, <em>sky</em> ⅛. A fixed set of options, one probability each, adding up to 1: that’s a <span class="term" data-term="categorical-distribution">categorical distribution</span>. A weighted coin has one with two entries, and an ordinary die has one with six.</p>
+      <p>With a bag, the probabilities come from counting. Often there’s no bag. What you have is a <strong>score</strong> for each option, where higher means a better fit: say <em>cat</em> 2, <em>dog</em> 1, <em>mat</em> 0 and <em>sky</em> 0. I made these scores up, and they’re on no particular scale. They add up to 3, they could have been negative, and nothing about them says “probability”.</p>
+      <p>How do you get from one list to the other? We need every number to be positive and the total to be 1, and a better score should still mean a better chance. Two moves are enough:</p>
+      <ol>
+        <li><strong>Make everything positive.</strong> Raise e ≈ 2.718 to each score. The scores 2, 1, 0 and 0 turn into <span data-calc="pow0">7.389</span>, <span data-calc="pow1">2.718</span>, <span data-calc="pow2">1</span> and <span data-calc="pow2">1</span>. A negative score would work as well: e to any power is above 0.</li>
+        <li><strong>Share out the total.</strong> Together they make <span data-calc="powSum">12.107</span>. Divide each one by that, and you have <span data-calc="soft0">0.610</span>, <span data-calc="soft1">0.225</span>, <span data-calc="soft2">0.083</span> and <span data-calc="soft2">0.083</span>.</li>
+      </ol>
+      <p>This recipe is called <span class="term" data-term="softmax">softmax</span>. Write s for the scores and p for the probabilities, with a small number i to say which option we mean:</p>
+      <div class="math-display" data-tex-display="\htmlData{sym=probI}{p_i}=\dfrac{e^{\htmlData{sym=scoreI}{s_i}}}{\sum_{j} e^{\htmlData{sym=scoreI}{s_j}}}">p_i = e^(s_i) / (e^(s_1) + e^(s_2) + …)</div>
+      <p>Read it as “p-sub-i equals e to the s-sub-i, over the sum of e to the s-sub-j”. The letter j runs through all the options, so the bottom is the same for each of them.</p>
+      <p>Does it get back to our bag? Yes, with the right scores. The <a href="../../00-foundations/logarithms/">natural logarithm</a> ln undoes e to a power, so the scores ln 4, ln 2, 0 and 0 turn into 4, 2, 1 and 1. Those are the cards in the bag, and dividing by 8 gives ½, ¼, ⅛ and ⅛.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>There’s one bar for each word, and one slider for each word’s score. The widget opens on the scores 2, 1, 0 and 0, so the first bar stands at <span data-calc="soft0">0.610</span>.</p>
+      <p>Raise the score of <em>cat</em> from 2 to 3 and leave the others where they are. Which bars get shorter, even though nobody touched their sliders? The total line at the bottom tells you why they have to.</p>
+      <div data-widget="softmax">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Scores in, probabilities out</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Four upright bars on a scale from 0 to 1, one each for cat, dog, mat and sky. The height of a bar is the probability softmax gives that word, and the number is written above it. Raising one word’s score makes its bar grow and the other three shrink. The total of the powers of e, the chance of cat divided by the chance of dog, and the total of the four bars are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Softmax itself is a tool that people build into programs. The thing it produces, a full set of shares over a list of options, is much easier to find.</p>
+      <ul>
+        <li>A pie chart of how people travel to work: one slice per way of travelling, and the slices fill the circle.</li>
+        <li>A photo app that says “cat 90%, fox 7%, dog 3%”. It has a fixed list of answers and has divided its confidence between them.</li>
+        <li>A prize wheel with sectors of different sizes. One spin draws one option from the distribution.</li>
+        <li>Elo ratings in chess. The gap between two ratings is turned into an expected result. Raise both ratings by 100 and the forecast stays the same.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> One pick from a fixed list, with a chance for each option: that’s a categorical distribution. If the chances were made from scores that could be any size, look for a softmax.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Four scores by hand, then a second list where the answer is already known.</p>
+      <div data-stepper="softmax"></div>
+      <p>The usual slip is to divide the scores themselves by their total. With 2, 1, 0 and 0 that gives ⅔, ⅓, 0 and 0. It looks reasonable, but <em>mat</em> and <em>sky</em> can now never come up, and a single negative score would give a negative “probability”.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>Many calculations end in scores, because scores are easy to produce: add, multiply, and take whatever comes out. Decisions need chances. Softmax sits between the two and accepts any list of numbers.</p>
+      <p><strong>What the gaps mean.</strong> A lead of 1 multiplies the chance by e, wherever the two scores are. <em>Cat</em> leads <em>dog</em> by 1, and <em>dog</em> leads <em>mat</em> by 1, so <span data-calc="soft0">0.610</span> ÷ <span data-calc="soft1">0.225</span> and <span data-calc="soft1">0.225</span> ÷ <span data-calc="soft2">0.083</span> are both about 2.7.</p>
+      <p><strong>When it’s the wrong tool.</strong> The options must exclude each other, because they share a single total. A photo can show a beach and a dog. If each tag needs its own yes or no, one softmax over all the tags would force them to compete.</p>
+      <p><strong>What it doesn’t promise.</strong> The output has the form of a probability distribution whatever you feed in. If the scores are nonsense, so are the probabilities, neatly adding up to 1.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span></p>
+      <p>Take the list of demands seriously and see which recipes survive: positive numbers, a total of 1, a better score never gets a smaller chance, and any scores are allowed.</p>
+      <ol>
+        <li><strong>Divide by the total.</strong> For the scores 2, 1 and −1 the total is 2, and the shares are 1, ½ and −½. A negative chance is no chance at all. For 1 and −1 the total is 0, and you can’t even divide.</li>
+        <li><strong>Turn negative scores into 0 first.</strong> Then −1 and −100 are treated alike, and both options are ruled out for good. If every score is negative, you’re dividing by 0 again.</li>
+        <li><strong>Give everything to the highest score.</strong> Valid, but it hides whether the winner won by a mile or by a hair. A small change in a score can flip the result from 0 to 1.</li>
+        <li><strong>Make the scores positive with a rising curve, then divide.</strong> An exponential is above 0 everywhere and never stops rising, so all the demands are met.</li>
+      </ol>
+      <p>Other rising, positive curves would pass as well, and that’s why the tag says Motivated and not Derived. What sets the exponential apart is that adding on the inside becomes multiplying on the outside, as you saw on <a href="../../00-foundations/exponents/">Exponents</a>. It has a useful effect here:</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>In the original Transformer, the last steps produce one score for each <span class="term" data-term="token">token</span> in the <span class="term" data-term="vocabulary">vocabulary</span>, and a softmax converts them into next-token probabilities (Vaswani et al., 2017, section 3.4). These scores are often called logits. The result is a categorical distribution with one entry per token.</p>
+      <p>The softmax doesn’t choose a word. To write one, a program can <strong>sample</strong>: draw a token at random, according to those probabilities, like pulling one card out of the bag. A token with probability 0.61 is then drawn about 61 times in 100. That’s where the randomness mentioned on <a href="../../00-foundations/functions/">Functions and graphs</a> comes in.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We have four words and scores that I invented. A real model gives a score to every one of tens of thousands of tokens and calculates those scores from the text so far. Programs also have several other ways to choose a token from the probabilities, and sampling is only one of them.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“I’ve got four words, and each has a score. I want chances. The scores might be negative and they don’t add up to anything useful. So first I raise e to every score. Now they’re all positive, and the biggest is still the biggest. Then I add them up and divide each one by the total, so together they make 1. That’s softmax: make it positive, then share it out. One more thing. If I add 3 to every score, nothing changes, because it’s only the gaps that count.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Dividing a cake by how loudly each guest asks: everyone gets a slice, louder guests get much more, and it’s always one cake. <em>Where it breaks down:</em> guests can’t ask with a negative voice, but a score can be negative, and that option still gets a crumb.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Write four words with the scores 2, 1, 0, 0.</li><li>Under each, write e to that power: 7.389, 2.718, 1, 1.</li><li>Add them up: 12.107.</li><li>Divide, and draw four bars: 0.610, 0.225, 0.083, 0.083.</li><li>Write a second list with 3 added to each score, and ask what will happen to the bars.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Why do my rounded answers add up to 1.001?</strong> That’s the rounding. 0.610 + 0.225 + 0.083 + 0.083 is 1.001, but the unrounded numbers make exactly 1.</p>
+      <p><strong>Can softmax give exactly 0?</strong> No. e to any power is above 0, so each option keeps a small chance. (A computer may round a tiny one down to 0.)</p>
+      <p><strong>Why e and not 2 or 10?</strong> Any base above 1 would work. Changing it has the same effect as multiplying every score by a constant. With e, the slopes used in training come out simplest.</p>
+      <h3>Common misconception</h3>
+      <p>“Twice the score means twice the chance.” <em>Cat</em> has twice the score of <em>dog</em> and about 2.7 times its chance. Ratios of chances come from gaps between scores, not from ratios of scores.</p>
+    </details>
+    <footer>Further reading: MML Ch 6.2 (discrete probabilities) and Ch 5.1 (the exponential function and its derivative).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

@@ -3,14 +3,15 @@
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
 import {
   WORDS, BAG, NEXT_WORD, EVENTS, totalCount, countWhere, eventProbability, unionProbability,
-  rowTotal, columnTotal, tableTotal, conditional, joint,
+  rowTotal, columnTotal, tableTotal, conditional, joint, softmax,
 } from "./probability-math.mjs";
 import { svg, fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage, stroke, text } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { MIDDLE_VIEW } from "./calculus-shared.mjs";
+import { MIDDLE_VIEW, drawProbabilityBars, spokenSlider } from "./calculus-shared.mjs";
 
 const f3 = (x) => fmt(x, 3);
+const three = (x) => x.toFixed(3);   // three places always, so a column of shares lines up
 const says = (...words) => (w) => words.includes(w);
 
 /* ---------- 1. Probability basics ---------- */
@@ -89,6 +90,27 @@ function tableWidget(host) {
   draw();
 }
 
+/* ---------- 3. Categorical distributions and softmax ---------- */
+const SCORES = [2, 1, 0, 0];   // invented scores for cat, dog, mat and sky
+const add = (list) => list.reduce((s, v) => s + v, 0);
+function softmaxWidget(host) {
+  const w = widgetShell({
+    title: "Scores in, probabilities out",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "Four upright bars on a scale from 0 to 1, one each for cat, dog, mat and sky. The height of a bar is the probability softmax gives that word, and the number is written above it. Raising one word’s score makes its bar grow and the other three shrink. The total of the powers of e, the chance of cat divided by the chance of dog, and the total of the four bars are written below.",
+  });
+  const scores = [...SCORES];
+  const draw = () => {
+    const p = softmax(scores);
+    drawProbabilityBars(w.canvas, WORDS.map((name, i) => ({ name, p: p[i], label: three(p[i]) })));
+    setReadoutRows(w.readout, [`Powers total: ${f3(add(scores.map(Math.exp)))}`, `cat ÷ dog: ${f3(p[0] / p[1])}`, `Bars total: ${f3(add(p))}`]);
+  };
+  w.controls.append(...WORDS.map((name, i) =>
+    spokenSlider({ label: `${name} score`, min: -3, max: 4, step: 0.5, value: scores[i], format: (v) => fmt(v), onInput: (v) => { scores[i] = v; draw(); } }).el));
+  host.append(w.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   bag() {
@@ -115,6 +137,16 @@ const stepperData = {
       { title: "Are the two independent?", text: `If the word before made no difference, we could multiply P(the) by the plain P(cat): ${f3(pThe)} × ${f3(pCat)} = ${fmt(pThe * pCat, 4)}. The real figure is ${f3(and)}. They differ, so the two events are dependent.`, tex: `${pThe}\\times ${pCat}=${fmt(pThe * pCat, 4)}\\neq ${and}` },
     ];
   },
+  softmax() {
+    const powers = SCORES.map(Math.exp), all = add(powers), p = softmax(SCORES), logs = [Math.log(4), Math.log(2), 0, 0], q = softmax(logs);
+    return [
+      { title: "Raise e to each score", text: `The scores are ${SCORES.join(", ")}. e² is about ${three(powers[0])} and e¹ is about ${three(powers[1])}. A score of 0 gives e⁰ = ${f3(powers[2])}, not 0, so mat and sky are still in the race.`, tex: `e^2\\approx ${three(powers[0])},\\quad e^1\\approx ${three(powers[1])},\\quad e^0=${f3(powers[2])}` },
+      { title: "Add them up", text: `${three(powers[0])} + ${three(powers[1])} + ${f3(powers[2])} + ${f3(powers[3])} = ${three(all)}. This is the amount to be shared out, and all four words use it.`, tex: `${three(powers[0])}+${three(powers[1])}+${f3(powers[2])}+${f3(powers[3])}=${three(all)}` },
+      { title: "Divide each by the total", text: `Cat gets ${three(powers[0])} ÷ ${three(all)} = ${three(p[0])}. Dog gets ${three(p[1])}. Mat and sky get ${three(p[2])} each.`, tex: `\\dfrac{${three(powers[0])}}{${three(all)}}\\approx ${three(p[0])}` },
+      { title: "Check the demands", text: `Nothing is negative, the order of the scores has been kept, and equal scores have equal chances. Before rounding, the four add up to ${f3(add(p))}.`, tex: `${p.map(three).join("+")}\\approx ${f3(add(p))}` },
+      { title: "A list with a known answer", text: `Now use the scores ln 4, ln 2, 0 and 0. Raising e to them undoes the logarithms and leaves 4, 2, 1 and 1, with a total of ${f3(add(logs.map(Math.exp)))}. Divide, and you get ${q.map(f3).join(", ")}: the bag of cards, this time made from scores.`, tex: `\\dfrac{e^{\\ln 4}}{e^{\\ln 4}+e^{\\ln 2}+1+1}=\\dfrac{4}{8}=${f3(q[0])}` },
+    ];
+  },
 };
 
 /* ---------- numbers quoted in the prose ---------- */
@@ -131,9 +163,18 @@ Object.assign(calcs, {
   theAndCat: () => f3(joint(NEXT_WORD, "the", "cat")),
   ifIndependent: () => fmt((rowTotal(NEXT_WORD, "the") / EVERY) * (columnTotal(NEXT_WORD, "cat") / EVERY), 4),
 });
+Object.assign(calcs, {
+  pow0: () => three(Math.exp(SCORES[0])),
+  pow1: () => three(Math.exp(SCORES[1])),
+  pow2: () => f3(Math.exp(SCORES[2])),
+  powSum: () => three(add(SCORES.map(Math.exp))),
+  soft0: () => three(softmax(SCORES)[0]),
+  soft1: () => three(softmax(SCORES)[1]),
+  soft2: () => three(softmax(SCORES)[2]),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { bag: bagWidget, table: tableWidget };
+const widgetMounts = { bag: bagWidget, table: tableWidget, softmax: softmaxWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

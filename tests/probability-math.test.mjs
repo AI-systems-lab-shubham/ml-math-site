@@ -99,6 +99,13 @@ test("softmax does not overflow for very large scores, where e^score is Infinity
   assert.ok(isDistribution(softmax([1000, 999, -1000]))); softmax([1000, 1000]).forEach((v) => near(v, 0.5));
   softmax([5002, 5001, 5000, 5000]).forEach((v, i) => near(v, softmax([2, 1, 0, 0])[i]));
 });
+test("numbers quoted on the card: 0.610 ÷ 0.225 and 0.225 ÷ 0.083 are both about 2.7; the rounded shares add up to 1.001; another base only rescales the scores", () => {
+  const p = softmax([2, 1, 0, 0]);
+  near(p[0] / p[1], Math.E, 1e-9); near(p[1] / p[2], Math.E, 1e-9); assert.equal((0.610 / 0.225).toFixed(1), "2.7"); assert.equal((0.225 / 0.083).toFixed(1), "2.7");
+  assert.equal((0.610 + 0.225 + 0.083 + 0.083).toFixed(3), "1.001");
+  const two = [2, 1, 0, 0].map((s) => 2 ** s), all = two.reduce((a, b) => a + b);
+  softmax([2, 1, 0, 0].map((s) => s * Math.log(2))).forEach((v, i) => near(v, two[i] / all));
+});
 test("raising one score takes from all the others in proportion", () => {
   const p = softmax([2, 1, 0, 0]), q = softmax([3, 1, 0, 0]);
   assert.ok(q[0] > p[0] && [1, 2, 3].every((i) => q[i] < p[i])); near(q[1] / q[2], p[1] / p[2]); near(p[1] / p[2], Math.E);

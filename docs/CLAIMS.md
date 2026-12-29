@@ -279,3 +279,12 @@ All computed numbers come from `assets/js/probability-math.mjs` and are covered 
 - Conditional probability · LLM: a language model is trained on the probability of each token given the tokens before it, within its context window · Source: Radford et al., 2018, "Improving Language Understanding by Generative Pre-Training", Eq. 1. Checked. That the product of these gives the probability of a whole text is mathematics (the product rule).
 - Conditional probability · LLM: almost every long text has never been seen before, so counting whole beginnings does not work · Conceptual; it follows from the number of possible sequences (Exponents card).
 - Conditional probability · everyday examples (clouds, traffic, guessing game, film site, accidents near home, coins) · Conceptual; no measured numbers claimed. The leaflet in Spot it is invented.
+- Softmax · scores (2, 1, 0, 0), invented: powers 7.389, 2.718, 1 and 1, total 12.107, probabilities 0.610, 0.225, 0.083 and 0.083 (rounded, they add up to 1.001); a lead of 1 multiplies the chance by e · Test: "softmax of (2, 1, 0, 0)…", "numbers quoted on the card…", "raising one score…".
+- Softmax · scores (ln 4, ln 2, 0, 0) give ½, ¼, ⅛, ⅛, and (ln 3, 0) gives 0.75 · Test: `softmaxOfLogs` in "answers come from tested maths…", and "scores (ln 4, ln 2, 0, 0)…".
+- Softmax · the output is always a distribution, keeps the order, and does not change when a constant is added to every score · Test: "softmax always gives a distribution…".
+- Softmax · dividing by the total gives 1, ½ and −½ for (2, 1, −1) and fails for (1, −1) · Test: "rejected ideas on the card…".
+- Softmax · tag Motivated: other rising, positive maps also give valid probabilities; another base is the same as rescaling the scores · Mathematics; the rescaling is in Test: "numbers quoted on the card…".
+- Softmax · LLM: in the original Transformer a softmax converts the decoder’s output to next-token probabilities · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.4. Checked.
+- Softmax · LLM: sampling draws a token according to those probabilities; about 61 in 100 for a probability of 0.61 · Definition of sampling. No claim about how any named system chooses its tokens.
+- Softmax · Elo ratings turn the gap between two ratings into an expected result, so adding 100 to both changes nothing · Standard definition of the Elo expected score. Verify.
+- Softmax · everyday examples (travel pie chart, photo app, prize wheel) · Conceptual; the photo app’s percentages are invented.
