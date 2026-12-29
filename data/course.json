@@ -1045,13 +1045,90 @@
       "title": "Continuous optimisation",
       "path": "modules/06-optimisation/",
       "status": "planned",
-      "summary": "Gradient descent, learning rate, momentum and Adam.",
+      "summary": "Loss, gradient descent and the learning rate: how to score a guess, and how to improve it one step at a time.",
       "minutes": 0,
       "prerequisites": [
         "m04"
       ],
-      "outcomes": [],
-      "concepts": []
+      "outcomes": [
+        "Score a model with one number, as a total or as an average, and compare two models fairly",
+        "Lower a loss step by step by moving against its gradient",
+        "Tell from the steps, or from a loss curve, whether the learning rate is too small or too large"
+      ],
+      "concepts": [
+        {
+          "id": "m06-loss",
+          "title": "Loss",
+          "anchor": "concept-loss",
+          "path": "modules/06-optimisation/loss/",
+          "size": "full",
+          "minutes": 12,
+          "status": "planned",
+          "voice": "A",
+          "objectives": [
+            "Compute squared misses, their total and their average",
+            "Explain why raw misses can cancel",
+            "Compare two models by their [[loss|loss]]"
+          ],
+          "takeaways": [
+            "A miss is the prediction minus the target. Square it, and too high and too low both count against you.",
+            "The total adds up every squared miss; the average divides that total by the number of data points. Say which one you mean.",
+            "On the same data, the model with the smaller loss fits better, and total and average always agree on which one that is."
+          ],
+          "requires": [
+            "m00-slope",
+            "m00-sigma",
+            "m00-ratios"
+          ]
+        },
+        {
+          "id": "m06-gradient-descent",
+          "title": "Gradient descent",
+          "anchor": "concept-gradient-descent",
+          "path": "modules/06-optimisation/gradient-descent/",
+          "size": "full",
+          "minutes": 15,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Carry out one update of [[gradient-descent|gradient descent]] by hand",
+            "Explain the minus sign in the update rule",
+            "Say why the steps shrink near the bottom"
+          ],
+          "takeaways": [
+            "Find the gradient where you stand, take a small step the opposite way, and repeat.",
+            "The minus sign is there because the gradient points uphill.",
+            "Each step is the step size times the gradient, so the steps shrink by themselves where the ground gets flatter."
+          ],
+          "requires": [
+            "m06-loss",
+            "m04-gradients"
+          ]
+        },
+        {
+          "id": "m06-learning-rate",
+          "title": "Learning rate",
+          "anchor": "concept-learning-rate",
+          "path": "modules/06-optimisation/learning-rate/",
+          "size": "full",
+          "minutes": 12,
+          "status": "planned",
+          "voice": "B",
+          "objectives": [
+            "Predict whether a [[learning-rate|learning rate]] will crawl, settle, bounce or blow up",
+            "Explain what overshooting is",
+            "Choose a sensible rate from a chart of the loss"
+          ],
+          "takeaways": [
+            "The learning rate multiplies the gradient: it sets how far each step goes.",
+            "Too small and the loss creeps down. Too large and each step jumps past the bottom, in the worst case further every time.",
+            "Which rates work depends on the curve, so watch the loss: a steady fall is good, a climb means that the rate is too large."
+          ],
+          "requires": [
+            "m06-gradient-descent"
+          ]
+        }
+      ]
     },
     {
       "id": "m07",
