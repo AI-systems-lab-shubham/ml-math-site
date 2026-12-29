@@ -35,5 +35,6 @@
   "m04-chain-rule": {"predict": ["square-of-line"], "spot": ["spot-m04-chain-rule-gears"]},
   "m04-gradients": {"predict": ["steepest"], "spot": ["spot-m04-gradients-tent"]},
   "m04-backpropagation": {"predict": ["second-weight"], "spot": ["spot-m04-backpropagation-cake-line"]},
-  "m05-probability-basics": {"predict": ["animal-or-t"], "spot": ["spot-m05-probability-basics-forecast"]}
+  "m05-probability-basics": {"predict": ["animal-or-t"], "spot": ["spot-m05-probability-basics-forecast"]},
+  "m05-conditional-probability": {"predict": ["free-in-spam"], "spot": ["spot-m05-conditional-probability-near-home"]}
 }

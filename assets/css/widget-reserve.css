@@ -344,3 +344,8 @@
 @container (min-width: 664px) { [data-widget="bag"] .widget-reserve { min-height: 275px; } }
 @container (min-width: 664px) { [data-widget="bag"] .widget-reserve { min-height: 284px; } }
 @container (min-width: 665px) { [data-widget="bag"] .widget-reserve { min-height: 275px; } }
+[data-widget="table"] .widget-reserve { min-height: 374px; }
+@container (min-width: 270px) { [data-widget="table"] .widget-reserve { min-height: 365px; } }
+@container (min-width: 276px) { [data-widget="table"] .widget-reserve { min-height: 356px; } }
+@container (min-width: 281px) { [data-widget="table"] .widget-reserve { min-height: 348px; } }
+@container (min-width: 315px) { [data-widget="table"] .widget-reserve { min-height: 339px; } }

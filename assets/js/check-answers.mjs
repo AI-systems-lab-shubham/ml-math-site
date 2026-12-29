@@ -5,7 +5,7 @@ import {
   bestErrorFrobSq, bestErrorSpectral, powerViaEigen, traceOfProduct3, matMul, frobeniusSq, signedArea, unitSquareImage, shapeOf,
 } from "./decomposition-math.mjs";
 import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bowlGrad, forwardBackward } from "./calculus-math.mjs";
-import { BAG, EVENTS, unionProbability } from "./probability-math.mjs";
+import { BAG, EVENTS, unionProbability, conditional } from "./probability-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -34,4 +34,5 @@ export const answers = {
   slopeForSecondWeight: (net) => forwardBackward(net).slopes.w2,
   // Module 5
   bagEitherEvent: (a, b) => unionProbability(BAG, EVENTS[a].test, EVENTS[b].test),
+  shareOfGroup: (both, group) => conditional(both, group),
 };

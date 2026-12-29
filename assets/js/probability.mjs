@@ -1,7 +1,10 @@
 // Module 5 (probability): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from probability-math.mjs (tests/probability-math.test.mjs). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
-import { WORDS, BAG, EVENTS, totalCount, countWhere, eventProbability, unionProbability } from "./probability-math.mjs";
+import {
+  WORDS, BAG, NEXT_WORD, EVENTS, totalCount, countWhere, eventProbability, unionProbability,
+  rowTotal, columnTotal, tableTotal, conditional, joint,
+} from "./probability-math.mjs";
 import { svg, fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage, stroke, text } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
@@ -41,6 +44,51 @@ function bagWidget(host) {
   draw();
 }
 
+/* ---------- 2. Conditional probability ---------- */
+const ROWS = Object.keys(NEXT_WORD), EVERY = tableTotal(NEXT_WORD);
+const KEEP = [
+  { value: "all", label: "Whole table" },
+  ...ROWS.map((r) => ({ value: r, label: `After “${r}”`, row: r })),
+  ...WORDS.map((w) => ({ value: w, label: `Next: ${w}`, column: w })),
+];
+function tableWidget(host) {
+  const w = widgetShell({
+    title: "Keep a row or a column",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "A table of invented counts. Its two rows are the word before, “the” or “a”; its four columns are the next word, cat, dog, mat or sky; a last row and a last column hold the totals. Keeping a row or a column tints it and fades the rest. Each count that is kept is shown over the total of what is kept, and that total has a thick outline. The probability this gives for “the” and cat, or for the kept row or column, is written below.",
+  });
+  let keep = "the";   // the first conditional probability in the text
+  const LEFT = 118, FIRST = 194, CW = 62, TOP = 98, RH = 84, x = (c) => FIRST + CW * c, y = (r) => TOP + RH * r;
+  const draw = () => {
+    const k = KEEP.find((o) => o.value === keep), kept = (r, c) => (!k.row || k.row === r) && (!k.column || k.column === c);
+    const total = k.row ? rowTotal(NEXT_WORD, k.row) : k.column ? columnTotal(NEXT_WORD, k.column) : EVERY;
+    const c = w.canvas, word = (px, py, str, on = true) => text(c, px, py, str, { "text-anchor": "middle", style: on ? "" : "fill:var(--muted);font-weight:400" });
+    c.replaceChildren();
+    text(c, x(2), 28, "next word", { "text-anchor": "middle", style: "fill:var(--muted);font-weight:400" });
+    text(c, LEFT, TOP - 22, "before", { style: "fill:var(--muted);font-weight:400" });
+    const cell = (r, col, str, on, strong) => {
+      svg("rect", { x: x(col) + 2, y: y(r) + 2, width: CW - 4, height: RH - 4, rx: 6, style: `fill:var(${on && !strong ? "--hi-row" : "--paper"});stroke:var(${strong ? "--c-burgundy" : "--rule"});stroke-width:${strong ? 4 : 1.5}` }, c);
+      word(x(col) + CW / 2, y(r) + RH / 2 + 6, str, on || strong);
+    };
+    WORDS.forEach((v, i) => word(x(i) + CW / 2, TOP - 22, v, !k.column || k.column === v));
+    word(x(4) + CW / 2, TOP - 22, "total", false);
+    ROWS.forEach((r, i) => {
+      text(c, LEFT, y(i) + RH / 2 + 6, `“${r}”`, { style: !k.row || k.row === r ? "" : "fill:var(--muted);font-weight:400" });
+      WORDS.forEach((v, j) => { const on = kept(r, v); cell(i, j, on ? `${NEXT_WORD[r][v]}/${total}` : String(NEXT_WORD[r][v]), on, false); });
+      cell(i, 4, String(rowTotal(NEXT_WORD, r)), false, k.row === r);
+    });
+    text(c, LEFT, y(2) + RH / 2 + 6, "total", { style: "fill:var(--muted);font-weight:400" });
+    WORDS.forEach((v, j) => cell(2, j, String(columnTotal(NEXT_WORD, v)), false, k.column === v));
+    cell(2, 4, String(EVERY), false, !k.row && !k.column);
+    const top = NEXT_WORD[k.row ?? "the"][k.column ?? "cat"];
+    const name = k.row ? `P(cat | ${k.row})` : k.column ? `P(the | ${k.column})` : "P(the and cat)";
+    setReadoutRows(w.readout, [`Kept: ${total} of ${EVERY} cards`, `${name} = ${top}/${total}`, `As a decimal: ${f3(conditional(top, total))}`]);
+  };
+  w.controls.append(radios({ legend: "Keep only", name: "table-keep", columns: 2, value: keep, options: KEEP, onChange: (v) => { keep = v; draw(); } }));
+  host.append(w.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   bag() {
@@ -55,6 +103,18 @@ const stepperData = {
       { title: "Does the whole list add up?", text: `Write down all four words with their probabilities: ${list.map(f3).join(", ")}. The total is ${f3(list.reduce((s, v) => s + v, 0))}, so every card is accounted for.`, tex: `${list.join("+")}=${list.reduce((s, v) => s + v, 0)}` },
     ];
   },
+  given() {
+    const both = NEXT_WORD.the.cat, row = rowTotal(NEXT_WORD, "the"), col = columnTotal(NEXT_WORD, "cat");
+    const pCat = col / EVERY, pThe = row / EVERY, cGivenT = conditional(both, row), tGivenC = conditional(both, col), and = joint(NEXT_WORD, "the", "cat");
+    return [
+      { title: "Before any clue", text: `All ${EVERY} cards are possible, and ${col} of them say cat. So P(cat) = ${col}/${EVERY} = ${f3(pCat)}.`, tex: `P(\\text{cat})=\\tfrac{${col}}{${EVERY}}=${pCat}` },
+      { title: "Clue: the word before was “the”", text: `Keep the “the” row, which has ${row} cards, and forget the other one. ${both} of the ${row} say cat, so the chance goes up from ${f3(pCat)} to ${f3(cGivenT)}.`, tex: `P(\\text{cat}\\mid\\text{the})=\\tfrac{${both}}{${row}}=${cGivenT}` },
+      { title: "A different clue: the card says cat", text: `Start afresh with the full table. This time keep the cat column, ${col} cards, and ask how many of them came after “the”. Again it’s ${both}, but out of ${col}: about ${f3(tGivenC)}.`, tex: `P(\\text{the}\\mid\\text{cat})=\\tfrac{${both}}{${col}}\\approx ${f3(tGivenC)}` },
+      { title: "No clue, both at once", text: `How often do “the” and cat turn up together? Nothing has been ruled out, so those ${both} cards are shared among all ${EVERY}: ${f3(and)}.`, tex: `P(\\text{the and cat})=\\tfrac{${both}}{${EVERY}}=${and}` },
+      { title: "Build it from two steps", text: `First get “the”: ${row}/${EVERY} = ${f3(pThe)}. Then get cat, given “the”: ${f3(cGivenT)}. Multiply them and out comes ${f3(pThe * cGivenT)}, the same as counting. Going through cat first works too: ${col}/${EVERY} × ${both}/${col} is ${both}/${EVERY} again.`, tex: `${pThe}\\times ${cGivenT}=${pThe * cGivenT}` },
+      { title: "Are the two independent?", text: `If the word before made no difference, we could multiply P(the) by the plain P(cat): ${f3(pThe)} × ${f3(pCat)} = ${fmt(pThe * pCat, 4)}. The real figure is ${f3(and)}. They differ, so the two events are dependent.`, tex: `${pThe}\\times ${pCat}=${fmt(pThe * pCat, 4)}\\neq ${and}` },
+    ];
+  },
 };
 
 /* ---------- numbers quoted in the prose ---------- */
@@ -64,9 +124,16 @@ const calcs = {
   tOrThing: () => f3(unionProbability(BAG, EVENTS.t.test, EVENTS.thing.test)),
   allWords: () => f3(WORDS.reduce((s, w) => s + eventProbability(BAG, says(w)), 0)),
 };
+Object.assign(calcs, {
+  pCat: () => f3(columnTotal(NEXT_WORD, "cat") / EVERY),
+  catGivenThe: () => f3(conditional(NEXT_WORD.the.cat, rowTotal(NEXT_WORD, "the"))),
+  theGivenCat: () => f3(conditional(NEXT_WORD.the.cat, columnTotal(NEXT_WORD, "cat"))),
+  theAndCat: () => f3(joint(NEXT_WORD, "the", "cat")),
+  ifIndependent: () => fmt((rowTotal(NEXT_WORD, "the") / EVERY) * (columnTotal(NEXT_WORD, "cat") / EVERY), 4),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { bag: bagWidget };
+const widgetMounts = { bag: bagWidget, table: tableWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m05">
+  <meta name="concept-id" content="m05-conditional-probability">
+  <title>Conditional probability - Probability and distributions - ML Math</title>
+  <meta name="description" content="Conditional probability: learn one thing, keep only the cases that fit it, and work out the share again. Includes the product rule and independence.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/probability.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li>
+      <a href="../">5 · Probability and distributions</a>
+      <ul class="sub">
+        <li><a href="../probability-basics/">Probability basics</a></li>
+        <li><a href="./" aria-current="page">Conditional probability</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 5: Probability and distributions</a></li>
+      <li><span aria-current="page">Conditional probability</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-conditional-probability" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 2 of 3 in this module</p>
+      <h1>Conditional probability</h1>
+      <p class="muted">You learn something new. Which cases are still possible, and what share of them do you want?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 15 min</span>
+        <span>Before this: <a href="../probability-basics/">Probability basics</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute a [[conditional-probability|conditional probability]] by keeping only part of a table of counts</li>
+          <li>Tell P(A | B) from P(B | A)</li>
+          <li>Multiply conditional probabilities, and test whether two events are <span class="term" data-term="independent">independent</span></li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the bag of eight cards from <a href="../probability-basics/">Probability basics</a>? They were the words that followed “the” in a short, invented text. Now fill a second bag with the words that followed “a”: two <em>cat</em>, four <em>dog</em>, two <em>mat</em> and no <em>sky</em>. I invented these counts too.</p>
+      <p>Tip both bags out together and you have 16 cards, six of which say <em>cat</em>. Draw one: P(cat) is 6/16 = <span data-calc="pCat">0.375</span>.</p>
+      <p>Before you look at your card, I whisper that it came from the “the” bag. That rules out eight cards in one go. Of the eight that are left, four say <em>cat</em>, so your chance is now 4/8 = <span data-calc="catGivenThe">0.5</span>. No card has changed. What you know has.</p>
+      <p>A probability worked out after learning something is a <span class="term" data-term="conditional-probability">conditional probability</span>. We write P(cat | the) = ½. The upright bar is read “given”: the probability of cat, given the.</p>
+      <p>So far the calculation is easy. The trouble starts when the question is turned round. Suppose I whisper “it says <em>cat</em>”, and you want the chance that it came from the “the” bag. Now you keep the six <em>cat</em> cards, and four of those came from that bag: P(the | cat) = 4/6 ≈ <span data-calc="theGivenCat">0.667</span>. The four cards on top are the same as before. The pile you divide by isn’t.</p>
+      <div class="math-display" data-tex-display="P(\htmlData{sym=evA}{A}\mid \htmlData{sym=evB}{B})=\dfrac{\text{cases with both }\htmlData{sym=evA}{A}\text{ and }\htmlData{sym=evB}{B}}{\text{all cases with }\htmlData{sym=evB}{B}}">P(A | B) = cases with both A and B / all cases with B</div>
+      <p>In words: whatever stands after the bar is what you know, and it decides which cases go underneath.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Both bags fit in one table. Each row is a bag, each column is a word, and the last row and column hold the totals. The widget opens with the “the” row kept, which gives the <span data-calc="catGivenThe">0.5</span> from above. Everything else fades, and each count that’s kept is written over the new total.</p>
+      <p>Now keep the <em>cat</em> column. The cell where “the” meets <em>cat</em> still holds a 4. Your task: find what it’s divided by now, and where that number appears in the table.</p>
+      <div data-widget="table">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Keep a row or a column</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A table of invented counts. Its two rows are the word before, “the” or “a”; its four columns are the next word, cat, dog, mat or sky; a last row and a last column hold the totals. Keeping a row or a column tints it and fades the rest. Each count that is kept is shown over the total of what is kept, and that total has a thick outline. The probability this gives for “the” and cat, or for the kept row or column, is written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>You narrow things down like this whenever a clue arrives.</p>
+      <ul>
+        <li>Dark clouds at breakfast. The chance of rain given those clouds is higher than the chance on an ordinary day.</li>
+        <li>Traffic. “How likely is a jam?” has one answer for the whole week and another for Friday at five.</li>
+        <li>A guessing game. “It’s an animal” removes most of the possible answers at once.</li>
+        <li>A film site. The share of people who liked a film, among those who liked the last one you enjoyed, tells you more than its share among everybody.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> Listen for “given”, “if”, “among” or “of those who”. Each one names a smaller group, and that group’s size is what you divide by.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>One table and one cell, looked at from every side. Keep an eye on the bottom number.</p>
+      <div data-stepper="given"></div>
+      <p>It’s tempting to read P(cat | the) and P(the | cat) as the same fact written twice. Ask yourself what is already known. That’s your bottom number.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>P(cat) on its own is an average over every situation. Once you know which situation you’re in, that average is out of date, and a conditional probability brings it up to date.</p>
+      <p><strong>Multiplying.</strong> For two things to happen together, the first has to happen, and then the second has to happen given the first. So P(the and cat) = ½ × ½ = <span data-calc="theAndCat">0.25</span>, and the table agrees: 4 cards out of 16.</p>
+      <p><strong>The shortcut, and when it’s allowed.</strong> Two events are <span class="term" data-term="independent">independent</span> when learning one tells you nothing about the other. Toss two coins: the first result doesn’t change the second, so P(two heads) = ½ × ½ = ¼. Our words are different. P(the) × P(cat) = ½ × ⅜ = <span data-calc="ifIndependent">0.1875</span>, which isn’t the true <span data-calc="theAndCat">0.25</span>. The word before matters, so “the” and <em>cat</em> are dependent.</p>
+      <p><strong>What it can’t tell you.</strong> A conditional probability doesn’t name a cause. Wet pavements make rain more likely, given that you’ve seen them, but they don’t make it rain. And if B never happens there are no cases to keep, so P(A | B) has no value.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span> the definition <span class="badge badge-derived">✓ Derived</span> the product rule</p>
+      <p>You’ve learned B. How should the chance of A change? There are three candidates.</p>
+      <ol>
+        <li><strong>Leave it alone.</strong> Then clues are useless, and you’d still be betting on cards you know are out.</li>
+        <li><strong>Use the cases with both, out of everything.</strong> For “the” and <em>cat</em> that’s 4 of 16. Do the same for every word in the “the” row and the results add up to ½. Half of the chance has been left on cards that are no longer possible.</li>
+        <li><strong>Use the cases with both, out of the cases with B.</strong> Now the row adds up to 1 again, and the words keep their proportions: <em>cat</em> is still twice as likely as <em>dog</em>.</li>
+      </ol>
+      <div data-checks="reveal"></div>
+      <p>The third choice also works when there’s nothing to count and you only have probabilities. Divide the top and the bottom by the number of all cases, and the counts turn into probabilities:</p>
+      <div class="math-display" data-tex-display="P(\htmlData{sym=evA}{A}\mid \htmlData{sym=evB}{B})=\dfrac{P(\htmlData{sym=evA}{A}\text{ and }\htmlData{sym=evB}{B})}{P(\htmlData{sym=evB}{B})}">P(A | B) = P(A and B) / P(B)</div>
+      <p>Multiply both sides by P(B) and you have the product rule, P(A and B) = P(B) × P(A | B). If A and B are independent, P(A | B) is the plain P(A), and the rule shrinks to P(A) × P(B).</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>“Which word comes next?” is a conditional question, and it’s the one a <span class="term" data-term="language-model">language model</span> answers. Radford et al. (2018, equation 1) train their model on the probability of each <span class="term" data-term="token">token</span> given the tokens before it, as far back as the <span class="term" data-term="context-window">context window</span> reaches.</p>
+      <p>Our two rows are a very small case. They condition on one previous word, and changing that word from “the” to “a” changes the whole list of probabilities. A model conditions on many tokens at once, so a different beginning can give a different list.</p>
+      <p>The product rule then gives the probability of a whole text. Start with the first token’s probability, multiply by the second given the first, then by the third given the first two, and so on. That’s mathematics. It holds for any way of assigning these probabilities.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We found our probabilities by counting. Almost every long text has never been seen before, so there’d be no row of counts to keep. A model computes the probabilities from what it learned in training.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“I’ve got two bags of word cards, 16 in all, and six say cat. You draw one: six in 16. But now I tell you which bag it came from. Forget the other bag. In this one, four of the eight say cat, so it’s a half. That’s all ‘given’ means: throw out the cases that don’t fit, then take the share again. Be careful which way round you ask. Given the bag, is it a cat? Given a cat, which bag? The same four cards, but a different pile underneath.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Setting a filter on a shopping site: choose “blue”, and the share of cotton shirts is now a share of the blue ones. <em>Where it breaks down:</em> a filter is either on or off. A real clue can be shaky, such as a witness who’s only fairly sure it was blue.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw the table: rows “the” and “a”, columns <em>cat</em>, <em>dog</em>, <em>mat</em>, <em>sky</em>, with totals.</li><li>Cover the “a” row with your hand. Write 4/8.</li><li>Take your hand away and cover every column except <em>cat</em>. Write 4/6.</li><li>Uncover everything and write 4/16 for both together.</li><li>Circle the 4 in all three fractions, then underline the three totals.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Does the bar mean “divided by”?</strong> No. It separates what you’re asking about from what you know.</p>
+      <p><strong>Can learning something lower a probability?</strong> Yes. P(cat) is 0.375 in the whole table and 0.25 once you know that the word before was “a”.</p>
+      <p><strong>Are independent events the same as events that can’t happen together?</strong> No, they’re nearly opposites. If two events can’t happen together, learning that one did tells you a lot: the other didn’t.</p>
+      <h3>Common misconception</h3>
+      <p>“Most spam contains this word, so an email with this word is most likely spam.” The first share is out of the spam emails; the second is out of all the emails with that word. If plenty of ordinary mail uses the word as well, the second can be small.</p>
+    </details>
+    <footer>Further reading: MML Ch 6.3 (sum rule, product rule and Bayes’ theorem) and Ch 6.4.5 (statistical independence).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

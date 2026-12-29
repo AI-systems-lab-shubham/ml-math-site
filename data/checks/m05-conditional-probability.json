@@ -1,0 +1,51 @@
+{
+  "concept": "m05-conditional-probability",
+  "items": [
+    {
+      "id": "free-in-spam",
+      "slot": "predict",
+      "prompt": "You sort 50 emails. 20 of them are spam, and 12 of those spam emails contain the word “free”. What is P(“free” | spam)? Give a decimal.",
+      "answer": {
+        "fn": "shareOfGroup",
+        "args": [
+          12,
+          20
+        ]
+      },
+      "hint": "What comes after the bar is what you know. How many emails does that leave?",
+      "explain": "You know the email is spam, so only the 20 spam emails count. 12 of them contain “free”: 12 ÷ 20 = {answer}. Dividing by all 50 gives 0.24, which is the probability of “spam and free” together."
+    },
+    {
+      "id": "near-home",
+      "slot": "spot",
+      "prompt": "A leaflet says, “Most car accidents happen close to home, so driving close to home is more dangerous than driving far away.” What went wrong?",
+      "choices": [
+        {
+          "text": "It swapped what is known and what is being asked",
+          "why": "The leaflet knows P(close to home | accident), but it talks as if it were P(accident | close to home). People do a lot of their driving close to home, so many accidents happen there even if each trip is safe.",
+          "correct": true
+        },
+        {
+          "text": "It added two chances that overlap one another",
+          "why": "Nothing is being added. There is one share here, and it’s read the wrong way round."
+        },
+        {
+          "text": "It treated two linked events as if independent",
+          "why": "The leaflet does the opposite: it claims a strong link. The trouble is the direction in which it reads the share."
+        }
+      ]
+    },
+    {
+      "id": "which-total",
+      "slot": "reveal",
+      "prompt": "Look at that third choice for any events A and B. Predict: once you know that B happened, which cases may still be counted underneath, and must the cases on top be among them?",
+      "reasoning": "Only the cases with B can go underneath, because the others didn’t happen. The top holds the cases that have A as well as B, so every one of them is already in the pile below. That’s why the result always lies between 0 and 1, and why turning the question round changes the answer: P(B | A) keeps the cases with A, which is a different pile."
+    },
+    {
+      "id": "two-directions",
+      "slot": "explain",
+      "prompt": "In your own words: what does P(A | B) mean, and why is it usually different from P(B | A)?",
+      "model": "P(A | B) is the share of the B cases in which A happened too. P(B | A) is the share of the A cases in which B happened too. The cases with both are the same in each, but you divide by the number of B cases in one and by the number of A cases in the other. Unless those two numbers are equal (or nothing has both), the answers differ."
+    }
+  ]
+}

@@ -957,7 +957,7 @@
       "path": "modules/05-probability/",
       "status": "built",
       "summary": "Probability from counting, what learning something changes, and softmax: how a list of scores becomes the chances of the next word.",
-      "minutes": 14,
+      "minutes": 29,
       "prerequisites": [
         "m00"
       ],
@@ -997,7 +997,7 @@
           "path": "modules/05-probability/conditional-probability/",
           "size": "full",
           "minutes": 15,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Compute a [[conditional-probability|conditional probability]] by keeping only part of a table of counts",
