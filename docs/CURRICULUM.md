@@ -70,7 +70,8 @@ _All five core concepts built, one page each under `modules/04-vector-calculus/`
 - **Gradients** (F): direction of steepest increase
 - Backpropagation (F): a small computation graph with every number computed by tested code
 
-## [ ] Module 5: Probability and distributions. MML Ch 6
+## [x] Module 5: Probability and distributions. MML Ch 6
+_All three core concepts built, one page each under `modules/05-probability/` (the overview), following `docs/CORE-PLAN.md`. One set of invented next-word counts runs through them, and each card says that it is invented. The probability bars drawing is in `assets/js/calculus-shared.mjs`. Claims are in `docs/CLAIMS.md`._
 - Probability basics, events, rules (F)
 - Conditional probability and independence (F)
 - Categorical distributions and softmax (F)

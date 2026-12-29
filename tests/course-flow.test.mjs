@@ -46,6 +46,14 @@ test("Continue: each Module 4 concept continues to the next one", () => {
   assert.deepEqual(course.modules.find((m) => m.id === "m04").concepts.map((c) => c.id), ids);
   ids.slice(0, -1).forEach((id, i) => assert.equal(continueTarget(course, id).id, ids[i + 1]));
 });
+test("Continue: Backpropagation, the last concept of Module 4, continues to the Module 5 overview", () => {
+  assert.deepEqual(continueTarget(course, "m04-backpropagation"), { kind: "module", path: "modules/05-probability/", title: "Probability and distributions", id: "m05" });
+});
+test("Continue: each Module 5 concept continues to the next one", () => {
+  const ids = ["m05-probability-basics", "m05-conditional-probability", "m05-softmax"];
+  assert.deepEqual(course.modules.find((m) => m.id === "m05").concepts.map((c) => c.id), ids);
+  ids.slice(0, -1).forEach((id, i) => assert.equal(continueTarget(course, id).id, ids[i + 1]));
+});
 test("Continue: the last built concept of the course has no target, and every other built concept has one", () => {
   const ids = course.modules.filter((m) => m.status === "built").flatMap((m) => m.concepts).filter((c) => c.status === "built").map((c) => c.id);
   assert.equal(continueTarget(course, ids.at(-1)), null);
