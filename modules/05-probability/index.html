@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../">
+  <meta name="module-id" content="m05">
+  <title>Module 5: Probability and distributions - ML Math</title>
+  <meta name="description" content="Probability from counting, what learning something changes, and softmax: how a list of scores becomes the chances of the next word.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../assets/js/rail-init.js"></script>
+  <script type="module" src="../../assets/js/overview.mjs"></script>
+  <script type="application/json" id="old-links">{"concept-probability-basics":"probability-basics/"}</script>
+  <script type="module" src="../../assets/js/old-links.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li>
+      <a href="./" aria-current="page">5 · Probability and distributions</a>
+      <ul class="sub">
+        <li><a href="probability-basics/">Probability basics</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <div class="column page-hero overview">
+    <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../index.html">Course</a></li>
+      <li><span aria-current="page">Module 5: Probability and distributions</span></li></ol></nav>
+    <!-- chrome-breadcrumb:end -->
+    <p class="eyebrow">Module 5</p>
+    <h1>Probability and distributions</h1>
+    <p class="lede">You can’t know which word comes next, but you can say how likely each one is. Start with cards in a bag, see how a clue changes the odds, and finish by turning plain scores into probabilities. One small set of invented word counts runs through all three cards.</p>
+    <p class="overview-meta">About 14 min · 1 concept</p>
+    <h2>By the end of this module you’ll be able to…</h2>
+    <ul class="overview-outcomes">
+      <li>Work out the chance of an event from equally likely outcomes, and combine events with the “not” and “or” rules</li>
+      <li>Update a chance when you learn something, by shrinking a table of counts</li>
+      <li>Turn any list of scores into probabilities with a softmax</li>
+    </ul>
+    <p class="module-progress muted" data-module-progress aria-live="polite"></p>
+    <p class="overview-action"><a class="button" href="probability-basics/" data-overview-action>Start</a></p>
+    <h2>Concepts</h2>
+    <ol class="overview-list">
+      <li><a href="probability-basics/" data-cid="m05-probability-basics"><span class="ov-state" data-ov-state="m05-probability-basics" aria-hidden="true"></span><span class="ov-title">Probability basics</span><span class="ov-min muted">14 min</span></a></li>
+    </ol>
+  </div>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

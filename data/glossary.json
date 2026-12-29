@@ -571,7 +571,10 @@
     {"id": "contour-line", "term": "contour line", "aliases": ["contour lines", "contour"], "kind": "math", "plain": "A line on a map that joins places with the same value, such as the same height. Walk along it and the value does not change.", "math": "\\{(x,y): f(x,y)=c\\}", "learnMore": "modules/04-vector-calculus/gradients/", "uses": [], "looseUse": null},
     {"id": "forward-pass", "term": "forward pass", "aliases": [], "kind": "ml", "plain": "Running a network from its input to its output (and on to the loss, when training), one layer after another.", "learnMore": "modules/04-vector-calculus/backpropagation/", "uses": ["input", "output", "layer", "loss"], "looseUse": null},
     {"id": "backward-pass", "term": "backward pass", "aliases": [], "kind": "ml", "plain": "The trip back from the loss towards the input. At each step the slope of the loss is multiplied by the slope of that step and handed on.", "learnMore": "modules/04-vector-calculus/backpropagation/", "uses": ["loss", "input", "slope"], "looseUse": null},
-    {"id": "backpropagation", "term": "backpropagation", "aliases": ["back-propagation"], "kind": "ml", "plain": "A way to find the slope of the loss for every weight in one backward pass: the chain rule, worked from the loss towards the input, with each result reused. It finds the slopes; it does not change the weights.", "llm": "Training a network alternates backpropagation, which finds the slopes, with a separate step that changes the weights.", "learnMore": "modules/04-vector-calculus/backpropagation/", "uses": ["slope", "loss", "weight", "backward-pass", "chain-rule", "input"], "looseUse": null}
+    {"id": "backpropagation", "term": "backpropagation", "aliases": ["back-propagation"], "kind": "ml", "plain": "A way to find the slope of the loss for every weight in one backward pass: the chain rule, worked from the loss towards the input, with each result reused. It finds the slopes; it does not change the weights.", "llm": "Training a network alternates backpropagation, which finds the slopes, with a separate step that changes the weights.", "learnMore": "modules/04-vector-calculus/backpropagation/", "uses": ["slope", "loss", "weight", "backward-pass", "chain-rule", "input"], "looseUse": null},
+    {"id": "outcome", "term": "outcome", "aliases": ["outcomes"], "kind": "math", "plain": "One of the things that could happen, such as one particular card being drawn from a bag.", "learnMore": "modules/05-probability/probability-basics/", "uses": [], "looseUse": null},
+    {"id": "event", "term": "event", "aliases": ["events"], "kind": "math", "plain": "A group of outcomes picked out by a yes-or-no question, such as “does the card have a t on it?”. The event happens when the answer turns out to be yes.", "math": "A\\subseteq\\Omega", "learnMore": "modules/05-probability/probability-basics/", "uses": ["outcome"], "looseUse": null},
+    {"id": "probability-distribution", "term": "probability distribution", "aliases": ["probability distributions"], "kind": "math", "plain": "A probability for every outcome on a list. None is negative, and together they make exactly 1.", "math": "p_i\\ge 0,\\qquad\\sum_i p_i=1", "llm": "A language model gives one of these over its whole vocabulary at every step.", "learnMore": "modules/05-probability/probability-basics/", "uses": ["probability", "outcome", "language-model", "vocabulary"], "looseUse": null}
   ],
   "symbols": {
     "x": { "meaning": "The input or first unknown: how far across.", "color": "blue" },
@@ -624,6 +627,8 @@
     "missE": { "meaning": "The miss: the prediction minus the target. It is negative when the prediction is too low.", "color": "blue" },
     "gradL": { "meaning": "The gradient of L: the vector of its partial derivatives, one for each input.", "color": "burgundy" },
     "dirU": { "meaning": "The direction you walk in, as an arrow of length 1.", "color": "teal" },
-    "hVal": { "meaning": "The number the first layer hands to the second: the first weight times x.", "color": "blue" }
+    "hVal": { "meaning": "The number the first layer hands to the second: the first weight times x.", "color": "blue" },
+    "evA": { "meaning": "The first event: a yes-or-no question about what happens.", "color": "teal" },
+    "evB": { "meaning": "The second event.", "color": "ochre" }
   }
 }

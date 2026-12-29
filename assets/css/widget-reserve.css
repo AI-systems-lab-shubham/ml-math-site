@@ -335,3 +335,12 @@
 @container (min-width: 490px) { [data-widget="gradient"] .widget-reserve { min-height: 414px; } }
 @container (min-width: 586px) { [data-widget="gradient"] .widget-reserve { min-height: 405px; } }
 [data-widget="backprop"] .widget-reserve { min-height: 203px; }
+[data-widget="bag"] .widget-reserve { min-height: 472px; }
+@container (min-width: 255px) { [data-widget="bag"] .widget-reserve { min-height: 448px; } }
+@container (min-width: 293px) { [data-widget="bag"] .widget-reserve { min-height: 431px; } }
+@container (min-width: 342px) { [data-widget="bag"] .widget-reserve { min-height: 413px; } }
+@container (min-width: 490px) { [data-widget="bag"] .widget-reserve { min-height: 292px; } }
+@container (min-width: 568px) { [data-widget="bag"] .widget-reserve { min-height: 284px; } }
+@container (min-width: 664px) { [data-widget="bag"] .widget-reserve { min-height: 275px; } }
+@container (min-width: 664px) { [data-widget="bag"] .widget-reserve { min-height: 284px; } }
+@container (min-width: 665px) { [data-widget="bag"] .widget-reserve { min-height: 275px; } }

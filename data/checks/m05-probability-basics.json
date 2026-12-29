@@ -1,0 +1,35 @@
+{
+  "concept": "m05-probability-basics",
+  "items": [
+    {
+      "id": "animal-or-t",
+      "slot": "predict",
+      "prompt": "Same bag: four cat, two dog, one mat, one sky. You draw one card. What is the probability that the word is an animal or has a “t” in it? Give a decimal.",
+      "answer": { "fn": "bagEitherEvent", "args": ["animal", "t"] },
+      "hint": "Count the cards in each event. Then ask which cards you have counted twice.",
+      "explain": "Six cards name an animal and five have a t, but the four cat cards are in both groups. So 6 + 5 − 4 = 7 cards count, out of 8, which is {answer}. Adding 6/8 and 5/8 without that correction gives 11/8, more than 1, and that can’t be a probability."
+    },
+    {
+      "id": "forecast",
+      "slot": "spot",
+      "prompt": "The forecast says there is a 30% chance of rain tomorrow. Your friend says, “So there’s a 70% chance that it stays dry.” What did your friend do?",
+      "choices": [
+        { "text": "Took the chance of rain away from the whole", "why": "Tomorrow is either wet or dry, so the two chances share out 100%. One minus the first gives the second.", "correct": true },
+        { "text": "Counted days that are all equally likely", "why": "No days were counted here. The 30% came from the forecaster, and your friend worked with that number." },
+        { "text": "Added two chances and removed an overlap", "why": "That’s for an “or” between events that can happen together. A day can’t be both dry and rainy." }
+      ]
+    },
+    {
+      "id": "why-subtract",
+      "slot": "reveal",
+      "prompt": "Take any two events, A and B, and add their numbers of cards. Predict: how many times has a card in both been counted, and what does that tell you to subtract?",
+      "reasoning": "A card in only one event is counted once, which is right. A card in both is counted twice: once with A and once with B. It should count once, so take the overlap away one time. If you took it away twice, those cards would vanish from the count. When no card is in both, the overlap is 0 and the rule becomes plain addition."
+    },
+    {
+      "id": "or-rule",
+      "slot": "explain",
+      "prompt": "In your own words: how do you find the probability of “this or that”, and when can you skip the last step?",
+      "model": "Find the share of outcomes that fit the first description and the share that fit the second, and add them. Anything that fits both has now been counted twice, so subtract the share that fits both, once. If nothing can fit both, there’s nothing to subtract."
+    }
+  ]
+}

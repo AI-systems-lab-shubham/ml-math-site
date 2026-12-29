@@ -92,7 +92,11 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Backpropagation** (m04-backpropagation). Mode B. Basis: judgement (the chain rule plus reuse; no study was opened). Open with: the question “do we have to start again for every weight?” and a recall of the Chain rule and Gradients cards. Trip-up: (find in reader test); the text names two on judgement, multiplying by the weight itself and thinking that backpropagation changes the weights. Don’t lean on: matrix notation.
 
+## Module 5
+
+**Probability basics** (m05-probability-basics). Mode A. Basis: judgement (a first meeting with something you can hold; no study was opened). Open with: eight word cards in a bag and a bet on the next one. Trip-up: (find in reader test); the text names two on judgement, counting an overlap twice and treating every description as equally likely. Don’t lean on: set notation.
+
 ## Count
-9 A, 18 AB, 9 B = 36 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
+10 A, 18 AB, 9 B = 37 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

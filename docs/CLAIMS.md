@@ -264,3 +264,12 @@ All computed numbers come from `assets/js/calculus-math.mjs` and are covered by 
 - Backpropagation · several paths from a weight to the loss are added; two layers with only multiplication between them collapse into one · Conceptual, mathematics; stated as simplifications next to the worked example.
 - Backpropagation · LLM: a forward pass computes the states, then a backward pass carries the slopes back from the output, layer by layer; changing the weights is a separate step, in the simplest version by an amount proportional to the slope · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, pp. 534–535 (Eqs. 4 to 8). Checked.
 - Backpropagation · everyday examples (production line, trains, price of a loaf) · Conceptual; no numbers claimed.
+
+## Module 5
+All computed numbers come from `assets/js/probability-math.mjs` and are covered by `tests/probability-math.test.mjs`. The next-word counts are invented, and each card says so.
+- Probability basics · bag of eight cards: cat ½, dog ¼, mat ⅛, sky ⅛, total 1; dog or mat 3/8; “t” 5, not an animal 2, both 1, either 6 of 8 · Test: "the bag: eight cards…", "events on the card…".
+- Probability basics · an animal or a “t” is 0.875; without the overlap the sum is 11/8 · Test: `bagEitherEvent` in "answers come from tested maths…", and "the Predict question: an animal or a “t”…".
+- Probability basics · the “not” and “or” rules agree with counting for every pair of events on 100 random bags · Test: "the “or” rule and the “not” rule…".
+- Probability basics · LLM: in the original Transformer a softmax converts the decoder’s output to next-token probabilities · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.4. Checked. That they are non-negative and add up to 1 follows from the definition of softmax.
+- Probability basics · LLM: a real vocabulary has tens of thousands of tokens · Source: Vaswani et al., 2017, §5.1 (about 37,000 and 32,000); already used under Exponents.
+- Probability basics · everyday examples (raffle, playlist, playing cards, bus, drawing pin, 30% rain) · Conceptual; the numbers are invented. After one cat is kept, 3 of the 7 cards left say cat: counting.

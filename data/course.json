@@ -955,9 +955,9 @@
       "id": "m05",
       "title": "Probability and distributions",
       "path": "modules/05-probability/",
-      "status": "planned",
-      "summary": "Probability rules, Bayes’ theorem, random variables and common distributions.",
-      "minutes": 0,
+      "status": "built",
+      "summary": "Probability from counting, what learning something changes, and softmax: how a list of scores becomes the chances of the next word.",
+      "minutes": 14,
       "prerequisites": [
         "m00"
       ],
@@ -974,7 +974,7 @@
           "path": "modules/05-probability/probability-basics/",
           "size": "full",
           "minutes": 14,
-          "status": "planned",
+          "status": "built",
           "voice": "A",
           "objectives": [
             "Compute a [[probability|probability]] by counting equally likely outcomes",

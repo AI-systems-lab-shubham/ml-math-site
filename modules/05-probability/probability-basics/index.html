@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m05">
+  <meta name="concept-id" content="m05-probability-basics">
+  <title>Probability basics - Probability and distributions - ML Math</title>
+  <meta name="description" content="Count the outcomes you want, divide by all of them, and you have a probability. Then combine events with the not rule and the or rule.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/probability.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li>
+      <a href="../">5 · Probability and distributions</a>
+      <ul class="sub">
+        <li><a href="./" aria-current="page">Probability basics</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">6 · Continuous optimisation</span></li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 5: Probability and distributions</a></li>
+      <li><span aria-current="page">Probability basics</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-probability-basics" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 1 of 3 in this module</p>
+      <h1>Probability basics</h1>
+      <p class="muted">Eight cards in a bag. How good is your bet on the next one?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 14 min</span>
+        <span>Before this: <a href="../../00-foundations/ratios/">Ratios, percentages and averages</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute a <span class="term" data-term="probability">probability</span> by counting equally likely outcomes</li>
+          <li>Use the “not” rule and the “or” rule, with and without an overlap</li>
+          <li>Check that a [[probability-distribution|probability distribution]] adds up to 1</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Put eight word cards in a bag. Four say <em>cat</em>, two say <em>dog</em>, one says <em>mat</em> and one says <em>sky</em>. Shake the bag, reach in without looking and pull out one card. You can’t know which word it’ll be. Still, if you had to bet, you’d bet on <em>cat</em>.</p>
+      <p>How good is that bet? Your hand has no reason to prefer any card, so all eight are equally likely. Four of them win. Four out of eight is a half, and that share is the <span class="term" data-term="probability">probability</span> of drawing <em>cat</em>.</p>
+      <p>(These could be the words that followed “the” in a very short text: <em>cat</em> four times, <em>dog</em> twice, and so on. I invented the counts so that the sums stay small.)</p>
+      <p>Two words will help. Each card you might pull out is an <span class="term" data-term="outcome">outcome</span>. Any yes-or-no question about the card, such as “does the word have a t in it?”, picks out some of the outcomes, and that group is called an <span class="term" data-term="event">event</span>. The question about the t picks out five cards: the four <em>cat</em> cards and <em>mat</em>.</p>
+      <p>We write P(cat) = ½ and read it as “the probability of cat is a half”. Three more facts come straight from counting cards:</p>
+      <ul>
+        <li><strong>Not.</strong> If four cards say <em>cat</em>, the other four don’t. P(not cat) = 1 − ½ = <span data-calc="notCat">0.5</span>.</li>
+        <li><strong>Or, with nothing shared.</strong> No card says both <em>dog</em> and <em>mat</em>, so the shares add: 2/8 + 1/8 = <span data-calc="dogOrMat">0.375</span>.</li>
+        <li><strong>Or, with an overlap.</strong> Five cards have a t. Two cards aren’t animals: <em>mat</em> and <em>sky</em>. But <em>mat</em> is on both lists, so adding five and two counts it twice. Take it away once and six cards are left: 5/8 + 2/8 − 1/8 = <span data-calc="tOrThing">0.75</span>.</li>
+      </ul>
+      <p>Now give the two events short names, A and B:</p>
+      <div class="math-display" data-tex-display="P(\htmlData{sym=evA}{A}\text{ or }\htmlData{sym=evB}{B})=P(\htmlData{sym=evA}{A})+P(\htmlData{sym=evB}{B})-P(\htmlData{sym=evA}{A}\text{ and }\htmlData{sym=evB}{B})">P(A or B) = P(A) + P(B) − P(A and B)</div>
+      <p>Say it as “the probability of A or B is the probability of A, plus that of B, minus that of both”. In maths, “or” includes the cards that fit both descriptions.</p>
+      <p>Finally, list every word with its probability: ½, ¼, ⅛ and ⅛. Together they make exactly <span data-calc="allWords">1</span>, because every card has been counted and none has been counted twice. A list like that is a <span class="term" data-term="probability-distribution">probability distribution</span>.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Here are the eight cards, face up. The widget opens on the overlap we’ve just met. A solid ring marks a card that fits the first event, a dashed ring marks one that fits the second, and <em>mat</em> wears both.</p>
+      <p>Try this: keep the first event as it is and change the second to “Says ‘cat’”. How many cards does the second event add that the first didn’t already have? Look at the last line, then at the rings, to see why.</p>
+      <div data-widget="bag">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Two events, one bag</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Eight word cards in two rows: four say cat, two say dog, one says mat and one says sky. A solid teal ring marks every card that fits the first event, and a dashed ochre ring inside it marks every card that fits the second. A card that fits both has two rings. The number of cards in each event, in both and in either is written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Chances with a countable set of outcomes are all around you.</p>
+      <ul>
+        <li>A raffle. You hold 3 of the 60 tickets, and each ticket is as likely to be drawn as any other.</li>
+        <li>A shuffled playlist. If a quarter of the songs are by one band, that’s the chance that the first song is one of theirs.</li>
+        <li>A pack of cards. “A heart or a king” has an overlap: the king of hearts is both.</li>
+        <li>A bus that’s on time or late. Know one chance and you know the other.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> When you can list everything that might happen and ask for the share that counts as a “yes”, you’re after a probability. The word “or” is your cue to check for an overlap.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>We’ll put one hand in the bag and work out five chances, from the plainest to the one with a catch.</p>
+      <div data-stepper="bag"></div>
+      <p>Watch out for a total above 1. Nothing can happen more often than always, so a probability of 1.2 means that something was counted twice.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>“Probably <em>cat</em>” is fine for a chat. It’s no use for comparing two bags, or for working out what a long run of draws would look like. A number does both. Draw a card, put it back, and do that thousands of times: close to half of the draws will be <em>cat</em>.</p>
+      <p><strong>Counting needs equal chances.</strong> Dividing by the number of outcomes only works when each of them is equally likely. The bag has four different words, but P(sky) isn’t ¼. Count cards, not kinds of card.</p>
+      <p><strong>When nothing is equally likely.</strong> A drawing pin can land point up or on its side, and no list of equal outcomes will tell you how often. There you drop it many times and use the share you observe. The “not” and “or” rules go on working whatever the source of the numbers.</p>
+      <p><strong>What a probability doesn’t say.</strong> It isn’t a promise about the next draw. Drawing <em>sky</em> doesn’t show that ⅛ was wrong. Things with a chance of ⅛ do happen, about one time in eight.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-convention">◆ Convention</span> the scale from 0 to 1 <span class="badge badge-derived">✓ Derived</span> the “not” and “or” rules</p>
+      <p>Imagine there’s no word for chance yet, and you’re asked to put a number on a bet.</p>
+      <ol>
+        <li><strong>Count the winning cards.</strong> Four winners sounds good. In a bag of eight it is; in a bag of a thousand it’s hopeless. The count alone leaves out the size of the bag.</li>
+        <li><strong>Compare winners with losers.</strong> Four to four. Bookmakers do this and call it odds. It’s a sound choice, but odds don’t add: 2 to 6 for <em>dog</em> and 1 to 7 for <em>mat</em> don’t give the odds of “dog or mat” by addition.</li>
+        <li><strong>Divide winners by all the cards.</strong> Now bags of different sizes can be compared, and shares of the same bag add up. “Certain” comes out as 1 and “impossible” as 0.</li>
+      </ol>
+      <p>Running the scale from 0 to 1 is a convention; percentages run from 0 to 100 and say the same thing. Once we’ve chosen shares, though, the rules aren’t up to us. Winners and losers together are the whole bag, and that’s the “not” rule. The “or” rule needs a little more care.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>A <span class="term" data-term="language-model">language model</span> ends its work with a probability distribution. The outcomes are the <span class="term" data-term="token">tokens</span> in its <span class="term" data-term="vocabulary">vocabulary</span>, and each one gets a probability of coming next. In the original Transformer, a step called softmax converts the decoder’s output into these next-token probabilities (Vaswani et al., 2017, section 3.4).</p>
+      <p>So the facts from the bag carry over. None of the numbers is negative and they add up to 1. The chance that the next token is <em>not</em> “cat” is 1 minus the chance that it is. And since only one token can come next, two different tokens never overlap: the chance of “cat or dog” is a plain sum.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our bag holds four different words, and its probabilities come from counting cards. A real vocabulary has tens of thousands of tokens, and a model computes its probabilities from the text so far. It doesn’t look them up in a table of counts.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“Eight cards in a bag, four of them say cat. You can’t tell me what you’ll draw, but you can tell me the share of cards that would make you happy: four eighths, a half. That share is a probability. The cards that don’t say cat are the rest, so ‘not’ means one minus. And if I ask for this or that, add the two shares, but check whether some card fits both. If it does, you’ve counted it twice, so take it off once.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A bag of cards you can’t see into. <em>Where it breaks down:</em> in a bag, every card has the same chance. Tomorrow’s weather isn’t a stack of equal cards, so a forecaster’s 30% can’t be found by counting outcomes.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw eight cards: four <em>cat</em>, two <em>dog</em>, one <em>mat</em>, one <em>sky</em>.</li><li>Ring the <em>cat</em> cards and write 4 out of 8.</li><li>Point at the cards without a ring: 1 minus a half.</li><li>In one colour, ring the cards with a t. In another, ring the ones that aren’t animals.</li><li>Point at <em>mat</em>, which has two rings, and write 5 + 2 − 1 = 6.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Can a probability be exactly 0 or 1?</strong> Yes. In this bag P(bird) is 0, because no card says it. P(the word has three letters) is 1, because they all do.</p>
+      <p><strong>Why don’t we subtract anything for “dog or mat”?</strong> We do, but it’s 0. No card says both.</p>
+      <p><strong>If I draw <em>cat</em> and keep it, is the next draw still a half?</strong> No. Seven cards are left and three of them say <em>cat</em>. Put the card back and it’s a half again.</p>
+      <h3>Common misconception</h3>
+      <p>“There are two possibilities, so it’s fifty-fifty.” You either win the raffle or you don’t, but the two aren’t equally likely. Count tickets, not descriptions.</p>
+    </details>
+    <footer>Further reading: MML Ch 6.1 (probability spaces) and Ch 6.2 (discrete probabilities).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

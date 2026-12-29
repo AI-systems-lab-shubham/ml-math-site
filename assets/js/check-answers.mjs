@@ -1,10 +1,11 @@
 // The registry of numeric-answer functions that data/checks/*.json may name. Each is a thin call into tested maths
-// (tests/decomposition-math.test.mjs, tests/calculus-math.test.mjs); tests/checks.test.mjs pins the value each one returns.
+// (tests/decomposition-math.test.mjs, tests/calculus-math.test.mjs, tests/probability-math.test.mjs); tests/checks.test.mjs pins the value each one returns.
 import {
   det2, trace, eigenvalues2, discriminant2, svd, rankFromSingular, storageTruncated, storageLoRA, storageFull,
   bestErrorFrobSq, bestErrorSpectral, powerViaEigen, traceOfProduct3, matMul, frobeniusSq, signedArea, unitSquareImage, shapeOf,
 } from "./decomposition-math.mjs";
 import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bowlGrad, forwardBackward } from "./calculus-math.mjs";
+import { BAG, EVENTS, unionProbability } from "./probability-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -31,4 +32,6 @@ export const answers = {
   slopeOfSquaredLine: (a, b, x) => chainSlopes([lineStep(a, b), squareStep], x).product,
   steepestSlopeOfBowl: (x, y) => gradLength(bowlGrad(x, y)),
   slopeForSecondWeight: (net) => forwardBackward(net).slopes.w2,
+  // Module 5
+  bagEitherEvent: (a, b) => unionProbability(BAG, EVENTS[a].test, EVENTS[b].test),
 };
