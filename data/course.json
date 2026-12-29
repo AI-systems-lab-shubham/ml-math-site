@@ -1044,9 +1044,9 @@
       "id": "m06",
       "title": "Continuous optimisation",
       "path": "modules/06-optimisation/",
-      "status": "planned",
+      "status": "built",
       "summary": "Loss, gradient descent and the learning rate: how to score a guess, and how to improve it one step at a time.",
-      "minutes": 0,
+      "minutes": 12,
       "prerequisites": [
         "m04"
       ],
@@ -1063,7 +1063,7 @@
           "path": "modules/06-optimisation/loss/",
           "size": "full",
           "minutes": 12,
-          "status": "planned",
+          "status": "built",
           "voice": "A",
           "objectives": [
             "Compute squared misses, their total and their average",

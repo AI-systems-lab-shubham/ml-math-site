@@ -18,6 +18,10 @@ test("the second rule, always 3: misses 2 and −2 add up to 0, but the total sq
   const m = missesOf(DATA, 0, 3); assert.deepEqual(m, [2, -2]); assert.equal(m[0] + m[1], 0);
   assert.equal(total([0, 3]), 8); assert.equal(mean([0, 3]), 4);
 });
+test("the rejected recipes: raw misses give −2 and 0, so the worse rule would win; sizes without signs give 2 and 4", () => {
+  const add = (l) => l.reduce((s, v) => s + v, 0), a = missesOf(DATA, 1, 1), z = missesOf(DATA, 0, 3);
+  assert.deepEqual([add(a), add(z)], [-2, 0]); assert.deepEqual([add(a.map(Math.abs)), add(z.map(Math.abs))], [2, 4]);
+});
 test("only w = 2, b = 1 has no loss, and total and average rank any two lines the same way", () => {
   assert.equal(total([2, 1]), 0);
   const r = seededRandom(71);

@@ -288,3 +288,14 @@ All computed numbers come from `assets/js/probability-math.mjs` and are covered 
 - Softmax · LLM: sampling draws a token according to those probabilities; about 61 in 100 for a probability of 0.61 · Definition of sampling. No claim about how any named system chooses its tokens.
 - Softmax · Elo ratings turn the gap between two ratings into an expected result, so adding 100 to both changes nothing · Standard definition of the Elo expected score. Verify.
 - Softmax · everyday examples (travel pie chart, photo app, prize wheel) · Conceptual; the photo app’s percentages are invented.
+
+## Module 6
+All computed numbers come from `assets/js/optimisation-math.mjs` and `assets/js/calculus-math.mjs` and are covered by `tests/optimisation-math.test.mjs`. Every loss is labelled as a total or an average.
+- Loss · receipts (0, 1) and (2, 5), invented; first rule w = 1, b = 1: misses 0 and −2, total 4, average 2; second rule, always 3: misses 2 and −2, total 8, average 4 · Test: "the first rule…", "the second rule…".
+- Loss · only w = 2, b = 1 makes both squares vanish, and total and average rank any two lines the same way · Test: "only w = 2, b = 1…".
+- Loss · raw misses add up to −2 and 0; without signs they give 2 and 4; |x| has no slope at 0 · Test: "the rejected recipes…"; for |x|, "|x| at 0…" in `tests/calculus-math.test.mjs`.
+- Loss · one miss of 4 costs 16, four misses of 1 cost 4 together · Test: "squares weigh one large miss more…".
+- Loss · misses of 1 and −5 have an average square of 13 · Test: `averageSquaredMiss` in "answers come from tested maths…", and "the Predict question: misses 1 and −5…".
+- Loss · weather apps: off by 3 either way gives an average square of 9, within 1 degree gives at most 1 · Test: "the weather apps…". The apps are invented.
+- Loss · LLM: training makes the total of the log-probabilities as large as possible · Source: Radford et al., 2018, "Improving Language Understanding by Generative Pre-Training", Eq. 1 (a sum, maximised). Checked. Flipping the sign and dividing by the number of tokens is arithmetic; the paper is not said to use an average.
+- Loss · everyday examples (delivery times, scales, task estimates, darts, golf) · Conceptual; no measured numbers claimed.

@@ -634,6 +634,8 @@
     "evA": { "meaning": "The first event: a yes-or-no question about what happens.", "color": "teal" },
     "evB": { "meaning": "The second event.", "color": "ochre" },
     "probI": { "meaning": "The probability softmax gives to option number i.", "color": "teal" },
-    "scoreI": { "meaning": "The score of one option. It can be any number, even a negative one.", "color": "blue" }
+    "scoreI": { "meaning": "The score of one option. It can be any number, even a negative one.", "color": "blue" },
+    "targetY": { "meaning": "The target: the value that really happened.", "color": "navy" },
+    "countN": { "meaning": "The number of data points.", "color": "ochre" }
   }
 }

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m06">
+  <meta name="concept-id" content="m06-loss">
+  <title>Loss - Continuous optimisation - ML Math</title>
+  <meta name="description" content="A loss scores a model with one number. Square each miss, add them up for a total, or divide by the number of data points for an average.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/optimisation.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li>
+      <a href="../">6 · Continuous optimisation</a>
+      <ul class="sub">
+        <li><a href="./" aria-current="page">Loss</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">7 · Information theory</span></li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 6: Continuous optimisation</a></li>
+      <li><span aria-current="page">Loss</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-loss" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 1 of 3 in this module</p>
+      <h1>Loss</h1>
+      <p class="muted">Two people explain the same taxi fares. Who explains them better, and by how much?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 12 min</span>
+        <span>Before this: <a href="../../00-foundations/slope/">Slope and linear functions</a>, <a href="../../00-foundations/sigma/">Σ notation</a>, <a href="../../00-foundations/ratios/">Ratios, percentages and averages</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute squared misses, their total and their average</li>
+          <li>Explain why raw misses can cancel</li>
+          <li>Compare two models by their <span class="term" data-term="loss">loss</span></li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>You’re in a new city and want to know what a taxi costs. A friend says, “One coin to get in, and one more for each kilometre.” You have two receipts to hold that against. One is for a ride of 0 km, because you got in, changed your mind and got out again: 1 coin. The other is for 2 km: 5 coins.</p>
+      <p>Try your friend’s rule. For 0 km it says 1, and the receipt says 1. For 2 km it says 3, and the receipt says 5. So it’s spot on once and too low by 2 once.</p>
+      <p>We’ll call the difference a <strong>miss</strong>: the prediction minus the real value. The two misses are <span data-calc="missA0">0</span> and <span data-calc="missA1">−2</span>. It would be handy to have one number for the whole rule. So we square each miss, which gives 0 and 4, and add up the squares: <span data-calc="totalA">4</span>. That’s the <strong>total</strong> squared miss.</p>
+      <p>A number like this, which says how wrong a set of predictions is, is called a <span class="term" data-term="loss">loss</span>. Zero means that every prediction was right. The larger it is, the worse the fit.</p>
+      <p>Now a second friend speaks up: “It’s always 3 coins, however far you go.” The misses are <span data-calc="missB0">2</span> and <span data-calc="missB1">−2</span>, the squares are 4 and 4, and the total is <span data-calc="totalB">8</span>. The first friend has the smaller loss, so that rule fits the receipts better.</p>
+      <p>There’s a second way to report the same thing. Divide the total by the number of receipts and you get the <strong>average</strong> squared miss: 4 ÷ 2 = <span data-calc="meanA">2</span> for the first friend and 8 ÷ 2 = <span data-calc="meanB">4</span> for the second. The winner is the same, but the numbers aren’t. When somebody shows you a loss, ask which of the two it is.</p>
+      <p>Time for symbols. The rule “b coins to get in, w for each kilometre” is a line, ŷ = wx + b. The first friend has w = 1 and b = 1. Read ŷ as “y hat”: it’s the prediction, and y is the real value on the receipt.</p>
+      <div class="math-display" data-tex-display="\htmlData{sym=lossL}{L}_{\text{total}}=\sum_i(\htmlData{sym=yhat}{\hat y_i}-\htmlData{sym=targetY}{y_i})^2,\qquad \htmlData{sym=lossL}{L}_{\text{average}}=\frac{1}{\htmlData{sym=countN}{n}}\sum_i(\htmlData{sym=yhat}{\hat y_i}-\htmlData{sym=targetY}{y_i})^2">L total = Σ (ŷ_i − y_i)², L average = (1/n) Σ (ŷ_i − y_i)²</div>
+      <p>The first one says “add up, over all the data points, the squared difference between y hat and y”. The second does the same and then divides by n, the number of data points.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Distance runs across and the fare runs up. The two round points are your receipts, and the straight line is the rule. From each point a dashed line runs to the prediction. That’s the miss, and we’ve built a real square on it, so its area is the squared miss.</p>
+      <p>The widget opens on the first friend’s rule, with a total of <span data-calc="totalA">4</span> and an average of <span data-calc="meanA">2</span>. Use the sliders, or drag either diamond on the line up and down. Your task: make both squares vanish. Exactly one rule does it.</p>
+      <div data-widget="loss">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Squares on the misses</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Distance runs across and the fare runs up. Two round points are the receipts: 0 km for 1 coin and 2 km for 5 coins. A blue line is the rule, with a diamond on it above or below each point. A dashed burgundy line joins each point to its diamond; that is the miss. A square is built on each miss, with its area written inside, so a miss twice as long gives a square with four times the area. The two misses, their squares, the total and the average are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Whenever predictions meet what really happened, somebody has to decide how to keep score.</p>
+      <ul>
+        <li>A delivery app promises 30 minutes. How far off is it, over a month of orders?</li>
+        <li>Bathroom scales. You weigh a bag of flour marked 1 kg several times and compare.</li>
+        <li>Guessing how long your own tasks take, then looking at the clock afterwards.</li>
+        <li>A darts player who’s always a little to the left and one who’s all over the board. Which is worse depends on how you score the misses.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> A list of predictions, a list of true values, and a wish to say “how wrong overall?” in one number: that’s a job for a loss.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>We’ll score both friends from start to finish. Until the average turns up at the end, every loss is a total.</p>
+      <div data-stepper="loss"></div>
+      <p>One thing to look out for: a total can only be compared with another total over the <em>same</em> data. Ten receipts will nearly always give a larger total than two, even for a better rule. The average is the fairer choice when the sizes differ.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>Without a score, “this rule is better” is an opinion. A loss turns it into a comparison that two people can repeat and get the same answer. And once wrongness is a number, a computer can work on making it smaller.</p>
+      <p><strong>What squaring does to big misses.</strong> A single miss of 4 costs <span data-calc="oneBig">16</span>. Four misses of 1 cost <span data-calc="fourSmall">4</span> together. So this loss would sooner have many small misses than one large one. That suits a taxi fare. It suits you less if one receipt was misprinted, because that one point will pull the line towards it.</p>
+      <p><strong>The units change.</strong> Misses are in coins, but squared misses are in “square coins”, which nobody can picture. Use the loss to compare and to improve. To describe a typical miss to a friend, go back to coins.</p>
+      <p><strong>It isn’t the only loss.</strong> Squared misses fit predictions that are amounts, such as a fare or a temperature. When a model hands out probabilities, a different score is a better match.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span></p>
+      <p>How would you boil a list of misses down to one number? Start with the shortest recipe.</p>
+      <ol>
+        <li><strong>Add them up as they are.</strong> The first friend gets 0 + (−2) = −2. The second gets 2 + (−2) = <span data-calc="rawB">0</span>, a perfect score for the rule that was wrong both times.</li>
+        <li><strong>Drop the minus signs, then add.</strong> That works: it gives 2 and 4, and the first friend wins. Its weak spot is the corner at 0. On <a href="../../04-vector-calculus/derivatives/">Derivatives</a> you saw that |x| has no slope there, which is awkward if you want to use slopes to improve the rule.</li>
+        <li><strong>Square them, then add.</strong> No square is negative, so nothing cancels, and the curve x² has a slope at every point.</li>
+      </ol>
+      <div data-checks="reveal"></div>
+      <p>The second and third recipes are both in use. Squaring is a good fit, not the only possible choice, and that’s why it’s tagged Motivated.</p>
+      <p>Total or average is a smaller decision. The number of data points doesn’t change when you try another rule, so dividing by it shrinks every rule’s loss by the same factor. The best rule stays the best.</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>A <span class="term" data-term="language-model">language model</span> doesn’t predict an amount. It gives a probability to every <span class="term" data-term="token">token</span>, so its loss isn’t a squared miss. The idea is the same: one number that says how badly the predictions match the text.</p>
+      <p>Radford et al. (2018, equation 1) add up the <span class="term" data-term="log-probability">log-probabilities</span> their model gave to the tokens that really came next. Training makes the total of the log-probabilities as large as possible. Flip the sign and it is a loss to make small; divide by the number of tokens and it is an average, with the same best weights.</p>
+      <p>So the question from the taxi receipts, total or average, comes back at full size. A total grows with the length of the text. An average lets you compare a short text with a long one.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We scored two rules on two receipts. A language model is scored on a very large number of tokens, and a small loss on the text it was trained on doesn’t promise a small loss on new text.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“Two friends tell me how taxi fares work, and I’ve got two receipts. For each receipt I take what the friend predicted minus what I paid. That’s a miss. I square it, so that too high and too low both count, and I add up the squares. Smaller is better. The first friend gets 4 and the second gets 8, so I’ll go with the first. That number is a loss. I could also divide by the number of receipts and report the average. The winner’s the same, but I should say which of the two I’m quoting.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Golf: you keep one number for the round, and lower is better. <em>Where it breaks down:</em> in golf every extra stroke costs the same. With squared misses, being twice as far off costs four times as much.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Mark the points (0, 1) and (2, 5).</li><li>Draw the first friend’s line and the miss of −2 at the second point.</li><li>Build a square on that miss and write 4 inside it.</li><li>Draw the flat line at 3, with a square on each miss: 4 and 4.</li><li>Write “total 4 against 8” and under it “average 2 against 4”.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Prediction minus target, or the other way round?</strong> For the squares it makes no difference. We keep to prediction minus target, so a negative miss means “too low”.</p>
+      <p><strong>Is a loss of 4 good?</strong> By itself you can’t tell. It depends on the units, on how many points there are, and on whether it’s a total or an average. Compare it with another rule on the same data.</p>
+      <p><strong>Can the loss be 0?</strong> Here it can, because one line runs through both points. With many real receipts, no straight line will hit them all.</p>
+      <h3>Common misconception</h3>
+      <p>“If the misses average out to 0, the model is right.” It means that too high and too low balance each other. Every single prediction can still be wrong.</p>
+    </details>
+    <footer>Further reading: MML Ch 8.2 (empirical risk minimisation, loss functions) and Ch 9.2 (least squares).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

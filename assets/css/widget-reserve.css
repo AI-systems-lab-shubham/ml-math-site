@@ -352,3 +352,5 @@
 [data-widget="softmax"] .widget-reserve { min-height: 474px; }
 @container (min-width: 270px) { [data-widget="softmax"] .widget-reserve { min-height: 293px; } }
 @container (min-width: 522px) { [data-widget="softmax"] .widget-reserve { min-height: 203px; } }
+[data-widget="loss"] .widget-reserve { min-height: 317px; }
+@container (min-width: 490px) { [data-widget="loss"] .widget-reserve { min-height: 227px; } }

@@ -1,0 +1,53 @@
+{
+  "concept": "m06-loss",
+  "items": [
+    {
+      "id": "mean-of-two",
+      "slot": "predict",
+      "prompt": "A different rule, two different receipts. The misses are 1 and −5. What is the average squared miss?",
+      "answer": {
+        "fn": "averageSquaredMiss",
+        "args": [
+          [
+            1,
+            -5
+          ]
+        ]
+      },
+      "hint": "Square each miss first. How many are there to divide by?",
+      "explain": "The squares are 1 and 25, so the total is 26. There are two misses, so the average is 26 ÷ 2 = {answer}. If you average first and square afterwards, you get −2 and then 4, because the misses have partly cancelled before they were squared."
+    },
+    {
+      "id": "weather-apps",
+      "slot": "spot",
+      "prompt": "For a month, weather app A is 3 degrees too warm on half of the days and 3 degrees too cold on the other half. App B is never more than 1 degree off. App A advertises “average miss: 0”. What should you compare instead?",
+      "choices": [
+        {
+          "text": "The average squared miss of each app that month",
+          "why": "Squaring stops too warm and too cold from cancelling. App A scores 9 and app B scores 1 at most, so B wins.",
+          "correct": true
+        },
+        {
+          "text": "The average miss of each app, over a whole year",
+          "why": "More days don’t help. App A’s warm days and cold days would still cancel, and it would go on reporting 0."
+        },
+        {
+          "text": "The number of days when each app was too warm",
+          "why": "That counts how often an app erred on one side. It says nothing about how far off it was."
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "slot": "reveal",
+      "prompt": "Look at the second friend’s misses again, 2 and −2. Predict: why does adding them give 0 when neither prediction was right, and what does squaring change?",
+      "reasoning": "The sign of a miss tells you the side, too high or too low, and adding lets one side pay for the other. The sum of 0 says that the misses balance. It doesn’t say that they’re small. A square is never negative, so after squaring there’s nothing left to cancel: 4 + 4 = 8. The total can only be 0 if every miss is 0."
+    },
+    {
+      "id": "score-a-rule",
+      "slot": "explain",
+      "prompt": "In your own words: how do you score a rule with squared misses, and what’s the difference between the total and the average?",
+      "model": "For each data point, take the prediction minus the target and square it. Add the squares and you have the total. Divide the total by the number of data points and you have the average. On the same data they always pick the same winner, but the total grows as you add data points, so use the average to compare across different amounts of data."
+    }
+  ]
+}
