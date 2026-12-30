@@ -11,10 +11,10 @@ import { MIDDLE_VIEW, spokenSlider, drawContourMap, drawCurveWithTangent, SLICES
 const add = (list) => list.reduce((s, v) => s + v, 0);
 const f3 = (x) => fmt(x, 3);
 
-/** Buttons for a walk of up to `max` steps. onChange(i) gets the number of steps taken. reset() goes back to the start without moving focus. */
+/** Buttons for a walk of up to `max` steps, with labels short enough for one row on a phone; the group is named, because the worked example has a Back button too. onChange(i) gets the number of steps taken. reset() goes back to the start without moving focus. */
 function walkButtons(max, onChange) {
   const button = (label) => html("button", { type: "button", class: "button-secondary button-small", text: label });
-  const next = button("Take a step"), back = button("Step back"), first = button("Start again");
+  const next = button("Step"), back = button("Back"), first = button("Restart");
   let i = 0;
   const show = () => {
     onChange(i);
@@ -29,7 +29,7 @@ function walkButtons(max, onChange) {
   next.addEventListener("click", go(() => Math.min(max, i + 1)));
   back.addEventListener("click", go(() => Math.max(0, i - 1)));
   first.addEventListener("click", go(() => 0));
-  const el = html("div", { class: "control" }, html("span", { class: "control-label", text: "Walk" }), html("div", { class: "button-row" }, next, back, first));
+  const el = html("div", { class: "control", role: "group", "aria-label": "Walk" }, html("span", { class: "control-label", "aria-hidden": "true", text: "Walk" }), html("div", { class: "button-row" }, next, back, first));
   return { el, reset: () => { i = 0; show(); } };
 }
 
@@ -153,7 +153,7 @@ function rateWidget(host) {
     setReadoutRows(g.readout, [`Step ${i} of ${RATE_STEPS}`, `w ${told(w)}`, `Total ${told(slice.fn(w))}`, `Distance to 2 ${told(Math.abs(w - slice.lowest))}`]);
   };
   const walk = walkButtons(RATE_STEPS, (k) => { i = k; draw(); });
-  g.controls.append(radios({ legend: "Learning rate", name: "learning-rate", options: RATES.map((r) => ({ value: String(r), label: String(r) })), value: String(rate), columns: 2, onChange: (v) => { rate = Number(v); walk.reset(); } }), walk.el);
+  g.controls.append(walk.el, radios({ legend: "Learning rate", name: "learning-rate", options: RATES.map((r) => ({ value: String(r), label: String(r) })), value: String(rate), columns: 2, onChange: (v) => { rate = Number(v); walk.reset(); } }));
   host.append(g.root);
   const isNarrow = () => g.figure.clientWidth > 0 && g.figure.clientWidth < SLICES_STACK_BELOW;
   stacked = isNarrow();
