@@ -108,7 +108,11 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Learning rate** (m06-learning-rate). Mode B. Basis: judgement (one number in a rule the learner already has; no study was opened). Open with: how large should the number in front of the slope be? Trip-up: (find in reader test); the text names one on judgement, answering a climbing loss with more steps. Don’t lean on: limits given as if they held for every curve.
 
+## Module 7
+
+**Surprise** (m07-surprise). Mode AB. Basis: judgement (joins the logarithm as a count to probability; no study was opened). Open with: the doublings from Logarithms, counted the other way as halvings. Trip-up: (find in reader test); the text names two on judgement, hearing “surprise” as a feeling and reading 3 bits as three times as rare as 1 bit. Don’t lean on: the formula before the halvings, or a surprise without its unit.
+
 ## Count
-11 A, 21 AB, 10 B = 42 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate.
+11 A, 22 AB, 10 B = 43 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

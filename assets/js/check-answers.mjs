@@ -1,5 +1,5 @@
 // The registry of numeric-answer functions that data/checks/*.json may name. Each is a thin call into tested maths
-// (tests/decomposition-math.test.mjs, tests/calculus-math.test.mjs, tests/probability-math.test.mjs, tests/optimisation-math.test.mjs); tests/checks.test.mjs pins the value each one returns.
+// (tests/decomposition-math.test.mjs, tests/calculus-math.test.mjs, tests/probability-math.test.mjs, tests/optimisation-math.test.mjs, tests/information-math.test.mjs); tests/checks.test.mjs pins the value each one returns.
 import {
   det2, trace, eigenvalues2, discriminant2, svd, rankFromSingular, storageTruncated, storageLoRA, storageFull,
   bestErrorFrobSq, bestErrorSpectral, powerViaEigen, traceOfProduct3, matMul, frobeniusSq, signedArea, unitSquareImage, shapeOf,
@@ -7,6 +7,7 @@ import {
 import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bowlGrad, forwardBackward, lineLossGrad } from "./calculus-math.mjs";
 import { BAG, EVENTS, unionProbability, conditional, softmax } from "./probability-math.mjs";
 import { DATA, meanSquare, descentStep } from "./optimisation-math.mjs";
+import { surprise } from "./information-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -42,4 +43,6 @@ export const answers = {
   averageSquaredMiss: (misses) => meanSquare(misses),
   // w after one step on the TOTAL squared miss of the two points, with b held still
   wAfterOneStep: (w, b, rate) => descentStep([w], [lineLossGrad(DATA, w, b)[0]], rate)[0],
+  // Module 7
+  surpriseInBits: (wanted, all) => surprise(wanted / all),
 };

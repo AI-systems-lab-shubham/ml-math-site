@@ -34,7 +34,7 @@ test("surprises add when probabilities multiply; two draws with the card put bac
   const r = seededRandom(83);
   for (let i = 0; i < 300; i++) { const p = 1 - r(), q = 1 - r(); near(surprise(p * q), surprise(p) + surprise(q), 1e-9); }
 });
-test("“the” and cat are not independent: 1 bit + 1 bit with P(cat | the) gives the true 2 bits; the plain P(cat) = ⅜ would give 1.415 and a total of 2.415", () => {
+test("“the” and cat are not independent: 1 bit + 1 bit with P(cat | the) gives the true 2 bits; the plain P(cat) = 3/8 would give 1.415 and a total of 2.415", () => {
   const pThe = rowTotal(NEXT_WORD, "the") / tableTotal(NEXT_WORD), given = conditional(NEXT_WORD.the.cat, rowTotal(NEXT_WORD, "the")), plain = columnTotal(NEXT_WORD, "cat") / tableTotal(NEXT_WORD);
   assert.ok(!isIndependent(NEXT_WORD, "the", "cat"));
   assert.equal(surprise(joint(NEXT_WORD, "the", "cat")), 2); assert.equal(surprise(pThe) + surprise(given), 2);
@@ -53,4 +53,11 @@ test("the Spot it messages: heads 1 bit, a six about 2.585, not the ace of spade
 });
 test("numbers quoted on the card: ⅛ is 4 times as rare as ½ with 3 times the surprise; two uncertain questions of 1 bit pick one of 4", () => {
   assert.equal(0.5 / 0.125, 4); assert.equal(surprise(0.125) / surprise(0.5), 3); assert.equal(surprise(1 / 4), 2);
+});
+test("everyday numbers on the Surprise card: one PIN in 10,000 is about 13.3 bits; three heads in a row are 3 bits", () => {
+  assert.equal(surprise(1 / 10000).toFixed(1), "13.3"); assert.equal(surprise(0.5 ** 3), 3 * surprise(0.5));
+});
+test("a memory cell you can almost guess teaches less than 1 bit on average; a fair one teaches exactly 1", () => {
+  const onAverage = (p) => p * surprise(p) + (1 - p) * surprise(1 - p);
+  assert.equal(onAverage(0.5), 1); for (const p of [0.01, 0.1, 0.3, 0.45, 0.9]) assert.ok(onAverage(p) < 1);
 });

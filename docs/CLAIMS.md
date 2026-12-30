@@ -320,3 +320,14 @@ All computed numbers come from `assets/js/optimisation-math.mjs` and `assets/js/
 - Learning rate · LLM: in Adam the rate multiplies a running average of the gradient divided by the square root of a running average of its square, not the gradient itself, so its rates cannot be compared with ours · Source: Kingma and Ba, 2015, arXiv:1412.6980, Algorithm 1 and §2.1 (steps do not change when the gradients are rescaled). Checked 2026-12-30.
 - Learning rate · people try several rates a few times apart and watch the loss · Common practice; no source claimed.
 - Learning rate · everyday examples (guitar, bread, radiator, steering) · Conceptual; no numbers claimed.
+
+## Module 7
+All computed numbers come from `assets/js/information-math.mjs` and `assets/js/probability-math.mjs` and are covered by `tests/information-math.test.mjs`. The next-word counts are invented, and each card says so. Every surprise is given with its unit, bits or nats.
+- Surprise · the bag: cat 1 bit, dog 2, mat and sky 3; ¼ is about 1.386 nats and ⅛ about 2.079; 1 bit ≈ 0.693 nats, 1 nat ≈ 1.443 bits; 3/8 is about 1.415 bits · Test: "the bag after “the”…", "in nats…", "“the” and cat are not independent…".
+- Surprise · surprises add for independent events; for “the” and cat they add only with P(cat | the), and the plain P(cat) would give 2.415 bits where 2 is right · Test: "surprises add…", "“the” and cat are not independent…".
+- Surprise · rarer means larger, each halving adds 1 bit; a certain event has 0, an impossible one no finite surprise · Test: "rarer means larger…", "a certain event…".
+- Surprise · the rejected recipes 1 − p (0.875 against 1.25) and 1/p (8 against 6) · Test: "rejected recipes…". That every smooth rule which turns multiplying into adding is a constant times a logarithm · Conceptual, a standard result of mathematics; stated without its proof.
+- Surprise · 1/32 is 5 bits · Test: `surpriseInBits` in "answers come from tested maths…", and "the Predict question: 1/32…".
+- Surprise · heads 1 bit, a six about 2.585 bits, not the ace of spades about 0.028 bits; a PIN in 10,000 about 13.3 bits; a memory cell teaches at most 1 bit on average · Test: "the Spot it messages…", "everyday numbers…", "a memory cell…".
+- Surprise · LLM: the surprise of a token is −log of the probability the model gave it; the log-probability is the same number with the other sign; over a text the surprises add · Conceptual: a definition, and the product rule for probabilities. No claim is made about a particular model.
+- Surprise · everyday examples (postman, colleague, guessing game) · Conceptual; no numbers claimed.

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m07">
+  <meta name="concept-id" content="m07-surprise">
+  <title>Surprise - Information theory - ML Math</title>
+  <meta name="description" content="Surprise is −log p: the rarer an event was, the more its happening tells you. Count it in halvings (bits) or with the natural logarithm (nats).">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/information.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li>
+      <a href="../">7 · Information theory</a>
+      <ul class="sub">
+        <li><a href="./" aria-current="page">Surprise</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 7: Information theory</a></li>
+      <li><span aria-current="page">Surprise</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-surprise" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 1 of 2 in this module</p>
+      <h1>Surprise</h1>
+      <p class="muted">Some news tells you a lot and some tells you nothing. How do you put a number on that?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 13 min</span>
+        <span>Before this: <a href="../../00-foundations/logarithms/">Logarithms</a>, <a href="../../05-probability/conditional-probability/">Conditional probability</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute a <span class="term" data-term="surprise">surprise</span>, −log p, in <span class="term" data-term="bit">bits</span> and in <span class="term" data-term="nat">nats</span></li>
+          <li>Explain why the surprises of <span class="term" data-term="independent">independent</span> events add up</li>
+          <li>Explain why a rarer event has a larger surprise</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember how a <a href="../../00-foundations/logarithms/">logarithm</a> counts doublings? From 1 to 8 takes three of them. Now go the other way and count halvings. Start at 1, which stands for “certain”, and halve until you reach the <span class="term" data-term="probability">probability</span> of the thing that happened. The number of halvings is called its <span class="term" data-term="surprise">surprise</span>.</p>
+      <p>Try it on the bag from <a href="../../05-probability/probability-basics/">Probability basics</a>. It holds eight word cards, and I made up how many there are of each: four say <em>cat</em>, two say <em>dog</em>, one says <em>mat</em> and one says <em>sky</em>. You draw one card.</p>
+      <ul>
+        <li>It’s <em>cat</em>. That had a probability of ½, which is one halving away from 1. Surprise: <span data-calc="sCat">1</span>.</li>
+        <li>It’s <em>dog</em>, with a probability of ¼. From 1 to ½ to ¼ is two halvings. Surprise: <span data-calc="sDog">2</span>.</li>
+        <li>It’s <em>mat</em>, with a probability of ⅛. Surprise: <span data-calc="sMat">3</span>. The same goes for <em>sky</em>.</li>
+      </ul>
+      <p>Counted in halvings, the unit is the <span class="term" data-term="bit">bit</span>. So one bit is the surprise of a fair coin landing on heads.</p>
+      <p>Here’s where people stall: the word sounds like a feeling. It isn’t one here. It’s a number, and it depends on a single thing, the probability the event had before it happened. A boring event with a probability of ⅛ has exactly as much surprise as an exciting one.</p>
+      <p>Now the symbols. The count of halvings is a logarithm for base 2, apart from its sign. log₂ ⅛ is −3, because the logarithm of a number below 1 is negative. We want a positive count, so we put a minus sign in front:</p>
+      <div class="math-display" data-tex-display="\text{surprise}=-\log_2 \htmlData{sym=probP}{p}\ \text{ bits}">surprise = −log₂ p bits</div>
+      <p>Read it as “minus log base two of p”, where p is the probability of the event. The result needn’t be whole. For p = 3/8 you get about <span data-calc="sThreeEighths">1.415</span> bits, between one halving and two.</p>
+      <p>There’s a second unit in common use. Take the <span class="term" data-term="natural-logarithm">natural logarithm</span> in place of log₂, and the surprise −ln p comes out in <span class="term" data-term="nat">nats</span>. It’s like kilometres and miles: one distance, two numbers. One bit is about <span data-calc="bitInNats">0.693</span> nats, so <em>dog</em> has a surprise of <span data-calc="sDog">2</span> bits, or about <span data-calc="dogNats">1.386</span> nats. A surprise without its unit can’t be read, so always give it.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>The probability runs across and the surprise runs up. The rings are the words from the bag. Your point starts on <em>cat</em>, at p = 0.5.</p>
+      <p>Drag it, or use the slider, to p = 0.25 and then to p = 0.125. You halve the probability each time. How much height do you gain each time?</p>
+      <p>Then switch the unit to nats. The point sinks, but p stays where it was. Every height on the curve has been multiplied by the same number, <span data-calc="bitInNats">0.693</span>.</p>
+      <div data-widget="surprise">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">From probability to surprise</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A curve on a grid. The probability p runs across from 0 to 1 and the surprise runs up from 0 to 8. The curve is very high near p = 0, falls steeply at first and then more and more gently, and meets the bottom at p = 1. Three small rings on it mark the words from the bag: cat at one half, dog at one quarter, mat and sky at one eighth. A large point can be moved along the curve, with dashed lines to both axes. The probability and the surprise in bits and in nats are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>You sort messages by surprise all day long, mostly without noticing.</p>
+      <ul>
+        <li>“The dog bit the postman” hardly makes the local paper. “The postman bit the dog” does, because it almost never happens.</li>
+        <li>A colleague who is always on time walks in on time. You don’t even look up. If the one who is always late does the same, everybody has something to say about it.</li>
+        <li>In a guessing game, “Is it a person?” may rule out half of what is left. If yes and no are equally likely, you gain 1 bit whichever answer you get. “Is it my aunt?” nearly always gets a no, and a no you expected tells you very little.</li>
+        <li>A thief guesses a four-digit PIN at the first try. If all 10,000 codes are equally likely, that’s a surprise of about <span data-calc="pinBits">13.3</span> bits.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> Does a piece of news tell you more the less you expected it? And should two unrelated pieces of news simply add up? Then think of −log p.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Six short calculations with the invented word cards. Watch the unit in each one, and watch what happens when two events come together.</p>
+      <div data-stepper="surprise"></div>
+      <p>One more trap: 3 bits isn’t “three times as rare” as 1 bit. It’s two halvings further on, ⅛ against ½, and that’s four times as rare.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>What it’s good for.</strong> Probabilities of long chains of events get hopelessly small, because you keep multiplying numbers below 1. Surprises stay easy to handle, because you add them. They also give you a fair way to say how badly a forecast did: how surprised was it by what really happened?</p>
+      <p><strong>Whose probability?</strong> A surprise always belongs to somebody’s probabilities. If you saw me put the <em>mat</em> card on top, drawing it tells you nothing, while your friend still gets 3 bits. The card is the same. What differs is what each of you expected.</p>
+      <p><strong>What it leaves out.</strong> It says nothing about importance. A lottery number that nobody bet on is as surprising as the one that makes you rich. If you care about gains and losses, you need something else on top.</p>
+      <p><strong>Beware of 0.</strong> In the second bag from <a href="../../05-probability/conditional-probability/">Conditional probability</a>, no card after “a” says <em>sky</em>. If you therefore call it impossible and it turns up one day, no number is large enough for your surprise. −log 0 has no value. So say 0 only when you mean “never”.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span> the logarithm <span class="badge badge-convention">◆ Convention</span> its base</p>
+      <p>Imagine there is no formula yet. You want a rule that turns a probability into an amount of surprise, and you ask three things of it. A rarer event gets more. Two <span class="term" data-term="independent">independent</span> events together get the sum of their amounts. And the rule is smooth: a tiny change in p never makes the amount jump.</p>
+      <p>Test each idea on two draws from the bag with the card put back, <em>cat</em> and then <em>dog</em>. Their probabilities are ½ and ¼, and for the pair it’s ⅛.</p>
+      <ol>
+        <li><strong>Take 1 − p.</strong> Rarer does mean larger. But the pair gets 1 − ⅛ = 0.875, while the two parts add up to 0.5 + 0.75 = 1.25.</li>
+        <li><strong>Take 1 ÷ p.</strong> The pair gets 8, and the parts add up to 2 + 4 = 6. Close, but look at what does fit: 2 <em>times</em> 4 is 8.</li>
+        <li><strong>Turn that “times” into a “plus”.</strong> We know a tool for this from <a href="../../00-foundations/logarithms/">Logarithms</a>. log₂ 2 + log₂ 4 = 1 + 2 = 3, and log₂ 8 = 3. So take the logarithm of 1 ÷ p, which is the same as −log p.</li>
+      </ol>
+      <p>Could a cleverer rule do it too? No. Every smooth rule that turns multiplying into adding is a logarithm times some constant. That’s why the tag says Derived. The constant is left open, and choosing it is the same as choosing the base. With base 2, a halving counts as 1 and you get bits. With base e you get nats. That part is a convention.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>A <span class="term" data-term="language-model">language model</span> gives a probability to every <span class="term" data-term="token">token</span> that could come next. Then you look at the token that does come next in the text. Its surprise is −log of the probability the model gave it. This is a definition, so it holds for any model that gives such probabilities.</p>
+      <p>Say the model gave that token ¼. Then the surprise is <span data-calc="sDog">2</span> bits, or about <span data-calc="dogNats">1.386</span> nats. You may also see the <span class="term" data-term="log-probability">log-probability</span> of a token. That’s the same number with a minus sign in front.</p>
+      <p>And a whole text? The probabilities of its tokens multiply, as long as each one takes the tokens before it into account. So the surprises add up. You’ve done this already on <a href="../../00-foundations/sigma/">Σ notation</a>, with 1 + 2 + 3 bits for three tokens.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> A probability of ¼ keeps the numbers short, and I chose it for that reason. The surprise also isn’t a property of the word itself: another model, or the same model after a different beginning, gives another number. And the name is only a name. It doesn’t say that a model feels anything.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“I flip a coin and tell you it’s heads. You’re a bit surprised, because it was one of two. We call that one bit. Now I flip three coins and all of them are heads. That had a chance of one in eight. How surprised should you be? Three times one bit, because it’s three coin flips. So surprise counts halvings: a half is one bit, a quarter is two, an eighth is three. That count is a logarithm, with a minus sign to make it positive. If you use the natural logarithm, you get nats. It’s the same surprise in another unit.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Folding a sheet of paper. Each fold halves the area you see, and the number of folds is the surprise. <em>Where it breaks down:</em> you can’t fold a sheet one and a half times, but a surprise can lie between two whole numbers.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Write 1, ½, ¼, ⅛ in a row with an arrow “÷ 2” between neighbours.</li><li>Number the arrows 1, 2, 3 and write “bits” next to them.</li><li>Write <em>cat</em>, <em>dog</em> and <em>mat</em> under ½, ¼ and ⅛.</li><li>Write −log₂ ⅛ = 3 bits, and circle the minus sign.</li><li>Under it, write the same surprise in the other unit: about 2.079 nats.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Can a surprise be negative?</strong> No. A probability is at most 1, so log p is at most 0, and with the minus sign the result is 0 or more.</p>
+      <p><strong>Is this the same bit as in a computer’s memory?</strong> It’s closely related. A memory cell holds a 0 or a 1. If both are equally likely, reading it gives you 1 bit in our sense. If you could almost guess what is in it, you learn less than 1 bit on average.</p>
+      <p><strong>Which unit should I use?</strong> Bits are easy to picture, because you can count halvings. Nats go with the natural logarithm that most calculations use. Either will do, as long as you say which and don’t mix them.</p>
+      <h3>Common misconception</h3>
+      <p>“Half the probability means twice the surprise.” It means 1 bit more. From ½ to ¼ the surprise does double, from 1 bit to 2. But from ¼ to ⅛ it goes from 2 bits to 3.</p>
+    </details>
+    <footer>Further reading: MML has no chapter on information theory. For the pieces used here, see MML Ch 6.2 (discrete probabilities) and Ch 6.4 (independence).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

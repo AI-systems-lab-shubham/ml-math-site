@@ -1,0 +1,35 @@
+{
+  "concept": "m07-surprise",
+  "items": [
+    {
+      "id": "one-in-32",
+      "slot": "predict",
+      "prompt": "An event had a probability of 1/32, and it happened. What is its surprise, in bits?",
+      "answer": { "fn": "surpriseInBits", "args": [1, 32] },
+      "hint": "Start at 1 and keep halving until you reach 1/32. How many halvings did it take?",
+      "explain": "1, ½, ¼, ⅛, 1/16, 1/32: that’s {answer} halvings, so the surprise is {answer} bits. In symbols, −log₂(1/32) = log₂ 32 = {answer}."
+    },
+    {
+      "id": "three-messages",
+      "slot": "spot",
+      "prompt": "Three friends each send you one message about a fair game. Which message has the largest surprise?",
+      "choices": [
+        { "text": "“My coin has landed on heads.”", "why": "Heads had a probability of ½, so this is 1 bit. Half of all throws end this way." },
+        { "text": "“My die has landed on a six.”", "why": "A six had a probability of 1/6, the smallest of the three. Its surprise is about 2.585 bits.", "correct": true },
+        { "text": "“I didn’t draw the ace of spades.”", "why": "51 of the 52 cards would have led to this message, so you expected it. Its surprise is about 0.028 bits." }
+      ]
+    },
+    {
+      "id": "certain-event",
+      "slot": "reveal",
+      "prompt": "What should the surprise of a certain event be? Predict a number, and try to get it from the demands alone, without the formula.",
+      "reasoning": "It has to be 0. Take any event with probability p and put a certain one next to it. The probability of both is p × 1 = p, so nothing has changed, and the surprise can’t change either. But the rule says that the two surprises add. The only number you can add without changing anything is 0. The formula agrees: −log 1 is 0 in every base. At the other end there is no such stop. As p gets closer to 0, the surprise grows past any number you name, and an impossible event has no finite surprise at all."
+    },
+    {
+      "id": "why-minus-log",
+      "slot": "explain",
+      "prompt": "In your own words: what does a surprise of 3 bits mean, and why do the surprises of independent events add up?",
+      "model": "3 bits means that you halve 1 three times to reach the probability of what happened, so it was ⅛. The probabilities of independent events multiply. A logarithm turns multiplying into adding, so −log of the product is the sum of the two surprises. You can also see it by counting: the halvings for the first event and the halvings for the second follow one another. In nats the number is smaller, about 2.079, but it describes the same event."
+    }
+  ]
+}

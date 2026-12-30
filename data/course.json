@@ -1134,9 +1134,9 @@
       "id": "m07",
       "title": "Information theory",
       "path": "modules/07-information-theory/",
-      "status": "planned",
+      "status": "built",
       "summary": "Surprise and cross-entropy: how much a result tells you, and how to score predictions that are lists of chances.",
-      "minutes": 0,
+      "minutes": 13,
       "prerequisites": [
         "m05",
         "m06"
@@ -1154,7 +1154,7 @@
           "path": "modules/07-information-theory/surprise/",
           "size": "full",
           "minutes": 13,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Compute a [[surprise|surprise]], −log p, in [[bits|bit]] and in [[nats|nat]]",
