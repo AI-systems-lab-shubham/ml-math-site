@@ -84,6 +84,11 @@ code, kbd, .mono { font-family: var(--font-mono); font-size: 0.9em; }
 
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: none; box-shadow: var(--focus); }
+/* Forced colours (Windows high contrast) remove shadows, so the ring is drawn as an outline there. Same selectors as the two rules above. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid Highlight; }
+}
 
 /* ---------- top bar and rail ---------- */
 .topbar {

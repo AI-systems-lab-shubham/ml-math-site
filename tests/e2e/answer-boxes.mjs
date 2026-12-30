@@ -1,4 +1,4 @@
-// E2E: small behaviours of the answer boxes, on a hand-written card and on one drawn from data/checks.
+// E2E: small behaviours of the answer boxes, and the focus ring in forced colours (Windows high contrast), on a hand-written card and on one drawn from data/checks.
 // Run: node tests/e2e/answer-boxes.mjs   (Playwright needed; prints SKIPPED and exits 1 otherwise)
 import { requirePlaywright, serveStatic } from "../../tools/lib/playwright.mjs";
 
@@ -38,6 +38,32 @@ for (const path of CARDS) {
   check(!(await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]))).includes("secret"), `${path}: the text is not stored`);
   await page.goto(base, { waitUntil: "networkidle" });
   check(!asked, `${path}: leaving shows no warning`);
+  await page.context().close();
+}
+
+// 2. Forced colours remove shadows, so every focus stop needs a real outline there: Tab through three kinds of page, menus and widgets included.
+for (const path of ["", "modules/06-optimisation/", ...CARDS]) for (const width of [375, 1280]) {
+  const page = await open(path, { forcedColors: "active", viewport: { width, height: 900 } });
+  await page.evaluate(async () => (await import(new URL("assets/js/widgets.mjs", new URL(document.querySelector('meta[name="site-root"]')?.content ?? "./", document.baseURI)))).mountAllLazy());
+  const missing = new Set(), kinds = new Set();
+  let stops = 0;
+  for (; stops < 400; stops++) {
+    await page.keyboard.press("Tab");
+    const stop = await page.evaluate(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body || e.dataset.stop) return null;
+      e.dataset.stop = "1";
+      // A see-through radio button lies over the pill beside it, which carries the ring.
+      const seen = getComputedStyle(e).opacity === "0" ? e.nextElementSibling : e, c = getComputedStyle(seen);
+      return { kind: e.type ? `${e.tagName} ${e.type}` : e.tagName, name: (e.getAttribute("aria-label") ?? e.innerText ?? "").slice(0, 30), ok: c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2 };
+    });
+    if (!stop) break;
+    kinds.add(stop.kind);
+    if (!stop.ok) missing.add(`${stop.kind} "${stop.name}"`);
+  }
+  check(stops > 5, `forced colours ${path || "home"} @${width}: Tab reached ${stops} stops`);
+  check(missing.size === 0, `forced colours ${path || "home"} @${width}: no outline on ${[...missing].slice(0, 5).join(", ")}`);
+  if (path === CARDS[1]) for (const k of ["BUTTON button", "A", "SUMMARY", "TEXTAREA textarea", "INPUT number", "INPUT radio"]) check(kinds.has(k), `forced colours @${width}: ${k} was among the stops (${[...kinds].join(", ")})`);
   await page.context().close();
 }
 
