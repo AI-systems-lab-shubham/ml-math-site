@@ -9,3 +9,9 @@ export function surprise(p, unit = "bits") {
   const s = unit === "nats" ? -Math.log(p) : -Math.log2(p);
   return s === 0 ? 0 : s;   // never −0
 }
+
+/** The average surprise when these are the probabilities that were given to what really happened, one per case. */
+export const averageSurprise = (given, unit = "bits") => given.reduce((s, p) => s + surprise(p, unit), 0) / given.length;
+
+/** Cross-entropy of predictions q against true shares p: −Σ p·log q. An option that never happens (share 0) adds nothing, whatever was predicted for it. */
+export const crossEntropy = (shares, predicted, unit = "bits") => shares.reduce((s, p, i) => (p === 0 ? s : s + p * surprise(predicted[i], unit)), 0);

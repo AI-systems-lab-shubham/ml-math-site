@@ -115,7 +115,7 @@ export function drawContourMap(canvas, { contours, arrows, at, lowest, names, tr
   for (const t of [...canvas.children].slice(-2)) t.setAttribute("style", "stroke:var(--paper);stroke-width:6;paint-order:stroke");
 }
 
-/** Probability bars from 0 to 1, one per option, inside MIDDLE_VIEW: the value above each bar and the option's name below. items: [{ name, p, label }]. */
+/** Probability bars from 0 to 1, one per option, inside MIDDLE_VIEW: the value above each bar and the option's name below. items: [{ name, p, label, mark }]; `mark` (optional) is a second probability, drawn as a dashed frame around the bar. */
 export function drawProbabilityBars(canvas, items) {
   canvas.replaceChildren();
   const left = 150, right = 534, floor = 346, top = 46, y = (p) => floor - (floor - top) * p, step = (right - left) / items.length;
@@ -123,9 +123,10 @@ export function drawProbabilityBars(canvas, items) {
     svg("line", { class: p === 0 ? "axis" : "grid", x1: left, x2: right, y1: y(p), y2: y(p) }, canvas);
     text(canvas, left - 8, y(p) + 5, String(p), { class: "tick-label", "text-anchor": "end" });
   }
-  items.forEach(({ name, p, label }, i) => {
+  items.forEach(({ name, p, label, mark }, i) => {
     const mid = left + step * (i + 0.5);
     svg("rect", { x: mid - 32, y: y(p), width: 64, height: floor - y(p), style: fillOf("teal") }, canvas);
+    if (mark != null) svg("rect", { x: mid - 40, y: y(mark), width: 80, height: floor - y(mark), style: stroke("ochre", 3, "stroke-dasharray:8 5") }, canvas);
     text(canvas, mid, y(p) - 9, label, { "text-anchor": "middle", style: "stroke:var(--paper);stroke-width:6;paint-order:stroke" });
     text(canvas, mid, floor + 28, name, { "text-anchor": "middle" });
   });

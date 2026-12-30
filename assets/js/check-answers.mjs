@@ -7,7 +7,7 @@ import {
 import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bowlGrad, forwardBackward, lineLossGrad } from "./calculus-math.mjs";
 import { BAG, EVENTS, unionProbability, conditional, softmax } from "./probability-math.mjs";
 import { DATA, meanSquare, descentStep } from "./optimisation-math.mjs";
-import { surprise } from "./information-math.mjs";
+import { surprise, averageSurprise } from "./information-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -45,4 +45,5 @@ export const answers = {
   wAfterOneStep: (w, b, rate) => descentStep([w], [lineLossGrad(DATA, w, b)[0]], rate)[0],
   // Module 7
   surpriseInBits: (wanted, all) => surprise(wanted / all),
+  averageSurpriseInBits: (given) => averageSurprise(given),
 };

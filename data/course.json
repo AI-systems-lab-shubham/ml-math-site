@@ -1136,7 +1136,7 @@
       "path": "modules/07-information-theory/",
       "status": "built",
       "summary": "Surprise and cross-entropy: how much a result tells you, and how to score predictions that are lists of chances.",
-      "minutes": 13,
+      "minutes": 28,
       "prerequisites": [
         "m05",
         "m06"
@@ -1179,7 +1179,7 @@
           "path": "modules/07-information-theory/cross-entropy/",
           "size": "full",
           "minutes": 15,
-          "status": "planned",
+          "status": "built",
           "voice": "B",
           "objectives": [
             "Compute the [[cross-entropy|cross-entropy]] of a prediction when the answer is known",

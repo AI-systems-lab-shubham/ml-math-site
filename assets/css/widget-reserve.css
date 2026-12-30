@@ -358,3 +358,7 @@
 @container (min-width: 529px) { [data-widget="rate"] .widget-reserve { min-height: 275px; } }
 [data-widget="surprise"] .widget-reserve { min-height: 297px; }
 @container (min-width: 490px) { [data-widget="surprise"] .widget-reserve { min-height: 207px; } }
+[data-widget="cross-entropy"] .widget-reserve { min-height: 560px; }
+@container (min-width: 278px) { [data-widget="cross-entropy"] .widget-reserve { min-height: 379px; } }
+@container (min-width: 300px) { [data-widget="cross-entropy"] .widget-reserve { min-height: 355px; } }
+@container (min-width: 546px) { [data-widget="cross-entropy"] .widget-reserve { min-height: 264px; } }

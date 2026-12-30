@@ -711,6 +711,8 @@ main:focus { outline: none; }
 
 /* Module 5, softmax: the four short sliders stay two to a row on a phone, so the bars and all of them fit on one screen. */
 [data-widget="softmax"] .widget-controls { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); column-gap: var(--s5); }
+/* Module 7, cross-entropy: four short sliders as well, for the same reason. */
+[data-widget="cross-entropy"] .widget-controls { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); column-gap: var(--s5); }
 /* Module 5, the bag: with the two events side by side, one option per line, so no option wraps. */
 @container (min-width: 492px) { [data-widget="bag"] .radio-grid { grid-template-columns: 1fr; } }
 /* Module 5, the table: "Whole table" has its own line, so the rows and the columns pair up below it. */

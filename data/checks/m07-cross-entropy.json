@@ -1,0 +1,35 @@
+{
+  "concept": "m07-cross-entropy",
+  "items": [
+    {
+      "id": "four-tokens",
+      "slot": "predict",
+      "prompt": "A model reads a short text. To the four tokens that really came next, it had given the probabilities ½, ½, ¼ and ¼. What is its average surprise, in bits per token? Give a decimal.",
+      "answer": { "fn": "averageSurpriseInBits", "args": [[0.5, 0.5, 0.25, 0.25]] },
+      "hint": "Find the surprise of each token first, by counting halvings. Then add the four numbers and divide by 4.",
+      "explain": "The surprises are 1, 1, 2 and 2 bits. Together that’s 6 bits, and 6 ÷ 4 = {answer} bits per token."
+    },
+    {
+      "id": "rain",
+      "slot": "spot",
+      "prompt": "It rained today. Three forecasters had each given a chance for “dry” and a chance for “rain”. Whose forecast gets the highest cross-entropy for today, and so the worst score?",
+      "choices": [
+        { "text": "90% dry and 10% rain", "why": "Rain had been given only 0.1, so the surprise is about 3.322 bits. This forecaster was confident, and wrong.", "correct": true },
+        { "text": "50% dry and 50% rain", "why": "Rain had been given 0.5, which costs 1 bit. Having no opinion is never cheap, but it can’t go badly wrong either." },
+        { "text": "20% dry and 80% rain", "why": "Rain had been given 0.8, so the surprise is only about 0.322 bits. That’s the best score of the three." }
+      ]
+    },
+    {
+      "id": "only-the-actual",
+      "slot": "reveal",
+      "prompt": "Two models both gave ½ to the token that really came next. The first put its other half on a single wrong token. The second spread its other half over 50 wrong tokens, 0.01 each. Predict: which one gets the lower cross-entropy for this token?",
+      "reasoning": "Neither. Both score 1 bit. The answer is known, so its true share is 1 and the share of every other token is 0. In the sum, each wrong token is multiplied by 0 and drops out, whatever it was given. Does that let a model off the hook for its wrong tokens? No, it pays for them indirectly. The probabilities add up to 1, so everything that goes to wrong tokens is missing from the right one."
+    },
+    {
+      "id": "why-not-zero",
+      "slot": "explain",
+      "prompt": "In your own words: how do you work out the cross-entropy of a model over several tokens, and why can even a perfect prediction score more than 0?",
+      "model": "For each position, take the probability the model gave to the token that really came next, and work out its surprise, −log of that probability. Then average those surprises over all the tokens, and say whether the result is in bits or in nats. Lower is better. The best prediction gives each option its true share. If several options really can come next, none of them has a probability of 1, so each one brings some surprise and the average stays above 0. It can only be 0 if the outcome is certain."
+    }
+  ]
+}

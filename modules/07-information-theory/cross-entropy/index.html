@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m07">
+  <meta name="concept-id" content="m07-cross-entropy">
+  <title>Cross-entropy - Information theory - ML Math</title>
+  <meta name="description" content="Cross-entropy scores predicted probabilities: the average surprise at what really happens. Lower is better, and the best score is rarely 0.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/information.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li>
+      <a href="../">7 · Information theory</a>
+      <ul class="sub">
+        <li><a href="../surprise/">Surprise</a></li>
+        <li><a href="./" aria-current="page">Cross-entropy</a></li>
+      </ul>
+    </li>
+    <li><span class="soon">8 · When models meet data</span></li>
+    <li><span class="soon">9 · Models</span></li>
+    <li><span class="soon">10 · Capstone: a tiny language model</span></li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 7: Information theory</a></li>
+      <li><span aria-current="page">Cross-entropy</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-cross-entropy" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 2 of 2 in this module</p>
+      <h1>Cross-entropy</h1>
+      <p class="muted">A forecast is often a whole list of chances. How do you give the list one score?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 15 min</span>
+        <span>Before this: <a href="../surprise/">Surprise</a>, <a href="../../05-probability/softmax/">Categorical distributions and softmax</a>, <a href="../../06-optimisation/loss/">Loss</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute the <span class="term" data-term="cross-entropy">cross-entropy</span> of a prediction when the answer is known</li>
+          <li>Average it over several <span class="term" data-term="token">tokens</span></li>
+          <li>Compare two sets of predictions by their cross-entropy</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>How do you score a prediction that isn’t one answer, but a chance for each possible answer?</p>
+      <p>You already have the three pieces. <a href="../../06-optimisation/loss/">Loss</a> gave you the aim: one number that says how wrong the predictions are. <a href="../../05-probability/softmax/">Softmax</a> gave you the kind of prediction we mean, a list of probabilities that add up to 1. And <a href="../surprise/">Surprise</a> gave you a price for a single event: −log of its probability.</p>
+      <p><strong>One known answer.</strong> Say you predict the word after “the”, and you give <em>cat</em> ½, <em>dog</em> ¼, <em>mat</em> ⅛ and <em>sky</em> ⅛. The word turns out to be <em>dog</em>. Your score is the surprise of <em>dog</em> under your own prediction: <span data-calc="sDog">2</span> bits. Had you given <em>dog</em> ½, you’d have paid only <span data-calc="sCat">1</span> bit. Lower is better.</p>
+      <p><strong>Many answers.</strong> One word can be luck. So score many words and take the average. Here are the counts from <a href="../../05-probability/conditional-probability/">Conditional probability</a> again, which I invented: of 8 words after “the”, 4 are <em>cat</em>, 2 are <em>dog</em>, 1 is <em>mat</em> and 1 is <em>sky</em>. Your prediction pays <span data-calc="ceTotal">14</span> bits in total. Divide by the 8 words, and the average is <span data-calc="ceMatch">1.75</span> bits per word, or about <span data-calc="ceMatchNats">1.213</span> nats.</p>
+      <p>This average surprise is called the <span class="term" data-term="cross-entropy">cross-entropy</span>. For the formula, write p for the true shares and q for the probabilities you predicted, with a small i to say which option we mean:</p>
+      <div class="math-display" data-tex-display="H(p,q)=-\sum_i \htmlData{sym=shareP}{p_i}\,\log_2 \htmlData{sym=predQ}{q_i}\ \text{ bits}">H(p, q) = −Σ p_i log₂ q_i bits</div>
+      <p>Read it as “H of p and q is minus the sum of p-sub-i times log base two of q-sub-i”. Each option’s surprise, −log₂ q<sub>i</sub>, is weighted by how often that option really comes. With ln in place of log₂, the same formula gives nats.</p>
+      <p>One known answer is a special case. Its true share is 1 and every other share is 0, so a single term is left over: the surprise of the answer.</p>
+      <p>People often mix up the two lists. The logarithm goes on your prediction q, never on the true shares p. Reality decides how often you pay, and your prediction decides how much.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>The dashed frames are the true shares: ½, ¼, ⅛ and ⅛. They never move. The bars are your prediction. You set it in parts: a word with 4 parts gets four times the probability of a word with 1 part. At the start every word has 1 part, so each gets ¼, and the average is <span data-calc="ceEqual">2</span> bits.</p>
+      <p>Give <em>cat</em> 4 parts and <em>dog</em> 2. The bars now fill their frames. Then change any slider you like and try to push the average lower still. Can you?</p>
+      <p>To see it go wrong, reverse the list: 1, 1, 2 and 4 parts. That takes you to <span data-calc="ceReversed">2.625</span> bits.</p>
+      <div data-widget="cross-entropy">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Your prediction against the true shares</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Four upright bars on a scale from 0 to 1, one each for cat, dog, mat and sky. The height of a bar is the probability you predict for that word, and the number is written above it. A dashed ochre frame around each bar shows how often the word really comes: one half, one quarter, one eighth and one eighth. Giving one word more parts makes its bar grow and the other three shrink. The average surprise in bits and in nats, and the lowest average possible, are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Wherever people give chances and reality then picks one outcome, you can keep score like this.</p>
+      <ul>
+        <li>A weather service says “70% rain”. One day proves nothing either way. Over a year, the average surprise shows how good its percentages are.</li>
+        <li>A quiz asks for your answer and for how sure you are. Being wrong with “I’m guessing” costs little. Being wrong with “I’d bet my house on it” costs a lot.</li>
+        <li>A spam filter gives a dangerous email only a 1% chance of being spam. That one mistake costs about <span data-calc="spamBits">6.644</span> bits, more than six emails on which it had no idea and said 50%.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> The prediction is a list of chances, reality picks one, and you want a single score in which false confidence hurts. That’s cross-entropy.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Three people predict the word after “the”, and all three are scored on the same 8 invented words. Every score is in bits first, with nats beside it.</p>
+      <div data-stepper="crossEntropy"></div>
+      <p>Mind the order of the steps. First take each surprise, then average. Suppose two tokens had been given ½ and ⅛. Their surprises are 1 and 3 bits, so the average is <span data-calc="trapRight">2</span> bits. If you average the two probabilities first and then take −log₂, you get about <span data-calc="trapWrong">1.678</span>, and that’s a different question.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>You reach for cross-entropy when a model’s output is a set of probabilities and you know afterwards what happened. It tells you which of two models gave better chances, and it can serve as a loss, because a small change in a probability makes a small change in the score.</p>
+      <p><strong>Compare like with like.</strong> Two scores can be compared only if they come from the same data and use the same unit. <span data-calc="ceMatch">1.75</span> bits and <span data-calc="ceMatchNats">1.213</span> nats look different, but they’re the same score.</p>
+      <p><strong>Know the floor.</strong> A squared miss can go down to 0. Here the lowest average depends on how uncertain the outcome is. For our words it’s <span data-calc="ceMatch">1.75</span> bits, and no prediction gets below it. So “the score isn’t 0” doesn’t tell you that a model is bad.</p>
+      <p><strong>Never say never.</strong> If you give an option 0 and it happens, there’s no finite score. Softmax helps here: it never gives exactly 0, apart from rounding in a computer.</p>
+      <p><strong>When it doesn’t fit.</strong> If the prediction is an amount, such as a price or a temperature, use a squared miss. And cross-entropy isn’t a distance between two lists, because swapping them changes the result. The equal list scored against our true shares costs <span data-calc="ceEqual">2</span> bits. Make the equal list the truth and our shares the prediction, and it’s <span data-calc="ceSwapped">2.25</span>.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span> the score <span class="badge badge-convention">◆ Convention</span> bits or nats</p>
+      <p>What would you want from a fair score? You should do best by writing down the chances you truly believe in. If bluffing pays, people will bluff. So test each idea on the word after “the”, with an honest list (½, ¼, ⅛, ⅛) and a bluffer who says “<em>cat</em>, for certain”.</p>
+      <ol>
+        <li><strong>Count how often the favourite was right.</strong> Both have <em>cat</em> as their favourite, so both get the same score. How sure they were makes no difference.</li>
+        <li><strong>Average the probability given to what happened.</strong> Now higher is better. The honest list gets about <span data-calc="honestP">0.344</span>. The bluffer gets 1 for every <em>cat</em> and 0 for the rest, which makes 0.5. Bluffing wins, so this one is out.</li>
+        <li><strong>Average the surprise instead.</strong> The bluffer pays nothing for <em>cat</em>, but the first <em>dog</em> has no finite price. The honest list pays <span data-calc="ceMatch">1.75</span> bits, and no other list pays less.</li>
+      </ol>
+      <p>Is it the only score that rewards honesty? No. One built from squared differences does so as well, and that’s why the tag says Motivated. What the logarithm adds is that the surprises of a text add up to −log of the probability of the whole text. A low total means that the model found the text as a whole likely.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>When a <span class="term" data-term="language-model">language model</span> is trained, the text itself supplies the answers. At each position one <span class="term" data-term="token">token</span> really came next, so the cross-entropy there is the surprise of that token.</p>
+      <p>You met the training rule on the Loss card. Radford et al. (2018, equation 1) add up the <span class="term" data-term="log-probability">log-probabilities</span> their model gave to the tokens that really came next. Training makes the total of the log-probabilities as large as possible. Flip the sign and it is a loss to make small; divide by the number of tokens and it is an average, with the same best weights. Now you can give that average its name: it’s the cross-entropy per token.</p>
+      <p>The original Transformer changed the answers a little. It was trained with <span class="term" data-term="label-smoothing">label smoothing</span> of 0.1 (Vaswani et al., 2017, section 5.4). The token that really came next then has a true share of a bit less than 1, and the rest is spread over the other tokens. So in that model’s training loss, the other tokens did count a little.</p>
+      <p>The <span class="term" data-term="perplexity">perplexity</span> from <a href="../../00-foundations/logarithms/">Logarithms</a> is the same score in another form: 2 to the average in bits, or e to the average in nats. For an average of <span data-calc="ceEqual">2</span> bits, or about <span data-calc="ceEqualNats">1.386</span> nats, both give <span data-calc="perplexityEqual">4</span>. That’s as unsure as a choice among four equally likely tokens.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> With four invented words we could write down the true shares. For real text nobody knows them. You only see which token came, usually once for each beginning, and you average over a very large number of tokens.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“You tell me the chances for the next word: cat a half, dog a quarter, and so on. Then we look at the word that really comes. If you gave it a half, you pay one bit. A quarter, two bits. An eighth, three. We do that for many words and take the average. That’s cross-entropy, and you want it low. You can’t cheat by shouting “cat, for certain”, because the first time it’s a dog, the price has no limit. And you can’t get to zero either, unless the next word really is certain. The best you can do is to give each word its true share.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Packing for a trip by the weather forecast. The more you counted on sun, the worse a day of rain hits you. <em>Where it breaks down:</em> a wet day costs you a wet coat at most, while the price of a wrong certainty has no upper limit.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Write the four words with their true shares: ½, ¼, ⅛, ⅛.</li><li>Under each, write the surprise if you predict the same list: 1, 2, 3, 3 bits.</li><li>Take 8 words, 4 + 2 + 1 + 1 of them, and add up: 14 bits.</li><li>Divide by 8: 1.75 bits per word.</li><li>Reverse the prediction and do it again: 21 bits, or 2.625 per word.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Do the probabilities of the wrong options matter?</strong> With one known answer, only through the total of 1: whatever they take is missing from the right option.</p>
+      <p><strong>My program shows a loss of 1.213, and you say 1.75. Who is right?</strong> Both can be. The first may be in nats and the second in bits. Multiply bits by 0.693 to get nats.</p>
+      <p><strong>Why not use squared misses here too?</strong> You could, but a confident mistake would cost little more than a hesitant one. A probability can miss by 1 at most, so its square stops at 1. The surprise doesn’t stop.</p>
+      <h3>Common misconception</h3>
+      <p>“A perfect model has a cross-entropy of 0.” Only if the outcome is certain. When several words can really follow, even the true shares cost something, 1.75 bits in our example.</p>
+    </details>
+    <footer>Further reading: MML has no chapter on information theory. MML Ch 8.3 reaches the same loss by another route, as a negative log-likelihood.</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

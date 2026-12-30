@@ -1,12 +1,12 @@
 // Module 7 (information theory): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from information-math.mjs (tests/information-math.test.mjs). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
-import { surprise, NATS_PER_BIT } from "./information-math.mjs";
+import { surprise, averageSurprise, crossEntropy, NATS_PER_BIT } from "./information-math.mjs";
 import { BAG, NEXT_WORD, WORDS, eventProbability, rowTotal, columnTotal, tableTotal, conditional, joint } from "./probability-math.mjs";
-import { svg, fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
+import { svg, html, fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
 import { bootPage, stroke, fillOf, text } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
-import { MIDDLE_VIEW, drawCurveWithTangent, spokenSlider } from "./calculus-shared.mjs";
+import { MIDDLE_VIEW, drawCurveWithTangent, drawProbabilityBars, spokenSlider } from "./calculus-shared.mjs";
 
 const f3 = (x) => fmt(x, 3);
 const three = (x) => x.toFixed(3);   // three places always: an amount in nats next to its bits
@@ -56,6 +56,29 @@ function surpriseWidget(host) {
   draw();
 }
 
+/* ---------- 2. Cross-entropy ---------- */
+const TRUE = WORDS.map(pOf), REVERSED = [...TRUE].reverse(), EQUAL = WORDS.map(() => 1 / WORDS.length);   // the invented shares after “the”, and two other predictions
+const COUNTS = WORDS.map((w) => BAG[w]), SEEN = COUNTS.reduce((s, n) => s + n, 0);
+const totalBits = (q) => COUNTS.reduce((s, n, i) => s + n * surprise(q[i]), 0);
+function crossEntropyWidget(host) {
+  const g = widgetShell({
+    title: "Your prediction against the true shares",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "Four upright bars on a scale from 0 to 1, one each for cat, dog, mat and sky. The height of a bar is the probability you predict for that word, and the number is written above it. A dashed ochre frame around each bar shows how often the word really comes: one half, one quarter, one eighth and one eighth. Giving one word more parts makes its bar grow and the other three shrink. The average surprise in bits and in nats, and the lowest average possible, are written below.",
+  });
+  const parts = WORDS.map(() => 1);   // equal predictions: 2 bits, not the Predict answer
+  const draw = () => {
+    const all = parts.reduce((s, v) => s + v, 0), q = parts.map((v) => v / all);
+    drawProbabilityBars(g.canvas, WORDS.map((name, i) => ({ name, p: q[i], label: three(q[i]), mark: TRUE[i] })));
+    setReadoutRows(g.readout, [`Average: ${bits(crossEntropy(TRUE, q))}`, `In nats: ${f3(crossEntropy(TRUE, q, "nats"))}`, `Lowest possible: ${bits(crossEntropy(TRUE, TRUE))}`]);
+  };
+  g.controls.before(html("p", { class: "muted map-legend" }, ...["Bar: your prediction", "Dashed frame: the true share"].map((t) => html("span", { text: t }))));
+  g.controls.append(...WORDS.map((name, i) =>
+    spokenSlider({ label: `${name} parts`, min: 1, max: 8, step: 1, value: parts[i], format: String, onInput: (v) => { parts[i] = v; draw(); } }).el));
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const EVERY = tableTotal(NEXT_WORD), pThe = rowTotal(NEXT_WORD, "the") / EVERY, pCatAnywhere = columnTotal(NEXT_WORD, "cat") / EVERY;
 const catGivenThe = conditional(NEXT_WORD.the.cat, rowTotal(NEXT_WORD, "the")), theAndCat = joint(NEXT_WORD, "the", "cat");
@@ -71,6 +94,18 @@ const stepperData = {
       { title: "What if you ignore the link?", text: `In the full table cat has the probability 3/8, and −log₂(3/8) is about ${three(surprise(pCatAnywhere))} bits. Add that to the ${bits(surprise(pThe))} for “the” and you get ${three(surprise(pThe) + surprise(pCatAnywhere))}, which is too much. Plain surprises add only when the events are independent. Otherwise, use the probability that takes the first event into account.`, tex: `${f3(surprise(pThe))}+${three(surprise(pCatAnywhere))}\\approx ${three(surprise(pThe) + surprise(pCatAnywhere))}\\neq ${f3(surprise(theAndCat))}` },
     ];
   },
+  crossEntropy() {
+    const sum = (q) => COUNTS.map((n, i) => `${n} × ${f3(surprise(q[i]))}`).join(" + "), tex = (q) => COUNTS.map((n, i) => `${n}\\times ${f3(surprise(q[i]))}`).join("+");
+    const avg = (q) => f3(crossEntropy(TRUE, q)), nats = (q) => f3(crossEntropy(TRUE, q, "nats"));
+    return [
+      { title: "One known answer", text: `You predict cat ½, dog ¼, mat ⅛ and sky ⅛, and the next word is dog. Look up what you gave to dog, ¼, and take its surprise: ${bits(surprise(TRUE[1]))}. Nothing else goes into the score.`, tex: `-\\log_2\\tfrac{1}{4}=${f3(surprise(TRUE[1]))}\\text{ bits}` },
+      { title: "All eight words, the total", text: `Keep the same prediction for all ${SEEN} words. Cat comes ${COUNTS[0]} times at ${bits(surprise(TRUE[0]))} each, dog ${COUNTS[1]} times at ${bits(surprise(TRUE[1]))}, and mat and sky once each at ${bits(surprise(TRUE[2]))}: ${sum(TRUE)} = ${totalBits(TRUE)} bits in total.`, tex: `${tex(TRUE)}=${totalBits(TRUE)}\\text{ bits}` },
+      { title: "The average", text: `Divide the total by the ${SEEN} words: ${totalBits(TRUE)} ÷ ${SEEN} = ${avg(TRUE)} bits per word. In nats that’s about ${nats(TRUE)}. Your prediction matched the true shares exactly, so this is as good as it gets.`, tex: `\\tfrac{${totalBits(TRUE)}}{${SEEN}}=${avg(TRUE)}\\text{ bits}\\approx ${nats(TRUE)}\\text{ nats}` },
+      { title: "The same numbers in reverse", text: `Now somebody predicts cat ⅛, dog ⅛, mat ¼ and sky ½. The common words have become the expensive ones: ${sum(REVERSED)} = ${totalBits(REVERSED)} bits in total, and ${avg(REVERSED)} bits on average (about ${nats(REVERSED)} nats).`, tex: `\\tfrac{${tex(REVERSED)}}{${SEEN}}=\\tfrac{${totalBits(REVERSED)}}{${SEEN}}=${avg(REVERSED)}\\text{ bits}` },
+      { title: "No opinion at all", text: `A third person gives every word ¼. Then every word costs ${bits(surprise(EQUAL[0]))}, whichever it is, so the average is ${avg(EQUAL)} bits (about ${nats(EQUAL)} nats). That beats the reversed list: a wrong opinion can be worse than none.`, tex: `-\\log_2\\tfrac{1}{4}=${avg(EQUAL)}\\text{ bits}` },
+      { title: "Compare the three", text: `In bits: ${avg(TRUE)} for the matching list, ${avg(EQUAL)} for the equal one and ${avg(REVERSED)} for the reversed one. Lower is better. Even the best one isn’t 0, and that’s no mistake in the prediction. After “the” the next word really is uncertain, and nobody can predict that away.`, tex: `${avg(TRUE)}<${avg(EQUAL)}<${avg(REVERSED)}` },
+    ];
+  },
 };
 
 /* ---------- numbers quoted in the prose ---------- */
@@ -83,9 +118,23 @@ const calcs = {
   dogNats: () => three(surprise(pOf("dog"), "nats")),
   pinBits: () => fmt(surprise(1 / 10000), 1),
 };
+Object.assign(calcs, {
+  ceTotal: () => String(totalBits(TRUE)),
+  ceMatch: () => f3(crossEntropy(TRUE, TRUE)),
+  ceMatchNats: () => f3(crossEntropy(TRUE, TRUE, "nats")),
+  ceReversed: () => f3(crossEntropy(TRUE, REVERSED)),
+  ceEqual: () => f3(crossEntropy(TRUE, EQUAL)),
+  ceEqualNats: () => f3(crossEntropy(TRUE, EQUAL, "nats")),
+  ceSwapped: () => f3(crossEntropy(EQUAL, TRUE)),
+  spamBits: () => three(surprise(0.01)),
+  trapRight: () => f3(averageSurprise([0.5, 0.125])),
+  trapWrong: () => three(surprise((0.5 + 0.125) / 2)),
+  honestP: () => three(TRUE.reduce((s, p) => s + p * p, 0)),
+  perplexityEqual: () => f3(2 ** crossEntropy(TRUE, EQUAL)),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { surprise: surpriseWidget };
+const widgetMounts = { surprise: surpriseWidget, "cross-entropy": crossEntropyWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

@@ -112,7 +112,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Surprise** (m07-surprise). Mode AB. Basis: judgement (joins the logarithm as a count to probability; no study was opened). Open with: the doublings from Logarithms, counted the other way as halvings. Trip-up: (find in reader test); the text names two on judgement, hearing “surprise” as a feeling and reading 3 bits as three times as rare as 1 bit. Don’t lean on: the formula before the halvings, or a surprise without its unit.
 
+**Cross-entropy** (m07-cross-entropy). Mode B. Basis: judgement (an average of surprises, from pieces the reader has; no study was opened). Open with: how do you score a prediction that is a list of chances? Then a recall of Loss, Softmax and Surprise. Trip-up: (find in reader test); the text names two on judgement, putting the logarithm on the true shares and averaging the probabilities before taking the logarithm. Don’t lean on: the word entropy, which has no card, or a score without its unit.
+
 ## Count
-11 A, 22 AB, 10 B = 43 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate.
+11 A, 22 AB, 11 B = 44 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

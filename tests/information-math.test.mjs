@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { surprise, NATS_PER_BIT } from "../assets/js/information-math.mjs";
-import { BAG, NEXT_WORD, WORDS, eventProbability, rowTotal, columnTotal, tableTotal, conditional, joint, isIndependent } from "../assets/js/probability-math.mjs";
+import { surprise, averageSurprise, crossEntropy, NATS_PER_BIT } from "../assets/js/information-math.mjs";
+import { BAG, NEXT_WORD, WORDS, eventProbability, rowTotal, columnTotal, tableTotal, conditional, joint, isIndependent, softmax } from "../assets/js/probability-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
 const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
@@ -60,4 +60,56 @@ test("everyday numbers on the Surprise card: one PIN in 10,000 is about 13.3 bit
 test("a memory cell you can almost guess teaches less than 1 bit on average; a fair one teaches exactly 1", () => {
   const onAverage = (p) => p * surprise(p) + (1 - p) * surprise(1 - p);
   assert.equal(onAverage(0.5), 1); for (const p of [0.01, 0.1, 0.3, 0.45, 0.9]) assert.ok(onAverage(p) < 1);
+});
+
+/* ---------- Cross-entropy ---------- */
+const TRUE = WORDS.map(pOf), REVERSED = [...TRUE].reverse(), EQUAL = [0.25, 0.25, 0.25, 0.25];
+const randomShares = (r, n = 4) => { const w = Array.from({ length: n }, () => r() + 1e-6), all = w.reduce((a, b) => a + b); return w.map((v) => v / all); };
+test("one known answer: cross-entropy is the surprise of that answer, whatever the other options were given", () => {
+  assert.equal(crossEntropy([0, 1, 0, 0], TRUE), 2); assert.equal(crossEntropy([0, 1, 0, 0], [0.25, 0.5, 0.25, 0]), 1);
+  assert.equal(crossEntropy([1, 0], [0.5, 0.5]), 1); assert.equal(crossEntropy([1, ...Array(50).fill(0)], [0.5, ...Array(50).fill(0.01)]), 1);
+});
+test("true shares ½, ¼, ⅛, ⅛: matching predictions cost 14 bits over 8 words, 1.75 on average; reversed ones 21 and 2.625; equal ones 16 and 2", () => {
+  const total = (q) => WORDS.reduce((s, w, i) => s + BAG[w] * surprise(q[i]), 0);
+  assert.deepEqual([TRUE, REVERSED, EQUAL].map(total), [14, 21, 16]); assert.deepEqual([TRUE, REVERSED, EQUAL].map((q) => crossEntropy(TRUE, q)), [1.75, 2.625, 2]);
+  assert.deepEqual([TRUE, REVERSED, EQUAL].map((q) => crossEntropy(TRUE, q, "nats").toFixed(3)), ["1.213", "1.820", "1.386"]);
+});
+test("averaging word by word gives the same as weighing by the true shares", () => {
+  const words = WORDS.flatMap((w) => Array(BAG[w]).fill(w));
+  for (const q of [TRUE, REVERSED, EQUAL]) assert.equal(averageSurprise(words.map((w) => q[WORDS.indexOf(w)])), crossEntropy(TRUE, q));
+});
+test("nothing beats the true shares: 2,000 random predictions all cost more than 1.75 bits; the best is 0 only when one option always happens", () => {
+  const r = seededRandom(84);
+  for (let i = 0; i < 2000; i++) assert.ok(crossEntropy(TRUE, randomShares(r)) > 1.75);
+  for (let i = 0; i < 300; i++) { const p = randomShares(r), q = randomShares(r); assert.ok(crossEntropy(p, q) >= crossEntropy(p, p) - 1e-12); assert.ok(crossEntropy(p, p) > 0); }
+  assert.ok(Object.is(crossEntropy([1, 0, 0], [1, 0, 0]), 0));
+});
+test("a probability of 0 for something that happens has no finite score; softmax never gives 0 here, so its score is finite", () => {
+  assert.equal(crossEntropy(TRUE, [1, 0, 0, 0]), Infinity); assert.ok(Number.isFinite(crossEntropy(TRUE, softmax([9, -9, 0, 0]))));
+});
+test("the Predict question: ½, ½, ¼ and ¼ average 1.5 bits (1, 1, 2 and 2)", () => {
+  assert.deepEqual([0.5, 0.5, 0.25, 0.25].map((p) => surprise(p)), [1, 1, 2, 2]); assert.equal(averageSurprise([0.5, 0.5, 0.25, 0.25]), 1.5);
+});
+test("the trap: for ½ and ⅛ the average surprise is 2 bits; averaging the probabilities first gives 1.678", () => {
+  assert.equal(averageSurprise([0.5, 0.125]), 2); assert.equal(surprise((0.5 + 0.125) / 2).toFixed(3), "1.678");
+});
+test("the rejected recipe: the average probability given to what happened is 0.344 for the honest list and 0.5 for “cat, for certain”", () => {
+  const avgP = (q) => TRUE.reduce((s, p, i) => s + p * q[i], 0);
+  assert.equal(avgP(TRUE).toFixed(3), "0.344"); assert.equal(avgP([1, 0, 0, 0]), 0.5);
+});
+test("a score from squared differences rewards honesty too: the true shares have the lowest average", () => {
+  const sq = (q) => TRUE.reduce((s, p, i) => s + p * q.reduce((t, v, k) => t + (v - (k === i ? 1 : 0)) ** 2, 0), 0), r = seededRandom(85);
+  for (let i = 0; i < 500; i++) assert.ok(sq(randomShares(r)) > sq(TRUE));
+});
+test("the order matters: equal predictions against the true shares cost 2 bits, the other way round 2.25", () => {
+  assert.equal(crossEntropy(TRUE, EQUAL), 2); assert.equal(crossEntropy(EQUAL, TRUE), 2.25);
+});
+test("the total surprise of a text is −log of the probability of the whole text", () => {
+  const given = [0.5, 0.25, 0.125]; assert.equal(given.reduce((s, p) => s + surprise(p), 0), surprise(given.reduce((a, b) => a * b)));
+});
+test("the rain forecasts after rain: 10% costs 3.322 bits, 50% 1 bit, 80% 0.322; 1% costs 6.644 bits, more than six coin-flip guesses", () => {
+  assert.deepEqual([0.1, 0.5, 0.8, 0.01].map((p) => surprise(p).toFixed(3)), ["3.322", "1.000", "0.322", "6.644"]);
+});
+test("perplexity: 2 to an average of 2 bits, or e to the same average in nats, is 4", () => {
+  near(2 ** crossEntropy(TRUE, EQUAL), 4); near(Math.exp(crossEntropy(TRUE, EQUAL, "nats")), 4);
 });
