@@ -355,8 +355,16 @@ export function mountExplain(host) {
   area.after(note);
   area.setAttribute("aria-describedby", note.id);
   host.classList.add("is-ready");
+  // In the page from the start, and empty: screen readers announce what is later put inside it.
+  const status = html("div", { role: "status" });
+  model.before(status);
   host.querySelector("[data-reveal]").addEventListener("click", () => {
-    if (area.value.trim() === "") { area.focus(); return; }
+    if (area.value.trim() === "") {
+      status.replaceChildren(feedbackBox(false, "Write something first.", "One sentence is enough. Then you can compare it with the model answer."));
+      area.focus();
+      return;
+    }
+    status.replaceChildren();
     model.hidden = false;
   });
 }

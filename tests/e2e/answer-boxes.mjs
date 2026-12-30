@@ -92,6 +92,21 @@ for (const path of CARDS) {
   await page.context().close();
 }
 
+// 4. Show a model answer with an empty box asks for a sentence first, in a status region that is there (and empty) from the start.
+for (const path of CARDS) {
+  const page = await open(path), box = page.locator(".explain-back").first(), area = box.locator("textarea"), status = box.getByRole("status"), model = box.locator(".model-answer"), show = box.locator("[data-reveal]");
+  check(await status.count() === 1 && await status.innerText() === "", `${path}: one status region, empty at first`);
+  for (const text of ["", "   "]) {
+    await area.fill(text); await show.click();
+    check(/Write something first/.test(await status.innerText()), `${path}: with "${text}" in the box the message asks for something written`);
+    check(await model.isHidden(), `${path}: with "${text}" in the box the model answer stays hidden`);
+    check(await area.evaluate((e) => e === document.activeElement), `${path}: focus goes to the box`);
+  }
+  await area.fill("my attempt"); await show.click();
+  check(await model.isVisible() && await status.innerText() === "", `${path}: once something is written the model answer shows and the message goes`);
+  await page.context().close();
+}
+
 await browser.close(); close();
 console.log(`answer boxes e2e: ${checks - failures}/${checks} passed`);
 process.exit(failures ? 1 : 0);
