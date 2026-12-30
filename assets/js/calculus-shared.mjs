@@ -126,8 +126,10 @@ export function drawProbabilityBars(canvas, items) {
   items.forEach(({ name, p, label, mark }, i) => {
     const mid = left + step * (i + 0.5);
     svg("rect", { x: mid - 32, y: y(p), width: 64, height: floor - y(p), style: fillOf("teal") }, canvas);
-    if (mark != null) svg("rect", { x: mid - 40, y: y(mark), width: 80, height: floor - y(mark), style: stroke("ochre", 3, "stroke-dasharray:8 5") }, canvas);
-    text(canvas, mid, y(p) - 9, label, { "text-anchor": "middle", style: "stroke:var(--paper);stroke-width:6;paint-order:stroke" });
+    // The frame has a light casing, so its dashes stay visible where they cross the bar.
+    if (mark != null) for (const style of ["stroke:var(--paper);stroke-width:7;fill:none", stroke("ochre", 3, "stroke-dasharray:8 5")]) svg("rect", { x: mid - 40, y: y(mark), width: 80, height: floor - y(mark), style }, canvas);
+    const under = mark > p && mark - p < 0.1 ? mark : p;   // a frame close above the bar would run through the number: write it above the frame
+    text(canvas, mid, y(under) - 9, label, { "text-anchor": "middle", style: "stroke:var(--paper);stroke-width:6;paint-order:stroke" });
     text(canvas, mid, floor + 28, name, { "text-anchor": "middle" });
   });
 }

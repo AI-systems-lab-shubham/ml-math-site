@@ -11,6 +11,7 @@ import { MIDDLE_VIEW, drawCurveWithTangent, drawProbabilityBars, spokenSlider } 
 const f3 = (x) => fmt(x, 3);
 const three = (x) => x.toFixed(3);   // three places always: an amount in nats next to its bits
 const bits = (x) => `${f3(x)} ${x === 1 ? "bit" : "bits"}`;
+const bitsTex = (p) => `${f3(surprise(p))}\\text{ ${surprise(p) === 1 ? "bit" : "bits"}}`;
 const pOf = (w) => eventProbability(BAG, (v) => v === w);
 
 /* ---------- 1. Surprise ---------- */
@@ -26,7 +27,8 @@ function surpriseWidget(host) {
   const draw = () => {
     const c = g.canvas, high = (v) => surprise(v, unit);
     // Near p = 0 the curve has no top: a finite height far outside the window keeps the line drawable.
-    const s = scale = drawCurveWithTangent(c, { curve: { fn: (v) => Math.min(high(v), 100), slope: () => null }, win, x: p, h: 0, names: { x: "", y: `surprise (${unit})` } }), { sx, sy } = s;
+    const s = scale = drawCurveWithTangent(c, { curve: { fn: (v) => Math.min(high(v), 100), slope: () => null }, win, x: p, h: 0, names: { x: "", y: "" } }), { sx, sy } = s;
+    text(c, sx(0) + 26, sy(win.yMax) + 16, `surprise (${unit})`);   // clear of the point at the smallest p
     text(c, (win.left + win.right) / 2, 386, "probability p", { "text-anchor": "middle" });
     svg("polyline", { points: `${sx(0)},${sy(high(p))} ${sx(p)},${sy(high(p))} ${sx(p)},${sy(0)}`, style: stroke("burgundy", 2, "stroke-dasharray:6 5") }, s.plot);
     for (const [v, name] of [[pOf("cat"), "cat"], [pOf("dog"), "dog"], [pOf("mat"), "mat, sky"]]) {
@@ -34,7 +36,7 @@ function surpriseWidget(host) {
       text(c, sx(v) + 12, sy(high(v)) - 10, name, { style: "fill:var(--c-teal);stroke:var(--paper);stroke-width:6;paint-order:stroke" });
     }
     svg("circle", { cx: sx(p), cy: sy(high(p)), r: 9, style: `${fillOf("navy")};stroke:var(--paper);stroke-width:2` }, c);
-    svg("circle", { "data-point": "", cx: sx(p), cy: sy(high(p)), r: 24, style: "fill:transparent;cursor:ew-resize;touch-action:none" }, c);
+    svg("circle", { "data-point": "", cx: sx(p), cy: sy(high(p)), r: 32, style: "fill:transparent;cursor:ew-resize;touch-action:none" }, c);
     setReadoutRows(g.readout, [`p = ${f3(p)}`, `In bits: ${f3(surprise(p))}`, `In nats: ${f3(surprise(p, "nats"))}`]);
   };
   const forP = spokenSlider({ label: "Probability p", min: P_STEP, max: 1, step: P_STEP, value: p, format: f3, onInput: (v) => { p = v; draw(); } });
@@ -88,22 +90,22 @@ const stepperData = {
     return [
       { title: "Count the halvings", text: `You draw dog, which had the probability ¼. From 1 to ½ to ¼ is two halvings, so the surprise is ${bits(surprise(dog))}. The logarithm finds the same count with a minus sign, and we take the sign off.`, tex: `-\\log_2\\tfrac{1}{4}=${f3(surprise(dog))}\\text{ bits}` },
       { title: "A rarer word", text: `You draw mat, with the probability ⅛. That’s one more halving, so one more bit: ${bits(surprise(mat))}.`, tex: `-\\log_2\\tfrac{1}{8}=${f3(surprise(mat))}\\text{ bits}` },
-      { title: "The same draw in nats", text: `Use the natural logarithm this time: −ln ⅛ is about ${three(surprise(mat, "nats"))} nats. You could also convert, because one bit is about ${three(NATS_PER_BIT)} nats and there are ${f3(surprise(mat))} of them. The event hasn’t changed, only the unit.`, tex: `-\\ln\\tfrac{1}{8}=${f3(surprise(mat))}\\times\\ln 2\\approx ${three(surprise(mat, "nats"))}\\text{ nats}` },
-      { title: "Two independent draws", text: `Draw cat, put the card back, then draw dog. The second draw knows nothing of the first, so the probabilities multiply: ½ × ¼ = ⅛. The surprise of the pair is ${bits(surprise(both))}, and that’s ${bits(surprise(cat))} for cat plus ${bits(surprise(dog))} for dog.`, tex: `-\\log_2\\left(\\tfrac{1}{2}\\times\\tfrac{1}{4}\\right)=${f3(surprise(cat))}+${f3(surprise(dog))}=${f3(surprise(both))}\\text{ bits}` },
-      { title: "Two events that are linked", text: `Now the invented table from Conditional probability, with its ${EVERY} cards. “The” had the probability ½, and cat after “the” has ½ as well. Together that’s ¼, or ${bits(surprise(theAndCat))}: ${f3(surprise(pThe))} for “the”, plus ${f3(surprise(catGivenThe))} for cat once you know about “the”.`, tex: `-\\log_2 P(\\text{the})-\\log_2 P(\\text{cat}\\mid\\text{the})=${f3(surprise(pThe))}+${f3(surprise(catGivenThe))}=${f3(surprise(theAndCat))}\\text{ bits}` },
-      { title: "What if you ignore the link?", text: `In the full table cat has the probability 3/8, and −log₂(3/8) is about ${three(surprise(pCatAnywhere))} bits. Add that to the ${bits(surprise(pThe))} for “the” and you get ${three(surprise(pThe) + surprise(pCatAnywhere))}, which is too much. Plain surprises add only when the events are independent. Otherwise, use the probability that takes the first event into account.`, tex: `${f3(surprise(pThe))}+${three(surprise(pCatAnywhere))}\\approx ${three(surprise(pThe) + surprise(pCatAnywhere))}\\neq ${f3(surprise(theAndCat))}` },
+      { title: "The same draw in nats", text: `Use the natural logarithm this time: −ln ⅛ is about ${three(surprise(mat, "nats"))} nats. You could also convert, because one bit is about ${three(NATS_PER_BIT)} nats and there are ${f3(surprise(mat))} of them. The event hasn’t changed, only the unit.`, tex: `\\begin{gathered}-\\ln\\tfrac{1}{8}=${f3(surprise(mat))}\\times\\ln 2\\\\[4pt]\\approx ${three(surprise(mat, "nats"))}\\text{ nats}\\end{gathered}` },
+      { title: "Two independent draws", text: `Draw cat, put the card back, then draw dog. The second draw knows nothing of the first, so the probabilities multiply: ½ × ¼ = ⅛. The surprise of the pair is ${bits(surprise(both))}, and that’s ${bits(surprise(cat))} for cat plus ${bits(surprise(dog))} for dog.`, tex: `\\begin{gathered}-\\log_2\\left(\\tfrac{1}{2}\\times\\tfrac{1}{4}\\right)\\\\[4pt]=${f3(surprise(cat))}+${f3(surprise(dog))}=${f3(surprise(both))}\\text{ bits}\\end{gathered}` },
+      { title: "Two events that are linked", text: `Now the invented table from Conditional probability, with its ${EVERY} cards. “The” had the probability ½, and cat after “the” has ½ as well. Together that’s ¼, or ${bits(surprise(theAndCat))}: ${f3(surprise(pThe))} for “the”, plus ${f3(surprise(catGivenThe))} for cat once you know about “the”.`, tex: `\\begin{gathered}-\\log_2 P(\\text{the})=${bitsTex(pThe)}\\\\[4pt]-\\log_2 P(\\text{cat}\\mid\\text{the})=${bitsTex(catGivenThe)}\\\\[4pt]${f3(surprise(pThe))}+${f3(surprise(catGivenThe))}=${f3(surprise(theAndCat))}\\text{ bits}\\end{gathered}` },
+      { title: "What if you ignore the link?", text: `In the full table cat has the probability 3/8, and −log₂(3/8) is about ${three(surprise(pCatAnywhere))} bits. Add that to the ${bits(surprise(pThe))} for “the” and you get ${three(surprise(pThe) + surprise(pCatAnywhere))} bits, which is too much. Plain surprises add only when the events are independent. Otherwise, use the probability that takes the first event into account.`, tex: `${f3(surprise(pThe))}+${three(surprise(pCatAnywhere))}\\approx ${three(surprise(pThe) + surprise(pCatAnywhere))}\\neq ${f3(surprise(theAndCat))}\\text{ bits}` },
     ];
   },
   crossEntropy() {
-    const sum = (q) => COUNTS.map((n, i) => `${n} × ${f3(surprise(q[i]))}`).join(" + "), tex = (q) => COUNTS.map((n, i) => `${n}\\times ${f3(surprise(q[i]))}`).join("+");
+    const sum = (q) => COUNTS.map((n, i) => `${n} × ${f3(surprise(q[i]))}`).join(" + "), parts = (q) => COUNTS.map((n, i) => f3(n * surprise(q[i]))).join("+");
     const avg = (q) => f3(crossEntropy(TRUE, q)), nats = (q) => f3(crossEntropy(TRUE, q, "nats"));
     return [
       { title: "One known answer", text: `You predict cat ½, dog ¼, mat ⅛ and sky ⅛, and the next word is dog. Look up what you gave to dog, ¼, and take its surprise: ${bits(surprise(TRUE[1]))}. Nothing else goes into the score.`, tex: `-\\log_2\\tfrac{1}{4}=${f3(surprise(TRUE[1]))}\\text{ bits}` },
-      { title: "All eight words, the total", text: `Keep the same prediction for all ${SEEN} words. Cat comes ${COUNTS[0]} times at ${bits(surprise(TRUE[0]))} each, dog ${COUNTS[1]} times at ${bits(surprise(TRUE[1]))}, and mat and sky once each at ${bits(surprise(TRUE[2]))}: ${sum(TRUE)} = ${totalBits(TRUE)} bits in total.`, tex: `${tex(TRUE)}=${totalBits(TRUE)}\\text{ bits}` },
+      { title: "All eight words, the total", text: `Keep the same prediction for all ${SEEN} words. Cat comes ${COUNTS[0]} times at ${bits(surprise(TRUE[0]))} each, dog ${COUNTS[1]} times at ${bits(surprise(TRUE[1]))}, and mat and sky once each at ${bits(surprise(TRUE[2]))}: ${sum(TRUE)} = ${totalBits(TRUE)} bits in total.`, tex: `${parts(TRUE)}=${totalBits(TRUE)}\\text{ bits}` },
       { title: "The average", text: `Divide the total by the ${SEEN} words: ${totalBits(TRUE)} ÷ ${SEEN} = ${avg(TRUE)} bits per word. In nats that’s about ${nats(TRUE)}. Your prediction matched the true shares exactly, so this is as good as it gets.`, tex: `\\tfrac{${totalBits(TRUE)}}{${SEEN}}=${avg(TRUE)}\\text{ bits}\\approx ${nats(TRUE)}\\text{ nats}` },
-      { title: "The same numbers in reverse", text: `Now somebody predicts cat ⅛, dog ⅛, mat ¼ and sky ½. The common words have become the expensive ones: ${sum(REVERSED)} = ${totalBits(REVERSED)} bits in total, and ${avg(REVERSED)} bits on average (about ${nats(REVERSED)} nats).`, tex: `\\tfrac{${tex(REVERSED)}}{${SEEN}}=\\tfrac{${totalBits(REVERSED)}}{${SEEN}}=${avg(REVERSED)}\\text{ bits}` },
+      { title: "The same numbers in reverse", text: `Now somebody predicts cat ⅛, dog ⅛, mat ¼ and sky ½. The common words have become the expensive ones: ${sum(REVERSED)} = ${totalBits(REVERSED)} bits in total, and ${avg(REVERSED)} bits on average (about ${nats(REVERSED)} nats).`, tex: `\\begin{gathered}${parts(REVERSED)}=${totalBits(REVERSED)}\\\\[4pt]\\tfrac{${totalBits(REVERSED)}}{${SEEN}}=${avg(REVERSED)}\\text{ bits}\\end{gathered}` },
       { title: "No opinion at all", text: `A third person gives every word ¼. Then every word costs ${bits(surprise(EQUAL[0]))}, whichever it is, so the average is ${avg(EQUAL)} bits (about ${nats(EQUAL)} nats). That beats the reversed list: a wrong opinion can be worse than none.`, tex: `-\\log_2\\tfrac{1}{4}=${avg(EQUAL)}\\text{ bits}` },
-      { title: "Compare the three", text: `In bits: ${avg(TRUE)} for the matching list, ${avg(EQUAL)} for the equal one and ${avg(REVERSED)} for the reversed one. Lower is better. Even the best one isn’t 0, and that’s no mistake in the prediction. After “the” the next word really is uncertain, and nobody can predict that away.`, tex: `${avg(TRUE)}<${avg(EQUAL)}<${avg(REVERSED)}` },
+      { title: "Compare the three", text: `In bits: ${avg(TRUE)} for the matching list, ${avg(EQUAL)} for the equal one and ${avg(REVERSED)} for the reversed one. Lower is better. Even the best one isn’t 0, and that’s no mistake in the prediction. After “the” the next word really is uncertain, and nobody can predict that away.`, tex: `${avg(TRUE)}<${avg(EQUAL)}<${avg(REVERSED)}\\text{ bits}` },
     ];
   },
 };

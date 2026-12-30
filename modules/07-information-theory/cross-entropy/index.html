@@ -154,7 +154,7 @@
       <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
       <p>Three people predict the word after “the”, and all three are scored on the same 8 invented words. Every score is in bits first, with nats beside it.</p>
       <div data-stepper="crossEntropy"></div>
-      <p>Mind the order of the steps. First take each surprise, then average. Suppose two tokens had been given ½ and ⅛. Their surprises are 1 and 3 bits, so the average is <span data-calc="trapRight">2</span> bits. If you average the two probabilities first and then take −log₂, you get about <span data-calc="trapWrong">1.678</span>, and that’s a different question.</p>
+      <p>Mind the order of the steps. First take each surprise, then average. Suppose two tokens had been given ½ and ⅛. Their surprises are 1 and 3 bits, so the average is <span data-calc="trapRight">2</span> bits. If you average the two probabilities first and then take −log₂, you get about <span data-calc="trapWrong">1.678</span> bits, and that’s a different question.</p>
       <div data-checks="predict"></div>
     </section>
 
@@ -164,7 +164,7 @@
       <p><strong>Compare like with like.</strong> Two scores can be compared only if they come from the same data and use the same unit. <span data-calc="ceMatch">1.75</span> bits and <span data-calc="ceMatchNats">1.213</span> nats look different, but they’re the same score.</p>
       <p><strong>Know the floor.</strong> A squared miss can go down to 0. Here the lowest average depends on how uncertain the outcome is. For our words it’s <span data-calc="ceMatch">1.75</span> bits, and no prediction gets below it. So “the score isn’t 0” doesn’t tell you that a model is bad.</p>
       <p><strong>Never say never.</strong> If you give an option 0 and it happens, there’s no finite score. Softmax helps here: it never gives exactly 0, apart from rounding in a computer.</p>
-      <p><strong>When it doesn’t fit.</strong> If the prediction is an amount, such as a price or a temperature, use a squared miss. And cross-entropy isn’t a distance between two lists, because swapping them changes the result. The equal list scored against our true shares costs <span data-calc="ceEqual">2</span> bits. Make the equal list the truth and our shares the prediction, and it’s <span data-calc="ceSwapped">2.25</span>.</p>
+      <p><strong>When it doesn’t fit.</strong> If the prediction is an amount, such as a price or a temperature, use a squared miss. And cross-entropy isn’t a distance between two lists, because swapping them changes the result. The equal list scored against our true shares costs <span data-calc="ceEqual">2</span> bits. Make the equal list the truth and our shares the prediction, and it’s <span data-calc="ceSwapped">2.25</span> bits.</p>
     </section>
 
     <section data-stage="how-to-arrive">

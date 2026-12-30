@@ -1144,7 +1144,7 @@
       "outcomes": [
         "Work out the surprise of an event from its probability, in bits or in nats",
         "Score predicted probabilities with cross-entropy, for one known answer or on average",
-        "Compare two sets of predictions, and say why the best score is not always 0"
+        "Compare two sets of predictions, and say why the best score is not always 0"
       ],
       "concepts": [
         {
