@@ -4,13 +4,13 @@
 // Usage: node tools/page-chrome.mjs --write | --check | --new <concept-id> [--script name.mjs] | --new <module-id>
 //   --write  brings the blocks on every page up to date (adds the markers when missing). It changes nothing else.
 //   --check  only reports (in verify --fast): blocks out of date, "Concept N of M" or the home syllabus not matching
-//            course.json, a link to a planned module or concept, and unfinished pages (empty stages, "todo:" comments).
+//            course.json, a planned module whose label differs from course.json, a link to a planned module or concept, and unfinished pages (empty stages, "todo:" comments).
 //   --new    writes one page skeleton for a concept, or a module's overview, that is already in course.json. Never overwrites.
 // 404.html shares none of these parts (it loads no other file), so it is not covered.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, posix } from "node:path";
-import { builtConcepts, builtModules, findConcept, findModule } from "../assets/js/course.mjs";
+import { builtConcepts, builtModules, findConcept, findModule, plannedLabel } from "../assets/js/course.mjs";
 import { headerHtml } from "../assets/js/header-html.mjs";
 import { insertTop } from "./lesson-top.mjs";
 import { textOf } from "./lib/html-text.mjs";
@@ -34,7 +34,7 @@ const conceptCount = (n) => `${n} concept${n === 1 ? "" : "s"}`;
 export function outlineHtml(course, { path, module = null, concept = null }) {
   const items = course.modules.flatMap((m, i) => {
     const label = `${i} · ${esc(m.title)}`;
-    if (m.status !== "built") return [`    <li><span class="soon">${label}</span></li>`];
+    if (m.status !== "built") return [`    <li><span class="soon"><span>${label}</span> <span class="outline-soon">${esc(plannedLabel(course, m))}</span></span></li>`];
     if (m.id !== module?.id) return [`    <li><a href="${rel(path, m.path)}">${label}</a></li>`];
     return [
       "    <li>",
@@ -132,6 +132,29 @@ export function checkSyllabus(html, course) {
   }
   if (!problems.length && got.join() !== builtModules(course).map(row).join()) problems.push("index.html: the syllabus has extra rows or is out of order");
   return problems;
+}
+
+/** The words for planned modules live only in course.json (plannedLabels): each planned module names one that exists. */
+export function checkLabelKeys(course) {
+  const labels = course.plannedLabels ?? {};
+  const problems = ["soon", ...Object.keys(labels)].filter((k) => typeof labels[k] !== "string" || !labels[k].trim()).map((k) => `data/course.json: plannedLabels has no text for "${k}"`);
+  for (const m of course.modules) if (m.status !== "built" && !Object.hasOwn(labels, m.plannedLabel ?? "")) problems.push(`data/course.json: ${m.id} is planned, so its plannedLabel must be one of ${Object.keys(labels).join(", ")} (got ${JSON.stringify(m.plannedLabel)})`);
+  return [...new Set(problems)];
+}
+
+/** The home page's hand-written cards: each planned module shows exactly the label course.json gives it. */
+export function checkHomeLabels(html, course) {
+  return course.modules.flatMap((m, i) => {
+    if (m.status === "built") return [];
+    const card = [...html.matchAll(/<div class="module-card soon">[\s\S]*?<\/div>/g)].map((x) => x[0]).find((x) => x.includes(`<span class="num">Module ${i}</span>`));
+    const got = card?.match(/<span class="module-card-meta">([^<]*)<\/span>/)?.[1] ?? "nothing", want = esc(plannedLabel(course, m));
+    return got === want ? [] : [`index.html: the card of ${m.id} says "${got}", course.json gives "${want}"`];
+  });
+}
+
+/** No script may carry its own copy of a label: the outline, the switcher and the home page read it from course.json. */
+export function checkScriptLabels(file, source, course) {
+  return Object.values(course.plannedLabels).filter((l) => source.includes(l)).map((l) => `${file}: contains the text "${l}"; use plannedLabel() from assets/js/course.mjs`);
 }
 
 /** Nothing may link into a planned module, or to a planned concept. */
@@ -348,7 +371,7 @@ export function checkPage(html, course, page, exists) {
   return [
     ...checkChrome(html, course, page),
     ...checkPlannedLinks(html, course, page),
-    ...(page.module ? [] : checkSyllabus(html, course)),
+    ...(page.module ? [] : [...checkSyllabus(html, course), ...checkHomeLabels(html, course)]),
     ...(page.concept ? checkPosition(html, page) : []),
     ...(page.concept || page.module?.status === "built" ? checkFinished(html, course, page, exists) : []),
   ];
@@ -371,7 +394,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log(`wrote ${file}\n--check lists what is left to fill in.`);
     } catch (e) { console.error(`✗ ${e.message}`); process.exit(1); }
   } else if (["--write", "--check"].includes(mode) && id === undefined) {
-    const problems = [];
+    const problems = checkLabelKeys(course);
+    if (problems.length) { console.error(problems.map((p) => `✗ ${p}`).join("\n")); process.exit(1); }
+    for (const f of readdirSync(join(root, "assets/js"))) if (/\.m?js$/.test(f)) problems.push(...checkScriptLabels(`assets/js/${f}`, read(`assets/js/${f}`), course));
     let written = 0;
     const pages = pagesOf(course, exists);
     for (const page of pages) {

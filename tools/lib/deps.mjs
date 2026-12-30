@@ -115,8 +115,8 @@ export function e2eFor(pages) {
   const names = new Set();
   if (kinds.size) names.add("numbers").add("markup");   // float noise, and raw markup or leaked values, on every rendered page
   if (kinds.has("concept")) ["e2e-structure", "e2e-redirects", "e2e-lesson-nav", "e2e-first-hint", "e2e-a11y-names", "e2e-symbols", "e2e-widget-inputs", "e2e-readout", "e2e-widgets", "e2e-checks", "e2e-quiz", "e2e-answer-boxes"].forEach((n) => names.add(n));
-  if (kinds.has("overview")) ["e2e-structure", "e2e-lesson-nav", "e2e-switcher"].forEach((n) => names.add(n));
-  if (kinds.has("home")) ["e2e-structure", "e2e-nav", "e2e-progress-menu"].forEach((n) => names.add(n));
+  if (kinds.has("overview")) ["e2e-structure", "e2e-lesson-nav", "e2e-switcher", "e2e-planned-labels"].forEach((n) => names.add(n));
+  if (kinds.has("home")) ["e2e-structure", "e2e-nav", "e2e-progress-menu", "e2e-planned-labels"].forEach((n) => names.add(n));
   if (kinds.has("404")) names.add("e2e-404");
   if (kinds.size) names.add("e2e-theme");   // every page has the theme toggle (or, for 404, the inline theme)
   return names;

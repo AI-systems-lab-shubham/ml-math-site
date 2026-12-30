@@ -62,14 +62,14 @@ for (const w of [375, 1280]) {
     links: li.querySelectorAll(":scope > .msw-head a, :scope > .msw-head > a").length,
     allLinks: li.querySelectorAll("a").length,
     toggle: (() => { const t = li.querySelector(".msw-toggle"); return t ? { nested: !!t.closest("a"), siblingOfLink: t.parentElement === li.querySelector(".msw-link")?.parentElement, expanded: t.getAttribute("aria-expanded"), controls: t.getAttribute("aria-controls"), controlsExists: !!document.getElementById(t.getAttribute("aria-controls")), name: t.getAttribute("aria-label"), listHidden: document.getElementById(t.getAttribute("aria-controls"))?.hidden } : null; })(),
-    soon: /Coming soon/.test(li.textContent),
+    soon: li.querySelector(".outline-soon")?.textContent ?? null,
     firstHref: li.querySelector(".msw-link")?.getAttribute("href") ?? null,
     current: li.querySelector("a[aria-current]")?.dataset.switchCid ?? null,
   })));
   check(dom.length === course.modules.length, `@${w}: one row per module in course.json (${dom.length} of ${course.modules.length})`);
   const plannedRows = dom.filter((d) => d.planned);
   check(plannedRows.length === noBuilt.length, `@${w}: ${noBuilt.length} modules without built concepts are shown as planned rows (got ${plannedRows.length})`);
-  for (const r of plannedRows) check(r.allLinks === 0 && r.soon && r.toggle === null, `@${w}: "${r.raw.trim()}" is Coming soon and is not a link (links ${r.allLinks})`);
+  for (const [k, r] of plannedRows.entries()) check(r.allLinks === 0 && r.soon === course.plannedLabels[noBuilt[k].plannedLabel] && r.toggle === null, `@${w}: "${r.raw.trim()}" says "${course.plannedLabels[noBuilt[k].plannedLabel]}" (got "${r.soon}") and is not a link (links ${r.allLinks})`);
   const live = dom.filter((d) => !d.planned);
   check(live.length === withBuilt.length, `@${w}: ${withBuilt.length} modules with built concepts have link rows`);
   for (const r of live) {

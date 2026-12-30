@@ -8,6 +8,12 @@ export function builtConcepts(module) {
   return module.status === "built" ? module.concepts.filter((c) => c.status === "built") : [];
 }
 
+// The words beside a planned module or concept. They are written once, in plannedLabels at the top of course.json; a module picks
+// one with "plannedLabel", and anything without that uses "soon".
+export function plannedLabel(course, item) {
+  return course.plannedLabels?.[item.plannedLabel ?? "soon"] ?? "";   // a browser may still hold an older course.json
+}
+
 // The Previous / Up next chain: built concepts of built modules, in course order.
 export function chain(course) {
   return builtModules(course).flatMap((m) => builtConcepts(m).map((c) => ({ ...c, moduleId: m.id })));

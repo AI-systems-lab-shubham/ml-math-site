@@ -48,6 +48,7 @@ const ALL_STEPS = [
   { name: "e2e-redirects", cmd: ["node", "tests/e2e/redirects.mjs"], browser: true },
   { name: "e2e-glossary-links", cmd: ["node", "tests/e2e/glossary-links.mjs"], browser: true },
   { name: "e2e-switcher", cmd: ["node", "tests/e2e/module-switcher.mjs"], browser: true },
+  { name: "e2e-planned-labels", cmd: ["node", "tests/e2e/planned-labels.mjs"], browser: true },
   { name: "e2e-readout", cmd: ["node", "tests/e2e/widget-readout.mjs"], browser: true },
   { name: "e2e-widgets", cmd: ["node", "tests/e2e/widgets-lazy.mjs"], browser: true, pagesArg: true },
   { name: "e2e-measure", cmd: ["node", "tests/e2e/measure-widgets.mjs"], browser: true },

@@ -1,9 +1,9 @@
 // Module switcher inside "On this page": a secondary button labelled "Module › Card" that opens, inline, a list of
 // every module read from course.json. Each module row is a link to the module's overview page plus a separate chevron
 // button (a sibling of the link, never inside it) that shows or hides its concepts. Modules with no built concepts
-// are "Coming soon" and are not links. Status icons are display-only.
+// show their label from course.json and are not links. Status icons are display-only.
 import { hrefTo, stateIcon } from "./shell.mjs";
-import { builtConcepts } from "./course.mjs";
+import { builtConcepts, plannedLabel } from "./course.mjs";
 import { stateLabel } from "./state-icons.mjs";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -19,7 +19,7 @@ export function createModuleSwitch({ course, moduleId, progress }) {
   const rows = modules.map(({ m, i, built }) => {
     const num = `<span class="msw-num" aria-hidden="true">${i}</span><span class="sr-only">Module ${i}: </span>`;
     if (m.status !== "built" || built.length === 0) {
-      return `<li class="msw-module is-planned"><div class="msw-head"><span class="msw-soon-title">${num}${esc(m.title)}</span><span class="outline-soon">Coming soon</span></div></li>`;
+      return `<li class="msw-module is-planned"><div class="msw-head"><span class="msw-soon-title">${num}${esc(m.title)}</span><span class="outline-soon">${esc(plannedLabel(course, m))}</span></div></li>`;
     }
     const open = m.id === moduleId;
     const concepts = built.map((c) => `<li><a href="${href(c)}" data-switch-cid="${c.id}"><span class="msw-state" data-switch-state="${c.id}" aria-hidden="true"></span><span class="msw-title">${esc(c.title)}</span><span class="sr-only" data-switch-sr="${c.id}"></span></a></li>`).join("");

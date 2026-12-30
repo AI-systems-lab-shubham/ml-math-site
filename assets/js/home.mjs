@@ -1,6 +1,6 @@
 // Course home page: hero with Start / Resume, outcomes, syllabus accordion, how it works, Export / Import.
 import { initShell, hrefTo, stateIcon, ringSvg } from "./shell.mjs";
-import { builtConcepts, findConcept, totalMinutes } from "./course.mjs";
+import { builtConcepts, findConcept, plannedLabel, totalMinutes } from "./course.mjs";
 import { teaserMatVec } from "./linalg-math.mjs";
 import { stateLabel } from "./state-icons.mjs";
 
@@ -91,7 +91,7 @@ if (shell) {
       const avail = p.planned ? `${p.total} of ${p.all} concepts available` : `${p.total} concepts`;
       const rows = m.concepts.map((c) => c.status === "built"
         ? `<li><a href="${hrefTo(c.path)}"><span class="outline-state state-${progress.status(c.id)}" data-state-of="${c.id}">${stateIcon(progress.status(c.id))}<span class="sr-only">${stateLabel(progress.status(c.id))}: </span></span><span class="syllabus-concept">${esc(c.title)}</span><span class="syllabus-min">${c.minutes}\u00a0min</span></a></li>`
-        : `<li class="syllabus-soon"><span class="outline-state">${stateIcon("new")}</span><span class="syllabus-concept">${esc(c.title)}</span><span class="outline-soon">Coming soon</span></li>`).join("");
+        : `<li class="syllabus-soon"><span class="outline-state">${stateIcon("new")}</span><span class="syllabus-concept">${esc(c.title)}</span><span class="outline-soon">${esc(plannedLabel(course, c))}</span></li>`).join("");
       return `<li><details data-module="${m.id}"${open}><summary><span class="chev" aria-hidden="true"></span><span class="syllabus-name">Module ${i}: ${esc(m.title)}</span>
         <span class="syllabus-meta" data-syl-meta="${m.id}" data-avail="${esc(avail)}">${avail} · ${p.done} complete ${ringSvg(p.percent)}</span></summary>
         <p class="syllabus-summary">${esc(m.summary)}</p><ul class="syllabus-rows">${rows}</ul></details></li>`;

@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { headerHtml, headerInner } from "../assets/js/header-html.mjs";
 import {
   STAGES, startOf, endOf, writeChrome, stripMarkers, checkChrome, checkPosition, checkSyllabus, checkPlannedLinks,
-  checkFinished, checkPage, pagesOf, newPage, breadcrumbHtml, outlineHtml,
+  checkFinished, checkPage, checkLabelKeys, checkHomeLabels, checkScriptLabels, pagesOf, newPage, breadcrumbHtml, outlineHtml,
 } from "../tools/page-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -103,13 +103,33 @@ test("home syllabus: a missing module, a wrong status, a stale title and a wrong
   assert.match(checkSyllabus(html, built)[0], /missing m99/);
 });
 
+test("planned labels: Modules 8 and 9 are for later, Module 10 is coming soon, and every page's outline says so", () => {
+  const label = (id) => course.plannedLabels[course.modules.find((m) => m.id === id).plannedLabel];
+  assert.deepEqual(["m08", "m09", "m10"].map(label), ["Going deeper (later)", "Going deeper (later)", "Coming soon"]);
+  for (const p of pages) {
+    const got = [...read(fileOf(p)).matchAll(/<span class="soon"><span>(\d+) · [^<]*<\/span> <span class="outline-soon">([^<]*)<\/span><\/span>/g)].map((x) => [x[1], x[2]]);
+    assert.deepEqual(got, [["8", "Going deeper (later)"], ["9", "Going deeper (later)"], ["10", "Coming soon"]], fileOf(p));
+  }
+});
+test("planned labels: a different label on a home card, in an outline, in a script or in course.json is caught", () => {
+  const html = written(home), later = course.plannedLabels.later;
+  assert.deepEqual(checkHomeLabels(html, course), []); assert.deepEqual(checkLabelKeys(course), []);
+  assert.match(checkPage(change(html, `module-card-meta">${later}`, 'module-card-meta">Coming soon'), course, home, exists).join(), /card of m08 says "Coming soon"/);
+  assert.match(checkChrome(change(html, `outline-soon">${later}`, 'outline-soon">Coming soon'), course, home)[0], /do not match data\/course\.json/);
+  const renamed = structuredClone(course); renamed.plannedLabels.later = "Later";
+  assert.equal(checkHomeLabels(html, renamed).length, 2); assert.equal(checkChrome(html, renamed, home).length, 1);
+  assert.match(checkScriptLabels("x.mjs", "a `Coming soon` b", course)[0], /use plannedLabel/); assert.deepEqual(checkScriptLabels("x.mjs", "a b", course), []);
+  const bad = structuredClone(course); bad.modules.find((m) => m.id === "m10").plannedLabel = "never"; assert.match(checkLabelKeys(bad)[0], /m10/);
+  const none = structuredClone(course); delete none.plannedLabels; assert.ok(checkLabelKeys(none).length > 0);
+});
+
 // ---------------------------------------------------------------------------
 // A made-up module at the end of the course, planned and built (so these tests do not depend on what the real one holds).
 // ---------------------------------------------------------------------------
 const ID = "m99-derivative";
 const N = course.modules.length;   // its number
 function withModule({ module: ms, concept: cs }) {
-  const next = structuredClone(course), m = { id: "m99", title: "Made-up calculus", path: "modules/99-made-up/", summary: "Slopes & more.", prerequisites: [] };
+  const next = structuredClone(course), m = { id: "m99", plannedLabel: "soon", title: "Made-up calculus", path: "modules/99-made-up/", summary: "Slopes & more.", prerequisites: [] };
   next.modules.push(m);
   Object.assign(m, { status: ms, outcomes: ["Read a derivative as a slope"], minutes: cs === "built" ? 10 : 0 });
   m.concepts = [
@@ -131,7 +151,7 @@ const fill = (html) => {
 test("planned: every page names the module as plain text, and nothing links to it", () => {
   for (const p of pagesOf(planned, exists)) {
     const html = written(p, planned);
-    assert.match(html, new RegExp(`<li><span class="soon">${N} · Made-up calculus</span></li>`), fileOf(p));
+    assert.match(html, new RegExp(`<li><span class="soon"><span>${N} · Made-up calculus</span> <span class="outline-soon">${course.plannedLabels.soon}</span></span></li>`), fileOf(p));
     assert.deepEqual(checkPlannedLinks(html, planned, p), [], fileOf(p));
     assert.doesNotMatch(html, /href="[^"]*99-made-up/, fileOf(p));
   }

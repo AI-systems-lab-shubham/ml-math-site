@@ -126,11 +126,11 @@ for (const w of [375, 1280]) for (const m of built) {
     await ctx.close();
   }
 }
-// The home page still shows every module, planned ones not as links: Modules 8 and 9 say "Going deeper (later)" (docs/CORE-PLAN.md, section 7), any other says "Coming soon".
+// The home page still shows every module, planned ones not as links, each with its label from course.json.
 {
   const { ctx, page } = await open(1280, "index.html");
   const o = await page.evaluate(() => ({ cards: document.querySelectorAll(".module-card").length, links: document.querySelectorAll("a.module-card").length, soon: [...document.querySelectorAll(".module-card.soon")].map((c) => [c.querySelector(".num").textContent, c.querySelector(".module-card-meta").textContent]) }));
-  const labels = course.modules.flatMap((m, i) => (m.status === "built" ? [] : [[`Module ${i}`, ["m08", "m09"].includes(m.id) ? "Going deeper (later)" : "Coming soon"]]));
+  const labels = course.modules.flatMap((m, i) => (m.status === "built" ? [] : [[`Module ${i}`, course.plannedLabels[m.plannedLabel]]]));
   check(o.cards === course.modules.length && o.links === built.length && JSON.stringify(o.soon) === JSON.stringify(labels), `home: ${course.modules.length} module cards, ${built.length} links, the rest labelled ${JSON.stringify(labels)} (got ${o.cards}/${o.links}, ${JSON.stringify(o.soon)})`);
   await ctx.close();
 }

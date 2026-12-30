@@ -62,10 +62,11 @@ function surpriseWidget(host) {
 const TRUE = WORDS.map(pOf), REVERSED = [...TRUE].reverse(), EQUAL = WORDS.map(() => 1 / WORDS.length);   // the invented shares after “the”, and two other predictions
 const COUNTS = WORDS.map((w) => BAG[w]), SEEN = COUNTS.reduce((s, n) => s + n, 0);
 const totalBits = (q) => COUNTS.reduce((s, n, i) => s + n * surprise(q[i]), 0);
+const BARS_NARROW = "96 24 448 364";   // MIDDLE_VIEW without the empty strips above and below the bars; site.css gives the drawing the same shape
 function crossEntropyWidget(host) {
   const g = widgetShell({
     title: "Your prediction against the true shares",
-    narrowViewBox: MIDDLE_VIEW,
+    narrowViewBox: BARS_NARROW,
     description: "Four upright bars on a scale from 0 to 1, one each for cat, dog, mat and sky. The height of a bar is the probability you predict for that word, and the number is written above it. A dashed ochre frame around each bar shows how often the word really comes: one half, one quarter, one eighth and one eighth. Giving one word more parts makes its bar grow and the other three shrink. The average surprise in bits and in nats, and the lowest average possible, are written below.",
   });
   const parts = WORDS.map(() => 1);   // equal predictions: 2 bits, not the Predict answer

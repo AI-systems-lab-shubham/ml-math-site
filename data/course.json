@@ -1,6 +1,10 @@
 {
   "title": "The maths behind machine learning",
   "promise": "Learn it alone, then explain it to someone else.",
+  "plannedLabels": {
+    "soon": "Coming soon",
+    "later": "Going deeper (later)"
+  },
   "modules": [
     {
       "id": "m00",
@@ -1205,6 +1209,7 @@
       "title": "When models meet data",
       "path": "modules/08-models-meet-data/",
       "status": "planned",
+      "plannedLabel": "later",
       "summary": "Loss, maximum likelihood, overfitting and validation.",
       "minutes": 0,
       "prerequisites": [
@@ -1220,6 +1225,7 @@
       "title": "Models",
       "path": "modules/09-models/",
       "status": "planned",
+      "plannedLabel": "later",
       "summary": "Linear regression, PCA, mixtures and classifiers.",
       "minutes": 0,
       "prerequisites": [
@@ -1233,6 +1239,7 @@
       "title": "Capstone: a tiny language model",
       "path": "modules/10-capstone/",
       "status": "planned",
+      "plannedLabel": "soon",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
       "minutes": 0,
       "prerequisites": [

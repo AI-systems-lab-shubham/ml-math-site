@@ -1,6 +1,6 @@
 // Page shell: course outline (rail from 900px, drawer below), header, and the saved progress checklist.
 import { createProgress } from "./progress.mjs";
-import { chain, builtConcepts, totalMinutes } from "./course.mjs";
+import { chain, builtConcepts, plannedLabel, totalMinutes } from "./course.mjs";
 import { STATUSES } from "./progress.mjs";
 import { stateIcon, stateLabel, statusButtonName } from "./state-icons.mjs";
 import { createStatusMenu } from "./status-menu.mjs";
@@ -165,12 +165,12 @@ function buildOutline(shell) {
   const modules = course.modules.map((m, i) => {
     const num = `<span class="outline-mod-num" aria-hidden="true">${i}</span><span class="sr-only">Module ${i}: </span>`;
     if (m.status !== "built") {
-      return `<li class="outline-module is-planned"><div class="outline-planned"><span class="outline-planned-title">${num}${esc(m.title)}</span><span class="outline-soon">Coming soon</span></div></li>`;
+      return `<li class="outline-module is-planned"><div class="outline-planned"><span class="outline-planned-title">${num}${esc(m.title)}</span><span class="outline-soon">${esc(plannedLabel(course, m))}</span></div></li>`;
     }
     const open = m.id === moduleId;
     const rows = m.concepts.map((c) => c.status === "built"
       ? `<li class="outline-row"><button type="button" class="outline-state-btn" data-status-of="${c.id}" aria-haspopup="menu" aria-expanded="false" aria-describedby="ol-${c.id}"></button><a id="ol-${c.id}" href="${hrefTo(c.path)}" data-cid="${c.id}"><span class="outline-title">${esc(c.title)}</span></a></li>`
-      : `<li><span class="outline-disabled" aria-disabled="true"><span class="outline-state">${stateIcon("not-started")}</span><span class="outline-title">${esc(c.title)}</span><span class="outline-soon">Coming soon</span></span></li>`).join("");
+      : `<li><span class="outline-disabled" aria-disabled="true"><span class="outline-state">${stateIcon("not-started")}</span><span class="outline-planned-text"><span class="outline-title">${esc(c.title)}</span> <span class="outline-soon">${esc(plannedLabel(course, c))}</span></span></span></li>`).join("");
     return `<li class="outline-module"><div class="outline-mod-head">
       <button type="button" class="outline-mod-toggle" aria-expanded="${open}" aria-controls="ol-sub-${m.id}" aria-label="Concepts in ${esc(m.title)}"><span class="chev" aria-hidden="true"></span></button>
       <a class="outline-mod-link" href="${hrefTo(m.path)}" data-module-link="${m.id}"${onOverview && open ? ' aria-current="page"' : ""}><span class="outline-mod-title">${num}${esc(m.title)}</span><span class="outline-mod-progress" data-mod-progress="${m.id}"></span></a></div>
