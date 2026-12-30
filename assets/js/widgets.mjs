@@ -340,10 +340,15 @@ export function mountSpotIt(host, { seed = 0, onAttempt = () => {} } = {}) {
   });
 }
 
-/** Explain it back: write first, then reveal a model answer to compare. */
+/** Explain it back: write first, then reveal a model answer to compare. The note says that the text is not kept; the CSS reserves its space until
+ *  `is-ready` is set. */
 export function mountExplain(host) {
   const area = host.querySelector("textarea");
   const model = host.querySelector(".model-answer");
+  const note = html("p", { class: "explain-note muted", id: `${area.id}-note`, text: "This text isn’t saved. It’s gone once you leave the page." });
+  area.after(note);
+  area.setAttribute("aria-describedby", note.id);
+  host.classList.add("is-ready");
   host.querySelector("[data-reveal]").addEventListener("click", () => {
     if (area.value.trim() === "") { area.focus(); return; }
     model.hidden = false;

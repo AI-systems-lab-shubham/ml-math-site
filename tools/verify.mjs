@@ -53,6 +53,7 @@ const ALL_STEPS = [
   { name: "e2e-measure", cmd: ["node", "tests/e2e/measure-widgets.mjs"], browser: true },
   { name: "e2e-checks", cmd: ["node", "tests/e2e/checks.mjs"], browser: true },
   { name: "e2e-quiz", cmd: ["node", "tests/e2e/quiz.mjs"], browser: true },
+  { name: "e2e-answer-boxes", cmd: ["node", "tests/e2e/answer-boxes.mjs"], browser: true },
   { name: "e2e-404", cmd: ["node", "tests/e2e/404.mjs"], browser: true },
   { name: "e2e-theme", cmd: ["node", "tests/e2e/theme.mjs"], browser: true },
   { name: "ui", cmd: ["node", "tools/ui-verify.mjs"], browser: true, ui: true },
