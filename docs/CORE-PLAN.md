@@ -189,6 +189,14 @@ No copies are kept in the repository.
 | Radford et al., 2018, "Improving Language Understanding by Generative Pre-Training" | cdn.openai.com | §3.1, §4.1 (model specifications) |
 | Brown et al., 2020, "Language Models are Few-Shot Learners" | arXiv:2005.14165 | abstract, Table 2.1, Appendix B |
 
+Opened on 2026-12-30, for claims first written from memory:
+
+| Source | Opened from | Read |
+|---|---|---|
+| Kingma and Ba, 2015, "Adam: A Method for Stochastic Optimization" | arXiv:1412.6980 | §1, §2, §2.1, Algorithm 1 |
+| Vaswani et al., 2017, "Attention Is All You Need" | arXiv:1706.03762 | §5.1 |
+| FIDE Rating Regulations effective from 1 March 2024 | handbook.fide.com/chapter/B022024 | 8.1, 8.3 |
+
 ## 5. Maths and tests first
 
 | File | Functions |

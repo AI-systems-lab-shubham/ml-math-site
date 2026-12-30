@@ -147,7 +147,7 @@
         <li>A pie chart of how people travel to work: one slice per way of travelling, and the slices fill the circle.</li>
         <li>A photo app that says “cat 90%, fox 7%, dog 3%”. It has a fixed list of answers and has divided its confidence between them.</li>
         <li>A prize wheel with sectors of different sizes. One spin draws one option from the distribution.</li>
-        <li>Elo ratings in chess. The gap between two ratings is turned into an expected result. Raise both ratings by 100 and the forecast stays the same.</li>
+        <li>Chess ratings. The world chess federation turns the gap between two ratings into an expected score. Ratings of 1500 and 1600 give the same forecast as 2000 and 2100: only the difference matters, as it does for softmax scores.</li>
       </ul>
       <p class="recognise"><strong>Recognition rule.</strong> One pick from a fixed list, with a chance for each option: that’s a categorical distribution. If the chances were made from scores that could be any size, look for a softmax.</p>
       <div data-checks="spot"></div>

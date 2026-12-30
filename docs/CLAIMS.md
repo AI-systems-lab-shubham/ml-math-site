@@ -286,7 +286,7 @@ All computed numbers come from `assets/js/probability-math.mjs` and are covered 
 - Softmax · tag Motivated: other rising, positive maps also give valid probabilities; another base is the same as rescaling the scores · Mathematics; the rescaling is in Test: "numbers quoted on the card…".
 - Softmax · LLM: in the original Transformer a softmax converts the decoder’s output to next-token probabilities · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.4. Checked.
 - Softmax · LLM: sampling draws a token according to those probabilities; about 61 in 100 for a probability of 0.61 · Definition of sampling. No claim about how any named system chooses its tokens.
-- Softmax · Elo ratings turn the gap between two ratings into an expected result, so adding 100 to both changes nothing · Standard definition of the Elo expected score. Verify.
+- Softmax · the chess federation turns the difference between two ratings into a scoring probability, so 1500 and 1600 give the same forecast as 2000 and 2100 · Source: FIDE Rating Regulations effective from 1 March 2024, handbook.fide.com/chapter/B022024, 8.1.2 (table: a difference of 99–106 gives 0.64 and 0.36) and 8.3.1–8.3.2. Checked 2026-12-30. The card does not say that it holds for every pair: since 1 October 2025 differences above 400 are capped for players below 2650.
 - Softmax · everyday examples (travel pie chart, photo app, prize wheel) · Conceptual; the photo app’s percentages are invented.
 
 ## Module 6
@@ -307,8 +307,8 @@ All computed numbers come from `assets/js/optimisation-math.mjs` and `assets/js/
 - Gradient descent · ten values for each of 100 weights makes 10¹⁰⁰ combinations · Arithmetic.
 - Gradient descent · LLM: in the simplest version each weight changes by an amount proportional to its slope, downhill · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, pp. 534–535. Checked.
 - Gradient descent · LLM: the original Transformer was trained with the Adam optimizer · Source: Vaswani et al., 2017, arXiv:1706.03762, §5.3. Checked.
-- Gradient descent · LLM: Adam starts from the gradient and uses running averages of recent gradients to set a separate step for each weight · Source: Kingma and Ba, 2015, "Adam: A Method for Stochastic Optimization", arXiv:1412.6980. Cited from memory. Verify.
-- Gradient descent · LLM: each update uses the gradient from only a part of the training text · Source: Vaswani et al., 2017, §5.1 (training batches). Cited from memory. Verify.
+- Gradient descent · LLM: Adam starts from the gradient, keeps running averages of the slope and of the slope squared for each weight, and uses them to set a separate step for each weight · Source: Kingma and Ba, 2015, "Adam: A Method for Stochastic Optimization", arXiv:1412.6980, §1 ("individual adaptive learning rates for different parameters"), §2 and Algorithm 1. Checked 2026-12-30.
+- Gradient descent · LLM: the original Transformer’s English–German data had about 4.5 million sentence pairs, taken in batches of about 25,000 source and 25,000 target tokens · Source: Vaswani et al., 2017, arXiv:1706.03762, §5.1. Checked 2026-12-30. That a gradient from one batch is an estimate: Kingma and Ba, 2015, §2 (random subsamples, "minibatches"). Checked 2026-12-30. No claim is made about other language models.
 - Gradient descent · everyday examples (binoculars, soup, picture, stream, shower) · Conceptual; no numbers claimed.
 - Learning rate · with b held at 1 the total squared miss is 4(w − 2)², with slope 8(w − 2) · Test: "with b held at 1…".
 - Learning rate · from w = 1: 0.01 gives 1.08, 1.15; 0.1 gives 1.8, 1.96; 0.25 gives 3, 1; 0.3 gives 3.4, 0.04, with the totals shown · Test: "the four rates from w = 1…".
@@ -317,6 +317,6 @@ All computed numbers come from `assets/js/optimisation-math.mjs` and `assets/js/
 - Learning rate · for the average the limit doubles to 0.5; with b moving too, 0.2 blows up on the total · Test: "the limit belongs to the curve…", "with b moving too…".
 - Learning rate · LLM: the original Transformer raised its rate linearly for the first 4,000 steps, then lowered it in proportion to the inverse square root of the step number · Source: Vaswani et al., 2017, arXiv:1706.03762, §5.3, Eq. 3. Checked.
 - Learning rate · LLM: from step 4,000 to step 16,000 that rate halves · Arithmetic from the same equation: √(4,000 ÷ 16,000) = ½. Test: "the Transformer schedule…".
-- Learning rate · LLM: Adam rescales the gradient before the rate is applied, so its rates cannot be compared with ours · Source: Kingma and Ba, 2015, arXiv:1412.6980. Cited from memory. Verify.
+- Learning rate · LLM: in Adam the rate multiplies a running average of the gradient divided by the square root of a running average of its square, not the gradient itself, so its rates cannot be compared with ours · Source: Kingma and Ba, 2015, arXiv:1412.6980, Algorithm 1 and §2.1 (steps do not change when the gradients are rescaled). Checked 2026-12-30.
 - Learning rate · people try several rates a few times apart and watch the loss · Common practice; no source claimed.
 - Learning rate · everyday examples (guitar, bread, radiator, steering) · Conceptual; no numbers claimed.

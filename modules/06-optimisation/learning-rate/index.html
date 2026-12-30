@@ -194,7 +194,7 @@
       <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
       <p>The original Transformer didn’t use one fixed learning rate. Its authors raised the rate in equal amounts for the first 4,000 training steps. After that they lowered it in proportion to 1 divided by the square root of the step number (Vaswani et al., 2017, section 5.3, equation 3). The rising part is called warm-up.</p>
       <p>What does the second part mean in numbers? Between step 4,000 and step 16,000 the step number becomes 4 times as large. The square root of 4 is 2, so the rate is halved.</p>
-      <div class="callout simplified"><p><strong>Simplified.</strong> That model was trained with Adam, which rescales the gradient before the rate is applied. So its rates can’t be compared with our 0.1, and our limit of 0.25 says nothing about it. What carries over is the question of how far to go in each step.</p></div>
+      <div class="callout simplified"><p><strong>Simplified.</strong> That model was trained with Adam, which doesn’t multiply the rate by the gradient itself. It multiplies it by a running average of the gradient, divided by a measure of how large recent gradients were (Kingma and Ba, 2015). So its rates can’t be compared with our 0.1, and our limit of 0.25 says nothing about it. What carries over is the question of how far to go in each step.</p></div>
       <div data-checks="explain"></div>
     </section>
 

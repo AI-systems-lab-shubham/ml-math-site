@@ -188,8 +188,8 @@
     <section data-stage="in-an-llm">
       <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
       <p>Training a network repeats two moves. <a href="../../04-vector-calculus/backpropagation/">Backpropagation</a> finds the slope of the loss for every weight, and then an update rule changes all the weights at once. In the simplest version described by Rumelhart, Hinton and Williams (1986), each weight moves against its own slope by an amount proportional to that slope. That’s the rule you’ve used here.</p>
-      <p>The original Transformer was trained with the Adam optimizer (Vaswani et al., 2017, section 5.3). Adam starts from the gradient too. It also keeps running averages of recent gradients and uses them to set a separate step for each weight.</p>
-      <div class="callout simplified"><p><strong>Simplified.</strong> Our loss has two inputs and looks at all of its data, two points, at every step. A language model has far more weights and far more text, so each update uses the gradient from only a part of the text. That gradient is an estimate, and the walk is less smooth than ours.</p></div>
+      <p>The original Transformer was trained with the Adam optimizer (Vaswani et al., 2017, section 5.3). Adam starts from the gradient too. It also keeps two running averages for each weight, one of its slope and one of the slope squared, and uses them to set a separate step for each weight (Kingma and Ba, 2015).</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our loss has two inputs and looks at all of its data, two points, at every step. The original Transformer learned to translate from English to German with about 4.5 million sentence pairs, and it took them in batches of about 25,000 tokens per language (Vaswani et al., 2017, section 5.1). A gradient from one batch is an estimate of the gradient for all the text, so the walk is less smooth than ours.</p></div>
       <div data-checks="explain"></div>
     </section>
 
