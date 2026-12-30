@@ -1135,13 +1135,70 @@
       "title": "Information theory",
       "path": "modules/07-information-theory/",
       "status": "planned",
-      "summary": "Surprise, entropy, cross-entropy and KL divergence.",
+      "summary": "Surprise and cross-entropy: how much a result tells you, and how to score predictions that are lists of chances.",
       "minutes": 0,
       "prerequisites": [
-        "m05"
+        "m05",
+        "m06"
       ],
-      "outcomes": [],
-      "concepts": []
+      "outcomes": [
+        "Work out the surprise of an event from its probability, in bits or in nats",
+        "Score predicted probabilities with cross-entropy, for one known answer or on average",
+        "Compare two sets of predictions, and say why the best score is not always 0"
+      ],
+      "concepts": [
+        {
+          "id": "m07-surprise",
+          "title": "Surprise",
+          "anchor": "concept-surprise",
+          "path": "modules/07-information-theory/surprise/",
+          "size": "full",
+          "minutes": 13,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Compute a [[surprise|surprise]], −log p, in [[bits|bit]] and in [[nats|nat]]",
+            "Explain why the surprises of [[independent|independent]] events add up",
+            "Explain why a rarer event has a larger surprise"
+          ],
+          "takeaways": [
+            "Surprise is −log p. In bits, it counts how many times you halve 1 to get down to p.",
+            "The rarer the event, the larger the surprise. A certain event has a surprise of 0.",
+            "Probabilities of independent events multiply, so their surprises add.",
+            "Bits come from base 2 and nats from base e. They measure the same thing: 1 bit is about 0.693 nats."
+          ],
+          "requires": [
+            "m00-logarithms",
+            "m05-conditional-probability"
+          ]
+        },
+        {
+          "id": "m07-cross-entropy",
+          "title": "Cross-entropy",
+          "anchor": "concept-cross-entropy",
+          "path": "modules/07-information-theory/cross-entropy/",
+          "size": "full",
+          "minutes": 15,
+          "status": "planned",
+          "voice": "B",
+          "objectives": [
+            "Compute the [[cross-entropy|cross-entropy]] of a prediction when the answer is known",
+            "Average it over several [[tokens|token]]",
+            "Compare two sets of predictions by their cross-entropy"
+          ],
+          "takeaways": [
+            "For one known answer, cross-entropy is the surprise of that answer: −log of the probability you gave it.",
+            "Over many answers, it is the average of those surprises. Lower is better.",
+            "The best average comes from predicting the true shares. It is above 0 whenever the outcome is uncertain.",
+            "Being sure and wrong costs the most: the surprise has no upper limit as the probability goes to 0."
+          ],
+          "requires": [
+            "m07-surprise",
+            "m05-softmax",
+            "m06-loss"
+          ]
+        }
+      ]
     },
     {
       "id": "m08",
