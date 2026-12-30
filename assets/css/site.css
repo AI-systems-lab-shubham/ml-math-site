@@ -717,8 +717,8 @@ main:focus { outline: none; }
 [data-widget="table"] .radio-grid > legend + .radio-row { grid-column: 1 / -1; }
 
 /* Explain it back: the note under the box. Its height is a fixed number of lines (two on a phone), and the box keeps that space free until the note is there. */
-.explain-back { --note-h: calc(var(--s1) + 1.5 * .875rem); }
-@media (max-width: 599px) { .explain-back { --note-h: calc(var(--s1) + 3 * .875rem); } }
+.explain-back { --note-h: calc(var(--s1) + 1.5 * .875rem + var(--s2)); }
+@media (max-width: 599px) { .explain-back { --note-h: calc(var(--s1) + 3 * .875rem + var(--s2)); } }
 .explain-back textarea { display: block; }
 .explain-back:not(.is-ready) textarea { margin-bottom: var(--note-h); }
 .explain-note { box-sizing: border-box; height: var(--note-h); margin: 0; padding-top: var(--s1); font-size: .875rem; line-height: 1.5; }
