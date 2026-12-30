@@ -82,7 +82,8 @@ _All three core concepts built, one page each under `modules/06-optimisation/` (
 - **Gradient descent** (F): walking downhill in fog by feeling the slope
 - Learning rate (F): too high overshoots, too low crawls
 
-## [ ] Module 7: Information theory. **Outside MML**
+## [x] Module 7: Information theory. **Outside MML**
+_Both core concepts built, one page each under `modules/07-information-theory/` (the overview), following `docs/CORE-PLAN.md`. The invented next-word counts from Module 5 run through both, and every surprise is given in bits or in nats. With this module the core path of Modules 4 to 7 is complete. Claims are in `docs/CLAIMS.md`._
 - Information as surprise, −log p (F): why a log is forced (rarer = more informative; independent events add)
 - **Cross-entropy** (F)
 

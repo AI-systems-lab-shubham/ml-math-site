@@ -27,7 +27,7 @@ Everything structural reads from it: home page, outline, Previous/Next, search i
   }]
 }
 ```
-- Concept ids are stable and never reused. Planned modules show as "Coming soon", visibly disabled, with a short note (a clear signifier, not a dead link).
+- Concept ids are stable and never reused. Planned modules show as "Coming soon" (on the home page, Modules 8 and 9 say "Going deeper (later)"), visibly disabled, with a short note (a clear signifier, not a dead link).
 - `tools/check-course.mjs` fails if ids repeat, a built concept's page (`path`) or card is missing or a page holds more than one card, an overview lists a planned concept or omits a built one, an overview's old-link map differs from `course.json`, a Continue target page does not exist, or the Previous/Continue chain breaks.
 
 ## 2. Progress store (`assets/js/progress.mjs`)
