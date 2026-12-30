@@ -305,6 +305,12 @@ export function mountPredict(host, resolve, onAttempt = () => {}) {
     onAttempt(host.dataset.predict, ok, hintOpened);
     feedback(host, ok, ok ? "Yes." : `Not quite: the answer is ${fmt(expected, 4)}.`, explain);
   });
+  // Enter in the box presses the button, once for each press of the key: holding it down repeats the event, not the answer.
+  input.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter" || ev.isComposing) return;
+    ev.preventDefault();
+    if (!ev.repeat) check.click();
+  });
   hint?.addEventListener("click", () => { hintText.hidden = !hintText.hidden; hintOpened = true; });
 }
 

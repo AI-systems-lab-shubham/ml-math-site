@@ -67,6 +67,31 @@ for (const path of ["", "modules/06-optimisation/", ...CARDS]) for (const width 
   await page.context().close();
 }
 
+// 3. Enter in a Predict box is Check my answer: one press, one answer, and the first attempt is saved once.
+for (const path of CARDS) {
+  const page = await open(path), box = page.locator("[data-predict]").first(), input = box.locator("input"), feedback = box.locator(".feedback");
+  const saved = () => page.evaluate(() => JSON.stringify(Object.values(localStorage).map((v) => { try { return JSON.parse(v).quiz; } catch { return null; } }).filter(Boolean)[0] ?? {}));
+  await box.evaluate((el) => { window.presses = 0; el.querySelector("[data-check]").addEventListener("click", () => window.presses++); });
+  const presses = () => page.evaluate(() => window.presses);
+  await input.focus(); await page.keyboard.press("Enter");
+  check(/Commit to a guess/.test(await feedback.innerText()) && await saved() === "{}", `${path}: Enter in an empty box asks for a guess and saves nothing`);
+  await input.fill("987654"); await page.keyboard.press("Enter");
+  check(/Not quite/.test(await feedback.innerText()), `${path}: Enter gives the same feedback as the button`);
+  check(await presses() === 2, `${path}: one press, one answer (${await presses()} for 2)`);
+  await page.waitForFunction(() => Object.values(localStorage).some((v) => v.includes('"quiz"') && v.includes('"correct"')));
+  const first = await saved(), entries = Object.values(JSON.parse(first));
+  check(entries.length === 1 && entries[0].correct === false, `${path}: one first attempt is saved, a wrong one (${first})`);
+  // Holding the key sends more keydown events, marked as repeats.
+  await page.keyboard.down("Enter"); await page.keyboard.down("Enter"); await page.keyboard.down("Enter"); await page.keyboard.up("Enter");
+  check(await presses() === 3, `${path}: holding Enter answers once (${await presses()} for 3)`);
+  const right = (await feedback.innerText()).match(/the answer is ([−\d.]+?)\.(?:\s|$)/)[1].replace("−", "-");
+  await input.fill(right); await page.keyboard.press("Enter");
+  check(/Yes/.test(await feedback.innerText()), `${path}: the right answer with Enter says Yes`);
+  check(await saved() === first, `${path}: a later answer does not change the first attempt`);
+  check(await input.evaluate((e) => e === document.activeElement), `${path}: focus stays in the box`);
+  await page.context().close();
+}
+
 await browser.close(); close();
 console.log(`answer boxes e2e: ${checks - failures}/${checks} passed`);
 process.exit(failures ? 1 : 0);
