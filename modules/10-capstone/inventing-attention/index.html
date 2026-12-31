@@ -123,7 +123,8 @@
         <li>tom, <strong>town</strong>, blue, from … The answer is town.</li>
       </ul>
       <p>In both, the network sees only <em>from</em>. The same input goes in, so the same guess comes out. No training can fix that. Something has to carry a piece of the earlier words to <em>from</em>.</p>
-      <p>What could it carry? A <strong>weighted average</strong>: a bit of every earlier word, but mostly the one that matters. You know shares from <a href="../../00-foundations/ratios/">Ratios</a>: they add up to 1. The hard part is choosing them, because the word that matters is different in every story. So the words have to set the shares themselves. Three lists of numbers do it, and each has its own job:</p>
+      <p>What could it carry? A <strong>weighted average</strong>: a bit of every earlier word, but mostly the one that matters. You know shares from <a href="../../00-foundations/ratios/">Ratios</a>: they add up to 1. The hard part is choosing them, because the word that matters is different in every story. So the words have to set the shares themselves. Would you like to find out how on your own first? Then <a href="#workbench">try the workbench</a>, and come back here afterwards.</p>
+      <p>Three lists of numbers set the shares, and each has its own job:</p>
       <ul>
         <li><strong>The <span class="term" data-term="query">query</span></strong> belongs to the word that’s looking. It says what it’s looking for. For <em>from</em>, that’s “a place”.</li>
         <li><strong>The <span class="term" data-term="key">key</span></strong> belongs to an earlier word. It says what the word can be found by: “I’m a place” or “I’m a colour”.</li>

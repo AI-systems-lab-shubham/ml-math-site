@@ -368,7 +368,7 @@ All computed numbers come from `assets/js/network-math.mjs` and are covered by `
 - Backpropagation through a small network · a nudge of 0.01 to the weight from x₂ to z₁ gives −3.95; the slope is −4 · Test: "a slope table is the slopes behind the layer…".
 - Backpropagation through a small network · inputs 0 and 2: the second neuron is off and its own weights get slope 0, and so do the weights it feeds · Test: "the input (0, 2): the second neuron is off…".
 - Backpropagation through a small network · town’s target 0.5: −5 for the weight from x₂ to z₁ · Test: `firstLayerSlope` in "answers come from tested maths…", and "the Predict question: town’s target…".
-- Backpropagation through a small network · LLM: the slope for a weight is what came back to the unit it feeds times the output of the unit it comes from; a middle unit adds up over the units it feeds; their bend was a smooth curve · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, pp. 534–535 (Eqs. 2, 6 and 7).
+- Backpropagation through a small network · LLM: the slope for a weight is what came back to the unit it feeds times the output of the unit it comes from; a middle unit adds up over the units it feeds; their bend was a smooth curve · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, pp. 534–535. The pages were checked for Module 4.
 - Backpropagation through a small network · LLM: a language model’s weight tables get their slopes by the same rules; training combines the slopes from many pieces of text before a step · Conceptual, standard practice.
 - Backpropagation through a small network · everyday examples (sauce, production line, choir, sawmill) · Conceptual; the amounts are invented.
 - Softmax with cross-entropy · scores 1 and 2, school right: chances 0.269 and 0.731, loss 1.313 nats = 1.895 bits, slopes −0.731 and 0.731, then −0.366 for h₁ and 1.462 for h₂ · Test: "the running example with cross-entropy…".
@@ -382,7 +382,9 @@ All computed numbers come from `assets/js/network-math.mjs` and are covered by `
 - Embeddings and word order · “from” has row (1, 1), place 4 has (0, 1), the sum is (1, 2) · Test: "“from” is (1, 1)…". All rows and place numbers are invented.
 - Embeddings and word order · a lookup is a one-hot list times the table · Derived on the card. Test: "a lookup is a one-hot list times the table…".
 - Embeddings and word order · slopes 2.559 and −1.097 for the row of “from”, which moves to (0.872, 1.055) in one step of 0.05; the other rows get slope 0 · Test: "one step of 0.05 on the row…".
-- Embeddings and word order · without place numbers, a sum of rows is the same after a swap · Test: "added up without place numbers…".
+- Embeddings and word order · a plain sum of rows is the same after a swap, with or without place numbers added: it is the sum of all rows plus the sum of all place rows · Derived. Test: "added up without place numbers…", "a plain sum ignores the order even with place numbers added…".
+- Embeddings and word order · tom 1, saw 1, ann 3 with place numbers 2, 0, −2 (invented): plain sums 5 and 5, sums after ReLU 5 and 6 · Test: "tom saw ann and ann saw tom…".
+- Embeddings and word order · attention treats a word the same wherever it stands unless the place is in its vector · Derived: a score is a dot product of a query and a key, and both are made from the two words’ vectors.
 - Embeddings and word order · 30 words with 8 numbers each: 240 · Test: `embeddingEntries` in "answers come from tested maths…".
 - Embeddings and word order · LLM: learned embeddings turn tokens into vectors of 512 numbers · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.4. Checked.
 - Embeddings and word order · LLM: a position vector is added; the model must “inject some information about the relative or absolute position”; learned position vectors gave “nearly identical results” · Source: Vaswani et al., 2017, §3.5. Checked.

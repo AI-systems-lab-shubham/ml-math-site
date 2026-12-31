@@ -1,5 +1,5 @@
 // Maths for the capstone's word lessons (Module 10): the embedding table, position numbers and attention for a shortened story. Pure functions, no DOM; covered by tests/attention-math.test.mjs.
-import { NET, networkForward, networkBackward, pMinusY, oneRight, runCross } from "./network-math.mjs";
+import { NET, neuron, networkForward, networkBackward, pMinusY, oneRight, runCross } from "./network-math.mjs";
 import { softmax } from "./probability-math.mjs";
 
 /** The shortened story, "tom school blue from": every number is invented. One row for each word, one for each place in the story (1 to 4). */
@@ -15,6 +15,12 @@ export const oneHotTimes = (list, table) => table[0].map((_, j) => list.reduce((
 export const plus = (a, b) => a.map((v, i) => v + b[i]);
 /** A word at a place (counted from 1): its row plus the place's numbers. */
 export const wordAt = (word, place) => plus(lookup(TABLE, WORDS.indexOf(word)), PLACES[place - 1]);
+/** Word order, with one invented number for each word and each place. Each word gets its place's number; `sum` adds the three as they are, `bent` sends each through a neuron (weight 1, bias 0, ReLU) first. */
+export const ORDER = { words: { tom: 1, saw: 1, ann: 3 }, places: [2, 0, -2] };
+export function orderSums(story) {
+  const bare = story.map((w) => ORDER.words[w]), placed = bare.map((v, i) => v + ORDER.places[i]), bent = placed.map((v) => neuron([1], 0, [v]).h), add = (l) => l.reduce((a, b) => a + b, 0);
+  return { placed, bent, bareSum: add(bare), sum: add(placed), bentSum: add(bent) };
+}
 /** How many numbers a table holds. */
 export const tableSize = (words, width) => words * width;
 

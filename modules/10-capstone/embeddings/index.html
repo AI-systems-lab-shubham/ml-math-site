@@ -171,7 +171,7 @@
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
       <p><strong>Why not feed in the word’s number?</strong> <em>From</em> is word 5 and <em>tom</em> is word 1, so why not use 5 and 1? This is where many people go wrong first. A network multiplies its inputs, so 5 would mean “five times as much as <em>tom</em>”. But the order of the list means nothing. A row of its own lets each word be anything.</p>
       <p><strong>Does a program really multiply by all those zeros?</strong> No. It reads the row directly, which gives the same answer without the work. The matrix form is still worth having, because it tells you the slopes: training treats E like any other table of weights.</p>
-      <p><strong>When do you need place numbers?</strong> When a later step puts words together in a way that ignores their order, such as adding them up. If every place had its own weights, the order would already be there.</p>
+      <p><strong>When do you need place numbers?</strong> When a later step would treat a word the same wherever it stands. <span class="term" data-term="attention">Attention</span> is like that: a match between two words doesn’t depend on where they are, unless the place is in their numbers. Two cautions. If every place has its own weights, the order is already there. And if the next step only adds the words up, place numbers don’t help, because the total is the same in every order.</p>
     </section>
 
     <section data-stage="how-to-arrive">
@@ -180,7 +180,13 @@
       <p><strong>The lookup.</strong> In a row times a matrix, each entry of the row says how many copies of that matrix row to take, and then you add. Remember <a href="../../01-linear-algebra/matmul/">matrix multiplication</a> as a mix. We want one copy of row 5 and none of the others. So the list has to be 0, 0, 0, 0, 1. There’s no other choice that works for every table.</p>
       <p><strong>The place.</strong> What goes wrong if you leave it out?</p>
       <div data-checks="reveal"></div>
-      <p>So the place has to come in somehow. You could write its numbers <em>after</em> the word’s numbers, in a longer list. Adding keeps the list short, but it mixes the two: from (1, 2) alone you can’t tell which part was the word. It’s a decision that proved useful. Nothing forces it.</p>
+      <p>So when do place numbers help? When each word plus its place goes through a step that isn’t only adding, such as a neuron with a bend, <em>before</em> the words are put together. Here’s a small case with one invented number for each word: tom 1, saw 1, ann 3. The places 1 to 3 add 2, 0 and −2. So “tom saw ann” becomes <span data-calc="orderA">3, 1, 1</span>, and “ann saw tom” becomes <span data-calc="orderB">5, 1, −1</span>. Add them up:</p>
+      <ul>
+        <li>tom saw ann: the plain sum is <span data-calc="orderSumA">5</span>. With ReLU first, it’s <span data-calc="orderBentA">5</span>.</li>
+        <li>ann saw tom: the plain sum is <span data-calc="orderSumB">5</span>. With ReLU first, it’s <span data-calc="orderBentB">6</span>.</li>
+      </ul>
+      <p>The plain sums agree, as they must. ReLU turns the −1 into 0, and only the second story has one. Now the totals differ, and the order can be used.</p>
+      <p>How should the place come in? You could write its numbers <em>after</em> the word’s numbers, in a longer list. Adding keeps the list short, but it mixes the two: from (1, 2) alone you can’t tell which part was the word. It’s a decision that proved useful. Nothing forces it.</p>
     </section>
 
     <section data-stage="in-an-llm">

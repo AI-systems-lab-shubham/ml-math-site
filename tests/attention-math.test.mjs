@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep, VECTORS, STORIES, IDEAS, lookBack, tryIdea, shareSlope, mixOf, times, KEY, VALUE } from "../assets/js/attention-math.mjs";
+import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep, VECTORS, STORIES, IDEAS, lookBack, tryIdea, shareSlope, mixOf, times, KEY, VALUE, orderSums } from "../assets/js/attention-math.mjs";
 import { softmax } from "../assets/js/probability-math.mjs";
 import { NET, networkForward, softmaxLoss } from "../assets/js/network-math.mjs";
 import { numericalGradient, numericalDerivative } from "../assets/js/calculus-math.mjs";
@@ -27,6 +27,17 @@ test("the word vectors of the attention lessons are row + place: tom, school or 
 test("added up without place numbers, a swap of two words changes nothing; from different places the same word differs", () => {
   const sum = (ws) => ws.map((w) => lookup(TABLE, WORDS.indexOf(w))).reduce(plus); assert.deepEqual(sum(["tom", "blue"]), sum(["blue", "tom"]));
   assert.notDeepEqual(wordAt("tom", 1), wordAt("tom", 3));
+});
+test("a plain sum ignores the order even with place numbers added: every order of three words in 50 random tables", () => {
+  const r = seededRandom(82), list = () => Array.from({ length: 3 }, () => [r() * 4 - 2, r() * 4 - 2]), orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  for (let k = 0; k < 50; k++) {
+    const words = list(), places = list(), total = (o) => o.map((w, i) => plus(words[w], places[i])).reduce(plus), first = total(orders[0]);
+    for (const o of orders) total(o).forEach((v, j) => near(v, first[j], 1e-12));
+  }
+});
+test("tom saw ann and ann saw tom: 5 and 5 when the placed numbers are added, 5 and 6 when each goes through a neuron with ReLU first", () => {
+  const a = orderSums(["tom", "saw", "ann"]), b = orderSums(["ann", "saw", "tom"]);
+  assert.deepEqual(a, { placed: [3, 1, 1], bent: [3, 1, 1], bareSum: 5, sum: 5, bentSum: 5 }); assert.deepEqual(b, { placed: [5, 1, -1], bent: [5, 1, 0], bareSum: 5, sum: 5, bentSum: 6 });
 });
 test("one step of 0.05 on the row of “from”: slopes 2.559 and −1.097, row (0.872, 1.055), loss 1.313 → 0.955; the other rows get slope 0", () => {
   const s = rowStep("from", 4, 0, 0.05), all = tableSlopes("from", 4, 0);

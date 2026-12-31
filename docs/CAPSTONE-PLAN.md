@@ -142,10 +142,10 @@ Order as requested. I found no better one: 1 is needed for 4, and 5 for 6. All v
 
 ### 5. Embeddings and word order · `m10-embeddings` · AB · compact · 12 min
 - **Mode:** joins a table you look things up in to a matrix multiplication.
-- **Objectives:** look up a word's row; show that it equals one-hot × matrix; explain why position numbers are added.
+- **Objectives:** look up a word's row; show that it equals one-hot × matrix; explain why position numbers are added, and when they help.
 - **Worked:** "from" gives (1, 1), plus (0, 1) gives (1, 2). One step of size 0.05 moves the row by 0.05 × its slope from lesson 4 (2.559, −1.097).
 - **Widget:** pick a word and a place in the sentence, and watch the row and the sum.
-- **Predict:** 30 words, 8 numbers each: numbers in the table (**240**). **Spot:** coat-check tickets. **Reveal:** what is lost if two words swap places.
+- **Predict:** 30 words, 8 numbers each: numbers in the table (**240**). **Spot:** coat-check tickets. **Reveal:** what is lost if two words swap places. Adding place numbers does not repair a plain sum (corrected 2026-12-31): they help only when each word plus its place goes through a step that is not just adding, such as a bend or attention.
 - **Needs:** Matrices, Matrix multiplication, A small network. **Tag:** one-hot Derived; adding positions a Design choice.
 - **LLM:** learned embeddings, §3.4; "inject some information about the relative or absolute position", and learned positions gave "nearly identical results", §3.5. Vaswani. **Checked.**
 

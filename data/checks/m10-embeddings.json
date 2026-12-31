@@ -39,13 +39,13 @@
       "id": "swap-two",
       "slot": "reveal",
       "prompt": "Take two stories: “tom saw ann” and “ann saw tom”. A network looks up each word’s row and adds the three rows together, with no numbers for the place. Predict: what does it make of the two stories?",
-      "reasoning": "They look exactly the same to it. The same three rows are added, and a sum doesn’t depend on the order. Who saw whom is lost before the network has even started, and no training can bring it back. With numbers for the place added to each row first, “tom” in place 1 differs from “tom” in place 3, and in general the two sums of what follows can differ."
+      "reasoning": "They look exactly the same to it. The same three rows are added, and a sum doesn’t depend on the order. Who saw whom is lost before the network has even started, and no training can bring it back. Do place numbers repair that? Not by themselves. Both stories still add up the same three rows and the same three place rows, so the plain sum is still the same."
     },
     {
       "id": "row-by-product",
       "slot": "explain",
       "prompt": "In your own words: why is looking up a row the same as multiplying by a one-hot list, and what do the numbers for the place add?",
-      "model": "When you multiply a row of numbers by a table, each number says how many copies of one table row to take. A one-hot list takes one copy of the row you want and none of the others, so out comes that row. The table gives a word the same row wherever it stands. Adding numbers that belong to the place makes the same word look different in different places, so the order isn’t lost."
+      "model": "When you multiply a row of numbers by a table, each number says how many copies of one table row to take. A one-hot list takes one copy of the row you want and none of the others, so out comes that row. The table gives a word the same row wherever it stands. Adding numbers that belong to the place makes the same word look different in different places. A plain sum of the words still can’t tell the order. But a later step that does more than add, such as a neuron with a bend, now can."
     }
   ]
 }

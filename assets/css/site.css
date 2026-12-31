@@ -729,6 +729,8 @@ main:focus { outline: none; }
 .number-table th, .number-table td { padding: var(--s1) 2px; text-align: right; border-bottom: 1px solid var(--rule); }
 .number-table th { font-weight: 400; color: var(--muted); }
 .number-table th[scope="row"] { text-align: left; }
+/* Three numbers in a row need the whole width on a phone; side by side, 2 and −0.5 would read as a subtraction. */
+@container (max-width: 515.98px) { .number-table.is-wide { grid-column: 1 / -1; } }
 .number-table .picked > * { font-weight: 600; color: var(--navy); background: var(--accent-wash); }
 .number-table .picked > th { box-shadow: inset 3px 0 0 var(--burgundy); padding-left: var(--s2); }
 

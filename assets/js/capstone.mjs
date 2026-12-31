@@ -6,7 +6,7 @@ import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from ".
 import { bootPage, stroke, fillOf, text, tup } from "./linalg-shared.mjs";
 import { softmax } from "./probability-math.mjs";
 import { secantSlope } from "./calculus-math.mjs";
-import { WORDS, TABLE, PLACES as SPOTS, lookup, wordAt, rowStep, VECTORS, STORIES, IDEAS, tryIdea, shareSlope } from "./attention-math.mjs";
+import { WORDS, TABLE, PLACES as SPOTS, lookup, wordAt, rowStep, VECTORS, STORIES, IDEAS, tryIdea, shareSlope, orderSums } from "./attention-math.mjs";
 import { renderChecks } from "./checks.mjs";
 import { GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, spokenSlider } from "./calculus-shared.mjs";
 
@@ -111,7 +111,7 @@ function bendWidget(host) {
 /* ---------- 3. Backpropagation through a small network ---------- */
 /** A small table of numbers with a caption. rows: [[name, ...values]]; an empty value shows a dot until it is known. `picked` marks one row. */
 function numberTable(caption, heads, rows, picked = -1) {
-  return html("table", { class: "number-table" }, html("caption", { text: caption }),
+  return html("table", { class: heads.length > 2 ? "number-table is-wide" : "number-table" }, html("caption", { text: caption }),
     html("thead", {}, html("tr", {}, html("td", {}), ...heads.map((t) => html("th", { scope: "col", text: t })))),
     html("tbody", {}, ...rows.map(([name, ...vals], i) => html("tr", i === picked ? { class: "picked" } : {}, html("th", { scope: "row", text: name }), ...vals.map((v) => html("td", { text: v ?? "·" }))))));
 }
@@ -423,6 +423,12 @@ Object.assign(calcs, {
   eFactor3: () => f4(secantSlope(Math.exp, 0, 0.001)),
   rowFrom: () => tup(lookup(TABLE, WORDS.indexOf("from"))),
   placeFour: () => tup(SPOTS[3]),
+  orderA: () => orderSums(["tom", "saw", "ann"]).placed.map((v) => fmt(v)).join(", "),
+  orderB: () => orderSums(["ann", "saw", "tom"]).placed.map((v) => fmt(v)).join(", "),
+  orderSumA: () => fmt(orderSums(["tom", "saw", "ann"]).sum),
+  orderSumB: () => fmt(orderSums(["ann", "saw", "tom"]).sum),
+  orderBentA: () => fmt(orderSums(["tom", "saw", "ann"]).bentSum),
+  orderBentB: () => fmt(orderSums(["ann", "saw", "tom"]).bentSum),
   sumFrom: () => tup(wordAt("from", 4)),
   attSchoolRaw: () => f3(tryIdea(RAW, STORIES[0]).chance),
   attSchool: () => f3(tryIdea(DIVIDED, STORIES[0]).chance),
