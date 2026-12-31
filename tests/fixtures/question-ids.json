@@ -43,5 +43,6 @@
   "m06-learning-rate": {"predict": ["rate-one-step"], "spot": ["spot-m06-learning-rate-steering"]},
   "m07-surprise": {"predict": ["one-in-32"], "spot": ["spot-m07-surprise-three-messages"]},
   "m07-cross-entropy": {"predict": ["four-tokens"], "spot": ["spot-m07-cross-entropy-rain"]},
-  "m10-several-paths": {"predict": ["two-squares"], "spot": ["spot-m10-several-paths-fuel-price"]}
+  "m10-several-paths": {"predict": ["two-squares"], "spot": ["spot-m10-several-paths-fuel-price"]},
+  "m10-network": {"predict": ["one-neuron"], "spot": ["spot-m10-network-heater"]}
 }

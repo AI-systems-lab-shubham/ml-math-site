@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NET, INPUT, TARGETS, relu, reluSlope, networkForward, networkBackward, scoreLoss, scoreSlopes, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount } from "../assets/js/network-math.mjs";
+import { NET, INPUT, TARGETS, relu, reluSlope, networkForward, networkBackward, scoreLoss, scoreSlopes, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, collapsed, bentSum } from "../assets/js/network-math.mjs";
 import { numericalDerivative, numericalGradient } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
@@ -79,4 +79,35 @@ test("path and arrow counts match walking a small network; ten layers of two giv
   const arrows = (w, layers) => { const sizes = [1, ...Array(layers).fill(w), 1]; let n = 0; for (let i = 1; i < sizes.length; i++) for (let a = 0; a < sizes[i - 1]; a++) for (let b = 0; b < sizes[i]; b++) n++; return n; };
   for (const w of [1, 2, 3]) for (const l of [1, 2, 5]) { assert.equal(pathCount(w, l), walk(w, l)); assert.equal(arrowCount(w, l), arrows(w, l)); }
   assert.equal(pathCount(2, 10), 1024); assert.equal(arrowCount(2, 10), 40);
+});
+
+/* ---------- a neuron and a small network ---------- */
+test("one neuron: the Predict question gives 7.5; the market stall gives 2, and 0 on an empty day", () => {
+  assert.deepEqual(neuron([2, -1], 1.5, [4, 2]), { z: 7.5, h: 7.5 });
+  assert.deepEqual(neuron([1, 1], -1, [1, 2]), { z: 2, h: 2 }); assert.deepEqual(neuron([1, 1], -1, [0, 0]), { z: -1, h: 0 });
+  assert.deepEqual(neuron([1, 1], -1, [0, 0], false), { z: -1, h: -1 });
+});
+test("the input (0, 2) switches the second neuron off: sums (1, −1), after ReLU (1, 0), scores (1, ½); without ReLU (2, −½)", () => {
+  assert.deepEqual(networkForward(NET, [0, 2]), { z: [1, -1], h: [1, 0], s: [1, 0.5] });
+  assert.deepEqual(networkForward(NET, [0, 2], { bend: false }), { z: [1, -1], h: [1, -1], s: [2, -0.5] });
+});
+test("without the activation the two layers are one: (−1, 1.5; 2.5, 0) and (−1, −½), for the example and 200 random networks", () => {
+  assert.deepEqual(collapsed(NET), { W: [[-1, 1.5], [2.5, 0]], b: [-1, -0.5] });
+  const r = seededRandom(73); let differs = 0;
+  for (let k = 0; k < 200; k++) {
+    const [n, x] = build(Array.from({ length: 12 }, () => r() * 4 - 2)), one = collapsed(n), s = networkForward(n, x, { bend: false }).s;
+    s.forEach((v, i) => near(v, one.W[i][0] * x[0] + one.W[i][1] * x[1] + one.b[i], 1e-12));
+    if (networkForward(n, x).s.some((v, i) => Math.abs(v - s[i]) > 1e-6)) differs++;
+  }
+  assert.ok(differs > 100, "with ReLU the network is not that one layer");
+});
+test("two neurons added: straight between the corners it reports, bent at them, and one straight line without ReLU", () => {
+  const at = (ns, bend) => (x) => bentSum(ns, x, bend).sum, bendAt = (f, x, d = 1e-3) => (f(x + d) - 2 * f(x) + f(x - d)) / d;
+  assert.deepEqual(bentSum([{ w: 1, b: -1 }, { w: -2, b: -2 }], 3), { parts: [2, 0], sum: 2, corners: [-1, 1] });
+  assert.deepEqual(bentSum([{ w: 1, b: 0 }, { w: -1, b: 0 }], 0).corners, [0]); assert.deepEqual(bentSum([{ w: 0, b: 1 }, { w: 0, b: -1 }], 0).corners, []);
+  for (let w1 = -2; w1 <= 2; w1 += 0.5) for (let w2 = -2; w2 <= 2; w2 += 0.5) for (const [b1, b2] of [[-1, -2], [2, -1], [0, 0]]) {
+    const ns = [{ w: w1, b: b1 }, { w: w2, b: b2 }], f = at(ns, true), { corners } = bentSum(ns, 0);
+    for (const c of corners) assert.ok(bendAt(f, c) > 0.4, "a real corner");
+    for (let x = -4.03; x <= 4; x += 0.1) { if (corners.every((c) => Math.abs(c - x) > 2e-3)) near(bendAt(f, x), 0, 1e-9); near(at(ns, false)(x), (w1 + w2) * x + b1 + b2, 1e-12); }
+  }
 });

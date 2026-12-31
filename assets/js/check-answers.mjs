@@ -8,7 +8,7 @@ import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bow
 import { BAG, EVENTS, unionProbability, conditional, softmax } from "./probability-math.mjs";
 import { DATA, meanSquare, descentStep } from "./optimisation-math.mjs";
 import { surprise, averageSurprise } from "./information-math.mjs";
-import { pathSlopes } from "./network-math.mjs";
+import { pathSlopes, neuron } from "./network-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -49,4 +49,5 @@ export const answers = {
   averageSurpriseInBits: (given) => averageSurprise(given),
   // Module 10: x feeds 2x and x + 1, and both are squared
   slopeOverTwoSquares: (x) => pathSlopes([{ a: 2, b: 0 }, { a: 1, b: 1 }], [0, 0], x).sum,
+  neuronOutput: (w, b, x) => neuron(w, b, x).h,
 };

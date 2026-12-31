@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-network">
+  <title>A neuron and a small network - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="A neuron adds up weighted inputs and a bias, then bends the result. With that bend, layers can do more together than one can alone.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="./" aria-current="page">A neuron and a small network</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">A neuron and a small network</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-network" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 2 of 9 in this module</p>
+      <h1>A neuron and a small network</h1>
+      <p class="muted">Add things up, then bend the result. Why does a network need that bend?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 16 min</span>
+        <span>Before this: <a href="../../00-foundations/slope/">Slope and linear functions</a>, <a href="../../00-foundations/functions/">Functions and graphs</a>, <a href="../../01-linear-algebra/matmul/">Matrix-vector and matrix-matrix multiplication</a>, <a href="../../01-linear-algebra/transformations/">Linear transformations: rotate, scale, shear, project</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute the output of a neuron</li>
+          <li>Explain why layers need an activation between them</li>
+          <li>Run a small network forwards</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Say you run a fruit stall for a day. Each crate of apples you sell brings £1, each crate of pears brings £1, and the pitch costs £1. Today you’ve got 1 crate of apples and 2 of pears, so you’ll take home 1 + 2 − 1 = <span data-calc="stallDay">2</span> pounds.</p>
+      <p>And on a day with nothing to sell? The same sum gives <span data-calc="stallEmpty">−1</span>. But you wouldn’t go out to lose a pound. You’d stay at home, and the day would bring 0. So there are two steps: add everything up, then never go below 0.</p>
+      <p>Those two steps make a <span class="term" data-term="neuron">neuron</span>. First it takes a weighted sum: each <span class="term" data-term="input">input</span> times its own <span class="term" data-term="weight">weight</span>, plus one extra number, the <span class="term" data-term="bias">bias</span>. (Our bias is −1, the pitch.) Then comes a small bend, called the <span class="term" data-term="activation">activation</span>. This one has a name of its own, <span class="term" data-term="relu">ReLU</span>: keep a positive number as it is, and turn a negative one into 0.</p>
+      <p>Write x₁ and x₂ for the inputs, w₁ and w₂ for their weights, b for the bias and h for what comes out:</p>
+      <div class="math-display" data-tex-display="\htmlData{sym=neuronOut}{h}=\max\bigl(0,\;\htmlData{sym=w}{w_1}\htmlData{sym=neuronIn}{x_1}+\htmlData{sym=w}{w_2}\htmlData{sym=neuronIn}{x_2}+\htmlData{sym=neuronBias}{b}\bigr)">h = max(0, w₁x₁ + w₂x₂ + b)</div>
+      <p>Read it as “h is the larger of 0 and w-one x-one plus w-two x-two plus b”. The part after the comma, before the bend, is the weighted sum. We’ll call it z.</p>
+      <p>Now put a second neuron beside the first. It looks at the same two inputs, but its weights are 2 and −½ and its bias is 0. For 1 and 2 it gets 2 × 1 − ½ × 2 + 0 = <span data-calc="h2">1</span>. (Here the stall stops being a good picture. Nobody sells a crate for minus 50 pence, but a neuron’s weights can be any numbers. I made these up. In a real network, training sets them.)</p>
+      <p>So this pair of neurons gives h₁ = 2 and h₂ = 1. You know those two: they’re the middle numbers from <a href="../several-paths/">Slopes over several paths</a>, and this is where they come from. Neurons side by side form a <span class="term" data-term="layer">layer</span>. The two scores are a second layer, which takes h₁ and h₂ as its inputs: h₁ − h₂ = <span data-calc="scoreSchool">1</span> for school and ½h₁ + h₂ = <span data-calc="scoreTown">2</span> for town. Feed one layer into the next, and you have a small network.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>With a single input we can draw everything a neuron does. The input x runs across, and the output runs up. The teal line is one neuron, the ochre line is another, and the thick navy line is the two added together.</p>
+      <p>Each neuron lies flat at 0, then turns a corner and climbs. Its bias and weight decide where that corner is. The navy line has both corners: at the start it falls, lies flat between −1 and 1, and rises again.</p>
+      <p>Now switch ReLU off. Where did the corners go? Try any weights you like: without the bend, two neurons can only ever draw one straight line.</p>
+      <div data-widget="bend">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Two neurons, two corners</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A flat plot with the input x across and the output up. A teal dashed line shows what the first neuron gives, an ochre dotted line shows the second, and a thick navy line shows the two added together. With ReLU on, each neuron is flat at 0 on one side and straight on the other, so the navy line can bend at two places, each marked with a small diamond. With ReLU off, all three are straight lines and there is nothing to mark. Where the output bends is written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Rules that stay at 0 for a while and then climb are all around you.</p>
+      <ul>
+        <li>Overtime pay. Nothing extra for the first 40 hours of the week, then a fixed amount for each hour after that.</li>
+        <li>A phone plan. The first messages are included. Past the limit, each one costs the same.</li>
+        <li>A rain barrel. Nothing runs over until it’s full. From then on, every extra litre spills.</li>
+        <li>A discount on large orders. It’s 0 up to £50, then grows with every pound you spend.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If something is 0 up to a point and then changes at a steady rate, think of ReLU. The bias sets the point, and the weight sets the rate and the direction.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s run the whole network, one layer at a time. Then we’ll feed it a different input, where one neuron switches off.</p>
+      <div data-stepper="network"></div>
+      <p>People often cut too early. ReLU isn’t used on each product, and the bias isn’t added afterwards. Add up everything first, bias included, and cut once at the end.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>Why bother with the bend?</strong> Because without it the second layer adds nothing new. Leave ReLU out, and put the two sums straight into the school score:</p>
+      <div class="math-display" data-tex-display="(x_1+x_2-1)-(2x_1-\tfrac12x_2)=-x_1+\tfrac32x_2-1">(x₁ + x₂ − 1) − (2x₁ − ½x₂) = −x₁ + 1½x₂ − 1</div>
+      <p>That’s one weighted sum of the inputs, plus one bias. A single layer could have done it. You saw the same thing on <a href="../../01-linear-algebra/transformations/">Linear transformations</a>: one matrix after another is again one matrix. Biases don’t change that. Stack a hundred layers like this and you still have one.</p>
+      <p>With ReLU in between, the shortcut fails, because which neurons are on depends on the input. That’s what lets a network treat different inputs by different rules.</p>
+      <p><strong>What’s the slope of ReLU?</strong> Look at the drawing. While a neuron is on, z passes straight through, so the slope is <span data-calc="slopeOn">1</span>. While it’s off, the output stays at 0, so the slope is <span data-calc="slopeOff">0</span>. At exactly z = 0 there’s a corner, and a corner has no single slope. Programs have to use some number there, so they pick one. We’ll use 0.</p>
+      <p><strong>When do you leave it out?</strong> Often at the very end. Our two scores don’t go through ReLU, because a score should be free to go below 0.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">Motivated</span></p>
+      <p>Suppose you had to choose the bend yourself. What would you ask of it? It can’t be a straight line, or the layers collapse into one. It should be cheap, because a network does it a huge number of times. And it needs a useful slope, because training works by following slopes.</p>
+      <p>A first idea is a switch: 0 for negative sums, 1 for positive ones. It isn’t a straight line, and it costs almost nothing. But it’s flat on both sides of the jump, so its slope is 0 wherever it has one. <a href="../../06-optimisation/gradient-descent/">Gradient descent</a> would never learn which way to go.</p>
+      <p>What about squaring? That bends, and it has a slope. But it turns 100 into 10,000, and the next layer would square that again.</p>
+      <p>So keep the straight line z, which has a perfectly good slope, and flatten one half of it. That’s ReLU. It has a price, though.</p>
+      <div data-checks="reveal"></div>
+      <p>That’s why this is a good choice and not the only one. Smooth curves that bend gently work too, and so do versions that keep a little slope on the negative side.</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>The original Transformer has exactly this kind of small network inside every layer. The paper calls it the <span class="term" data-term="feed-forward-layer">feed-forward network</span> and writes (Vaswani et al., 2017, section 3.3, equation 2):</p>
+      <div class="math-display" data-tex-display="\mathrm{FFN}(x)=\max(0,\;xW_1+b_1)\,W_2+b_2">FFN(x) = max(0, xW₁ + b₁)W₂ + b₂</div>
+      <p>Read it from the inside out: a weighted sum with a bias, ReLU, and a second weighted sum with a bias. In this formula the small 1 and 2 count the layers, so W₁ is the whole table of weights of the first one, and b₁ is its list of biases. The paper writes a vector as a row, so x stands to the left of the table.</p>
+      <p>In that model x has 512 numbers and the middle layer has 2048. The same small network is applied to the <span class="term" data-term="vector">vector</span> at each position separately.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Ours has two inputs and two neurons in the middle, and its numbers are invented. Newer models often use another bend in place of ReLU. The plan stays: weighted sums, a bend, weighted sums.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“A neuron does two things. It takes a weighted sum: each input times its weight, plus a bias. Then it bends the result: if the sum is negative, it gives 0 instead. That bend is called ReLU. Put a few neurons side by side and you have a layer. Feed one layer into the next and you have a network. The bend matters. If you leave it out, two layers of weighted sums are only one weighted sum, so the second layer was a waste.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A stall that opens only on days when it makes money. Add up the takings, take off the cost, and never go below 0. <em>Where it breaks down:</em> a stall owner decides whether to open. A neuron decides nothing. It’s a sum and a cut, and its weights may be negative.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw two boxes for the inputs, 1 and 2.</li><li>Draw two boxes to their right and join every input to both. Write the weights on the arrows and the biases, −1 and 0, beside the boxes.</li><li>Work out the sums: 2 and 1. Both are positive, so ReLU leaves them alone.</li><li>Add two score boxes and work them out: 1 and 2.</li><li>Change the inputs to 0 and 2. The second sum is now −1. Cross it out and write 0.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Is a neuron in a network like one in a brain?</strong> Only in name. It’s a short formula: a weighted sum and a bend.</p>
+      <p><strong>What is the bias for?</strong> It moves the corner. Without a bias, a neuron with one input could only bend at 0.</p>
+      <p><strong>Can a neuron be off for good?</strong> It can be off for every input you have. Then the slopes give its weights no push, and it may stay off.</p>
+      <h3>Common misconception</h3>
+      <p>“More layers always make a network able to do more.” Only if there’s a bend between them. Without one, they collapse into a single layer.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.6.1 (a deep network as a chain of functions).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

@@ -365,3 +365,7 @@
 [data-widget="branch"] .widget-reserve { min-height: 409px; }
 @container (min-width: 264px) { [data-widget="branch"] .widget-reserve { min-height: 385px; } }
 @container (min-width: 490px) { [data-widget="branch"] .widget-reserve { min-height: 295px; } }
+[data-widget="bend"] .widget-reserve { min-height: 699px; }
+@container (min-width: 255px) { [data-widget="bend"] .widget-reserve { min-height: 675px; } }
+@container (min-width: 490px) { [data-widget="bend"] .widget-reserve { min-height: 494px; } }
+@container (min-width: 726px) { [data-widget="bend"] .widget-reserve { min-height: 404px; } }

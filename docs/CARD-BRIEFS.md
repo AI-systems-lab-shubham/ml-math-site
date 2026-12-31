@@ -118,7 +118,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Slopes over several paths** (m10-several-paths). Mode AB. Basis: judgement (joins the chain rule, one row of steps, to a drawing that branches and meets again; no study was opened). Open with: the row of machines from the Chain rule, with one number now feeding two of them. Trip-up: (find in reader test); the text names one on judgement, stopping after the first path. Don’t lean on: the Σ formula before the two nudges.
 
+**A neuron and a small network** (m10-network). Mode A. Basis: judgement (a first meeting with something you can see, a line that gets a bend; no study was opened). Open with: a day at a fruit stall, where you add up the takings and never go below 0. Trip-up: (find in reader test); the text names one on judgement, cutting each product at 0 before the bias is added. Don’t lean on: the matrix form before both neurons are done one at a time.
+
 ## Count
-11 A, 23 AB, 11 B = 45 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy.
+12 A, 23 AB, 11 B = 46 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

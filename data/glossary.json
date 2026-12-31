@@ -584,7 +584,9 @@
     {"id": "nat", "term": "nat", "aliases": ["nats"], "kind": "math", "plain": "The unit of surprise when you use the natural logarithm. One nat is about 1.443 bits, and one bit is about 0.693 nats.", "math": "1\\text{ nat}=\\dfrac{1}{\\ln 2}\\text{ bits}", "llm": "A loss worked out with natural logarithms is in nats per token.", "learnMore": "modules/07-information-theory/surprise/", "uses": ["surprise", "natural-logarithm", "bit", "token", "loss"], "looseUse": null},
     {"id": "cross-entropy", "term": "cross-entropy", "aliases": ["cross entropy"], "kind": "ml", "plain": "A score for predicted probabilities: the average surprise at what really happens. For one known answer it is the surprise of that answer. Lower is better.", "math": "H(p,q)=-\\sum_i p_i\\log q_i", "llm": "For next-token prediction, the answer is the token that really came next.", "learnMore": "modules/07-information-theory/cross-entropy/", "uses": ["surprise", "probability", "mean", "token"], "looseUse": null},
     {"id": "path", "term": "path", "aliases": ["paths"], "kind": "ml", "plain": "One route through a computation graph, following the arrows from one value to another. If a value feeds several others, more than one path starts there.", "learnMore": "modules/10-capstone/several-paths/", "uses": ["computation-graph"], "looseUse": null},
-    {"id": "label-smoothing", "term": "label smoothing", "aliases": [], "kind": "ml", "plain": "A change to the answer used in training: the right option gets a little less than the full share of 1, and the rest is spread over the other options.", "llm": "The original Transformer was trained with label smoothing of 0.1 (Vaswani et al., 2017, section 5.4).", "learnMore": "modules/07-information-theory/cross-entropy/", "uses": [], "looseUse": null}
+    {"id": "label-smoothing", "term": "label smoothing", "aliases": [], "kind": "ml", "plain": "A change to the answer used in training: the right option gets a little less than the full share of 1, and the rest is spread over the other options.", "llm": "The original Transformer was trained with label smoothing of 0.1 (Vaswani et al., 2017, section 5.4).", "learnMore": "modules/07-information-theory/cross-entropy/", "uses": [], "looseUse": null},
+    {"id": "activation", "term": "activation", "aliases": ["activation function", "activations"], "kind": "ml", "plain": "A bend applied to a number before it is passed on to the next layer. Without one, layers stacked on each other do no more than a single layer.", "llm": "The feed-forward layers of the original Transformer use ReLU (Vaswani et al., 2017, section 3.3).", "learnMore": "modules/10-capstone/network/", "uses": ["layer", "feed-forward-layer"], "looseUse": "The word is also used for the number that comes out of the bend."},
+    {"id": "relu", "term": "ReLU", "aliases": [], "kind": "ml", "plain": "Short for rectified linear unit: an activation that keeps a positive number as it is and turns a negative one into 0.", "math": "\\mathrm{ReLU}(z)=\\max(0,z)", "llm": "The original Transformer uses it between the two weight matrices of each feed-forward layer (Vaswani et al., 2017, section 3.3).", "learnMore": "modules/10-capstone/network/", "uses": ["activation", "feed-forward-layer"], "looseUse": null}
   ],
   "symbols": {
     "x": { "meaning": "The input or first unknown: how far across.", "color": "blue" },
@@ -652,6 +654,9 @@
     "pathH": { "meaning": "The number we nudge. It feeds both scores.", "color": "blue" },
     "scoreOne": { "meaning": "The score for school: h₁ − h₂.", "color": "teal" },
     "scoreTwo": { "meaning": "The score for town: half of h₁, plus h₂.", "color": "ochre" },
-    "lossPair": { "meaning": "The loss: here, the total of the two squared misses.", "color": "burgundy" }
+    "lossPair": { "meaning": "The loss: here, the total of the two squared misses.", "color": "burgundy" },
+    "neuronIn": { "meaning": "An input: a number that goes into the neuron.", "color": "blue" },
+    "neuronBias": { "meaning": "The bias: a number added to the weighted sum, whatever the inputs are.", "color": "ochre" },
+    "neuronOut": { "meaning": "What the neuron gives, after the bend. It is never below 0.", "color": "burgundy" }
   }
 }

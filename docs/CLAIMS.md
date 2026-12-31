@@ -354,3 +354,12 @@ All computed numbers come from `assets/js/network-math.mjs` and are covered by `
 - Slopes over several paths · LLM: a weight near the start of a many-layered network reaches the loss along many paths · Conceptual: it follows from how the layers are joined.
 - Slopes over several paths · LLM: in the original Transformer the input of each step (sub-layer) is added to that step's output, and the sum is then normalised · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.1. Checked.
 - Slopes over several paths · everyday examples (river, tickets, studying, window, fuel) · Conceptual; the amounts in the fuel question are invented.
+- A neuron and a small network · inputs 1 and 2: sums 2 and 1, after ReLU 2 and 1, scores 1 and 2; an empty stall gives −1 · Test: "the running example forwards…", "one neuron…".
+- A neuron and a small network · inputs 0 and 2: sums 1 and −1, after ReLU 1 and 0, scores 1 and ½; without ReLU, 2 and −½ · Test: "the input (0, 2) switches the second neuron off…".
+- A neuron and a small network · without ReLU the school score is −x₁ + 1½x₂ − 1, one layer; biases do not change that · Test: "without the activation the two layers are one…".
+- A neuron and a small network · weights 2 and −1, bias 1.5, inputs 4 and 2: 7.5 · Test: `neuronOutput` in "answers come from tested maths…", and "one neuron…".
+- A neuron and a small network · ReLU has slope 1 when on, 0 when off and none at exactly 0, where programs pick a value; we use 0 · Test: "ReLU and its slope…". The choice at 0 is stated as a convention.
+- A neuron and a small network · the widget: corners where the neurons bend, one straight line without ReLU · Test: "two neurons added…".
+- A neuron and a small network · LLM: the feed-forward network is max(0, xW₁ + b₁)W₂ + b₂, applied to each position separately, with 512 numbers in and 2048 in the middle; vectors are rows · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.3, Eq. 2. Checked.
+- A neuron and a small network · smooth activations and ones with a small negative slope work too, and newer models often use another one than ReLU · Conceptual, common published practice; no model is named.
+- A neuron and a small network · everyday examples (stall, overtime, messages, barrel, discount, heater) · Conceptual; the amounts are invented.

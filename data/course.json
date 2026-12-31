@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 12,
+      "minutes": 28,
       "prerequisites": [
         "m02",
         "m04",
@@ -1285,7 +1285,7 @@
           "path": "modules/10-capstone/network/",
           "size": "full",
           "minutes": 16,
-          "status": "planned",
+          "status": "built",
           "voice": "A",
           "objectives": [
             "Compute the output of a neuron",

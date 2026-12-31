@@ -1,8 +1,8 @@
 // Module 10 (the capstone): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from network-math.mjs (tests/network-math.test.mjs). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
-import { NET, INPUT, TARGETS, networkForward, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount } from "./network-math.mjs";
-import { svg, fmt, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
+import { NET, INPUT, TARGETS, networkForward, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, reluSlope, bentSum } from "./network-math.mjs";
+import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from "./widgets.mjs";
 import { bootPage, stroke, fillOf, text } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
 import { GRAPH_VIEW, GRAPH_NARROW, spokenSlider } from "./calculus-shared.mjs";
@@ -71,6 +71,40 @@ function branchWidget(host) {
   draw();
 }
 
+/* ---------- 2. A neuron and a small network ---------- */
+function bendWidget(host) {
+  const g = widgetShell({
+    title: "Two neurons, two corners",
+    description: "A flat plot with the input x across and the output up. A teal dashed line shows what the first neuron gives, an ochre dotted line shows the second, and a thick navy line shows the two added together. With ReLU on, each neuron is flat at 0 on one side and straight on the other, so the navy line can bend at two places, each marked with a small diamond. With ReLU off, all three are straight lines and there is nothing to mark. Where the output bends is written below.",
+  });
+  const legend = html("p", { class: "muted map-legend" }, ...["Teal, dashed: neuron 1", "Ochre, dotted: neuron 2", "Navy, thick: the two added"].map((t) => html("span", { text: t })));
+  g.controls.before(legend);
+  const ns = [{ w: 1, b: -1 }, { w: -2, b: -2 }], win = { xMin: -4, xMax: 4, yMin: -4, yMax: 8, yStep: 2 };
+  let bend = true;
+  const draw = () => {
+    g.canvas.replaceChildren();
+    const { sx, sy, plot } = drawAxes(g.canvas, win), at = (x) => bentSum(ns, x, bend), { corners } = at(0);
+    const xs = [win.xMin, ...corners.filter((c) => c > win.xMin && c < win.xMax), win.xMax];
+    const curve = (y, style) => svg("polyline", { points: xs.map((x) => `${sx(x)},${sy(y(x))}`).join(" "), style }, plot);
+    curve((x) => at(x).sum, stroke("navy", 5));
+    curve((x) => at(x).parts[0], stroke("teal", 2.5, "stroke-dasharray:10 6"));
+    curve((x) => at(x).parts[1], stroke("ochre", 3, "stroke-dasharray:2 6;stroke-linecap:round"));
+    for (const c of corners) { const cx = sx(c), cy = sy(at(c).sum), r = 8; svg("polygon", { points: `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`, style: "fill:var(--paper);stroke:var(--c-burgundy);stroke-width:3" }, plot); }
+    text(g.canvas, 610, sy(0) - 8, "x", { "text-anchor": "end" });
+    const slope = ns[0].w + ns[1].w, up = ns[0].b + ns[1].b;
+    setReadoutRows(g.readout, [
+      corners.length ? `Bends at x = ${corners.map((c) => fmt(c)).join(" and ")}` : "No bend anywhere",
+      bend ? `At x = 0: ${at(0).parts.map((v) => fmt(v)).join(" + ")} = ${fmt(at(0).sum)}` : `One line: ${fmt(slope)}x ${up < 0 ? "−" : "+"} ${fmt(Math.abs(up))}`,
+    ]);
+  };
+  const dial = (i, key, label, size) => spokenSlider({ label, min: -size, max: size, step: 0.5, value: ns[i][key], format: (v) => fmt(v), onInput: (v) => { ns[i][key] = v; draw(); } }).el;
+  g.controls.append(
+    dial(0, "w", "Neuron 1: weight", 2), dial(0, "b", "Neuron 1: bias", 3), dial(1, "w", "Neuron 2: weight", 2), dial(1, "b", "Neuron 2: bias", 3),
+    radios({ legend: "Activation", name: "bend-activation", value: "on", options: [{ value: "on", label: "ReLU" }, { value: "off", label: "none" }], onChange: (v) => { bend = v === "on"; draw(); } }));
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   paths() {
@@ -88,6 +122,22 @@ const stepperData = {
   },
 };
 
+const OTHER = [0, 2];   // switches the second neuron off
+const matTex = (M) => `\\begin{bmatrix}${M.map((r) => r.join("&")).join("\\\\")}\\end{bmatrix}`, colTex = (v) => matTex(v.map((n) => [n]));
+stepperData.network = () => {
+  const [x1, x2] = INPUT, f = networkForward(NET, INPUT), o = networkForward(NET, OTHER), flat = networkForward(NET, OTHER, { bend: false }), [y1, y2] = OTHER;
+  const layer = (x, z) => `${matTex(NET.W)}${colTex(x)}+${colTex(NET.b)}=${colTex(z)}`;
+  return [
+    { title: "The first neuron", text: `The inputs are ${x1} and ${x2}. Its weights are 1 and 1 and its bias is −1, so z₁ = 1 × ${x1} + 1 × ${x2} − 1 = ${fmt(f.z[0])}. That’s above 0, so ReLU lets it through: h₁ = ${fmt(f.h[0])}.`, tex: `h_1=\\max(0,\\,${f.z[0]})=${f.h[0]}` },
+    { title: "The second neuron", text: `The same inputs, other weights: z₂ = 2 × ${x1} − ½ × ${x2} + 0 = ${fmt(f.z[1])}. Above 0 again, so h₂ = ${fmt(f.h[1])}.`, tex: `h_2=\\max(0,\\,${f.z[1]})=${f.h[1]}` },
+    { title: "Both at once", text: `Put each neuron’s weights in a row of a table. Then a matrix times a vector, plus the list of biases, gives both sums in one go. After that, ReLU works on each entry by itself.`, tex: layer(INPUT, f.z) },
+    { title: "The scores", text: `The next layer starts from h₁ and h₂. School gets ${fmt(f.h[0])} − ${fmt(f.h[1])} = ${fmt(f.s[0])}, and town gets ½ × ${fmt(f.h[0])} + ${fmt(f.h[1])} = ${fmt(f.s[1])}. Town is ahead.`, tex: `${matTex(NET.U)}${colTex(f.h)}=${colTex(f.s)}` },
+    { title: "Now a different input", text: `Try ${y1} and ${y2}. The sums are ${y1} + ${y2} − 1 = ${fmt(o.z[0])} and 2 × ${y1} − ½ × ${y2} = ${fmt(o.z[1])}. ReLU keeps the ${fmt(o.h[0])} and turns ${fmt(o.z[1])} into ${fmt(o.h[1])}. The second neuron is off.`, tex: `${layer(OTHER, o.z)}\\;\\to\\;${colTex(o.h)}` },
+    { title: "Its scores", text: `School gets ${fmt(o.h[0])} − ${fmt(o.h[1])} = ${fmt(o.s[0])}, and town gets ½ × ${fmt(o.h[0])} + ${fmt(o.h[1])} = ${fmt(o.s[1])}. This time school is ahead, and h₂ had no part in it.`, tex: `${matTex(NET.U)}${colTex(o.h)}=${colTex(o.s)}` },
+    { title: "The same input without ReLU", text: `Leave the bend out, and the ${fmt(flat.h[1])} goes on to the next layer. School gets ${fmt(flat.h[0])} − (${fmt(flat.h[1])}) = ${fmt(flat.s[0])}, and town gets ½ × ${fmt(flat.h[0])} + (${fmt(flat.h[1])}) = ${fmt(flat.s[1])}. So the bend does change the result, but only when a sum is negative.`, tex: `${matTex(NET.U)}${colTex(flat.h)}=${colTex(flat.s)}` },
+  ];
+};
+
 /* ---------- numbers quoted in the prose ---------- */
 const DEEP = 10;   // layers of two numbers
 const calcs = {
@@ -103,9 +153,18 @@ const calcs = {
   pathsDeep: () => String(pathCount(2, DEEP)),
   arrowsDeep: () => String(arrowCount(2, DEEP)),
 };
+Object.assign(calcs, {
+  stallDay: () => fmt(neuron(NET.W[0], NET.b[0], INPUT).z),
+  stallEmpty: () => fmt(neuron(NET.W[0], NET.b[0], [0, 0]).z),
+  h2: () => fmt(MIDDLE[1]),
+  scoreSchool: () => fmt(networkForward(NET, INPUT).s[0]),
+  scoreTown: () => fmt(networkForward(NET, INPUT).s[1]),
+  slopeOn: () => fmt(reluSlope(MIDDLE[0])),
+  slopeOff: () => fmt(reluSlope(-MIDDLE[0])),
+});
 const texCalcs = {};
 
 /* ---------- boot ---------- */
-const widgetMounts = { branch: branchWidget };
+const widgetMounts = { branch: branchWidget, bend: bendWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

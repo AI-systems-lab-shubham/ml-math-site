@@ -1,0 +1,58 @@
+{
+  "concept": "m10-network",
+  "items": [
+    {
+      "id": "one-neuron",
+      "slot": "predict",
+      "prompt": "A neuron has weights 2 and −1 and bias 1.5. Its inputs are 4 and 2, in that order, and its activation is ReLU. What comes out?",
+      "answer": {
+        "fn": "neuronOutput",
+        "args": [
+          [
+            2,
+            -1
+          ],
+          1.5,
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "hint": "Do the weighted sum first: each input times its own weight. Then add the bias. Only at the end, ask whether the total is below 0.",
+      "explain": "The weighted sum is 2 × 4 + (−1) × 2 = 6, and the bias makes it {answer}. That’s positive, so ReLU passes it on unchanged."
+    },
+    {
+      "id": "heater",
+      "slot": "spot",
+      "prompt": "A heater is off when the room is at 18 °C or warmer. Below that, it gives 200 watts for every degree that is missing. Its input is the temperature. Which neuron describes it?",
+      "choices": [
+        {
+          "text": "ReLU with a negative weight on the temperature",
+          "why": "The heat goes up as the temperature goes down, so the weight is negative: −200. The bias puts the corner at 18, and ReLU keeps the heat at 0 above it.",
+          "correct": true
+        },
+        {
+          "text": "ReLU with a positive weight on the temperature",
+          "why": "That one would be off in a cold room and give more and more heat as the room gets warmer. The corner is right, but the direction isn’t."
+        },
+        {
+          "text": "No activation, a negative weight on the temperature",
+          "why": "Without the bend the line carries on below 0. In a warm room the heater would give a negative amount of heat."
+        }
+      ]
+    },
+    {
+      "id": "off-neuron",
+      "slot": "reveal",
+      "prompt": "A neuron’s weighted sum comes out as z = −3, so ReLU gives 0. Predict: you nudge one of its weights, and z moves to −2.99. What does the next layer notice?",
+      "reasoning": "Nothing. ReLU gives 0 for −3 and 0 for −2.99, so the change stops there. The slope is 0, and for this input the neuron’s weights get no push at all. Another input may switch the neuron on, and then its weights can learn again. If no input ever does, it stays off."
+    },
+    {
+      "id": "sum-then-bend",
+      "slot": "explain",
+      "prompt": "In your own words: what are the two steps inside a neuron, and what happens to a network if you leave out the second one?",
+      "model": "First a neuron takes a weighted sum: each input times its weight, plus a bias. Then it bends the result with an activation, for example ReLU, which turns negative sums into 0. Without the bend, a second layer only takes weighted sums of weighted sums. That is again one weighted sum, so the whole stack does no more than a single layer."
+    }
+  ]
+}

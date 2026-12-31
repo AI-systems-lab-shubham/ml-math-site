@@ -12,8 +12,14 @@ export const relu = (z) => Math.max(0, z);
 export const reluSlope = (z) => (z > 0 ? 1 : 0);
 const times = (M, v) => M.map((row) => row.reduce((s, m, i) => s + m * v[i], 0));
 
-export function networkForward(net, x) {
-  const z = times(net.W, x).map((v, i) => v + net.b[i]), h = z.map(relu);
+/** One neuron: multiply each input by its weight, add the bias, then the activation (unless `bend` is false). */
+export function neuron(w, b, x, bend = true) {
+  const z = w.reduce((s, v, i) => s + v * x[i], b);
+  return { z, h: bend ? relu(z) : z };
+}
+/** `bend: false` leaves the activation out, to show what it is for. */
+export function networkForward(net, x, { bend = true } = {}) {
+  const z = times(net.W, x).map((v, i) => v + net.b[i]), h = bend ? z.map(relu) : z;
   return { z, h, s: times(net.U, h) };
 }
 /** The total of the squared misses of the scores, and its slope for each score. */
@@ -45,3 +51,13 @@ export const nudgeSlope = (lines, targets, x, h = 0.01) => secantSlope((v) => pa
 /** From one number, through `layers` layers of `width` numbers that are fully joined, to one loss: how many different paths, and how many arrows. */
 export const pathCount = (width, layers) => width ** layers;
 export const arrowCount = (width, layers) => 2 * width + (layers - 1) * width ** 2;
+
+/** Without the activation the two layers are one: the scores are Wx + b with these numbers. */
+export const collapsed = (net) => ({ W: net.U.map((u) => net.W[0].map((_, j) => u.reduce((s, v, i) => s + v * net.W[i][j], 0))), b: times(net.U, net.b) });
+
+/** Neurons [{ w, b }] with one input, added up. `corners`: where the graph bends (sorted, each place once); with no activation there are none. */
+export function bentSum(neurons, x, bend = true) {
+  const parts = neurons.map(({ w, b }) => neuron([w], b, [x], bend).h);
+  const corners = bend ? [...new Set(neurons.filter(({ w }) => w !== 0).map(({ w, b }) => (b === 0 ? 0 : -b / w)))].sort((p, q) => p - q) : [];
+  return { parts, sum: parts.reduce((s, v) => s + v, 0), corners };
+}
