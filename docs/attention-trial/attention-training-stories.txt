@@ -1,0 +1,400 @@
+tom went to school with a green cup . the sun was out . nobody was in a hurry . the cup looked green . tom came back from school .
+ana went to class with a green hat . they had lunch and sang . ana came back from class . the hat looked green .
+mia went to camp with a red hat . the sun was out . it rained all day . mia came back from camp . the hat looked red .
+ana went to camp with a gold hat . nobody was in a hurry . the hat looked gold . ana came back from camp .
+zoe went to school with a gold hat . the bus came late again . the sun was out . the hat looked gold . zoe came back from school .
+mia went to town with a green bag . nobody was in a hurry . the bag looked green . mia came back from town .
+mia went to town with a red kite . the sun was out . the bus came late again . the kite looked red . mia came back from town .
+ana went to town with a gold cup . nobody was in a hurry . the bus came late again . the cup looked gold . ana came back from town .
+sam went to work with a red kite . it rained all day . the bus came late again . sam came back from work . the kite looked red .
+ana went to school with a green hat . they had lunch and sang . they had lunch and sang . ana came back from school . the hat looked green .
+zoe went to class with a blue bag . the bus came late again . zoe came back from class . the bag looked blue .
+mia went to work with a green hat . it rained all day . mia came back from work . the hat looked green .
+sam went to town with a gold cup . the sun was out . the cup looked gold . sam came back from town .
+zoe went to work with a blue bag . they had lunch and sang . the bag looked blue . zoe came back from work .
+leo went to class with a blue cup . nobody was in a hurry . nobody was in a hurry . leo came back from class . the cup looked blue .
+ana went to town with a blue hat . the bus came late again . it rained all day . ana came back from town . the hat looked blue .
+mia went to school with a gold hat . it rained all day . the hat looked gold . mia came back from school .
+leo went to class with a green hat . the sun was out . the sun was out . the hat looked green . leo came back from class .
+zoe went to work with a red bag . nobody was in a hurry . it rained all day . zoe came back from work . the bag looked red .
+ana went to class with a gold hat . nobody was in a hurry . ana came back from class . the hat looked gold .
+sam went to camp with a green kite . it rained all day . the kite looked green . sam came back from camp .
+mia went to work with a blue kite . they had lunch and sang . the kite looked blue . mia came back from work .
+zoe went to town with a red cup . it rained all day . the bus came late again . zoe came back from town . the cup looked red .
+ana went to work with a green hat . it rained all day . the sun was out . the hat looked green . ana came back from work .
+tom went to camp with a red bag . the sun was out . it rained all day . the bag looked red . tom came back from camp .
+tom went to school with a red bag . nobody was in a hurry . the bag looked red . tom came back from school .
+zoe went to work with a gold cup . the bus came late again . the cup looked gold . zoe came back from work .
+mia went to class with a green kite . it rained all day . mia came back from class . the kite looked green .
+zoe went to town with a red kite . nobody was in a hurry . the bus came late again . zoe came back from town . the kite looked red .
+zoe went to school with a blue kite . the bus came late again . the kite looked blue . zoe came back from school .
+sam went to work with a green kite . the sun was out . sam came back from work . the kite looked green .
+sam went to work with a red kite . it rained all day . it rained all day . the kite looked red . sam came back from work .
+leo went to school with a green hat . nobody was in a hurry . they had lunch and sang . leo came back from school . the hat looked green .
+tom went to camp with a green kite . nobody was in a hurry . the bus came late again . tom came back from camp . the kite looked green .
+zoe went to work with a blue bag . the sun was out . the bus came late again . the bag looked blue . zoe came back from work .
+tom went to camp with a red cup . nobody was in a hurry . it rained all day . tom came back from camp . the cup looked red .
+zoe went to work with a blue hat . it rained all day . the sun was out . zoe came back from work . the hat looked blue .
+leo went to class with a blue hat . it rained all day . nobody was in a hurry . the hat looked blue . leo came back from class .
+tom went to camp with a red hat . they had lunch and sang . the bus came late again . the hat looked red . tom came back from camp .
+mia went to camp with a blue bag . they had lunch and sang . nobody was in a hurry . mia came back from camp . the bag looked blue .
+tom went to camp with a green bag . it rained all day . the bag looked green . tom came back from camp .
+mia went to camp with a blue kite . it rained all day . mia came back from camp . the kite looked blue .
+leo went to town with a gold kite . the sun was out . leo came back from town . the kite looked gold .
+zoe went to camp with a blue hat . it rained all day . zoe came back from camp . the hat looked blue .
+tom went to work with a green bag . it rained all day . the bag looked green . tom came back from work .
+sam went to class with a green cup . it rained all day . sam came back from class . the cup looked green .
+sam went to school with a blue cup . the sun was out . nobody was in a hurry . the cup looked blue . sam came back from school .
+tom went to school with a red bag . they had lunch and sang . they had lunch and sang . tom came back from school . the bag looked red .
+leo went to work with a gold cup . the bus came late again . the cup looked gold . leo came back from work .
+ana went to class with a green hat . the bus came late again . the hat looked green . ana came back from class .
+sam went to town with a black hat . it rained all day . the sun was out . sam came back from town . the hat looked black .
+zoe went to town with a green hat . nobody was in a hurry . the hat looked green . zoe came back from town .
+sam went to school with a black hat . the sun was out . the hat looked black . sam came back from school .
+ana went to camp with a blue kite . nobody was in a hurry . it rained all day . ana came back from camp . the kite looked blue .
+leo went to school with a green bag . the sun was out . leo came back from school . the bag looked green .
+leo went to work with a blue bag . they had lunch and sang . the bus came late again . the bag looked blue . leo came back from work .
+ana went to camp with a green kite . nobody was in a hurry . ana came back from camp . the kite looked green .
+leo went to work with a black hat . the bus came late again . the bus came late again . the hat looked black . leo came back from work .
+zoe went to camp with a green bag . nobody was in a hurry . it rained all day . zoe came back from camp . the bag looked green .
+sam went to work with a gold bag . they had lunch and sang . it rained all day . sam came back from work . the bag looked gold .
+tom went to work with a black cup . the bus came late again . the cup looked black . tom came back from work .
+tom went to town with a red cup . nobody was in a hurry . the cup looked red . tom came back from town .
+leo went to camp with a black cup . nobody was in a hurry . leo came back from camp . the cup looked black .
+tom went to town with a red bag . they had lunch and sang . the bag looked red . tom came back from town .
+mia went to class with a blue bag . the sun was out . mia came back from class . the bag looked blue .
+mia went to work with a black cup . nobody was in a hurry . the cup looked black . mia came back from work .
+leo went to class with a red bag . the sun was out . the bag looked red . leo came back from class .
+tom went to town with a blue hat . they had lunch and sang . tom came back from town . the hat looked blue .
+zoe went to work with a gold bag . they had lunch and sang . zoe came back from work . the bag looked gold .
+zoe went to class with a green hat . nobody was in a hurry . it rained all day . the hat looked green . zoe came back from class .
+mia went to town with a green kite . it rained all day . the sun was out . the kite looked green . mia came back from town .
+zoe went to town with a green kite . nobody was in a hurry . the bus came late again . the kite looked green . zoe came back from town .
+zoe went to town with a black cup . the sun was out . the cup looked black . zoe came back from town .
+sam went to class with a red cup . the sun was out . sam came back from class . the cup looked red .
+ana went to camp with a blue kite . they had lunch and sang . it rained all day . the kite looked blue . ana came back from camp .
+tom went to work with a red cup . nobody was in a hurry . the bus came late again . the cup looked red . tom came back from work .
+tom went to school with a gold hat . they had lunch and sang . nobody was in a hurry . tom came back from school . the hat looked gold .
+zoe went to school with a green hat . the sun was out . zoe came back from school . the hat looked green .
+sam went to camp with a black hat . they had lunch and sang . sam came back from camp . the hat looked black .
+ana went to camp with a green hat . the sun was out . the hat looked green . ana came back from camp .
+mia went to school with a blue kite . it rained all day . the kite looked blue . mia came back from school .
+mia went to school with a black bag . nobody was in a hurry . the bag looked black . mia came back from school .
+zoe went to town with a gold hat . nobody was in a hurry . the sun was out . zoe came back from town . the hat looked gold .
+leo went to town with a gold bag . the bus came late again . leo came back from town . the bag looked gold .
+leo went to work with a gold hat . the bus came late again . nobody was in a hurry . leo came back from work . the hat looked gold .
+sam went to school with a red kite . nobody was in a hurry . sam came back from school . the kite looked red .
+mia went to town with a blue kite . they had lunch and sang . nobody was in a hurry . the kite looked blue . mia came back from town .
+leo went to class with a green kite . the bus came late again . leo came back from class . the kite looked green .
+zoe went to work with a gold cup . the sun was out . zoe came back from work . the cup looked gold .
+zoe went to work with a blue cup . it rained all day . nobody was in a hurry . the cup looked blue . zoe came back from work .
+zoe went to town with a red cup . the bus came late again . zoe came back from town . the cup looked red .
+zoe went to school with a gold bag . the sun was out . zoe came back from school . the bag looked gold .
+zoe went to school with a green hat . nobody was in a hurry . zoe came back from school . the hat looked green .
+sam went to school with a black kite . the sun was out . the sun was out . sam came back from school . the kite looked black .
+ana went to class with a gold bag . nobody was in a hurry . the sun was out . the bag looked gold . ana came back from class .
+ana went to work with a black kite . nobody was in a hurry . the bus came late again . the kite looked black . ana came back from work .
+mia went to town with a green bag . nobody was in a hurry . the bus came late again . the bag looked green . mia came back from town .
+leo went to class with a red kite . nobody was in a hurry . the kite looked red . leo came back from class .
+leo went to work with a green cup . the sun was out . leo came back from work . the cup looked green .
+zoe went to work with a gold bag . the bus came late again . the sun was out . the bag looked gold . zoe came back from work .
+leo went to school with a blue bag . they had lunch and sang . leo came back from school . the bag looked blue .
+ana went to work with a black hat . they had lunch and sang . they had lunch and sang . the hat looked black . ana came back from work .
+ana went to class with a green hat . the sun was out . ana came back from class . the hat looked green .
+leo went to camp with a gold cup . it rained all day . the cup looked gold . leo came back from camp .
+mia went to school with a black cup . nobody was in a hurry . the bus came late again . mia came back from school . the cup looked black .
+zoe went to school with a red kite . they had lunch and sang . the kite looked red . zoe came back from school .
+ana went to class with a red bag . nobody was in a hurry . nobody was in a hurry . ana came back from class . the bag looked red .
+ana went to camp with a green hat . the sun was out . they had lunch and sang . ana came back from camp . the hat looked green .
+zoe went to class with a gold cup . the bus came late again . the cup looked gold . zoe came back from class .
+tom went to school with a red cup . the bus came late again . nobody was in a hurry . tom came back from school . the cup looked red .
+tom went to class with a blue hat . they had lunch and sang . the hat looked blue . tom came back from class .
+tom went to town with a blue hat . the sun was out . they had lunch and sang . the hat looked blue . tom came back from town .
+zoe went to town with a gold hat . it rained all day . nobody was in a hurry . zoe came back from town . the hat looked gold .
+tom went to town with a blue kite . the sun was out . tom came back from town . the kite looked blue .
+zoe went to school with a gold cup . the sun was out . the cup looked gold . zoe came back from school .
+mia went to work with a blue cup . they had lunch and sang . mia came back from work . the cup looked blue .
+leo went to camp with a green hat . the sun was out . the hat looked green . leo came back from camp .
+tom went to class with a black hat . it rained all day . the bus came late again . tom came back from class . the hat looked black .
+mia went to school with a gold hat . nobody was in a hurry . the sun was out . mia came back from school . the hat looked gold .
+tom went to camp with a black cup . nobody was in a hurry . the bus came late again . the cup looked black . tom came back from camp .
+mia went to work with a gold cup . they had lunch and sang . the sun was out . the cup looked gold . mia came back from work .
+sam went to work with a blue bag . it rained all day . the bag looked blue . sam came back from work .
+leo went to town with a blue hat . the bus came late again . leo came back from town . the hat looked blue .
+sam went to town with a gold bag . they had lunch and sang . it rained all day . the bag looked gold . sam came back from town .
+tom went to work with a gold cup . nobody was in a hurry . nobody was in a hurry . the cup looked gold . tom came back from work .
+leo went to camp with a gold cup . the bus came late again . nobody was in a hurry . the cup looked gold . leo came back from camp .
+mia went to class with a blue cup . nobody was in a hurry . mia came back from class . the cup looked blue .
+ana went to camp with a blue kite . the sun was out . the kite looked blue . ana came back from camp .
+tom went to school with a blue bag . nobody was in a hurry . they had lunch and sang . tom came back from school . the bag looked blue .
+sam went to town with a gold kite . the sun was out . sam came back from town . the kite looked gold .
+ana went to camp with a red hat . the sun was out . ana came back from camp . the hat looked red .
+sam went to class with a blue cup . they had lunch and sang . the cup looked blue . sam came back from class .
+ana went to class with a green kite . nobody was in a hurry . the kite looked green . ana came back from class .
+mia went to camp with a blue bag . they had lunch and sang . it rained all day . the bag looked blue . mia came back from camp .
+ana went to town with a gold cup . nobody was in a hurry . the cup looked gold . ana came back from town .
+leo went to camp with a green bag . they had lunch and sang . the bus came late again . leo came back from camp . the bag looked green .
+mia went to work with a red kite . they had lunch and sang . they had lunch and sang . the kite looked red . mia came back from work .
+mia went to town with a black cup . nobody was in a hurry . nobody was in a hurry . mia came back from town . the cup looked black .
+mia went to class with a gold cup . they had lunch and sang . the cup looked gold . mia came back from class .
+ana went to class with a blue bag . it rained all day . ana came back from class . the bag looked blue .
+leo went to class with a green hat . it rained all day . the sun was out . the hat looked green . leo came back from class .
+leo went to work with a blue kite . nobody was in a hurry . the kite looked blue . leo came back from work .
+mia went to school with a black kite . nobody was in a hurry . the bus came late again . mia came back from school . the kite looked black .
+ana went to school with a black hat . the bus came late again . the hat looked black . ana came back from school .
+ana went to work with a green hat . they had lunch and sang . the hat looked green . ana came back from work .
+ana went to work with a gold bag . nobody was in a hurry . the sun was out . ana came back from work . the bag looked gold .
+tom went to camp with a gold hat . nobody was in a hurry . they had lunch and sang . tom came back from camp . the hat looked gold .
+ana went to work with a gold hat . nobody was in a hurry . the sun was out . the hat looked gold . ana came back from work .
+tom went to town with a blue hat . it rained all day . the bus came late again . the hat looked blue . tom came back from town .
+leo went to camp with a green kite . they had lunch and sang . the sun was out . leo came back from camp . the kite looked green .
+zoe went to camp with a gold cup . the bus came late again . the cup looked gold . zoe came back from camp .
+mia went to class with a blue kite . the sun was out . the kite looked blue . mia came back from class .
+zoe went to town with a blue kite . they had lunch and sang . zoe came back from town . the kite looked blue .
+tom went to school with a red bag . they had lunch and sang . the bag looked red . tom came back from school .
+leo went to town with a black bag . it rained all day . the sun was out . the bag looked black . leo came back from town .
+tom went to camp with a blue bag . it rained all day . the bag looked blue . tom came back from camp .
+zoe went to school with a black bag . the sun was out . zoe came back from school . the bag looked black .
+tom went to town with a blue hat . they had lunch and sang . nobody was in a hurry . the hat looked blue . tom came back from town .
+tom went to work with a red bag . nobody was in a hurry . the bus came late again . tom came back from work . the bag looked red .
+mia went to class with a black cup . the bus came late again . the sun was out . the cup looked black . mia came back from class .
+tom went to town with a black hat . nobody was in a hurry . it rained all day . the hat looked black . tom came back from town .
+zoe went to class with a red kite . nobody was in a hurry . the kite looked red . zoe came back from class .
+zoe went to camp with a blue kite . the sun was out . zoe came back from camp . the kite looked blue .
+tom went to school with a black bag . the sun was out . nobody was in a hurry . tom came back from school . the bag looked black .
+tom went to camp with a blue bag . they had lunch and sang . tom came back from camp . the bag looked blue .
+tom went to town with a blue cup . nobody was in a hurry . they had lunch and sang . the cup looked blue . tom came back from town .
+tom went to work with a blue cup . nobody was in a hurry . the bus came late again . tom came back from work . the cup looked blue .
+leo went to work with a blue hat . they had lunch and sang . nobody was in a hurry . the hat looked blue . leo came back from work .
+zoe went to town with a green kite . it rained all day . it rained all day . zoe came back from town . the kite looked green .
+zoe went to class with a blue bag . they had lunch and sang . it rained all day . zoe came back from class . the bag looked blue .
+ana went to town with a red bag . they had lunch and sang . it rained all day . ana came back from town . the bag looked red .
+tom went to town with a gold bag . the sun was out . the bag looked gold . tom came back from town .
+tom went to work with a gold bag . the bus came late again . the bus came late again . the bag looked gold . tom came back from work .
+ana went to town with a green bag . it rained all day . it rained all day . the bag looked green . ana came back from town .
+zoe went to town with a gold bag . the bus came late again . nobody was in a hurry . zoe came back from town . the bag looked gold .
+zoe went to class with a gold kite . they had lunch and sang . the kite looked gold . zoe came back from class .
+tom went to town with a blue hat . they had lunch and sang . the hat looked blue . tom came back from town .
+sam went to school with a green cup . it rained all day . sam came back from school . the cup looked green .
+ana went to town with a black bag . it rained all day . they had lunch and sang . the bag looked black . ana came back from town .
+mia went to town with a black bag . it rained all day . mia came back from town . the bag looked black .
+sam went to camp with a green kite . they had lunch and sang . the sun was out . the kite looked green . sam came back from camp .
+leo went to school with a blue bag . it rained all day . the bag looked blue . leo came back from school .
+zoe went to school with a green kite . the bus came late again . they had lunch and sang . the kite looked green . zoe came back from school .
+mia went to work with a black kite . the bus came late again . it rained all day . the kite looked black . mia came back from work .
+leo went to work with a gold kite . nobody was in a hurry . the bus came late again . leo came back from work . the kite looked gold .
+mia went to camp with a green hat . they had lunch and sang . the bus came late again . mia came back from camp . the hat looked green .
+tom went to school with a red cup . nobody was in a hurry . the cup looked red . tom came back from school .
+mia went to class with a blue bag . it rained all day . the bag looked blue . mia came back from class .
+mia went to work with a green hat . they had lunch and sang . it rained all day . the hat looked green . mia came back from work .
+sam went to camp with a green cup . nobody was in a hurry . sam came back from camp . the cup looked green .
+ana went to town with a red hat . nobody was in a hurry . the sun was out . ana came back from town . the hat looked red .
+leo went to school with a black bag . nobody was in a hurry . nobody was in a hurry . the bag looked black . leo came back from school .
+leo went to town with a blue hat . the sun was out . leo came back from town . the hat looked blue .
+leo went to town with a red kite . nobody was in a hurry . the kite looked red . leo came back from town .
+mia went to work with a black kite . nobody was in a hurry . mia came back from work . the kite looked black .
+mia went to camp with a blue bag . nobody was in a hurry . the bus came late again . mia came back from camp . the bag looked blue .
+tom went to work with a gold bag . nobody was in a hurry . the bag looked gold . tom came back from work .
+leo went to work with a red kite . the sun was out . the kite looked red . leo came back from work .
+tom went to camp with a black cup . nobody was in a hurry . tom came back from camp . the cup looked black .
+ana went to class with a red bag . they had lunch and sang . the bag looked red . ana came back from class .
+zoe went to school with a blue cup . they had lunch and sang . the bus came late again . the cup looked blue . zoe came back from school .
+zoe went to town with a black bag . they had lunch and sang . the sun was out . zoe came back from town . the bag looked black .
+sam went to class with a green bag . they had lunch and sang . the sun was out . the bag looked green . sam came back from class .
+tom went to camp with a red hat . it rained all day . tom came back from camp . the hat looked red .
+ana went to school with a green kite . it rained all day . the kite looked green . ana came back from school .
+leo went to work with a green hat . the bus came late again . the bus came late again . leo came back from work . the hat looked green .
+ana went to class with a gold hat . it rained all day . the hat looked gold . ana came back from class .
+zoe went to town with a gold kite . nobody was in a hurry . zoe came back from town . the kite looked gold .
+leo went to class with a red kite . they had lunch and sang . leo came back from class . the kite looked red .
+ana went to school with a red kite . it rained all day . nobody was in a hurry . the kite looked red . ana came back from school .
+mia went to school with a green hat . it rained all day . the hat looked green . mia came back from school .
+ana went to town with a green bag . nobody was in a hurry . ana came back from town . the bag looked green .
+sam went to camp with a blue kite . it rained all day . they had lunch and sang . the kite looked blue . sam came back from camp .
+zoe went to town with a green cup . they had lunch and sang . zoe came back from town . the cup looked green .
+zoe went to work with a gold hat . nobody was in a hurry . they had lunch and sang . zoe came back from work . the hat looked gold .
+tom went to class with a gold cup . the bus came late again . they had lunch and sang . tom came back from class . the cup looked gold .
+zoe went to town with a black bag . the sun was out . the bag looked black . zoe came back from town .
+leo went to class with a blue bag . they had lunch and sang . the bag looked blue . leo came back from class .
+leo went to town with a gold kite . it rained all day . the kite looked gold . leo came back from town .
+zoe went to town with a red cup . nobody was in a hurry . the cup looked red . zoe came back from town .
+mia went to camp with a gold cup . they had lunch and sang . they had lunch and sang . mia came back from camp . the cup looked gold .
+leo went to class with a green hat . it rained all day . the bus came late again . leo came back from class . the hat looked green .
+zoe went to work with a red hat . it rained all day . zoe came back from work . the hat looked red .
+leo went to work with a black cup . they had lunch and sang . the cup looked black . leo came back from work .
+mia went to town with a green bag . they had lunch and sang . mia came back from town . the bag looked green .
+zoe went to camp with a black kite . they had lunch and sang . zoe came back from camp . the kite looked black .
+ana went to school with a black hat . nobody was in a hurry . the hat looked black . ana came back from school .
+zoe went to town with a blue kite . it rained all day . the bus came late again . the kite looked blue . zoe came back from town .
+ana went to camp with a red cup . they had lunch and sang . they had lunch and sang . ana came back from camp . the cup looked red .
+leo went to town with a gold bag . nobody was in a hurry . leo came back from town . the bag looked gold .
+zoe went to school with a black hat . nobody was in a hurry . the hat looked black . zoe came back from school .
+sam went to class with a gold bag . it rained all day . the bag looked gold . sam came back from class .
+zoe went to class with a green hat . the sun was out . the sun was out . zoe came back from class . the hat looked green .
+zoe went to town with a gold cup . the sun was out . the cup looked gold . zoe came back from town .
+sam went to school with a blue bag . they had lunch and sang . sam came back from school . the bag looked blue .
+zoe went to town with a gold cup . the bus came late again . they had lunch and sang . zoe came back from town . the cup looked gold .
+ana went to class with a blue kite . the bus came late again . the bus came late again . the kite looked blue . ana came back from class .
+zoe went to camp with a green kite . it rained all day . zoe came back from camp . the kite looked green .
+ana went to school with a red bag . they had lunch and sang . ana came back from school . the bag looked red .
+leo went to camp with a red cup . it rained all day . the cup looked red . leo came back from camp .
+tom went to town with a red kite . nobody was in a hurry . the sun was out . tom came back from town . the kite looked red .
+sam went to class with a green bag . nobody was in a hurry . the bag looked green . sam came back from class .
+tom went to school with a gold bag . the sun was out . the sun was out . tom came back from school . the bag looked gold .
+tom went to town with a red kite . the bus came late again . they had lunch and sang . the kite looked red . tom came back from town .
+leo went to town with a green hat . it rained all day . leo came back from town . the hat looked green .
+mia went to school with a gold kite . the bus came late again . it rained all day . the kite looked gold . mia came back from school .
+sam went to class with a black cup . nobody was in a hurry . sam came back from class . the cup looked black .
+ana went to work with a red bag . they had lunch and sang . the bag looked red . ana came back from work .
+sam went to school with a green hat . nobody was in a hurry . the sun was out . sam came back from school . the hat looked green .
+mia went to class with a green bag . the sun was out . the bag looked green . mia came back from class .
+mia went to camp with a gold hat . nobody was in a hurry . they had lunch and sang . mia came back from camp . the hat looked gold .
+ana went to work with a black hat . nobody was in a hurry . the bus came late again . the hat looked black . ana came back from work .
+ana went to town with a green bag . nobody was in a hurry . it rained all day . ana came back from town . the bag looked green .
+mia went to class with a gold hat . the sun was out . the bus came late again . the hat looked gold . mia came back from class .
+tom went to camp with a blue kite . the sun was out . the kite looked blue . tom came back from camp .
+zoe went to camp with a black hat . nobody was in a hurry . the hat looked black . zoe came back from camp .
+ana went to school with a red hat . the sun was out . ana came back from school . the hat looked red .
+zoe went to class with a black kite . the bus came late again . the kite looked black . zoe came back from class .
+tom went to school with a green kite . nobody was in a hurry . nobody was in a hurry . tom came back from school . the kite looked green .
+ana went to work with a gold kite . the bus came late again . the kite looked gold . ana came back from work .
+ana went to camp with a black bag . the sun was out . it rained all day . the bag looked black . ana came back from camp .
+mia went to camp with a black hat . the bus came late again . it rained all day . mia came back from camp . the hat looked black .
+sam went to camp with a black bag . the bus came late again . the sun was out . sam came back from camp . the bag looked black .
+ana went to class with a green bag . it rained all day . ana came back from class . the bag looked green .
+leo went to school with a green bag . the sun was out . they had lunch and sang . the bag looked green . leo came back from school .
+tom went to camp with a red cup . the bus came late again . nobody was in a hurry . the cup looked red . tom came back from camp .
+mia went to school with a green bag . nobody was in a hurry . it rained all day . mia came back from school . the bag looked green .
+sam went to town with a gold cup . it rained all day . the sun was out . the cup looked gold . sam came back from town .
+mia went to class with a gold kite . nobody was in a hurry . the sun was out . mia came back from class . the kite looked gold .
+leo went to work with a green kite . it rained all day . the kite looked green . leo came back from work .
+leo went to work with a blue kite . the sun was out . the kite looked blue . leo came back from work .
+tom went to camp with a gold cup . the bus came late again . they had lunch and sang . tom came back from camp . the cup looked gold .
+mia went to work with a green kite . nobody was in a hurry . nobody was in a hurry . the kite looked green . mia came back from work .
+tom went to town with a red bag . the sun was out . tom came back from town . the bag looked red .
+mia went to school with a gold cup . the sun was out . the bus came late again . mia came back from school . the cup looked gold .
+ana went to town with a green bag . they had lunch and sang . ana came back from town . the bag looked green .
+ana went to work with a gold bag . it rained all day . the bag looked gold . ana came back from work .
+leo went to class with a green kite . it rained all day . the sun was out . leo came back from class . the kite looked green .
+mia went to school with a blue bag . it rained all day . the sun was out . the bag looked blue . mia came back from school .
+tom went to town with a black bag . nobody was in a hurry . the sun was out . the bag looked black . tom came back from town .
+ana went to camp with a gold kite . the sun was out . the kite looked gold . ana came back from camp .
+ana went to work with a gold cup . they had lunch and sang . they had lunch and sang . ana came back from work . the cup looked gold .
+leo went to camp with a gold cup . they had lunch and sang . the cup looked gold . leo came back from camp .
+mia went to camp with a red bag . the sun was out . the bag looked red . mia came back from camp .
+tom went to school with a green cup . they had lunch and sang . the cup looked green . tom came back from school .
+tom went to school with a green cup . it rained all day . tom came back from school . the cup looked green .
+tom went to school with a black cup . the bus came late again . the bus came late again . the cup looked black . tom came back from school .
+sam went to camp with a gold cup . it rained all day . the cup looked gold . sam came back from camp .
+leo went to school with a red hat . the bus came late again . the hat looked red . leo came back from school .
+sam went to school with a green kite . nobody was in a hurry . sam came back from school . the kite looked green .
+leo went to camp with a blue cup . the sun was out . it rained all day . leo came back from camp . the cup looked blue .
+tom went to work with a green bag . the sun was out . they had lunch and sang . the bag looked green . tom came back from work .
+mia went to class with a green kite . the bus came late again . the kite looked green . mia came back from class .
+leo went to school with a black cup . the bus came late again . they had lunch and sang . the cup looked black . leo came back from school .
+leo went to town with a red cup . it rained all day . they had lunch and sang . the cup looked red . leo came back from town .
+zoe went to work with a green hat . they had lunch and sang . the sun was out . zoe came back from work . the hat looked green .
+leo went to school with a red hat . it rained all day . the bus came late again . the hat looked red . leo came back from school .
+mia went to work with a blue cup . the bus came late again . the cup looked blue . mia came back from work .
+mia went to town with a gold bag . the sun was out . mia came back from town . the bag looked gold .
+zoe went to school with a blue kite . it rained all day . zoe came back from school . the kite looked blue .
+mia went to work with a black bag . the sun was out . nobody was in a hurry . mia came back from work . the bag looked black .
+mia went to school with a black bag . the sun was out . nobody was in a hurry . mia came back from school . the bag looked black .
+sam went to town with a gold bag . nobody was in a hurry . the bag looked gold . sam came back from town .
+leo went to work with a blue kite . nobody was in a hurry . the bus came late again . leo came back from work . the kite looked blue .
+zoe went to town with a black hat . they had lunch and sang . they had lunch and sang . the hat looked black . zoe came back from town .
+sam went to camp with a blue cup . nobody was in a hurry . sam came back from camp . the cup looked blue .
+tom went to work with a green bag . the sun was out . nobody was in a hurry . tom came back from work . the bag looked green .
+ana went to class with a blue kite . the sun was out . the kite looked blue . ana came back from class .
+leo went to town with a red cup . the bus came late again . leo came back from town . the cup looked red .
+leo went to camp with a black kite . the sun was out . they had lunch and sang . the kite looked black . leo came back from camp .
+zoe went to town with a black bag . the bus came late again . nobody was in a hurry . the bag looked black . zoe came back from town .
+mia went to class with a blue cup . the sun was out . they had lunch and sang . the cup looked blue . mia came back from class .
+mia went to work with a green hat . nobody was in a hurry . the hat looked green . mia came back from work .
+mia went to town with a green cup . they had lunch and sang . the bus came late again . mia came back from town . the cup looked green .
+sam went to work with a gold kite . the sun was out . sam came back from work . the kite looked gold .
+mia went to class with a blue kite . nobody was in a hurry . the kite looked blue . mia came back from class .
+zoe went to school with a gold cup . nobody was in a hurry . the cup looked gold . zoe came back from school .
+ana went to camp with a green hat . it rained all day . ana came back from camp . the hat looked green .
+ana went to school with a blue hat . the sun was out . nobody was in a hurry . the hat looked blue . ana came back from school .
+tom went to work with a red cup . the sun was out . the cup looked red . tom came back from work .
+sam went to town with a green hat . the sun was out . the bus came late again . the hat looked green . sam came back from town .
+tom went to work with a red hat . the sun was out . the bus came late again . the hat looked red . tom came back from work .
+ana went to school with a black kite . nobody was in a hurry . the kite looked black . ana came back from school .
+mia went to school with a red cup . the bus came late again . the cup looked red . mia came back from school .
+sam went to town with a green kite . it rained all day . the kite looked green . sam came back from town .
+mia went to town with a black kite . nobody was in a hurry . it rained all day . mia came back from town . the kite looked black .
+ana went to town with a black bag . it rained all day . ana came back from town . the bag looked black .
+sam went to work with a blue hat . it rained all day . sam came back from work . the hat looked blue .
+tom went to class with a black kite . they had lunch and sang . tom came back from class . the kite looked black .
+ana went to camp with a green cup . nobody was in a hurry . they had lunch and sang . the cup looked green . ana came back from camp .
+leo went to work with a green cup . they had lunch and sang . it rained all day . the cup looked green . leo came back from work .
+zoe went to work with a gold kite . it rained all day . zoe came back from work . the kite looked gold .
+sam went to work with a black kite . they had lunch and sang . nobody was in a hurry . the kite looked black . sam came back from work .
+leo went to work with a black kite . nobody was in a hurry . leo came back from work . the kite looked black .
+mia went to camp with a green cup . they had lunch and sang . it rained all day . the cup looked green . mia came back from camp .
+mia went to class with a blue bag . it rained all day . the sun was out . the bag looked blue . mia came back from class .
+leo went to work with a red kite . the bus came late again . they had lunch and sang . leo came back from work . the kite looked red .
+tom went to work with a gold bag . the sun was out . they had lunch and sang . the bag looked gold . tom came back from work .
+mia went to camp with a gold cup . nobody was in a hurry . the bus came late again . the cup looked gold . mia came back from camp .
+sam went to class with a blue kite . it rained all day . the bus came late again . the kite looked blue . sam came back from class .
+zoe went to school with a black bag . the sun was out . the bag looked black . zoe came back from school .
+leo went to school with a red bag . it rained all day . the sun was out . leo came back from school . the bag looked red .
+leo went to camp with a blue hat . they had lunch and sang . the hat looked blue . leo came back from camp .
+tom went to class with a red kite . it rained all day . the kite looked red . tom came back from class .
+mia went to school with a blue hat . the bus came late again . mia came back from school . the hat looked blue .
+mia went to work with a gold kite . it rained all day . they had lunch and sang . the kite looked gold . mia came back from work .
+sam went to work with a red cup . they had lunch and sang . nobody was in a hurry . the cup looked red . sam came back from work .
+leo went to work with a blue bag . the sun was out . it rained all day . the bag looked blue . leo came back from work .
+mia went to work with a gold hat . it rained all day . the bus came late again . the hat looked gold . mia came back from work .
+tom went to work with a gold bag . the bus came late again . the sun was out . the bag looked gold . tom came back from work .
+leo went to class with a green kite . the bus came late again . nobody was in a hurry . leo came back from class . the kite looked green .
+zoe went to school with a gold kite . they had lunch and sang . zoe came back from school . the kite looked gold .
+zoe went to work with a red kite . it rained all day . zoe came back from work . the kite looked red .
+tom went to work with a red hat . it rained all day . the bus came late again . tom came back from work . the hat looked red .
+ana went to school with a red hat . nobody was in a hurry . it rained all day . ana came back from school . the hat looked red .
+sam went to school with a blue bag . they had lunch and sang . the bus came late again . the bag looked blue . sam came back from school .
+sam went to work with a black hat . they had lunch and sang . it rained all day . the hat looked black . sam came back from work .
+leo went to school with a blue cup . it rained all day . leo came back from school . the cup looked blue .
+tom went to camp with a red bag . they had lunch and sang . nobody was in a hurry . the bag looked red . tom came back from camp .
+mia went to class with a black bag . nobody was in a hurry . the bag looked black . mia came back from class .
+mia went to school with a blue hat . the bus came late again . the bus came late again . the hat looked blue . mia came back from school .
+mia went to work with a green kite . they had lunch and sang . they had lunch and sang . the kite looked green . mia came back from work .
+sam went to class with a green kite . it rained all day . sam came back from class . the kite looked green .
+sam went to class with a blue kite . the bus came late again . the sun was out . sam came back from class . the kite looked blue .
+ana went to class with a green kite . the sun was out . the kite looked green . ana came back from class .
+leo went to work with a black cup . it rained all day . the sun was out . the cup looked black . leo came back from work .
+mia went to town with a black bag . it rained all day . the bag looked black . mia came back from town .
+tom went to town with a red cup . the sun was out . it rained all day . tom came back from town . the cup looked red .
+leo went to school with a blue cup . they had lunch and sang . the bus came late again . the cup looked blue . leo came back from school .
+sam went to class with a green hat . the sun was out . sam came back from class . the hat looked green .
+ana went to class with a gold hat . they had lunch and sang . the sun was out . ana came back from class . the hat looked gold .
+tom went to town with a black kite . the bus came late again . the sun was out . tom came back from town . the kite looked black .
+ana went to work with a black kite . the bus came late again . nobody was in a hurry . the kite looked black . ana came back from work .
+leo went to class with a blue hat . they had lunch and sang . the hat looked blue . leo came back from class .
+mia went to town with a green cup . the sun was out . mia came back from town . the cup looked green .
+zoe went to town with a red hat . nobody was in a hurry . the sun was out . the hat looked red . zoe came back from town .
+ana went to camp with a black hat . the sun was out . the hat looked black . ana came back from camp .
+leo went to school with a blue kite . it rained all day . the bus came late again . the kite looked blue . leo came back from school .
+tom went to class with a green hat . nobody was in a hurry . tom came back from class . the hat looked green .
+zoe went to camp with a gold hat . the bus came late again . the hat looked gold . zoe came back from camp .
+mia went to camp with a black hat . it rained all day . the hat looked black . mia came back from camp .
+mia went to camp with a green bag . the bus came late again . mia came back from camp . the bag looked green .
+mia went to town with a green bag . it rained all day . the bus came late again . the bag looked green . mia came back from town .
+tom went to town with a red kite . it rained all day . the kite looked red . tom came back from town .
+sam went to school with a green cup . the bus came late again . it rained all day . the cup looked green . sam came back from school .
+mia went to school with a blue hat . the sun was out . the bus came late again . the hat looked blue . mia came back from school .
+mia went to class with a red hat . the bus came late again . mia came back from class . the hat looked red .
+leo went to school with a green bag . the sun was out . the bag looked green . leo came back from school .
+sam went to school with a black cup . nobody was in a hurry . it rained all day . sam came back from school . the cup looked black .
+leo went to camp with a gold cup . the sun was out . it rained all day . leo came back from camp . the cup looked gold .
+sam went to camp with a blue hat . the bus came late again . it rained all day . the hat looked blue . sam came back from camp .
+mia went to work with a green hat . it rained all day . the bus came late again . the hat looked green . mia came back from work .
+sam went to school with a red bag . nobody was in a hurry . sam came back from school . the bag looked red .
+sam went to town with a gold hat . nobody was in a hurry . the hat looked gold . sam came back from town .
+ana went to school with a black hat . it rained all day . nobody was in a hurry . ana came back from school . the hat looked black .
+ana went to class with a green hat . the sun was out . the bus came late again . ana came back from class . the hat looked green .
+sam went to work with a blue bag . they had lunch and sang . nobody was in a hurry . sam came back from work . the bag looked blue .
+sam went to camp with a gold cup . nobody was in a hurry . sam came back from camp . the cup looked gold .
+zoe went to class with a blue bag . nobody was in a hurry . zoe came back from class . the bag looked blue .
+tom went to town with a gold hat . they had lunch and sang . tom came back from town . the hat looked gold .

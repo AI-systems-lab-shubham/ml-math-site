@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention trial run</title>
+<meta name="claude:search" content="An interactive trial of a tiny next-word predictor trained live in the browser, once without attention and once with it. A person presses Train, watches the loss fall, picks an unseen short story and sees which earlier words attention looks at. The full training text is listed and searchable. Navy, burgundy and bone colours with serif headings.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e4,#1a1c26);--ink:light-dark(#1a2140,#f1ebdc);--soft:light-dark(#4d5470,#b9b6b0);--card:light-dark(#fffdf7,#242734);--line:light-dark(#cfc6b0,#454a5e);--burg:light-dark(#7a1f3d,#f0a3b8);--on:light-dark(#fff,#1a1c26);--teal:light-dark(#17685f,#7fcabf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:.5em 0;max-width:68ch}.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}.in{max-width:1160px;margin:auto}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border:1.5px solid var(--burg);border-radius:22px;background:transparent;color:var(--burg);cursor:pointer}button.main,button[aria-pressed=true]{background:var(--burg);color:var(--on)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.soft{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<section class="band"><div class="in">
+<h1>Can attention find the answer?</h1>
+<p>Two tiny models learn to guess the next word from the same 400 made-up stories. One sees only the last three words. The other can look back at any earlier word. Press Train and compare them.</p>
+<div class="row"><button class="main" id="train">Train both</button><button id="fresh">New random start</button><span id="status" class="soft" role="status">Not trained yet. The guesses below are nearly random.</span></div>
+<div class="row" role="group" aria-label="Question"><button id="qfrom" aria-pressed="true">Where from?</button><button id="qlooked" aria-pressed="false">What colour?</button><button id="next">Another story</button></div>
+<style>.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.two>article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.words{display:flex;flex-wrap:wrap;gap:4px 3px;margin:12px 0;min-height:150px;align-content:flex-start;font-size:17px}.words span{padding:2px 5px;border-radius:5px;border:2px solid transparent}.words .off{color:var(--soft);opacity:.6;text-decoration:line-through}.words .ask{border-color:var(--burg)}.words .gap{border:2px dashed var(--ink);min-width:3.4em;text-align:center;font-weight:600}
+.bar{display:grid;grid-template-columns:4.2em 1fr 3.2em;gap:8px;align-items:center;margin:5px 0;font:15px "JetBrains Mono",monospace}.bar i{display:block;height:16px;border-radius:3px;background:var(--soft)}.bar.yes i{background:var(--teal)}.bar.yes{font-weight:600}</style>
+<div class="two">
+<article><h3>Without attention</h3><p class="soft">It sees the last three words only.</p><div class="words" id="w0"></div><div id="g0"></div></article>
+<article><h3>With attention</h3><p class="soft" id="cap">Stronger shading means looked at more.</p><div class="words" id="w1"></div><div id="g1"></div></article>
+</div>
+<p class="soft" id="truth"></p>
+</div></section>
+<section class="band" style="background:var(--card)"><div class="in">
+<style>.res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}svg{width:100%;height:270px;display:block}svg text{font:14px Inter,system-ui,sans-serif;fill:var(--ink)}.sc{display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;font-size:16px}.sc b{font:600 22px "JetBrains Mono",monospace;text-align:end}.sc span:nth-child(3n+2),.sc span:nth-child(3n){text-align:end}</style>
+<h2>How well do they do?</h2>
+<div class="res"><div><p class="soft">Average surprise per word on the stories being learned, in bits. Lower is better. Both start near 5, off the top of the chart.</p><svg id="loss" role="img" aria-label="Loss of both models during training"></svg></div>
+<div><p class="soft">Right answers on 60 stories that neither model was trained on.</p><div class="sc" id="score"></div><p class="soft">Guessing at random among five places or colours would get about 12 of 60.</p></div></div>
+</div></section>
+<section class="band"><div class="in">
+<style>#find{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:min(100%,300px)}#list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#list li{padding:9px 0;border-bottom:1px solid var(--line)}#list b{color:var(--burg)}</style>
+<h2>The training text</h2>
+<p>This is everything the models ever read: 400 short stories made from a few sentence patterns and 48 different words, counting the full stop. Search for a word to see what a model could have learned about it.</p>
+<div class="row"><label for="find" class="soft">Search the stories</label><input id="find" value="camp" autocomplete="off"><button id="copy">Copy all 400</button></div>
+<p class="soft" id="count" role="status"></p><ul id="list"></ul>
+</div></section>
+<section class="band" style="background:var(--card)"><div class="in"><h2>What this does and doesn’t show</h2>
+<p><strong>Looking back matters.</strong> The answer appears early in the story, so three words can never contain it.</p>
+<p><strong>Attention isn’t the only way.</strong> In a separate test, a model that saw the whole story without attention got about nine in ten right. It needed four times as many numbers and took about three times as long to train.</p>
+<p><strong>The shading isn’t always the reason.</strong> Sometimes the model learns one place or colour as its default. Then it can be right while looking at another word.</p>
+<p><strong>It isn’t a real language model.</strong> It has one attention step and about 5,300 adjustable numbers, and it knows nothing beyond these stories.</p></div></section>
+</main>
+<script id="core">// Tiny word predictors with hand-derived gradients. No libraries.
+(function(G){
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const NAMES=['mia','leo','ana','tom','zoe','sam'],PLACES=['school','town','camp','work','class'],COLOURS=['red','blue','green','gold','black'],THINGS=['bag','hat','kite','cup'];
+const MID=['it rained all day .','the sun was out .','they had lunch and sang .','nobody was in a hurry .','the bus came late again .'];
+function story(r,o={}){const p=a=>a[Math.floor(r()*a.length)];const n=o.name||p(NAMES),pl=o.place||p(PLACES),c=o.colour||p(COLOURS),t=o.thing||p(THINGS);
+  const k=1+Math.floor(r()*2),mid=[];for(let i=0;i<k;i++)mid.push(p(MID));
+  const end=[`the ${t} looked ${c} .`,`${n} came back from ${pl} .`];if(r()<.5)end.reverse();
+  return{text:[`${n} went to ${pl} with a ${c} ${t} .`,...mid,...end].join(' '),name:n,place:pl,colour:c,thing:t}}
+// One in five of the 600 name+place+colour+thing combinations is held back from training, picked at random.
+const COMBOS=[];for(const n of NAMES)for(const p of PLACES)for(const c of COLOURS)for(const t of THINGS)COMBOS.push([n,p,c,t].join(' '));
+const hr=rng(2027),HELD=new Set(COMBOS.map(c=>[hr(),c]).sort((a,b)=>a[0]-b[0]).slice(0,120).map(x=>x[1]));
+const isHeld=s=>HELD.has([s.name,s.place,s.colour,s.thing].join(' '));
+function corpus(seed,n,held){const r=rng(seed),out=[],seen=new Set();while(out.length<n){const s=story(r);if(isHeld(s)===held&&!seen.has(s.text)){seen.add(s.text);out.push(s)}}return out}
+const VOCAB=[...new Set(['<start>',...NAMES,...PLACES,...COLOURS,...THINGS,...MID.join(' ').split(' '),...'went to with a . the looked came back from'.split(' ')])];
+const ID=Object.fromEntries(VOCAB.map((w,i)=>[w,i]));const encode=t=>[0,...t.split(' ').map(w=>ID[w])];
+const randn=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+const mat=(n,r,s)=>{const a=new Float64Array(n);for(let i=0;i<n;i++)a[i]=randn(r)*s;return a};
+const T=48;
+function softmaxIn(z,off,n){let m=-1e300,s=0;for(let i=0;i<n;i++)m=Math.max(m,z[off+i]);for(let i=0;i<n;i++){z[off+i]=Math.exp(z[off+i]-m);s+=z[off+i]}for(let i=0;i<n;i++)z[off+i]/=s}
+// ---- one-layer, one-head self-attention
+function attention(seed,d=24){const r=rng(seed),V=VOCAB.length,s=1/Math.sqrt(d);
+  const P={E:mat(V*d,r,s),Pos:mat(T*d,r,s*.3),Q:mat(d*d,r,s),K:mat(d*d,r,s),W:mat(d*d,r,s),U:mat(V*d,r,s*.3),b:new Float64Array(V)};
+  function run(ids,g){const n=ids.length-1,x=new Float64Array(n*d),q=new Float64Array(n*d),k=new Float64Array(n*d),v=new Float64Array(n*d),h=new Float64Array(n*d),A=new Float64Array(n*n),pr=new Float64Array(n*V),sc=1/Math.sqrt(d);
+    for(let i=0;i<n;i++)for(let a=0;a<d;a++)x[i*d+a]=P.E[ids[i]*d+a]+P.Pos[i*d+a];
+    for(let i=0;i<n;i++)for(let a=0;a<d;a++){let sq=0,sk=0,sv=0;for(let c=0;c<d;c++){const y=x[i*d+c];sq+=P.Q[a*d+c]*y;sk+=P.K[a*d+c]*y;sv+=P.W[a*d+c]*y}q[i*d+a]=sq;k[i*d+a]=sk;v[i*d+a]=sv}
+    let L=0;for(let i=0;i<n;i++){for(let j=0;j<=i;j++){let s=0;for(let a=0;a<d;a++)s+=q[i*d+a]*k[j*d+a];A[i*n+j]=s*sc}softmaxIn(A,i*n,i+1);
+      for(let a=0;a<d;a++){let s=x[i*d+a];for(let j=0;j<=i;j++)s+=A[i*n+j]*v[j*d+a];h[i*d+a]=s}
+      for(let w=0;w<V;w++){let s=P.b[w];for(let a=0;a<d;a++)s+=P.U[w*d+a]*h[i*d+a];pr[i*V+w]=s}softmaxIn(pr,i*V,V);L-=Math.log(pr[i*V+ids[i+1]])}
+    if(g){const dx=new Float64Array(n*d),dq=new Float64Array(n*d),dk=new Float64Array(n*d),dv=new Float64Array(n*d),dh=new Float64Array(d),da=new Float64Array(n);
+      for(let i=0;i<n;i++){dh.fill(0);for(let w=0;w<V;w++){const e=pr[i*V+w]-(w===ids[i+1]?1:0);g.b[w]+=e;for(let a=0;a<d;a++){dh[a]+=e*P.U[w*d+a];g.U[w*d+a]+=e*h[i*d+a]}}
+        for(let a=0;a<d;a++)dx[i*d+a]+=dh[a];let m=0;for(let j=0;j<=i;j++){let s=0;for(let a=0;a<d;a++){s+=dh[a]*v[j*d+a];dv[j*d+a]+=A[i*n+j]*dh[a]}da[j]=s;m+=A[i*n+j]*s}
+        for(let j=0;j<=i;j++){const e=A[i*n+j]*(da[j]-m)*sc;for(let a=0;a<d;a++){dq[i*d+a]+=e*k[j*d+a];dk[j*d+a]+=e*q[i*d+a]}}}
+      for(let i=0;i<n;i++){for(let a=0;a<d;a++){const eq=dq[i*d+a],ek=dk[i*d+a],ev=dv[i*d+a];for(let c=0;c<d;c++){const y=x[i*d+c];g.Q[a*d+c]+=eq*y;g.K[a*d+c]+=ek*y;g.W[a*d+c]+=ev*y;dx[i*d+c]+=eq*P.Q[a*d+c]+ek*P.K[a*d+c]+ev*P.W[a*d+c]}}
+        for(let a=0;a<d;a++){g.E[ids[i]*d+a]+=dx[i*d+a];g.Pos[i*d+a]+=dx[i*d+a]}}}
+    return{loss:L,n,pr,A}}
+  return{kind:'attention',P,run}}
+// ---- no attention: the last c words, one hidden layer
+function windowNet(seed,c=3,d=24,H=48){const r=rng(seed),V=VOCAB.length;
+  const P={E:mat(V*d,r,.2),M:mat(H*c*d,r,1/Math.sqrt(c*d)),m:new Float64Array(H),U:mat(V*H,r,.06),b:new Float64Array(V)};
+  function run(ids,g){const n=ids.length-1,pr=new Float64Array(n*V),x=new Float64Array(c*d),h=new Float64Array(H),dh=new Float64Array(H);let L=0;
+    for(let i=0;i<n;i++){for(let s=0;s<c;s++){const w=i-s>=0?ids[i-s]:0;for(let a=0;a<d;a++)x[s*d+a]=P.E[w*d+a]}
+      for(let j=0;j<H;j++){let s=P.m[j];for(let a=0;a<c*d;a++)s+=P.M[j*c*d+a]*x[a];h[j]=Math.tanh(s)}
+      for(let w=0;w<V;w++){let s=P.b[w];for(let j=0;j<H;j++)s+=P.U[w*H+j]*h[j];pr[i*V+w]=s}softmaxIn(pr,i*V,V);L-=Math.log(pr[i*V+ids[i+1]]);
+      if(g){dh.fill(0);for(let w=0;w<V;w++){const e=pr[i*V+w]-(w===ids[i+1]?1:0);g.b[w]+=e;for(let j=0;j<H;j++){dh[j]+=e*P.U[w*H+j];g.U[w*H+j]+=e*h[j]}}
+        for(let j=0;j<H;j++){const e=dh[j]*(1-h[j]*h[j]);g.m[j]+=e;for(let s=0;s<c;s++){const w=i-s>=0?ids[i-s]:0;for(let a=0;a<d;a++){g.E[w*d+a]+=e*P.M[j*c*d+s*d+a];g.M[j*c*d+s*d+a]+=e*x[s*d+a]}}}}}
+    return{loss:L,n,pr}}
+  return{kind:'window',P,run}}
+const zeros=P=>Object.fromEntries(Object.entries(P).map(([k,v])=>[k,new Float64Array(v.length)]));
+function trainer(model,data,seed,{batch=16,lr=.01,adam=true}={}){const r=rng(seed+99),m=zeros(model.P),v=zeros(model.P);let t=0;
+  return()=>{const g=zeros(model.P);let L=0,n=0;for(let i=0;i<batch;i++){const o=model.run(data[Math.floor(r()*data.length)],g);L+=o.loss;n+=o.n}t++;
+    for(const k in g){const p=model.P[k],G=g[k],M=m[k],S=v[k];for(let i=0;i<p.length;i++){const e=G[i]/n;if(adam){M[i]=.9*M[i]+.1*e;S[i]=.999*S[i]+.001*e*e;p[i]-=lr*(M[i]/(1-.9**t))/(Math.sqrt(S[i]/(1-.999**t))+1e-8)}else p[i]-=lr*e}}
+    return L/n/Math.LN2}}
+function score(model,stories){let L=0,n=0,hit={from:0,looked:0},tot={from:0,looked:0};for(const s of stories){const ids=encode(s.text),o=model.run(ids);L+=o.loss;n+=o.n;
+    for(let i=0;i<o.n;i++){const w=VOCAB[ids[i]];if(w in hit){tot[w]++;let b=0;for(let u=1;u<VOCAB.length;u++)if(o.pr[i*VOCAB.length+u]>o.pr[i*VOCAB.length+b])b=u;if(b===ids[i+1])hit[w]++}}}
+  return{bits:L/n/Math.LN2,place:hit.from/tot.from,colour:hit.looked/tot.looked}}
+const size=m=>Object.values(m.P).reduce((s,a)=>s+a.length,0);
+G.AT={rng,story,corpus,encode,VOCAB,ID,attention,windowNet,trainer,score,zeros,size,HELD,NAMES,PLACES,COLOURS,THINGS};
+})(typeof window==='undefined'?globalThis:window);
+</script>
+<script>{
+const $=i=>document.getElementById(i),A=AT,STEPS=1600,train=A.corpus(1,400,false),test=A.corpus(2,60,true);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function work(){const A=self.AT,D=A.corpus(1,400,false).map(s=>A.encode(s.text)),X=A.corpus(2,60,true);let M,S,step=0,on=false,ask=null;
+ const show=()=>{if(ask)postMessage({t:'ans',id:ask.id,r:M.map(m=>{const o=m.run(ask.ids),V=A.VOCAB.length,i=o.n-1;return{p:Array.from(o.pr.slice(i*V,i*V+V)),a:o.A?Array.from(o.A.slice(i*o.n,i*o.n+o.n)):null}})})};
+ const score=()=>postMessage({t:'score',s:M.map(m=>A.score(m,X))});
+ const loop=()=>{if(!on)return;const a=[];for(let k=0;k<8;k++){a.push(S.map(f=>f()));step++}postMessage({t:'step',step,l:[0,1].map(j=>a.reduce((s,x)=>s+x[j],0)/a.length)});if(step%40===0)show();if(step%160===0)score();if(step>=1600){on=false;show();score();postMessage({t:'done'})}else setTimeout(loop,0)};
+ onmessage=({data:d})=>{if(d.t==='new'){on=false;step=0;M=[A.windowNet(d.seed,3,12,24),A.attention(d.seed)];S=M.map(m=>A.trainer(m,D,d.seed,{lr:.02}));show();score()}if(d.t==='go'&&!on&&step<1600){on=true;loop()}if(d.t==='stop')on=false;if(d.t==='ask'){ask=d;show()}}}
+const w=new Worker(URL.createObjectURL(new Blob([$('core').textContent.replace("typeof window==='undefined'?globalThis:window",'self')+';('+work+')()'],{type:'text/javascript'})));
+let q='from',n=0,seed=1,id=0,cur,loss=[],running=false,done=false;
+function askIt(){const s=test[n],ids=A.encode(s.text),i=ids.lastIndexOf(A.ID[q]);cur={ids:ids.slice(0,i+1),ans:A.VOCAB[ids[i+1]]};w.postMessage({t:'ask',id:++id,ids:ids.slice(0,i+2)});$('truth').textContent=`Story ${n+1} of 60, none of them used in training. The right answer is “${cur.ans}”.`}
+function draw(r){const words=cur.ids.map(i=>A.VOCAB[i]).slice(1),L=words.length,a=r[1].a.slice(1);
+ $('w0').innerHTML=words.map((x,i)=>`<span class="${i<L-3?'off':''} ${i===L-1?'ask':''}">${esc(x)}</span>`).join('')+'<span class="gap">?</span>';
+ $('w1').innerHTML=words.map((x,i)=>`<span class="${i===L-1?'ask':''}" style="background:color-mix(in srgb,var(--burg) ${Math.round(a[i]*100)}%,transparent);${a[i]>.55?'color:var(--on)':''}">${esc(x)}</span>`).join('')+'<span class="gap">?</span>';
+ r.forEach((o,k)=>{$('g'+k).innerHTML=o.p.map((p,i)=>[p,A.VOCAB[i]]).sort((x,y)=>y[0]-x[0]).slice(0,5).map(([p,v])=>`<div class="bar ${v===cur.ans?'yes':''}"><span>${esc(v)}</span><i style="width:${Math.max(1,p*100)}%"></i><span>${Math.round(p*100)}%</span></div>`).join('')});
+ const b=a.indexOf(Math.max(...a));$('cap').textContent=`It looks most at “${words[b]}” (${Math.round(a[b]*100)}%). Stronger shading means looked at more.`}
+function chart(){const s=$('loss'),W=s.clientWidth||600,H=270,l=34,r=8,t=26,b=34,x=k=>l+(W-l-r)*k/STEPS,y=v=>t+(H-t-b)*(1-Math.min(v,2)/2);
+ const path=j=>loss.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1][j]).toFixed(1)).join('');
+ s.innerHTML=[0,.5,1,1.5,2].map(v=>`<path d="M${l} ${y(v)}H${W-r}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')+`<text x="${l}" y="${H-8}">0</text><text x="${W-r}" y="${H-8}" text-anchor="end">${STEPS} steps</text>`+(loss.length?`<path d="${path(0)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${path(1)}" fill="none" stroke="var(--burg)" stroke-width="2.5"/>`:'')+`<path d="M${l+60} 12h28" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${l+94}" y="17">Without</text><path d="M${l+170} 12h28" stroke="var(--burg)" stroke-width="2.5"/><text x="${l+204}" y="17">With attention</text>`}
+function scores(s){const f=v=>Math.round(v*60);$('score').innerHTML='<span></span><span>Without</span><span>With</span>'+[['Where from?','place'],['What colour?','colour']].map(([t,k])=>`<span>${t}</span><b>${f(s[0][k])}</b><b>${f(s[1][k])}</b>`).join('')}
+function fresh(){running=done=false;loss=[];w.postMessage({t:'new',seed});$('train').disabled=false;$('train').textContent='Train both';$('status').textContent=`Random start ${seed}. Not trained yet, so the guesses are nearly random.`;chart();askIt()}
+w.onmessage=({data:d})=>{if(d.t==='ans'&&d.id===id)draw(d.r);if(d.t==='score')scores(d.s);if(d.t==='step'&&running){loss.push([d.step,d.l]);$('status').textContent=`Step ${d.step} of ${STEPS}`;chart()}if(d.t==='done'){running=false;done=true;$('train').disabled=true;$('train').textContent='Trained';$('status').textContent='Finished. Try both questions and a few stories.'}};
+$('train').onclick=()=>{running=!running;w.postMessage({t:running?'go':'stop'});$('train').textContent=running?'Pause':'Continue'};
+$('fresh').onclick=()=>{seed++;fresh()};$('next').onclick=()=>{n=(n+1)%test.length;askIt()};
+for(const k of['from','looked'])$('q'+k).onclick=()=>{q=k;for(const j of['from','looked'])$('q'+j).setAttribute('aria-pressed',j===k);askIt()};
+function find(){const f=$('find').value.trim().toLowerCase(),h=train.filter(s=>!f||s.text.split(' ').includes(f)||(f.includes(' ')&&s.text.includes(f)));$('count').textContent=`${h.length} of 400 stories`+(f?` contain “${f}”`:'')+(h.length>25?', first 25 shown':'');$('list').innerHTML=h.slice(0,25).map(s=>`<li>${f&&!f.includes(' ')?s.text.split(' ').map(x=>x===f?`<b>${esc(x)}</b>`:esc(x)).join(' '):esc(s.text)}</li>`).join('')}
+$('find').oninput=find;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(train.map(s=>s.text).join('\n'));$('copy').textContent='Copied'}catch{$('copy').textContent='Copy blocked here'}};
+const ro=new ResizeObserver(chart);ro.observe($('loss'));find();fresh();
+}</script></body></html>
