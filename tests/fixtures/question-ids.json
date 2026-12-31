@@ -42,5 +42,6 @@
   "m06-gradient-descent": {"predict": ["one-step-w"], "spot": ["spot-m06-gradient-descent-shower"]},
   "m06-learning-rate": {"predict": ["rate-one-step"], "spot": ["spot-m06-learning-rate-steering"]},
   "m07-surprise": {"predict": ["one-in-32"], "spot": ["spot-m07-surprise-three-messages"]},
-  "m07-cross-entropy": {"predict": ["four-tokens"], "spot": ["spot-m07-cross-entropy-rain"]}
+  "m07-cross-entropy": {"predict": ["four-tokens"], "spot": ["spot-m07-cross-entropy-rain"]},
+  "m10-several-paths": {"predict": ["two-squares"], "spot": ["spot-m10-several-paths-fuel-price"]}
 }

@@ -342,3 +342,15 @@ All computed numbers come from `assets/js/information-math.mjs` and `assets/js/p
 - Cross-entropy · LLM: the original Transformer was trained with label smoothing of 0.1 · Source: Vaswani et al., 2017, arXiv:1706.03762, §5.4. Checked. What label smoothing does to the true shares · Conceptual, its definition.
 - Cross-entropy · LLM: perplexity is 2 to the average in bits, or e to the average in nats; 2 bits give 4 · Test: "perplexity…".
 - Cross-entropy · everyday examples (weather service, quiz, packing) · Conceptual; no numbers claimed.
+
+## Module 10
+All computed numbers come from `assets/js/network-math.mjs` and are covered by `tests/network-math.test.mjs`. The small network, its targets and the story are invented, and the card says so. Every loss is a total.
+- Slopes over several paths · h₁ = 2, h₂ = 1: scores 1 and 2, total squared miss 8; the paths from h₁ give −4 and 2, together −2; the paths from h₂ give 4 and 4, together 8 · Test: "the running example forwards…", "the running example backwards…", "the paths from h1…".
+- Slopes over several paths · a nudge of 0.01 gives −1.9875 and one of 0.001 gives −1.99875; written out, −2 + 1.25h · Test: "the paths from h1…", "the nudge written out…".
+- Slopes over several paths · the two paths cancel at h₁ = 2.8, where the total is lowest · Test: "the two paths cancel…".
+- Slopes over several paths · adding the paths is right for any loss with smooth slopes, not only a sum · Conceptual, a standard result of mathematics, with the argument on the card. Test: "adding the paths matches a nudge…", "adding also holds when the two results are multiplied…".
+- Slopes over several paths · x = 2 into 2x and x + 1, both squared: 22 · Test: `slopeOverTwoSquares` in "answers come from tested maths…", and "the Predict question…".
+- Slopes over several paths · ten layers of two, fully joined: 1024 paths and 40 arrows · Test: "path and arrow counts…".
+- Slopes over several paths · LLM: a weight near the start of a many-layered network reaches the loss along many paths · Conceptual: it follows from how the layers are joined.
+- Slopes over several paths · LLM: in the original Transformer the input of each step (sub-layer) is added to that step's output, and the sum is then normalised · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.1. Checked.
+- Slopes over several paths · everyday examples (river, tickets, studying, window, fuel) · Conceptual; the amounts in the fuel question are invented.

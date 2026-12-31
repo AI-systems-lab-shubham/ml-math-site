@@ -114,7 +114,11 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Cross-entropy** (m07-cross-entropy). Mode B. Basis: judgement (an average of surprises, from pieces the reader has; no study was opened). Open with: how do you score a prediction that is a list of chances? Then a recall of Loss, Softmax and Surprise. Trip-up: (find in reader test); the text names two on judgement, putting the logarithm on the true shares and averaging the probabilities before taking the logarithm. Don’t lean on: the word entropy, which has no card, or a score without its unit.
 
+## Module 10
+
+**Slopes over several paths** (m10-several-paths). Mode AB. Basis: judgement (joins the chain rule, one row of steps, to a drawing that branches and meets again; no study was opened). Open with: the row of machines from the Chain rule, with one number now feeding two of them. Trip-up: (find in reader test); the text names one on judgement, stopping after the first path. Don’t lean on: the Σ formula before the two nudges.
+
 ## Count
-11 A, 22 AB, 11 B = 44 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy.
+11 A, 23 AB, 11 B = 45 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

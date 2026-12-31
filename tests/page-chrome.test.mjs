@@ -103,12 +103,12 @@ test("home syllabus: a missing module, a wrong status, a stale title and a wrong
   assert.match(checkSyllabus(html, built)[0], /missing m99/);
 });
 
-test("planned labels: Modules 8 and 9 are for later, Module 10 is coming soon, and every page's outline says so", () => {
+test("planned labels: Modules 8 and 9 are for later, Module 10 is built and has none, and every page's outline says so", () => {
   const label = (id) => course.plannedLabels[course.modules.find((m) => m.id === id).plannedLabel];
-  assert.deepEqual(["m08", "m09", "m10"].map(label), ["Going deeper (later)", "Going deeper (later)", "Coming soon"]);
+  assert.deepEqual(["m08", "m09", "m10"].map(label), ["Going deeper (later)", "Going deeper (later)", undefined]);
   for (const p of pages) {
     const got = [...read(fileOf(p)).matchAll(/<span class="soon"><span>(\d+) · [^<]*<\/span> <span class="outline-soon">([^<]*)<\/span><\/span>/g)].map((x) => [x[1], x[2]]);
-    assert.deepEqual(got, [["8", "Going deeper (later)"], ["9", "Going deeper (later)"], ["10", "Coming soon"]], fileOf(p));
+    assert.deepEqual(got, [["8", "Going deeper (later)"], ["9", "Going deeper (later)"]], fileOf(p));
   }
 });
 test("planned labels: a different label on a home card, in an outline, in a script or in course.json is caught", () => {
@@ -119,7 +119,7 @@ test("planned labels: a different label on a home card, in an outline, in a scri
   const renamed = structuredClone(course); renamed.plannedLabels.later = "Later";
   assert.equal(checkHomeLabels(html, renamed).length, 2); assert.equal(checkChrome(html, renamed, home).length, 1);
   assert.match(checkScriptLabels("x.mjs", "a `Coming soon` b", course)[0], /use plannedLabel/); assert.deepEqual(checkScriptLabels("x.mjs", "a b", course), []);
-  const bad = structuredClone(course); bad.modules.find((m) => m.id === "m10").plannedLabel = "never"; assert.match(checkLabelKeys(bad)[0], /m10/);
+  const bad = structuredClone(course); bad.modules.find((m) => m.id === "m09").plannedLabel = "never"; assert.match(checkLabelKeys(bad)[0], /m09/);
   const none = structuredClone(course); delete none.plannedLabels; assert.ok(checkLabelKeys(none).length > 0);
 });
 

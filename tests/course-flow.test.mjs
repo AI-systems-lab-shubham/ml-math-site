@@ -65,10 +65,10 @@ test("Continue: each Module 6 concept continues to the next one", () => {
 test("Continue: Learning rate, the last concept of Module 6, continues to the Module 7 overview", () => {
   assert.deepEqual(continueTarget(course, "m06-learning-rate"), { kind: "module", path: "modules/07-information-theory/", title: "Information theory", id: "m07" });
 });
-test("Continue: Surprise continues to Cross-entropy, the end of the core path until Module 10 is built", () => {
+test("Continue: Surprise continues to Cross-entropy, which continues to the Module 10 overview, past the modules set aside for later", () => {
   assert.deepEqual(course.modules.find((m) => m.id === "m07").concepts.map((c) => c.id), ["m07-surprise", "m07-cross-entropy"]);
   assert.equal(continueTarget(course, "m07-surprise").id, "m07-cross-entropy");
-  assert.equal(continueTarget(course, "m07-cross-entropy"), null);
+  assert.deepEqual(continueTarget(course, "m07-cross-entropy"), { kind: "module", path: "modules/10-capstone/", title: "Capstone: a tiny language model", id: "m10" });
 });
 test("Module 10 needs Modules 2, 4, 5, 6 and 7, and nothing from the modules set aside for later", () => {
   assert.deepEqual(course.modules.find((m) => m.id === "m10").prerequisites, ["m02", "m04", "m05", "m06", "m07"]);

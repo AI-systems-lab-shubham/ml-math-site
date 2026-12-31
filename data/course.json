@@ -1238,10 +1238,9 @@
       "id": "m10",
       "title": "Capstone: a tiny language model",
       "path": "modules/10-capstone/",
-      "status": "planned",
-      "plannedLabel": "soon",
+      "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 0,
+      "minutes": 12,
       "prerequisites": [
         "m02",
         "m04",
@@ -1262,7 +1261,7 @@
           "path": "modules/10-capstone/several-paths/",
           "size": "full",
           "minutes": 12,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Find every path from a number to the loss on a [[computation graph|computation-graph]]",

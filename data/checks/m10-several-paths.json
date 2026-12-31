@@ -1,0 +1,35 @@
+{
+  "concept": "m10-several-paths",
+  "items": [
+    {
+      "id": "two-squares",
+      "slot": "predict",
+      "prompt": "A number x feeds two results: a = 2x and b = x + 1. The loss is a² + b². What is the slope of the loss for x, at x = 2?",
+      "answer": { "fn": "slopeOverTwoSquares", "args": [2] },
+      "hint": "Work out a and b first. Then take each path by itself: the slope of the square at the number that reaches it, times the slope of the step before. Add the two at the end.",
+      "explain": "At x = 2, a is 4 and b is 3. Through a: the square has slope 2 × 4 = 8 and the first step has slope 2, which makes 16. Through b: 2 × 3 = 6, times 1. Add them: 16 + 6 = {answer}."
+    },
+    {
+      "id": "fuel-price",
+      "slot": "spot",
+      "prompt": "Fuel goes up by £1 a can. You use 3 cans a week to drive. The vegetables you buy arrive by van, and each £1 on a can adds £2 a week to what you pay for them. How much more do you spend each week?",
+      "choices": [
+        { "text": "£5 more: two routes, so their effects add", "why": "The price reaches your spending through your own tank and through the van. Each route has its own amount, and both are there at once: 3 + 2 = 5.", "correct": true },
+        { "text": "£6 more: two rates, so their effects multiply", "why": "Multiplying fits steps in a row, where one feeds the next. Your driving doesn’t feed the price of vegetables. The two routes run side by side." },
+        { "text": "£3 more: the larger route decides the effect", "why": "Your tank is the larger route, but the vegetables still cost more. Leaving out a route leaves out part of the change." }
+      ]
+    },
+    {
+      "id": "why-add",
+      "slot": "reveal",
+      "prompt": "Suppose the loss is made of two straight lines side by side: L = 3a + 5b, with a = 2h and b = 4h. Predict: if h goes up by 1, how much does L go up, and how is that put together?",
+      "reasoning": "The step in h raises a by 2, and that adds 3 × 2 = 6 to L. It also raises b by 4, and that adds 5 × 4 = 20. Both changes land in the same L, one on top of the other, so L goes up by 26. Along each path we multiplied. Where the paths meet, we added."
+    },
+    {
+      "id": "multiply-then-add",
+      "slot": "explain",
+      "prompt": "In your own words: when do slopes multiply, when do they add, and what goes wrong if you miss a path?",
+      "model": "Slopes multiply along one path, because each step scales the nudge that the step before hands over. Results add over different paths, because each path brings its own change to the same loss and the changes pile up. Miss a path and you leave out its share, so the slope is wrong: it can be too large, too small or even have the wrong sign."
+    }
+  ]
+}

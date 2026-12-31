@@ -362,3 +362,6 @@
 @container (min-width: 278px) { [data-widget="cross-entropy"] .widget-reserve { min-height: 379px; } }
 @container (min-width: 300px) { [data-widget="cross-entropy"] .widget-reserve { min-height: 355px; } }
 @container (min-width: 546px) { [data-widget="cross-entropy"] .widget-reserve { min-height: 264px; } }
+[data-widget="branch"] .widget-reserve { min-height: 409px; }
+@container (min-width: 264px) { [data-widget="branch"] .widget-reserve { min-height: 385px; } }
+@container (min-width: 490px) { [data-widget="branch"] .widget-reserve { min-height: 295px; } }

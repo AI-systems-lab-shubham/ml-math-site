@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-several-paths">
+  <title>Slopes over several paths - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="When a number reaches the loss by more than one path, multiply the slopes along each path and add the results.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="./" aria-current="page">Slopes over several paths</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">Slopes over several paths</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-several-paths" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 1 of 9 in this module</p>
+      <h1>Slopes over several paths</h1>
+      <p class="muted">One number feeds two others, and both of them reach the loss. What’s its slope?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 12 min</span>
+        <span>Before this: <a href="../../04-vector-calculus/chain-rule/">Chain rule</a>, <a href="../../04-vector-calculus/backpropagation/">Backpropagation</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Find every path from a number to the loss on a <span class="term" data-term="computation-graph">computation graph</span></li>
+          <li>Multiply the slopes along each path, then add the results</li>
+          <li>Check the sum against a small nudge</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the row of machines from the <a href="../../04-vector-calculus/chain-rule/">Chain rule</a>? A nudge went in at the top, each machine scaled it, and the scalings multiplied. That was a single row. What if one number feeds two machines, and what comes out of both ends up in the same loss?</p>
+      <p>Here’s a small case that will stay with us through this module. A story begins “tom went to school with a blue cup” and ends “tom came back from …”. A tiny network has to choose between <em>school</em> and <em>town</em>. Somewhere in its middle sit two numbers, h₁ = 2 and h₂ = 1, and they feed two scores:</p>
+      <ul>
+        <li>school score = h₁ − h₂ = 2 − 1 = 1</li>
+        <li>town score = ½h₁ + h₂ = 1 + 1 = 2</li>
+      </ul>
+      <p>Town is ahead, and that’s the wrong answer. Say we’d like the school score to be 3 and the town score to be 0. The misses are −2 and 2, and the total squared miss is 4 + 4 = <span data-calc="twoLoss">8</span>. That’s our <span class="term" data-term="loss">loss</span>. (I made up all of these numbers, the targets included.)</p>
+      <p>Now nudge h₁ up by 0.01 and hold h₂ still. The nudge travels down two <span class="term" data-term="path">paths</span> at once:</p>
+      <ul>
+        <li>Through school: the score rises by 0.01, and the slope of its squared miss is 2 × (−2) = −4. The loss changes by about <span data-calc="nudgeSchool">−0.04</span>.</li>
+        <li>Through town: the score rises by half as much, 0.005, and the slope of its squared miss is 2 × 2 = 4. The loss changes by about <span data-calc="nudgeTown">0.02</span>.</li>
+      </ul>
+      <p>Both changes land in the same loss, so together it moves by about <span data-calc="nudgeBoth">−0.02</span>. That’s <span data-calc="pathSum">−2</span> times the nudge, and −2 is −4 + 2. So there are two rules, one for each direction you read the picture: <strong>multiply along a path, add over the paths.</strong></p>
+      <p>Write s₁ for the school score, s₂ for the town score and L for the loss. h₂ is held still, so these are <span class="term" data-term="partial-derivative">partial derivatives</span>, with the curly ∂:</p>
+      <div class="math-display" data-tex-display="\begin{aligned}\frac{\partial \htmlData{sym=lossPair}{L}}{\partial \htmlData{sym=pathH}{h_1}}&=\frac{\partial \htmlData{sym=lossPair}{L}}{\partial \htmlData{sym=scoreOne}{s_1}}\cdot\frac{\partial \htmlData{sym=scoreOne}{s_1}}{\partial \htmlData{sym=pathH}{h_1}}+\frac{\partial \htmlData{sym=lossPair}{L}}{\partial \htmlData{sym=scoreTwo}{s_2}}\cdot\frac{\partial \htmlData{sym=scoreTwo}{s_2}}{\partial \htmlData{sym=pathH}{h_1}}\\[4pt]&=(-4)\cdot 1+4\cdot\tfrac12=-2\end{aligned}">∂L/∂h₁ = ∂L/∂s₁ · ∂s₁/∂h₁ + ∂L/∂s₂ · ∂s₂/∂h₁ = (−4) · 1 + 4 · ½ = −2</div>
+      <p>Read it aloud as “partial L by partial h-one equals partial L by partial s-one, times partial s-one by partial h-one, plus the same again through s-two”. Each product is one path.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>The two paths make a diamond: h₁ at the top, the two scores in the middle, the loss at the bottom. Each arrow carries the slope of its own step. The drawing opens at h₁ = 2 with only the school path lit.</p>
+      <p>Compare the last two lines under the drawing. The lit path gives <span data-calc="pathSchool">−4</span>, but a real nudge to h₁ gives about <span data-calc="nudgeReal">−1.99</span>. Something’s missing. Light up both paths, and the two lines nearly agree. The small gap that’s left is there because the nudge, 0.01, is small but not 0.</p>
+      <p>Then slide h₁ to the right. Can you find the place where the two paths cancel, and what has happened to the loss there?</p>
+      <div data-widget="branch">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Light up the paths</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Four boxes in a diamond, joined by arrows pointing down. The number h₁ is at the top. One arrow leads from it to the school score on the left, another to the town score on the right, and from each score an arrow leads to the loss L at the bottom. Each box shows its current value, and each arrow carries the slope of its own step. The arrows of the path you choose are thick and solid; the others are thin and dashed. What the chosen paths add up to, and the slope from a real nudge, are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>One change often reaches the same result by more than one road.</p>
+      <ul>
+        <li>Rain and a river. Some of it falls straight into the water, and some arrives later from the fields. The river rises by both amounts together.</li>
+        <li>Raising the price of a ticket. Each ticket brings in more, but fewer people come. The two effects on the takings pull against each other.</li>
+        <li>Studying late. An extra hour gives you more practice and less sleep, and tomorrow’s test feels both.</li>
+        <li>Opening a window in winter. Cold air comes in, and the heater works harder because of it. The room’s temperature gets both effects.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If A reaches C by more than one road, work out each road from start to finish, then add. Steps in a row multiply. Roads side by side add.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Now both middle numbers, one path at a time. For h₁ the paths disagree. Before you reach h₂, guess whether its two paths will do the same.</p>
+      <div data-stepper="paths"></div>
+      <p>This is where people trip: they find one path, get a sensible-looking number and stop. For h₁ the school path alone says <span data-calc="pathSchool">−4</span>, twice the true slope. The town path alone says <span data-calc="pathTown">2</span>, which even has the wrong sign. So count the arrows that leave the box before you start: every one of them begins a path.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p>On <a href="../../04-vector-calculus/backpropagation/">Backpropagation</a> we said that every weight had a single path to the loss, and that real networks aren’t like that. This is the missing piece. Whenever a value is used in more than one place, each use starts a path.</p>
+      <p><strong>Do you have to list every path?</strong> No, and you wouldn’t want to. Take one number that feeds ten layers in a row, with two numbers in each layer and every number joined to both in the next. From that first number to the loss there are <span data-calc="pathsDeep">1024</span> paths, but only <span data-calc="arrowsDeep">40</span> arrows. The <span class="term" data-term="backward-pass">backward pass</span> uses each arrow once: at every box it waits until all the slopes from below have arrived, adds them up, and hands on that one sum.</p>
+      <p><strong>What cancelling means.</strong> In the drawing the two paths cancel at h₁ = 2.8, and that’s where the loss is as low as h₁ alone can make it. If the paths add up to 0, a small nudge changes almost nothing, even though each path by itself is busy. A slope of 0 doesn’t tell you that a number isn’t used.</p>
+      <p><strong>When you don’t need it.</strong> If only one arrow leaves a box, there’s one term and nothing to add. That’s the plain chain rule again.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Start where nothing bends, so there’s nothing to approximate.</p>
+      <div data-checks="reveal"></div>
+      <p>Our loss is made of squares, and squares bend. Does adding still hold? Nudge h₁ by h, as before. The school miss goes from −2 to −2 + h, and the town miss goes from 2 to 2 + ½h. Square both, take away the 8 we started with, and −4h + h² is left from school and 2h + ¼h² from town. Add them and divide by h:</p>
+      <div class="math-display" data-tex-display="\begin{gathered}\dfrac{(-4\htmlData{sym=stepH}{h}+\htmlData{sym=stepH}{h}^2)+(2\htmlData{sym=stepH}{h}+\tfrac14\htmlData{sym=stepH}{h}^2)}{\htmlData{sym=stepH}{h}}\\[6pt]=-2+1.25\htmlData{sym=stepH}{h}\end{gathered}">((−4h + h²) + (2h + ¼h²)) / h = −2 + 1.25h</div>
+      <p>The −2 is the sum of the two paths. The 1.25h comes from the bending, and it shrinks away with the nudge.</p>
+      <p>What if the loss isn’t a sum of two separate parts? The rule still holds, and here’s why. A nudge to h₁ moves both scores a little. Move them one after the other: first s₁ with s₂ held still, then s₂. The loss changes twice, and the full change is the first plus the second. Each part is a slope times how far that score moved, up to a leftover that shrinks faster than the nudge. (This needs the slopes themselves to change smoothly. At a sharp corner there may be no slope to use.)</p>
+      <p>For a loss that depends on s₁, s₂ and so on, which all depend on h, the rule reads:</p>
+      <div class="math-display" data-tex-display="\frac{dL}{dh}=\sum_{j}\frac{\partial L}{\partial s_j}\cdot\frac{ds_j}{dh}">dL/dh = Σ over j of ∂L/∂s_j · ds_j/dh</div>
+      <p>In words: for every s that h feeds, multiply the two slopes along that path, then add up all the products.</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>In a network with many layers, a number in an early <span class="term" data-term="layer">layer</span> usually feeds many numbers in the next one, and each of those feeds many more. So a <span class="term" data-term="weight">weight</span> near the start reaches the loss along a huge number of paths. That follows from how the layers are joined, so it doesn’t depend on any particular model.</p>
+      <p>The original Transformer also builds in a second path on purpose. Around each of its processing steps, the input is added to that step’s own output (Vaswani et al., 2017, section 3.1). So whatever goes in continues along two paths: one through the step, and one straight past it. On the way back, the slopes from the two are added.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We have two paths and one squared miss for each score. A real model has far more of both, and it uses a different loss. In the Transformer the sum also goes through one more operation, a rescaling, before it moves on. The rule for the slopes is the same.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“I have a number that feeds two others, and both of those feed the loss. I nudge my number. Down the first road the nudge is multiplied by 1 and then by minus 4. Down the second it’s multiplied by a half and then by 4. So the first road brings minus 4 times my nudge and the second brings plus 2 times my nudge. They arrive at the same place, so I add them: minus 2. Multiply along a road, add over the roads.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A garden pond with two pipes from one tap. Open the tap a little more, and each pipe brings some extra water. The pond gets the sum. <em>Where it breaks down:</em> pipes only ever add water. A path can also take away, as the school path does here, and then the paths partly cancel.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw a diamond: h₁ at the top, school and town in the middle, L at the bottom.</li><li>Fill in the values: 2, then 1 and 2, then 8.</li><li>Write the slopes beside the arrows: 1 and −4 on the left, ½ and 4 on the right.</li><li>Trace the left path with a finger and multiply: −4. Trace the right path: 2.</li><li>Circle the L, where the paths meet, and add: −2.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Why don’t we average the paths?</strong> Because the nudge doesn’t choose one road. It travels down both, and each delivers its full change.</p>
+      <p><strong>What if the paths share an arrow?</strong> Then that arrow’s slope appears in both products. You can add first and multiply by the shared slope once, which is how the backward pass saves work.</p>
+      <p><strong>Can two paths cancel completely?</strong> Yes. Then the slope is 0 at that point. Move a little, and they usually stop cancelling.</p>
+      <h3>Common misconception</h3>
+      <p>“The strongest path gives the slope.” It gives only its own share. The other paths can shrink that share, cancel it or outweigh it together.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.2.2 (the chain rule, with several inputs in between).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
