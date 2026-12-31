@@ -1,0 +1,51 @@
+{
+  "concept": "m10-embeddings",
+  "items": [
+    {
+      "id": "table-size",
+      "slot": "predict",
+      "prompt": "A vocabulary has 30 words, and each word gets 8 numbers. How many numbers does the embedding table hold?",
+      "answer": {
+        "fn": "embeddingEntries",
+        "args": [
+          30,
+          8
+        ]
+      },
+      "hint": "One row for each word. How long is a row?",
+      "explain": "30 rows of 8 numbers make 30 × 8 = {answer}. Every one of them is adjusted in training."
+    },
+    {
+      "id": "coat-check",
+      "slot": "spot",
+      "prompt": "At a theatre you hand in your coat and get ticket 17. Later you show the ticket, and someone brings what hangs on hook 17. What plays the part of the ticket when a network looks up a word?",
+      "choices": [
+        {
+          "text": "The one-hot list: it only says which row to fetch",
+          "why": "The ticket tells you nothing about the coat. It picks out one hook, as the single 1 picks out one row.",
+          "correct": true
+        },
+        {
+          "text": "The embedding: it holds the numbers for the word",
+          "why": "The embedding is what you get back, so it plays the part of the coat. The ticket only says which one."
+        },
+        {
+          "text": "The position numbers: they say where the word is",
+          "why": "Those say where the word stands in the story. The ticket says which item to fetch, wherever you happen to be."
+        }
+      ]
+    },
+    {
+      "id": "swap-two",
+      "slot": "reveal",
+      "prompt": "Take two stories: “tom saw ann” and “ann saw tom”. A network looks up each word’s row and adds the three rows together, with no numbers for the place. Predict: what does it make of the two stories?",
+      "reasoning": "They look exactly the same to it. The same three rows are added, and a sum doesn’t depend on the order. Who saw whom is lost before the network has even started, and no training can bring it back. With numbers for the place added to each row first, “tom” in place 1 differs from “tom” in place 3, and in general the two sums of what follows can differ."
+    },
+    {
+      "id": "row-by-product",
+      "slot": "explain",
+      "prompt": "In your own words: why is looking up a row the same as multiplying by a one-hot list, and what do the numbers for the place add?",
+      "model": "When you multiply a row of numbers by a table, each number says how many copies of one table row to take. A one-hot list takes one copy of the row you want and none of the others, so out comes that row. The table gives a word the same row wherever it stands. Adding numbers that belong to the place makes the same word look different in different places, so the order isn’t lost."
+    }
+  ]
+}

@@ -723,12 +723,14 @@ main:focus { outline: none; }
 [data-widget="table"] .radio-grid > legend + .radio-row { grid-column: 1 / -1; }
 
 /* Module 10, small tables of numbers inside a widget: two to a row, equal columns, so a new number never moves anything. */
-.number-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s5); margin: var(--s4) 0 0; }
+.number-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s5); align-items: start; margin: var(--s4) 0 0; }
 .number-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .number-table caption { text-align: left; font-weight: 600; padding-bottom: var(--s1); }
 .number-table th, .number-table td { padding: var(--s1) 2px; text-align: right; border-bottom: 1px solid var(--rule); }
 .number-table th { font-weight: 400; color: var(--muted); }
 .number-table th[scope="row"] { text-align: left; }
+.number-table .picked > * { font-weight: 600; color: var(--navy); background: var(--accent-wash); }
+.number-table .picked > th { box-shadow: inset 3px 0 0 var(--burgundy); padding-left: var(--s2); }
 
 /* Explain it back: the note under the box. Its height is a fixed number of lines (two on a phone), and the box keeps that space free until the note is there. */
 .explain-back { --note-h: calc(var(--s1) + 1.5 * .875rem + var(--s2)); }

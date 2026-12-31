@@ -586,7 +586,9 @@
     {"id": "path", "term": "path", "aliases": ["paths"], "kind": "ml", "plain": "One route through a computation graph, following the arrows from one value to another. If a value feeds several others, more than one path starts there.", "learnMore": "modules/10-capstone/several-paths/", "uses": ["computation-graph"], "looseUse": null},
     {"id": "label-smoothing", "term": "label smoothing", "aliases": [], "kind": "ml", "plain": "A change to the answer used in training: the right option gets a little less than the full share of 1, and the rest is spread over the other options.", "llm": "The original Transformer was trained with label smoothing of 0.1 (Vaswani et al., 2017, section 5.4).", "learnMore": "modules/07-information-theory/cross-entropy/", "uses": [], "looseUse": null},
     {"id": "activation", "term": "activation", "aliases": ["activation function", "activations"], "kind": "ml", "plain": "A bend applied to a number before it is passed on to the next layer. Without one, layers stacked on each other do no more than a single layer.", "llm": "The feed-forward layers of the original Transformer use ReLU (Vaswani et al., 2017, section 3.3).", "learnMore": "modules/10-capstone/network/", "uses": ["layer", "feed-forward-layer"], "looseUse": "The word is also used for the number that comes out of the bend."},
-    {"id": "relu", "term": "ReLU", "aliases": [], "kind": "ml", "plain": "Short for rectified linear unit: an activation that keeps a positive number as it is and turns a negative one into 0.", "math": "\\mathrm{ReLU}(z)=\\max(0,z)", "llm": "The original Transformer uses it between the two weight matrices of each feed-forward layer (Vaswani et al., 2017, section 3.3).", "learnMore": "modules/10-capstone/network/", "uses": ["activation", "feed-forward-layer"], "looseUse": null}
+    {"id": "relu", "term": "ReLU", "aliases": [], "kind": "ml", "plain": "Short for rectified linear unit: an activation that keeps a positive number as it is and turns a negative one into 0.", "math": "\\mathrm{ReLU}(z)=\\max(0,z)", "llm": "The original Transformer uses it between the two weight matrices of each feed-forward layer (Vaswani et al., 2017, section 3.3).", "learnMore": "modules/10-capstone/network/", "uses": ["activation", "feed-forward-layer"], "looseUse": null},
+    {"id": "one-hot", "term": "one-hot", "aliases": ["one-hot list"], "kind": "ml", "plain": "A list with a single 1 and zeros everywhere else. The place of the 1 says which item is meant.", "math": "(0,\\ldots,0,1,0,\\ldots,0)", "learnMore": "modules/10-capstone/embeddings/", "uses": [], "looseUse": null},
+    {"id": "position-vector", "term": "position vector", "aliases": ["position vectors"], "kind": "llm", "plain": "A row of numbers that belongs to a place in the text. It is added to the embedding of the token standing there, so the same token differs from place to place.", "llm": "The original Transformer made them from sines and cosines, and found learned ones nearly as good (Vaswani et al., 2017, section 3.5).", "learnMore": "modules/10-capstone/embeddings/", "uses": ["embedding", "token"], "looseUse": null}
   ],
   "symbols": {
     "x": { "meaning": "The input or first unknown: how far across.", "color": "blue" },
@@ -659,6 +661,7 @@
     "neuronBias": { "meaning": "The bias: a number added to the weighted sum, whatever the inputs are.", "color": "ochre" },
     "neuronOut": { "meaning": "What the neuron gives, after the bend. It is never below 0.", "color": "burgundy" },
     "sumZ": { "meaning": "The sum inside the neuron, before the bend.", "color": "teal" },
-    "rightY": { "meaning": "The target for option number i: 1 for the right one, 0 for every other.", "color": "navy" }
+    "rightY": { "meaning": "The target for option number i: 1 for the right one, 0 for every other.", "color": "navy" },
+    "tableE": { "meaning": "The embedding table: one row of numbers for each word.", "color": "teal" }
   }
 }

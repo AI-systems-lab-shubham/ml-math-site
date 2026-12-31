@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-embeddings">
+  <title>Embeddings and word order - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="Each word gets a row of numbers. Looking it up is a matrix product, and numbers for the place are added.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
+        <li><a href="../p-minus-y/">Softmax with cross-entropy</a></li>
+        <li><a href="./" aria-current="page">Embeddings and word order</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">Embeddings and word order</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-embeddings" data-size="compact">
+    <header>
+      <p class="eyebrow">Concept 5 of 9 in this module</p>
+      <h1>Embeddings and word order</h1>
+      <p class="muted">A network can’t read. How does a word become a list of numbers, and how does its place get in?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 12 min</span>
+        <span>Before this: <a href="../../01-linear-algebra/matrices/">Matrices: tables and machines</a>, <a href="../../01-linear-algebra/matmul/">Matrix-vector and matrix-matrix multiplication</a>, <a href="../network/">A neuron and a small network</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Look up a word’s row in a table of numbers</li>
+          <li>Show that the lookup is a matrix product</li>
+          <li>Explain why numbers for the position are added</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the inputs of our small network? They were 1 and 2 all along. But the story ends in a word, <em>from</em>. How does a word turn into (1, 2)?</p>
+      <p>By looking it up. Give every word its own row of numbers in a table. I’ve invented one for five words, with two numbers each:</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="The embedding table, scrolls sideways on narrow screens"><table><thead><tr><th scope="col">Word</th><th scope="col">First number</th><th scope="col">Second number</th></tr></thead><tbody>
+      <tr><th scope="row">tom</th><td>−½</td><td>0</td></tr>
+      <tr><th scope="row">school</th><td>2</td><td>0</td></tr>
+      <tr><th scope="row">town</th><td>1½</td><td>−1</td></tr>
+      <tr><th scope="row">blue</th><td>−½</td><td>1</td></tr>
+      <tr><th scope="row">from</th><td>1</td><td>1</td></tr>
+      </tbody></table></div>
+      <p>The row of a word is its <span class="term" data-term="embedding">embedding</span>. For <em>from</em> it’s <span data-calc="rowFrom">(1, 1)</span>.</p>
+      <p>Here’s where people stall. Reading a row from a table doesn’t look like maths, and yet a network is made of matrix products. How do the two fit together? Write the word as a list with one entry for each word in the table: 1 for the word you mean, and 0 for all the others. That’s a <span class="term" data-term="one-hot">one-hot</span> list. <em>From</em> is the fifth word, so its list is (0, 0, 0, 0, 1). Now multiply the list by the table, which we’ll call E:</p>
+      <div class="math-display" data-tex-display="\begin{bmatrix}0&0&0&0&1\end{bmatrix}\;\htmlData{sym=tableE}{E}=\begin{bmatrix}1&1\end{bmatrix}">(0, 0, 0, 0, 1) · E = (1, 1)</div>
+      <p>Read it as “the one-hot list times E is the row of <em>from</em>”. Each 0 wipes out a row, and the 1 keeps its own. So the lookup <em>is</em> a matrix product. (The list stands on the left, as a row, because we want a row back.)</p>
+      <p>One thing is still missing. The table gives <em>from</em> the same row wherever it stands. So we keep a second small table, with a row for each place in the story, and add the two rows. Place 4 has <span data-calc="placeFour">(0, 1)</span>:</p>
+      <p>(1, 1) + (0, 1) = <span data-calc="sumFrom">(1, 2)</span></p>
+      <p>And there’s the input we’ve been using. (Our story is shortened here to four words, <em>tom, school, blue, from</em>, so <em>from</em> stands fourth.)</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Two numbers make an arrow, so we can draw all of this. The teal arrow is the word’s row. The dashed ochre one adds the place. The thick burgundy arrow is what the network gets to see.</p>
+      <p>Keep the word and change the place. The teal arrow stays where it is, but the sum moves. Then keep the place and change the word.</p>
+      <div data-widget="embedding">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">A word and its place</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A flat plot with the first number of a vector across and the second up. A teal arrow runs from the middle to the numbers in the chosen word’s row. From its tip, a dashed ochre arrow adds the numbers for the chosen place. A thick burgundy arrow runs from the middle straight to the sum. Below the drawing are the two tables, with the chosen row marked in each, and then the three vectors in numbers.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>You swap names for ready-made numbers more often than you’d think.</p>
+      <ul>
+        <li>A menu. The name of a dish leads you to a row: its price, its calories.</li>
+        <li>A postcode. Type it into a map, and out comes a pair of numbers, how far north and how far east.</li>
+        <li>A seat ticket. The film is the same for everyone, but the seat number tells two tickets apart. That’s the job of the place numbers.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If a name is only used to fetch a row, it’s a lookup, and the name works like a one-hot list. If the same thing must count differently in different places, something about the place has to be added.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s take <em>from</em> all the way: from the table into the network, and back again to change its row.</p>
+      <div data-stepper="embedding"></div>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>Why not feed in the word’s number?</strong> <em>From</em> is word 5 and <em>tom</em> is word 1, so why not use 5 and 1? This is where many people go wrong first. A network multiplies its inputs, so 5 would mean “five times as much as <em>tom</em>”. But the order of the list means nothing. A row of its own lets each word be anything.</p>
+      <p><strong>Does a program really multiply by all those zeros?</strong> No. It reads the row directly, which gives the same answer without the work. The matrix form is still worth having, because it tells you the slopes: training treats E like any other table of weights.</p>
+      <p><strong>When do you need place numbers?</strong> When a later step puts words together in a way that ignores their order, such as adding them up. If every place had its own weights, the order would already be there.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span> the lookup as a product <span class="badge badge-design">⚙ Design choice</span> adding the place</p>
+      <p><strong>The lookup.</strong> In a row times a matrix, each entry of the row says how many copies of that matrix row to take, and then you add. Remember <a href="../../01-linear-algebra/matmul/">matrix multiplication</a> as a mix. We want one copy of row 5 and none of the others. So the list has to be 0, 0, 0, 0, 1. There’s no other choice that works for every table.</p>
+      <p><strong>The place.</strong> What goes wrong if you leave it out?</p>
+      <div data-checks="reveal"></div>
+      <p>So the place has to come in somehow. You could write its numbers <em>after</em> the word’s numbers, in a longer list. Adding keeps the list short, but it mixes the two: from (1, 2) alone you can’t tell which part was the word. It’s a decision that proved useful. Nothing forces it.</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>The original Transformer uses learned embeddings to turn <span class="term" data-term="token">tokens</span> into vectors of 512 numbers (Vaswani et al., 2017, section 3.4). “Learned” means that the table starts out with arbitrary numbers and is trained along with all the other weights.</p>
+      <p>Because the model has no other way to use the order, the paper says it must “inject some information about the relative or absolute position” of the tokens (section 3.5). It adds a <span class="term" data-term="position-vector">position vector</span> to each embedding. Those vectors came from sines and cosines. The authors also tried learned ones, a table like ours, and report “nearly identical results”.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We have five words, two numbers each, and rows that I chose by hand so that the sums come out neatly. In a trained table a single number usually has no meaning you could name. Many newer models bring in the position in other ways.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>Everyday analogy</h3>
+      <p>A phone’s contact list. You tap a name, and the phone uses the number stored beside it. Nobody works out the number from the letters of the name. <em>Where it breaks down:</em> a phone number never changes by itself. An embedding is adjusted at every training step in which its word appears.</p>
+      <h3>Common misconception</h3>
+      <p>“The one-hot list is the word’s meaning.” It only says which word it is. In that list every word is equally far from every other. Anything the network can learn about a word goes into its row of the table.</p>
+    </details>
+    <footer>Further reading: MML Ch 2.2.1 (matrix multiplication).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

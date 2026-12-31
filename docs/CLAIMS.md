@@ -379,3 +379,12 @@ All computed numbers come from `assets/js/network-math.mjs` and are covered by `
 - Softmax with cross-entropy · chances 0.1, 0.65, 0.25 with the third right: −0.75 · Test: `slopeForScore` in "answers come from tested maths…".
 - Softmax with cross-entropy · LLM: training makes the log-probability of the token that really came next as large as possible · Source: Radford et al., 2018, "Improving Language Understanding by Generative Pre-Training", Eq. 1. Checked. That every other token’s score is pushed down by its own chance follows from the formula.
 - Softmax with cross-entropy · everyday examples (forecast, café, day, keyboard) · Conceptual; the amounts are invented.
+- Embeddings and word order · “from” has row (1, 1), place 4 has (0, 1), the sum is (1, 2) · Test: "“from” is (1, 1)…". All rows and place numbers are invented.
+- Embeddings and word order · a lookup is a one-hot list times the table · Derived on the card. Test: "a lookup is a one-hot list times the table…".
+- Embeddings and word order · slopes 2.559 and −1.097 for the row of “from”, which moves to (0.872, 1.055) in one step of 0.05; the other rows get slope 0 · Test: "one step of 0.05 on the row…".
+- Embeddings and word order · without place numbers, a sum of rows is the same after a swap · Test: "added up without place numbers…".
+- Embeddings and word order · 30 words with 8 numbers each: 240 · Test: `embeddingEntries` in "answers come from tested maths…".
+- Embeddings and word order · LLM: learned embeddings turn tokens into vectors of 512 numbers · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.4. Checked.
+- Embeddings and word order · LLM: a position vector is added; the model must “inject some information about the relative or absolute position”; learned position vectors gave “nearly identical results” · Source: Vaswani et al., 2017, §3.5. Checked.
+- Embeddings and word order · LLM: many newer models bring in the position in other ways · Conceptual, common published practice; no model is named.
+- Embeddings and word order · everyday examples (menu, postcode, seat, coat ticket, contact list) · Conceptual.

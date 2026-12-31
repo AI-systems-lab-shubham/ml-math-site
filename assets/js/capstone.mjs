@@ -3,9 +3,10 @@
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
 import { NET, INPUT, TARGETS, networkForward, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, reluSlope, bentSum, networkStep, runSquared, nudgeWeight, oneRight, softmaxLoss, pMinusY, runCross } from "./network-math.mjs";
 import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from "./widgets.mjs";
-import { bootPage, stroke, fillOf, text } from "./linalg-shared.mjs";
+import { bootPage, stroke, fillOf, text, tup } from "./linalg-shared.mjs";
 import { softmax } from "./probability-math.mjs";
 import { secantSlope } from "./calculus-math.mjs";
+import { WORDS, TABLE, PLACES as SPOTS, lookup, wordAt, rowStep } from "./attention-math.mjs";
 import { renderChecks } from "./checks.mjs";
 import { GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, spokenSlider } from "./calculus-shared.mjs";
 
@@ -108,11 +109,11 @@ function bendWidget(host) {
 }
 
 /* ---------- 3. Backpropagation through a small network ---------- */
-/** A small table of numbers with a caption. rows: [[name, ...values]]; an empty value shows a dash until it is known. */
-export function numberTable(caption, heads, rows) {
+/** A small table of numbers with a caption. rows: [[name, ...values]]; an empty value shows a dot until it is known. `picked` marks one row. */
+function numberTable(caption, heads, rows, picked = -1) {
   return html("table", { class: "number-table" }, html("caption", { text: caption }),
     html("thead", {}, html("tr", {}, html("td", {}), ...heads.map((t) => html("th", { scope: "col", text: t })))),
-    html("tbody", {}, ...rows.map(([name, ...vals]) => html("tr", {}, html("th", { scope: "row", text: name }), ...vals.map((v) => html("td", { text: v ?? "·" }))))));
+    html("tbody", {}, ...rows.map(([name, ...vals], i) => html("tr", i === picked ? { class: "picked" } : {}, html("th", { scope: "row", text: name }), ...vals.map((v) => html("td", { text: v ?? "·" }))))));
 }
 const OTHER = [0, 2];   // switches the second neuron off
 function networkBackpropWidget(host) {
@@ -220,6 +221,43 @@ function pMinusYWidget(host) {
   draw();
 }
 
+/* ---------- 5. Embeddings and word order ---------- */
+function arrowLine(parent, [x0, y0], [x1, y1], color, width, dash = "") {
+  const len = Math.hypot(x1 - x0, y1 - y0);
+  if (len < 1) return;
+  const ux = (x1 - x0) / len, uy = (y1 - y0) / len, head = Math.min(14, len), bx = x1 - ux * head, by = y1 - uy * head;
+  svg("line", { x1: x0, y1: y0, x2: bx, y2: by, style: stroke(color, width, dash && `stroke-dasharray:${dash}`) }, parent);
+  svg("polygon", { points: `${x1},${y1} ${bx - uy * 6.5},${by + ux * 6.5} ${bx + uy * 6.5},${by - ux * 6.5}`, style: fillOf(color) }, parent);
+}
+function embeddingWidget(host) {
+  const g = widgetShell({
+    title: "A word and its place",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "A flat plot with the first number of a vector across and the second up. A teal arrow runs from the middle to the numbers in the chosen word’s row. From its tip, a dashed ochre arrow adds the numbers for the chosen place. A thick burgundy arrow runs from the middle straight to the sum. Below the drawing are the two tables, with the chosen row marked in each, and then the three vectors in numbers.",
+  });
+  const tables = html("div", { class: "number-tables" });
+  g.controls.before(html("p", { class: "muted map-legend" }, ...["Teal: the word’s row", "Ochre, dashed: the place", "Burgundy, thick: the sum"].map((t) => html("span", { text: t }))), tables);
+  let word = "from", place = 4;
+  const heads = ["1st", "2nd"];
+  const draw = () => {
+    const k = WORDS.indexOf(word), row = lookup(TABLE, k), sum = wordAt(word, place);
+    g.canvas.replaceChildren();
+    const { sx, sy, plot } = drawAxes(g.canvas, { xMin: -2, xMax: 4, yMin: -2.5, yMax: 2.5, left: 132, right: 528, top: 24, bottom: 354 }), pt = ([a, b]) => [sx(a), sy(b)];
+    arrowLine(plot, pt([0, 0]), pt(sum), "burgundy", 5);
+    arrowLine(plot, pt([0, 0]), pt(row), "teal", 3);
+    arrowLine(plot, pt(row), pt(sum), "ochre", 3, "7 5");
+    tables.replaceChildren(
+      numberTable("Word", heads, WORDS.map((w, i) => [w, ...TABLE[i].map((v) => fmt(v))]), k),
+      numberTable("Place", heads, SPOTS.map((p, i) => [String(i + 1), ...p.map((v) => fmt(v))]), place - 1));
+    setReadoutRows(g.readout, [`${word}: ${tup(row)}`, `place ${place}: ${tup(SPOTS[place - 1])}`, `sum: ${tup(sum)}`]);
+  };
+  g.controls.append(
+    radios({ legend: "Word", name: "embedding-word", value: word, columns: 2, options: WORDS.map((w) => ({ value: w, label: w })), onChange: (v) => { word = v; draw(); } }),
+    radios({ legend: "Place in the story", name: "embedding-place", value: String(place), columns: 2, options: SPOTS.map((_, i) => ({ value: String(i + 1), label: String(i + 1) })), onChange: (v) => { place = Number(v); draw(); } }));
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   paths() {
@@ -279,6 +317,17 @@ stepperData.cross = () => {
   ];
 };
 
+stepperData.embedding = () => {
+  const k = WORDS.indexOf("from"), row = lookup(TABLE, k), at = SPOTS[3], x = wordAt("from", 4), f = networkForward(NET, x), r = rowStep("from", 4, 0, SMALL), tx = (v) => texOf(f3(v));
+  return [
+    { title: "Fetch the row", text: `From is word ${k + 1} in the table. Its row is ${tup(row)}.`, tex: `\\begin{bmatrix}0&0&0&0&1\\end{bmatrix}${matTex(TABLE)}=${matTex([row])}` },
+    { title: "Add the place", text: `It stands in place 4 of the shortened story, and place 4 has ${tup(at)}. Add entry by entry: ${tup(x)}.`, tex: `${matTex([row])}+${matTex([at])}=${matTex([x])}` },
+    { title: "Into the network", text: `These are the two inputs you know. The middle numbers are ${fmt(f.h[0])} and ${fmt(f.h[1])}, the scores are ${fmt(f.s[0])} and ${fmt(f.s[1])}, and town is ahead with a chance of ${f3(softmax(f.s)[1])}.` },
+    { title: "Slopes for the row", text: `Take the backward pass from the last card one step further back, to the inputs. Their slopes are ${f3(r.slope[0])} and ${f3(r.slope[1])}. The inputs are a sum, and a sum passes its slope on unchanged, so the row of from gets the same two numbers.`, tex: `\\frac{\\partial L}{\\partial x_1}=${tx(r.slope[0])},\\quad\\frac{\\partial L}{\\partial x_2}=${tx(r.slope[1])}` },
+    { title: "Move the row", text: `One step of size ${SMALL}: ${fmt(row[0])} − ${SMALL} × ${f3(r.slope[0])} = ${f3(r.row[0])}, and ${fmt(row[1])} − ${SMALL} × (${f3(r.slope[1])}) = ${f3(r.row[1])}. With only this row moved, the loss goes from ${f3(r.before)} to ${f3(r.after)} nats. The other four rows met a 0 in the one-hot list, so their slopes are 0 and they stay where they are.`, tex: `(${row.join(",\\;")})\\;\\to\\;(${r.row.map(tx).join(",\\;")})` },
+  ];
+};
+
 /* ---------- numbers quoted in the prose ---------- */
 const DEEP = 10;   // layers of two numbers
 const calcs = {
@@ -310,6 +359,9 @@ Object.assign(calcs, {
   eFactor1: () => f4(secantSlope(Math.exp, 0, 0.1)),
   eFactor2: () => fmt(secantSlope(Math.exp, 0, 0.01), 4),
   eFactor3: () => f4(secantSlope(Math.exp, 0, 0.001)),
+  rowFrom: () => tup(lookup(TABLE, WORDS.indexOf("from"))),
+  placeFour: () => tup(SPOTS[3]),
+  sumFrom: () => tup(wordAt("from", 4)),
   slopeW12: () => fmt(RUN.slopes.W[0][1]),
   nudgeW12: () => fmt(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 0.01)),
   stepSmall: () => fmt(stepped(SMALL).loss, 3),
@@ -319,6 +371,6 @@ Object.assign(calcs, {
 const texCalcs = { slopeTable: () => `${colTex(RUN.slopes.s)}${matTex([RUN.h])}=${matTex(RUN.slopes.U)}` };
 
 /* ---------- boot ---------- */
-const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget };
+const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget, embedding: embeddingWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

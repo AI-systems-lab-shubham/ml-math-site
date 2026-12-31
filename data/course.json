@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 60,
+      "minutes": 72,
       "prerequisites": [
         "m02",
         "m04",
@@ -1362,7 +1362,7 @@
           "path": "modules/10-capstone/embeddings/",
           "size": "compact",
           "minutes": 12,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Look up a word’s row in a table of numbers",

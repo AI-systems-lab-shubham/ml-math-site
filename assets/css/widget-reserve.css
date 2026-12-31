@@ -377,3 +377,5 @@
 [data-widget="p-minus-y"] .widget-reserve { min-height: 676px; }
 @container (min-width: 264px) { [data-widget="p-minus-y"] .widget-reserve { min-height: 652px; } }
 @container (min-width: 490px) { [data-widget="p-minus-y"] .widget-reserve { min-height: 472px; } }
+[data-widget="embedding"] .widget-reserve { min-height: 755px; }
+@container (min-width: 490px) { [data-widget="embedding"] .widget-reserve { min-height: 617px; } }

@@ -124,7 +124,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Softmax with cross-entropy** (m10-p-minus-y). Mode AB. Basis: judgement (joins two known formulas to one short slope; no study was opened). Open with: the bars from Softmax, and the question who could say what a score should be. Trip-up: (find in reader test); the text names one on judgement, turning p − y around. Don’t lean on: the slope of softmax by itself, which is a table and is not needed here.
 
+**Embeddings and word order** (m10-embeddings). Mode AB. Basis: judgement (joins a table you read from to a matrix product; no study was opened). Open with: the inputs 1 and 2 of the small network, and the word they stand for. Trip-up: (find in reader test); the text names one on judgement, feeding in the word’s number in the list. Don’t lean on: sines and cosines.
+
 ## Count
-12 A, 24 AB, 12 B = 48 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network.
+12 A, 25 AB, 12 B = 49 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.
