@@ -74,6 +74,7 @@ test("answers come from tested maths: the registry returns the values the tests 
   assert.equal(r("surpriseInBits", 1, 32), 5);
   assert.equal(r("averageSurpriseInBits", [0.5, 0.5, 0.25, 0.25]), 1.5);
   assert.equal(r("slopeOverTwoSquares", 2), 22);
+  assert.equal(r("slopeForScore", [0.1, 0.65, 0.25], 2, 2), -0.75);
   assert.equal(r("firstLayerSlope", [1, 2], [3, 0.5], 0, 1), -5);
   assert.equal(r("neuronOutput", [2, -1], 1.5, [4, 2]), 7.5);
   const s = svd(pattern16()).s;

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NET, INPUT, TARGETS, relu, reluSlope, networkForward, networkBackward, scoreLoss, scoreSlopes, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, collapsed, bentSum, networkStep, runSquared, nudgeWeight } from "../assets/js/network-math.mjs";
-import { numericalDerivative, numericalGradient } from "../assets/js/calculus-math.mjs";
+import { NET, INPUT, TARGETS, relu, reluSlope, networkForward, networkBackward, scoreLoss, scoreSlopes, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, collapsed, bentSum, networkStep, runSquared, nudgeWeight, oneRight, softmaxLoss, pMinusY, scorePaths, runCross } from "../assets/js/network-math.mjs";
+import { softmax } from "../assets/js/probability-math.mjs";
+import { numericalDerivative, secantSlope, numericalGradient } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ""} ${a} vs ${b}`);
@@ -131,4 +132,41 @@ test("a slope table is the slopes behind the layer times the numbers in front of
   const { slopes: g, h } = runSquared(NET, INPUT, TARGETS);
   g.s.forEach((d, i) => h.forEach((v, j) => assert.equal(g.U[i][j], d * v))); g.z.forEach((d, i) => INPUT.forEach((v, j) => assert.equal(g.W[i][j], d * v)));
   near(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 0.01), -3.95, 1e-9); near(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 1e-6), -4, 1e-4);
+});
+
+/* ---------- softmax with cross-entropy ---------- */
+const Y = [1, 0];   // school is right
+test("the running example with cross-entropy: chances 0.269 and 0.731, loss 1.313 nats = 1.895 bits, slopes −0.731 and 0.731, then −0.366 and 1.462", () => {
+  const r = runCross(NET, INPUT, Y), g = r.slopes;
+  near(r.p[0], 0.26894, 1e-5); near(r.p[1], 0.73106, 1e-5); near(r.loss, 1.31326, 1e-5); near(r.loss / Math.LN2, 1.89464, 1e-5);
+  near(g.s[0], -0.73106, 1e-5); near(g.s[1], 0.73106, 1e-5); near(g.h[0], -0.36553, 1e-5); near(g.h[1], 1.46212, 1e-5); near(g.x[0], 2.55871, 1e-5); near(g.x[1], -1.09659, 1e-5);
+  near(-1 + Math.log(Math.exp(1) + Math.exp(2)), r.loss, 1e-12);   // minus the right score, plus ln of the total
+});
+test("one step of 0.05 on cross-entropy: 1.313 → 0.562 nats, school 0.269 → 0.570", () => {
+  const { slopes } = runCross(NET, INPUT, Y), after = runCross(networkStep(NET, slopes, 0.05), INPUT, Y); near(after.loss, 0.56223, 1e-5); near(after.p[0], 0.56994, 1e-5);
+});
+test("p − y matches a numerical estimate for 300 random score lists of 2 to 6 options, with one right answer and with spread-out shares, and adds up to 0", () => {
+  const r = seededRandom(74);
+  for (let k = 0; k < 300; k++) {
+    const n = 2 + (k % 5), s = Array.from({ length: n }, () => r() * 8 - 4), raw = s.map(() => r()), all = raw.reduce((a, b) => a + b, 0), right = k % n;
+    for (const y of [oneRight(n, right), raw.map((v) => v / all)]) {
+      const g = pMinusY(softmax(s), y), e = numericalGradient((v) => softmaxLoss(v, y), s);
+      g.forEach((v, i) => near(v, e[i], 1e-6)); near(g.reduce((a, b) => a + b, 0), 0, 1e-12); assert.ok(g.every((v) => Math.abs(v) < 1));
+    }
+    s.forEach((_, i) => near(scorePaths(s, right, i).sum, pMinusY(softmax(s), oneRight(n, right))[i], 1e-12));
+  }
+});
+test("every weight, bias and input of the network has the right slope under cross-entropy; the wrong way round (y − p) is caught", () => {
+  const e = numericalGradient((v) => { const [n, x] = build(v); return softmaxLoss(networkForward(n, x).s, Y); }, flat(NET, INPUT)), g = runCross(NET, INPUT, Y).slopes;
+  flat(g, g.x).forEach((v, i) => near(v, e[i], 1e-6)); const wrong = networkBackward(NET, INPUT, g.s.map((v) => -v)); assert.ok(Math.abs(wrong.b[1] - e[5]) > 0.5);
+});
+test("in bits the slopes are those in nats divided by ln 2: −1.055 for school", () => {
+  const bits = numericalGradient((s) => softmaxLoss(s, Y) / Math.LN2, [1, 2]); near(bits[0], -0.73106 / Math.LN2, 1e-4); near(bits[0], -1.0547, 1e-4);
+});
+test("the slope of e^x is e^x and that of ln x is 1/x; the factor (e^t − 1)/t settles on 1", () => {
+  for (const x of [-2, 0, 1, 2]) near(numericalDerivative(Math.exp, x), Math.exp(x), 1e-6); for (const x of [0.25, 1, 2, 5]) near(numericalDerivative(Math.log, x), 1 / x, 1e-6);
+  near(secantSlope(Math.exp, 0, 0.1), 1.0517, 1e-4); near(secantSlope(Math.exp, 0, 0.01), 1.005, 1e-4); near(secantSlope(Math.exp, 0, 0.001), 1.0005, 1e-6); near(secantSlope(Math.log, 2, 0.01), 0.4988, 1e-4);
+});
+test("the widget's opening scores 1, 2, 0 with school right; adding 1 to every score leaves the loss alone", () => {
+  const g = pMinusY(softmax([1, 2, 0]), [1, 0, 0]); near(g[0], -0.7553, 1e-4); near(g[1], 0.6652, 1e-4); near(g[2], 0.09, 1e-4); near(softmaxLoss([2, 3, 1], [1, 0, 0]), softmaxLoss([1, 2, 0], [1, 0, 0]), 1e-12);
 });

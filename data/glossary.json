@@ -658,6 +658,7 @@
     "neuronIn": { "meaning": "An input: a number that goes into the neuron.", "color": "blue" },
     "neuronBias": { "meaning": "The bias: a number added to the weighted sum, whatever the inputs are.", "color": "ochre" },
     "neuronOut": { "meaning": "What the neuron gives, after the bend. It is never below 0.", "color": "burgundy" },
-    "sumZ": { "meaning": "The sum inside the neuron, before the bend.", "color": "teal" }
+    "sumZ": { "meaning": "The sum inside the neuron, before the bend.", "color": "teal" },
+    "rightY": { "meaning": "The target for option number i: 1 for the right one, 0 for every other.", "color": "navy" }
   }
 }

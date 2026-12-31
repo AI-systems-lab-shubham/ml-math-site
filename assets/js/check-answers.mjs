@@ -8,7 +8,7 @@ import { secantSlope, sample, chainSlopes, lineStep, squareStep, gradLength, bow
 import { BAG, EVENTS, unionProbability, conditional, softmax } from "./probability-math.mjs";
 import { DATA, meanSquare, descentStep } from "./optimisation-math.mjs";
 import { surprise, averageSurprise } from "./information-math.mjs";
-import { NET, pathSlopes, neuron, runSquared } from "./network-math.mjs";
+import { NET, pathSlopes, neuron, runSquared, pMinusY, oneRight } from "./network-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -52,4 +52,5 @@ export const answers = {
   neuronOutput: (w, b, x) => neuron(w, b, x).h,
   // slope of the running example's squared misses for the first-layer weight into sum i from input j
   firstLayerSlope: (x, targets, i, j) => runSquared(NET, x, targets).slopes.W[i][j],
+  slopeForScore: (p, right, i) => pMinusY(p, oneRight(p.length, right))[i],
 };

@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 44,
+      "minutes": 60,
       "prerequisites": [
         "m02",
         "m04",
@@ -1336,7 +1336,7 @@
           "path": "modules/10-capstone/p-minus-y/",
           "size": "full",
           "minutes": 16,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Give the slopes of e to a power and of ln x",

@@ -1,0 +1,56 @@
+{
+  "concept": "m10-p-minus-y",
+  "items": [
+    {
+      "id": "third-right",
+      "slot": "predict",
+      "prompt": "Three options get the chances 0.1, 0.65 and 0.25. The third one is right. What’s the slope of the loss, in nats, for the third option’s score?",
+      "answer": {
+        "fn": "slopeForScore",
+        "args": [
+          [
+            0.1,
+            0.65,
+            0.25
+          ],
+          2,
+          2
+        ]
+      },
+      "hint": "The slope is the chance minus the target. What’s the target of the right option?",
+      "explain": "The third option is right, so its target is 1. Its slope is 0.25 − 1 = {answer}. It’s negative, so raising that score lowers the loss. The other two slopes are 0.1 and 0.65, and all three add up to 0."
+    },
+    {
+      "id": "tea-milk-jam",
+      "slot": "spot",
+      "prompt": "A phone keyboard predicts your next word: tea 0.5, milk 0.3, jam 0.2. You type jam. If it learns from this with one small step of gradient descent on the scores, which score moves furthest?",
+      "choices": [
+        {
+          "text": "The score for jam, because its chance was 0.8 too low",
+          "why": "Jam’s target is 1 and it got 0.2, so its slope is −0.8. Tea’s is 0.5 and milk’s is 0.3. The step is the slope times the step size, so jam moves furthest, and upwards.",
+          "correct": true
+        },
+        {
+          "text": "The score for tea, because its chance was the highest",
+          "why": "Tea was 0.5 too high, and its score goes down. But jam missed its target by more: 0.8."
+        },
+        {
+          "text": "The score for milk, because it’s between the other two",
+          "why": "Milk was 0.3 too high, the smallest gap of the three, so its score moves least."
+        }
+      ]
+    },
+    {
+      "id": "add-to-zero",
+      "slot": "reveal",
+      "prompt": "Raise every score by the same small amount. Predict: what happens to the chances, to the loss, and so to the total of all the slopes?",
+      "reasoning": "Nothing happens to the chances. Softmax only cares about the differences between scores, because the same factor appears above and below the line and cancels. So the loss doesn’t move either. But the change in the loss is the amount times the total of the slopes, and that can only be 0 every time if the slopes add up to 0. The formula agrees: the chances add up to 1, the targets add up to 1, and 1 − 1 = 0."
+    },
+    {
+      "id": "too-much-too-little",
+      "slot": "explain",
+      "prompt": "In your own words: what does p − y say about one option, and why does the right option get a different slope from the others?",
+      "model": "It says how much too much chance the option was given. If it’s positive, the option got too much and its score should go down. If it’s negative, it got too little and its score should go up. The right option’s target is 1 where the others have 0. In the loss, its score appears in two places: inside the total, like every other score, and once by itself with a minus sign. That second path adds the −1."
+    }
+  ]
+}

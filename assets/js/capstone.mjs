@@ -1,11 +1,13 @@
 // Module 10 (the capstone): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from network-math.mjs (tests/network-math.test.mjs). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
-import { NET, INPUT, TARGETS, networkForward, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, reluSlope, bentSum, networkStep, runSquared, nudgeWeight } from "./network-math.mjs";
+import { NET, INPUT, TARGETS, networkForward, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, reluSlope, bentSum, networkStep, runSquared, nudgeWeight, oneRight, softmaxLoss, pMinusY, runCross } from "./network-math.mjs";
 import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from "./widgets.mjs";
 import { bootPage, stroke, fillOf, text } from "./linalg-shared.mjs";
+import { softmax } from "./probability-math.mjs";
+import { secantSlope } from "./calculus-math.mjs";
 import { renderChecks } from "./checks.mjs";
-import { GRAPH_VIEW, GRAPH_NARROW, spokenSlider } from "./calculus-shared.mjs";
+import { GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, spokenSlider } from "./calculus-shared.mjs";
 
 const f4 = (x) => fmt(x, 4);
 const br = (x) => (x < 0 ? `(${fmt(x)})` : fmt(x));   // a negative number inside a product
@@ -180,6 +182,44 @@ function networkBackpropWidget(host) {
   draw();
 }
 
+/* ---------- 4. Softmax with cross-entropy ---------- */
+const PLACES = ["school", "town", "park"];
+const f3 = (v) => { const t = v.toFixed(3); return fmt(Number(t)) === "0" && Number(t) === 0 ? "0" : t.replace("-", "−"); };
+function pMinusYWidget(host) {
+  const g = widgetShell({
+    title: "The gap is the slope",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "Three upright bars on a scale from 0 to 1, one each for school, town and park. The height of a bar is the chance softmax gives that word. Beside each bar, an arrow runs from the top of the bar to its target: up to 1 for the right word, down to 0 for the others. The slope for the word’s score, its chance minus its target, is written below its name. The three slopes always add up to 0. The loss is written below the drawing.",
+  });
+  g.controls.before(html("p", { class: "muted map-legend" }, ...["Bar: the chance p", "Arrow: from p to its target y", "Number below the name: p − y"].map((t) => html("span", { text: t }))));
+  const s = [1, 2, 0];
+  let right = 0;
+  const draw = () => {
+    const p = softmax(s), y = oneRight(3, right), d = pMinusY(p, y), c = g.canvas, floor = 300, top = 46, at = (v) => floor - (floor - top) * v;
+    c.replaceChildren();
+    for (const v of [0, 0.5, 1]) {
+      svg("line", { class: v === 0 ? "axis" : "grid", x1: 150, x2: 534, y1: at(v), y2: at(v) }, c);
+      text(c, 142, at(v) + 5, fmt(v), { class: "tick-label", "text-anchor": "end" });
+    }
+    PLACES.forEach((name, i) => {
+      const mid = 214 + 128 * i, bar = mid - 14, ax = mid + 38, from = at(p[i]), to = at(y[i]), dir = Math.sign(to - from), head = Math.min(13, Math.abs(to - from));
+      svg("rect", { x: bar - 30, y: from, width: 60, height: floor - from, style: fillOf("teal") }, c);
+      text(c, bar, from - 9, f3(p[i]), { "text-anchor": "middle", style: "stroke:var(--paper);stroke-width:6;paint-order:stroke" });
+      svg("line", { x1: ax - 12, x2: ax + 12, y1: to, y2: to, style: stroke("navy", 3) }, c);
+      svg("line", { x1: ax, x2: ax, y1: from, y2: to - dir * head, style: stroke("burgundy", 4) }, c);
+      if (head > 1) svg("polygon", { points: `${ax},${to} ${ax - 7},${to - dir * head} ${ax + 7},${to - dir * head}`, style: fillOf("burgundy") }, c);
+      text(c, mid, floor + 30, i === right ? `${name} ✓` : name, { "text-anchor": "middle" });
+      text(c, mid, floor + 62, f3(d[i]), { "text-anchor": "middle", style: "fill:var(--c-burgundy);font-weight:600" });
+    });
+    setReadoutRows(g.readout, [`Loss: ${f3(softmaxLoss(s, y))} nats`, `Right word: ${PLACES[right]}`, "The slopes add up to 0"]);
+  };
+  g.controls.append(
+    ...PLACES.map((name, i) => spokenSlider({ label: `Score for ${name}`, min: -3, max: 5, step: 0.5, value: s[i], format: (v) => fmt(v), onInput: (v) => { s[i] = v; draw(); } }).el),
+    radios({ legend: "The right word", name: "right-word", value: "0", options: PLACES.map((label, i) => ({ value: String(i), label })), onChange: (v) => { right = Number(v); draw(); } }));
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   paths() {
@@ -227,6 +267,18 @@ stepperData.networkBackprop = () => {
   ];
 };
 
+const RIGHT = oneRight(2, 0), CROSS = runCross(NET, INPUT, RIGHT), CROSS_AFTER = runCross(networkStep(NET, CROSS.slopes, SMALL), INPUT, RIGHT);
+stepperData.cross = () => {
+  const { s, p, loss, slopes: d } = CROSS, e = s.map(Math.exp), all = e[0] + e[1], a = CROSS_AFTER, tx = (v) => texOf(f3(v));
+  return [
+    { title: "From scores to chances", text: `Raise e to each score: ${f3(e[0])} for school and ${f3(e[1])} for town, ${f3(all)} together. Divide each by the total, and the chances are ${f3(p[0])} and ${f3(p[1])}.`, tex: `p_1=\\frac{${tx(e[0])}}{${tx(all)}}=${tx(p[0])},\\quad p_2=\\frac{${tx(e[1])}}{${tx(all)}}=${tx(p[1])}` },
+    { title: "The loss", text: `School is right, so the loss is its surprise: −ln ${f3(p[0])}, about ${f3(loss)} nats. In bits that would be ${f3(loss / Math.LN2)}.`, tex: `L=-\\ln p_1\\approx ${tx(loss)}` },
+    { title: "The slopes for the scores", text: `Chance minus target. School: ${f3(p[0])} − 1 = ${f3(d.s[0])}. Town: ${f3(p[1])} − 0 = ${f3(d.s[1])}. They add up to 0.`, tex: `p-y=${colTex(d.s.map(tx))}` },
+    { title: "Back to the middle numbers", text: `From here on it’s the same trip as before, with new numbers at the start. Add two paths each. h₁: ${f3(d.s[0])} × 1 + ${f3(d.s[1])} × ½ = ${f3(d.h[0])}. h₂: ${f3(d.s[0])} × (−1) + ${f3(d.s[1])} × 1 = ${f3(d.h[1])}.`, tex: `\\frac{\\partial L}{\\partial h_1}=${tx(d.h[0])},\\quad\\frac{\\partial L}{\\partial h_2}=${tx(d.h[1])}` },
+    { title: "One step", text: `Carry on to all ten weights and biases, as in the backward pass before, and take one step of size ${SMALL}. The loss goes from ${f3(loss)} to ${f3(a.loss)} nats, and the chance of school goes from ${f3(p[0])} to ${f3(a.p[0])}. The network now picks the right word, and we never told it what a score should be.`, tex: `p_1:\\;${tx(p[0])}\\;\\to\\;${tx(a.p[0])}` },
+  ];
+};
+
 /* ---------- numbers quoted in the prose ---------- */
 const DEEP = 10;   // layers of two numbers
 const calcs = {
@@ -249,6 +301,15 @@ Object.assign(calcs, {
   scoreSchool: () => fmt(networkForward(NET, INPUT).s[0]),
   scoreTown: () => fmt(networkForward(NET, INPUT).s[1]),
   slopeOn: () => fmt(reluSlope(MIDDLE[0])),
+  pSchool: () => f3(CROSS.p[0]),
+  pTown: () => f3(CROSS.p[1]),
+  ceLoss: () => f3(CROSS.loss),
+  dSchool: () => f3(CROSS.slopes.s[0]),
+  dTown: () => f3(CROSS.slopes.s[1]),
+  dSchoolBits: () => f3(CROSS.slopes.s[0] / Math.LN2),
+  eFactor1: () => f4(secantSlope(Math.exp, 0, 0.1)),
+  eFactor2: () => fmt(secantSlope(Math.exp, 0, 0.01), 4),
+  eFactor3: () => f4(secantSlope(Math.exp, 0, 0.001)),
   slopeW12: () => fmt(RUN.slopes.W[0][1]),
   nudgeW12: () => fmt(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 0.01)),
   stepSmall: () => fmt(stepped(SMALL).loss, 3),
@@ -258,6 +319,6 @@ Object.assign(calcs, {
 const texCalcs = { slopeTable: () => `${colTex(RUN.slopes.s)}${matTex([RUN.h])}=${matTex(RUN.slopes.U)}` };
 
 /* ---------- boot ---------- */
-const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget };
+const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

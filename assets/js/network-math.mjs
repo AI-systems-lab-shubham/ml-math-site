@@ -1,5 +1,7 @@
 // Maths for Module 10 (the capstone): the small network that runs through its first lessons. Pure functions, no DOM; covered by tests/network-math.test.mjs.
 import { secantSlope } from "./calculus-math.mjs";
+import { softmax } from "./probability-math.mjs";
+import { crossEntropy } from "./information-math.mjs";
 
 /** Two inputs, two weighted sums that pass through ReLU, two scores: "school" and "town". All the numbers are invented. */
 export const NET = { W: [[1, 1], [2, -0.5]], b: [-1, 0], U: [[1, -1], [0.5, 1]] };
@@ -76,4 +78,20 @@ export function runSquared(net, x, targets) {
 export function nudgeWeight(net, x, targets, i, j, t) {
   const W = net.W.map((row, a) => row.map((v, c) => (a === i && c === j ? v + t : v)));
   return (runSquared({ ...net, W }, x, targets).loss - runSquared(net, x, targets).loss) / t;
+}
+
+/** Scores through softmax, then cross-entropy in nats. `y` holds the true shares: 1 for the right option and 0 for the others, or any shares that add up to 1. */
+export const oneRight = (n, right) => Array.from({ length: n }, (_, i) => (i === right ? 1 : 0));
+export const softmaxLoss = (s, y) => crossEntropy(y, softmax(s), "nats");
+/** The slope of that loss for each score: the predicted chance minus the target. */
+export const pMinusY = (p, y) => p.map((v, i) => v - y[i]);
+/** The slope for one score, path by path: through the total of the powers (p), and, for the right option only, straight to the loss (−1). */
+export function scorePaths(s, right, i) {
+  const total = s.reduce((t, v) => t + Math.exp(v), 0), throughTotal = Math.exp(s[i]) * (1 / total);
+  return { throughTotal, direct: i === right ? -1 : 0, sum: throughTotal + (i === right ? -1 : 0) };
+}
+/** One run on cross-entropy, forwards and backwards. */
+export function runCross(net, x, y) {
+  const f = networkForward(net, x), p = softmax(f.s);
+  return { ...f, p, loss: softmaxLoss(f.s, y), slopes: networkBackward(net, x, pMinusY(p, y)) };
 }

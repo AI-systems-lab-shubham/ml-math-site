@@ -371,3 +371,11 @@ All computed numbers come from `assets/js/network-math.mjs` and are covered by `
 - Backpropagation through a small network · LLM: the slope for a weight is what came back to the unit it feeds times the output of the unit it comes from; a middle unit adds up over the units it feeds; their bend was a smooth curve · Source: Rumelhart, Hinton and Williams, 1986, *Nature* 323, pp. 534–535 (Eqs. 2, 6 and 7).
 - Backpropagation through a small network · LLM: a language model’s weight tables get their slopes by the same rules; training combines the slopes from many pieces of text before a step · Conceptual, standard practice.
 - Backpropagation through a small network · everyday examples (sauce, production line, choir, sawmill) · Conceptual; the amounts are invented.
+- Softmax with cross-entropy · scores 1 and 2, school right: chances 0.269 and 0.731, loss 1.313 nats = 1.895 bits, slopes −0.731 and 0.731, then −0.366 for h₁ and 1.462 for h₂ · Test: "the running example with cross-entropy…".
+- Softmax with cross-entropy · one step of 0.05: loss 1.313 → 0.562 nats, chance of school 0.269 → 0.570 · Test: "one step of 0.05 on cross-entropy…".
+- Softmax with cross-entropy · the slope for each score is p − y, also when the targets are shares, and the slopes add up to 0 · Derived on the card for one right answer. Test: "p − y matches a numerical estimate…".
+- Softmax with cross-entropy · the slope of eˣ is eˣ and that of ln x is 1/x; (eᵗ − 1)/t is 1.0517, 1.005 and 1.0005 for 0.1, 0.01 and 0.001 · A standard result of mathematics; the card shows the settling on 1 with numbers and does not prove it. Test: "the slope of e^x is e^x…".
+- Softmax with cross-entropy · in bits the slope for school is −1.055 · Test: "in bits the slopes are…".
+- Softmax with cross-entropy · chances 0.1, 0.65, 0.25 with the third right: −0.75 · Test: `slopeForScore` in "answers come from tested maths…".
+- Softmax with cross-entropy · LLM: training makes the log-probability of the token that really came next as large as possible · Source: Radford et al., 2018, "Improving Language Understanding by Generative Pre-Training", Eq. 1. Checked. That every other token’s score is pushed down by its own chance follows from the formula.
+- Softmax with cross-entropy · everyday examples (forecast, café, day, keyboard) · Conceptual; the amounts are invented.

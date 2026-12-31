@@ -122,7 +122,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Backpropagation through a small network** (m10-network-backprop). Mode B. Basis: judgement (backpropagation plus the path rule, nothing else new; no study was opened). Open with: how do you find ten slopes in one trip? Then a recall of Backpropagation, Slopes over several paths and A small network. Trip-up: (find in reader test); the text names one on judgement, multiplying by the weight itself where the number that went into it belongs. Don’t lean on: a general formula with several indices.
 
+**Softmax with cross-entropy** (m10-p-minus-y). Mode AB. Basis: judgement (joins two known formulas to one short slope; no study was opened). Open with: the bars from Softmax, and the question who could say what a score should be. Trip-up: (find in reader test); the text names one on judgement, turning p − y around. Don’t lean on: the slope of softmax by itself, which is a table and is not needed here.
+
 ## Count
-12 A, 23 AB, 12 B = 47 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network.
+12 A, 24 AB, 12 B = 48 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

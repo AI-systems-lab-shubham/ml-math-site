@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-p-minus-y">
+  <title>Softmax with cross-entropy - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="With softmax and cross-entropy, the slope of the loss for each score is the predicted chance minus the target: p − y.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
+        <li><a href="./" aria-current="page">Softmax with cross-entropy</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">Softmax with cross-entropy</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-p-minus-y" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 4 of 9 in this module</p>
+      <h1>Softmax with cross-entropy</h1>
+      <p class="muted">A softmax, then a logarithm, and the slope comes out as one subtraction. How?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 16 min</span>
+        <span>Before this: <a href="../several-paths/">Slopes over several paths</a>, <a href="../../05-probability/softmax/">Categorical distributions and softmax</a>, <a href="../../07-information-theory/cross-entropy/">Cross-entropy</a>, <a href="../../04-vector-calculus/derivatives/">Derivatives</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Give the slopes of e to a power and of ln x</li>
+          <li>Work out the slope of the loss for each score</li>
+          <li>Read that slope as too much or too little</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the bars on <a href="../../05-probability/softmax/">Softmax</a>? Scores went in, and out came chances that add up to 1. Our small network ends in two scores, 1 for school and 2 for town. Until now we’ve asked for 3 and 0, and I made those targets up. Who could say what a score <em>should</em> be?</p>
+      <p>What we do know is the right word. In this story it’s <em>school</em>. So let’s use that, and nothing else. <span class="term" data-term="softmax">Softmax</span> turns the scores 1 and 2 into chances of <span data-calc="pSchool">0.269</span> for school and <span data-calc="pTown">0.731</span> for town. Then <span class="term" data-term="cross-entropy">cross-entropy</span> charges the <span class="term" data-term="surprise">surprise</span> of the right word: −ln 0.269, about <span data-calc="ceLoss">1.313</span> <span class="term" data-term="nat">nats</span>. That’s our new <span class="term" data-term="loss">loss</span>. No invented targets.</p>
+      <p>Here’s where people stall. To train, we need the slope of this loss for each score, and between the two stand powers of e, a division and a logarithm. It looks as if it must be a mess. It isn’t:</p>
+      <div class="math-display" data-tex-display="\frac{\partial L}{\partial \htmlData{sym=scoreI}{s_i}}=\htmlData{sym=probI}{p_i}-\htmlData{sym=rightY}{y_i}">∂L/∂s_i = p_i − y_i</div>
+      <p>Read it as “partial L by partial s-sub-i equals p-sub-i minus y-sub-i”. The small i says which option we mean, and p is the chance you gave it. The new letter y is its target: 1 for the right word and 0 for every other.</p>
+      <ul>
+        <li>School: 0.269 − 1 = <span data-calc="dSchool">−0.731</span>. The chance is too low by that much, so raising the score lowers the loss.</li>
+        <li>Town: 0.731 − 0 = <span data-calc="dTown">0.731</span>. The chance is too high by that much, so raising the score raises the loss.</li>
+      </ul>
+      <p>So the slope for each score is how much too much, or too little, chance you gave that option. The formula is one subtraction, and the picture is the gap between a bar and its target.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>There are three words now, so you can see how the push is shared out. Each bar is a chance. The arrow beside it runs from the bar to its target: up to 1 for the right word, down to 0 for the others. Its length is the size of the slope, and it points the way <span class="term" data-term="gradient-descent">gradient descent</span> will push that score.</p>
+      <p>Raise the score of the right word and watch all three arrows shrink together. Then do the opposite: make a wrong word very sure of itself. How long can an arrow get?</p>
+      <div data-widget="p-minus-y">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">The gap is the slope</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Three upright bars on a scale from 0 to 1, one each for school, town and park. The height of a bar is the chance softmax gives that word. Beside each bar, an arrow runs from the top of the bar to its target: up to 1 for the right word, down to 0 for the others. The slope for the word’s score, its chance minus its target, is written below its name. The three slopes always add up to 0. The loss is written below the drawing.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>“What I gave it, minus what it turned out to be” is an everyday way to learn from a guess.</p>
+      <ul>
+        <li>A forecast. You said 80% rain and it stayed dry. You gave rain 0.8 too much and dry 0.8 too little.</li>
+        <li>A café’s order. Half the sandwiches were cheese, but only a third of the guests wanted cheese. That’s too much of one kind and, by the same amount, too little of the others.</li>
+        <li>Planning a day. Every hour you gave to the wrong job is an hour that the right one didn’t get.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If shares of a whole are compared with what really happened, the correction for each is its share minus its target. What’s too much in one place is missing in another, so the corrections add up to 0.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s put the new loss on our network and follow it all the way to a step of gradient descent.</p>
+      <div data-stepper="cross"></div>
+      <p>Watch the order of the subtraction. The slope is p − y, the chance minus the target. Gradient descent then goes the <em>other</em> way, so the push on the score is y − p. Mix them up and training makes the right word less likely at every step.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>What’s better about this loss?</strong> It asks only for what we know, the right word. And its slopes behave well. A chance lies between 0 and 1, so p − y always lies between −1 and 1. A network that’s sure and wrong gets a slope close to −1 for the right word, a strong push. One that’s sure and right gets almost none.</p>
+      <p><strong>When does the short formula hold?</strong> When all three parts are there: scores that go through softmax, a cross-entropy loss, and natural logarithms. Change one, and you need to work out the slope again.</p>
+      <p><strong>What about bits?</strong> One bit is ln 2 ≈ 0.693 nats, so a loss in bits is the loss in nats divided by ln 2, and its slopes are too. School’s slope would be <span data-calc="dSchoolBits">−1.055</span>. The direction is the same. That’s a good reason to train in nats: the extra factor is gone.</p>
+      <p><strong>Must y be 1 and 0?</strong> No. If the targets are shares that add up to 1, as with the <span class="term" data-term="label-smoothing">label smoothing</span> you met on <a href="../../07-information-theory/cross-entropy/">Cross-entropy</a>, the slope is still p − y.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>We need two slopes we haven’t met yet, one for e to a power and one for ln. In both, x can be any number we put in, and t is a nudge.</p>
+      <p><strong>The slope of eˣ is eˣ.</strong> Nudge x by t. The new value is eˣ⁺ᵗ, which is eˣ × eᵗ. So the change divided by t is eˣ times (eᵗ − 1) / t. That last part has no x in it. For t = 0.1 it’s <span data-calc="eFactor1">1.0517</span>, for 0.01 it’s <span data-calc="eFactor2">1.005</span>, and for 0.001 it’s <span data-calc="eFactor3">1.0005</span>. It settles on 1. (With another base it would settle on another number. This is what’s special about e.)</p>
+      <p><strong>The slope of ln x is 1/x,</strong> for x above 0. Start at x, take ln, and then raise e to the result. You’re back at x, so a nudge comes out exactly as it went in: the whole trip has slope 1. By the <a href="../../04-vector-calculus/chain-rule/">Chain rule</a>, that 1 is the slope of ln times the slope of e to a power. The second slope equals its own output, which is x. So the slope of ln must be 1/x.</p>
+      <p>Now the loss. It’s −ln of school’s chance, and that chance is e to the school score divided by a total. The logarithm of a division is a difference, and ln undoes e:</p>
+      <div class="math-display" data-tex-display="L=-\ln\dfrac{e^{s_1}}{e^{s_1}+e^{s_2}}=-s_1+\ln\bigl(e^{s_1}+e^{s_2}\bigr)">L = −ln(e^(s₁) / (e^(s₁) + e^(s₂))) = −s₁ + ln(e^(s₁) + e^(s₂))</div>
+      <p>Look where each score appears, and use the rule from <a href="../several-paths/">Slopes over several paths</a>.</p>
+      <ul>
+        <li><strong>Town, s₂,</strong> appears once, inside the total. Along that path the slopes are e to the s₂, and then 1 over the total. Multiply them, and you get e to the s₂ divided by the total. That’s town’s chance, p₂.</li>
+        <li><strong>School, s₁,</strong> appears twice. Through the total it gets p₁, for the same reason. And there’s a direct path from the −s₁, with slope −1. Add the paths: p₁ − 1.</li>
+      </ul>
+      <p>So every score gets its own chance, and the right one gets an extra −1. That’s p − y. With more options the total has more terms, and nothing else changes.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>A <span class="term" data-term="language-model">language model</span> is trained to make the <span class="term" data-term="log-probability">log-probability</span> of the <span class="term" data-term="token">token</span> that really came next as large as possible (Radford et al., 2018, equation 1). Turn the sign around and it’s the loss on this page, with one option for every token in the <span class="term" data-term="vocabulary">vocabulary</span>.</p>
+      <p>So the slopes are the same as here. At each position in the text, the score of the token that came is pushed up, by 1 minus the chance it was given. The score of every other token is pushed down, by the chance it was given. Tokens that already had almost no chance are hardly touched. That follows from the formula, for any model that ends in a softmax and is trained with cross-entropy.</p>
+      <p>From there the slopes go back through the network, one layer after another.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We have two options and one story. A real vocabulary has tens of thousands of tokens, and the losses of many positions are combined before the weights move.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“My network gives school a chance of 0.27 and town 0.73, and the right answer is school. How should I change the two scores? Look at the gaps. School should have had 1 and got 0.27, so it’s 0.73 too low. Town should have had 0 and got 0.73, so it’s 0.73 too high. Those gaps are the slopes: chance minus target. You’d expect something ugly after a softmax and a logarithm, but they undo each other, and one subtraction is left.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Sharing one cake among friends when you’ve guessed who is hungry. Whoever got too much gives back exactly what the others are missing. <em>Where it breaks down:</em> the slopes don’t move the chances directly. They move the scores, and softmax then shares everything out again.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Write the scores 1 and 2, and under them the chances 0.269 and 0.731.</li><li>Mark school as right, and write the targets 1 and 0.</li><li>Draw the two bars, and an arrow from each bar to its target.</li><li>Write the slopes under them: −0.731 and 0.731. Add them: 0.</li><li>Write the loss as −s₁ plus ln of the total. Circle the two places where s₁ appears.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Why are the two slopes the same size here?</strong> Because there are only two options. What one has too much, the other has too little. With three or more, the wrong ones share it.</p>
+      <p><strong>Can the loss reach 0?</strong> No. That would need a chance of exactly 1, and softmax never quite gives one.</p>
+      <p><strong>Why is the slope for the right word never positive?</strong> Because its chance is never more than 1, so p − 1 can’t be above 0.</p>
+      <h3>Common misconception</h3>
+      <p>“Only the right word’s score is trained.” Every score has a slope. The wrong ones are pushed down, each by the chance it was given.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.2 (the chain rule) and Ch 8.3 (parameter estimation, with maximum likelihood).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
