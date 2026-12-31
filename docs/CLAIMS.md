@@ -346,7 +346,7 @@ All computed numbers come from `assets/js/information-math.mjs` and `assets/js/p
 ## Module 10
 All computed numbers come from `assets/js/network-math.mjs` and are covered by `tests/network-math.test.mjs`. The small network, its targets and the story are invented, and the card says so. Every loss is a total.
 - Slopes over several paths · h₁ = 2, h₂ = 1: scores 1 and 2, total squared miss 8; the paths from h₁ give −4 and 2, together −2; the paths from h₂ give 4 and 4, together 8 · Test: "the running example forwards…", "the running example backwards…", "the paths from h1…".
-- Slopes over several paths · a nudge of 0.01 gives −1.9875 and one of 0.001 gives −1.99875; written out, −2 + 1.25h · Test: "the paths from h1…", "the nudge written out…".
+- Slopes over several paths · a nudge of 0.01 gives −1.9875 and one of 0.001 gives −1.99875; written out for a nudge t, −2 + 1.25t · Test: "the paths from h1…", "the nudge written out…".
 - Slopes over several paths · the two paths cancel at h₁ = 2.8, where the total is lowest · Test: "the two paths cancel…".
 - Slopes over several paths · adding the paths is right for any loss with smooth slopes, not only a sum · Conceptual, a standard result of mathematics, with the argument on the card. Test: "adding the paths matches a nudge…", "adding also holds when the two results are multiplied…".
 - Slopes over several paths · x = 2 into 2x and x + 1, both squared: 22 · Test: `slopeOverTwoSquares` in "answers come from tested maths…", and "the Predict question…".

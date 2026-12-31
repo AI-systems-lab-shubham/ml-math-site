@@ -192,6 +192,20 @@ Order as requested. I found no better one: 1 is needed for 4, and 5 for 6. All v
 - **Needs:** Self-attention in full, Tiny predictor. **Tag:** Design choice.
 - **LLM:** 8 heads of size 64, a residual connection then layer normalisation around each sub-layer, 6 + 6 layers, an encoder and a decoder: Vaswani §3.1, §3.2.2. **Checked.** Decoder-only: Radford et al. 2018, §4.1, already opened. State that newer systems differ, with no detail about any company's models.
 
+### Letters
+**One letter, one meaning on each card** (review of lesson 1, 2026-12-31). A plain h is never a nudge in this module: h₁ and h₂ are the network's middle numbers and nothing else. A nudge is t. Check this on every card, its questions included, before it is committed.
+
+| Letter | Meaning in this module |
+|---|---|
+| x | the network's input or a word's vector. Lesson 1 uses it for "the starting number", lesson 4 for any number in eˣ and ln x; neither card mentions the input |
+| w, W and b, z, h | weights, bias, weighted sums, middle numbers (after ReLU) |
+| s | a score that goes into the final softmax. The scores inside attention get no letter |
+| t | a nudge. Targets get no letter in lessons 1 to 3; from lesson 4 the target is y |
+| p, y | predicted chance, target. Position numbers therefore get no letter |
+| E, X | the embedding table (lesson 5), the word vectors as rows (lesson 7) |
+| q, k, v, d | query, key, value, and how many numbers a query has. k is never a counter |
+| L | the loss |
+
 ## 4. Maths and tests first
 | File | Functions |
 |---|---|

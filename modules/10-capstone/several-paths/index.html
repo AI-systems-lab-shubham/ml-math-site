@@ -113,7 +113,7 @@
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
       <p>Remember the row of machines from the <a href="../../04-vector-calculus/chain-rule/">Chain rule</a>? A nudge went in at the top, each machine scaled it, and the scalings multiplied. That was a single row. What if one number feeds two machines, and what comes out of both ends up in the same loss?</p>
-      <p>Here’s a small case that will stay with us through this module. A story begins “tom went to school with a blue cup” and ends “tom came back from …”. A tiny network has to choose between <em>school</em> and <em>town</em>. Somewhere in its middle sit two numbers, h₁ = 2 and h₂ = 1, and they feed two scores:</p>
+      <p>Here’s a small case that will stay with us through this module. A story begins “tom went to school with a blue cup” and ends “tom came back from …”. A tiny network has to choose between <em>school</em> and <em>town</em>. Somewhere in its middle sit two numbers, h₁ = 2 and h₂ = 1. The next lesson shows where they come from. They feed two scores:</p>
       <ul>
         <li>school score = h₁ − h₂ = 2 − 1 = 1</li>
         <li>town score = ½h₁ + h₂ = 1 + 1 = 2</li>
@@ -178,13 +178,13 @@
       <p><span class="badge badge-derived">✓ Derived</span></p>
       <p>Start where nothing bends, so there’s nothing to approximate.</p>
       <div data-checks="reveal"></div>
-      <p>Our loss is made of squares, and squares bend. Does adding still hold? Nudge h₁ by h, as before. The school miss goes from −2 to −2 + h, and the town miss goes from 2 to 2 + ½h. Square both, take away the 8 we started with, and −4h + h² is left from school and 2h + ¼h² from town. Add them and divide by h:</p>
-      <div class="math-display" data-tex-display="\begin{gathered}\dfrac{(-4\htmlData{sym=stepH}{h}+\htmlData{sym=stepH}{h}^2)+(2\htmlData{sym=stepH}{h}+\tfrac14\htmlData{sym=stepH}{h}^2)}{\htmlData{sym=stepH}{h}}\\[6pt]=-2+1.25\htmlData{sym=stepH}{h}\end{gathered}">((−4h + h²) + (2h + ¼h²)) / h = −2 + 1.25h</div>
-      <p>The −2 is the sum of the two paths. The 1.25h comes from the bending, and it shrinks away with the nudge.</p>
+      <p>Our loss is made of squares, and squares bend. Does adding still hold? Nudge h₁ by a small amount t. (Earlier lessons called the nudge h. Here h is taken: it names the network’s middle numbers.) The school miss goes from −2 to −2 + t, and the town miss goes from 2 to 2 + ½t. Square both, take away the 8 we started with, and −4t + t² is left from school and 2t + ¼t² from town. Add them and divide by t:</p>
+      <div class="math-display" data-tex-display="\begin{gathered}\dfrac{(-4\htmlData{sym=nudgeT}{t}+\htmlData{sym=nudgeT}{t}^2)+(2\htmlData{sym=nudgeT}{t}+\tfrac14\htmlData{sym=nudgeT}{t}^2)}{\htmlData{sym=nudgeT}{t}}\\[6pt]=-2+1.25\htmlData{sym=nudgeT}{t}\end{gathered}">((−4t + t²) + (2t + ¼t²)) / t = −2 + 1.25t</div>
+      <p>The −2 is the sum of the two paths. The 1.25t comes from the bending, and it shrinks away with the nudge.</p>
       <p>What if the loss isn’t a sum of two separate parts? The rule still holds, and here’s why. A nudge to h₁ moves both scores a little. Move them one after the other: first s₁ with s₂ held still, then s₂. The loss changes twice, and the full change is the first plus the second. Each part is a slope times how far that score moved, up to a leftover that shrinks faster than the nudge. (This needs the slopes themselves to change smoothly. At a sharp corner there may be no slope to use.)</p>
-      <p>For a loss that depends on s₁, s₂ and so on, which all depend on h, the rule reads:</p>
-      <div class="math-display" data-tex-display="\frac{dL}{dh}=\sum_{j}\frac{\partial L}{\partial s_j}\cdot\frac{ds_j}{dh}">dL/dh = Σ over j of ∂L/∂s_j · ds_j/dh</div>
-      <p>In words: for every s that h feeds, multiply the two slopes along that path, then add up all the products.</p>
+      <p>For a loss that depends on s₁, s₂ and so on, which all depend on one starting number x, the rule reads:</p>
+      <div class="math-display" data-tex-display="\frac{dL}{dx}=\sum_{j}\frac{\partial L}{\partial s_j}\cdot\frac{ds_j}{dx}">dL/dx = Σ over j of ∂L/∂s_j · ds_j/dx</div>
+      <p>In words: for every s that x feeds, multiply the two slopes along that path, then add up all the products.</p>
     </section>
 
     <section data-stage="in-an-llm">

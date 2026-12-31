@@ -648,6 +648,7 @@
     "probP": { "meaning": "The probability the event had before it happened: above 0, and at most 1.", "color": "blue" },
     "shareP": { "meaning": "The true share of option number i: how often it really happens.", "color": "ochre" },
     "predQ": { "meaning": "The probability you predicted for option number i.", "color": "teal" },
+    "nudgeT": { "meaning": "The size of the nudge: a small change to h₁.", "color": "ochre" },
     "pathH": { "meaning": "The number we nudge. It feeds both scores.", "color": "blue" },
     "scoreOne": { "meaning": "The score for school: h₁ − h₂.", "color": "teal" },
     "scoreTwo": { "meaning": "The score for town: half of h₁, plus h₂.", "color": "ochre" },

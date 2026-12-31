@@ -22,8 +22,8 @@
     {
       "id": "why-add",
       "slot": "reveal",
-      "prompt": "Suppose the loss is made of two straight lines side by side: L = 3a + 5b, with a = 2h and b = 4h. Predict: if h goes up by 1, how much does L go up, and how is that put together?",
-      "reasoning": "The step in h raises a by 2, and that adds 3 × 2 = 6 to L. It also raises b by 4, and that adds 5 × 4 = 20. Both changes land in the same L, one on top of the other, so L goes up by 26. Along each path we multiplied. Where the paths meet, we added."
+      "prompt": "Suppose the loss is made of two straight lines side by side: L = 3a + 5b, with a = 2x and b = 4x. Predict: if x goes up by 1, how much does L go up, and how is that put together?",
+      "reasoning": "The step in x raises a by 2, and that adds 3 × 2 = 6 to L. It also raises b by 4, and that adds 5 × 4 = 20. Both changes land in the same L, one on top of the other, so L goes up by 26. Along each path we multiplied. Where the paths meet, we added."
     },
     {
       "id": "multiply-then-add",
