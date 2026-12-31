@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-self-attention">
+  <title>Self-attention in full - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="Queries, keys and values as matrices: a table of shares, a mask that hides later words, and one result followed into the network.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
+        <li><a href="../p-minus-y/">Softmax with cross-entropy</a></li>
+        <li><a href="../embeddings/">Embeddings and word order</a></li>
+        <li><a href="../inventing-attention/">Inventing attention</a></li>
+        <li><a href="./" aria-current="page">Self-attention in full</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">Self-attention in full</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-self-attention" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 7 of 9 in this module</p>
+      <h1>Self-attention in full</h1>
+      <p class="muted">One word looked back. Now let all of them do it, in a single matrix product.</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 18 min</span>
+        <span>Before this: <a href="../inventing-attention/">Inventing attention</a>, <a href="../../01-linear-algebra/matmul/">Matrix-vector and matrix-matrix multiplication</a>, <a href="../../01-linear-algebra/transpose-inverse/">Transpose, identity and inverse</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Compute queries, keys and values from the word vectors</li>
+          <li>Fill in a table of shares that hides later words</li>
+          <li>Follow one word’s result into the network</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>So far one word looked back. What if every word looks back at the same moment, each with its own question?</p>
+      <p>You already have the pieces. <a href="../inventing-attention/">Inventing attention</a> gave <em>from</em> a <span class="term" data-term="query">query</span>, and gave the other words a <span class="term" data-term="key">key</span> and a <span class="term" data-term="value">value</span>. <a href="../../01-linear-algebra/matmul/">Matrix multiplication</a> does many dot products in one go, and the <a href="../../01-linear-algebra/transpose-inverse/">transpose</a> turns rows into columns. Put them together.</p>
+      <p>Write the words’ vectors under each other, one row for each word, and call the table X. Now each word needs all three lists, because it both asks and answers. Three tables of weights make them, one row for each word again: Q for the queries, K for the keys, V for the values. Letting the words of one text look at each other like this is called <span class="term" data-term="self-attention">self-attention</span>:</p>
+      <div class="math-display" data-tex-display="\begin{gathered}\htmlData{sym=rowsQ}{Q}=\htmlData{sym=rowsX}{X}W_Q,\quad \htmlData{sym=rowsK}{K}=\htmlData{sym=rowsX}{X}W_K,\quad \htmlData{sym=rowsV}{V}=\htmlData{sym=rowsX}{X}W_V\\[6pt]\text{mixes}=\operatorname{softmax}\!\left(\dfrac{\htmlData{sym=rowsQ}{Q}\htmlData{sym=rowsK}{K}^{\htmlData{sym=supT}{\top}}}{\sqrt{\htmlData{sym=lenD}{d}}}\right)\htmlData{sym=rowsV}{V}\end{gathered}">Q = X W_Q, K = X W_K, V = X W_V; mixes = softmax(Q Kᵀ / √d) V</div>
+      <p>Read the second line as “softmax of Q times K-transpose over root d, times V”. It’s the formula of the last card, done for every word at once. Row i of QKᵀ holds the scores of word i with every word. <span class="term" data-term="softmax">Softmax</span> works along each row by itself, so each row of shares adds up to 1. Multiplying by V then gives one mix in each row.</p>
+      <p>There’s one rule on top. Each word may look at itself and at the words before it, but not at later ones. The rule is a <span class="term" data-term="causal-mask">causal mask</span>: before the softmax, the score of every later word is replaced by minus infinity, −∞. Since e to a hugely negative number is almost 0, the share for −∞ is exactly 0.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Here’s the whole table of shares for our story. Each row is a word that looks, and each column is a word that’s looked at. The darker a cell, the larger the share.</p>
+      <p>Choose a word and read its row from left to right. Below the drawing you’ll find how the row came about. Then take the mask away and see which rows change.</p>
+      <div data-widget="share-table">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Who looks at whom?</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A square table of four rows and four columns. The rows are the words that look and the columns are the words that are looked at, both in the order tom, school, blue, from. Each cell holds a share and is shaded more strongly when the share is larger. With the mask on, the cells above the diagonal are crossed out, because a word may not look at later words. The row of the chosen word has a thick frame. Below the drawing, a table gives that word’s scores, the scores divided by the square root of 2, the shares and the values.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Looking at everything so far, and at nothing that’s still to come, is an ordinary situation.</p>
+      <ul>
+        <li>A group chat. Each message can answer any earlier one, but nobody can answer a message that hasn’t been sent.</li>
+        <li>A diary. An entry can look back on every day before it. It can’t use what happened a week later.</li>
+        <li>A cooking show in several parts. Each part picks up what was prepared earlier, and some of it matters more than the rest.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If every item in a row compares itself with the others and takes a weighted share from each, think of self-attention. If it may only use what came before, there’s a causal mask.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s fill in all the tables for <em>tom, school, blue, from</em>, and then follow the last row into the network. A warning first: I designed the numbers for the query of <em>from</em> only. The other rows are correct arithmetic, but they have no story to tell.</p>
+      <div data-stepper="self-attention"></div>
+      <p>Did you notice that <em>from</em> now looks at itself too? Its key doesn’t match its own question, so it gets no more than <em>tom</em> and <em>blue</em> do. That’s why the numbers differ a little from the last card, where it only looked at the other three.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>Why hide the later words?</strong> Because of how such a model is trained. Every word in the text has to predict the one after it, all in the same run. <em>Blue</em> has to predict <em>from</em>. Without the mask it could look at <em>from</em>, and it would, with a share of <span data-calc="blueSees">0.141</span>. A model that can copy the answer learns to copy. When it has to write new text, there’s nothing to copy yet.</p>
+      <p><strong>Why −∞, and not simply a 0 for the share?</strong> Here’s where people trip. If you set shares to 0 <em>after</em> the softmax, the rest of the row no longer adds up to 1. Hide the score first, and softmax divides everything among the words that are left.</p>
+      <p><strong>When don’t you want a mask?</strong> When the whole text is there from the start and you aren’t predicting the next word, as when you sort finished reviews into good and bad. Then a word may use what comes after it as well.</p>
+      <p><strong>What does it cost?</strong> Every word is compared with every other one. Twice as many words means four times as many scores in the table.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-convention">◆ Convention</span> the layout with one word in each row</p>
+      <p>You could work out each word’s mix one after the other, with the steps you know. How do you get them all at once?</p>
+      <ol>
+        <li><strong>Collect the queries.</strong> One row for each word gives the table Q. The keys and the values get the same layout.</li>
+        <li><strong>Get all the dot products.</strong> In a matrix product, each entry is a row of the left table times a column of the right one. The queries are rows, so the keys have to be columns. That’s all the transpose in QKᵀ is for.</li>
+        <li><strong>Mix.</strong> A row of shares times the table V takes that many copies of each value and adds them. That’s the weighted average.</li>
+      </ol>
+      <p>Is this layout forced? No. You could write each word as a column instead. Then everything flips: the weights stand on the left, as they did for the small network, the scores are KᵀQ, and softmax works down each column. Both ways give the same mixes. The published formula uses rows, so we do too. (This is also why W<sub>Q</sub> is the query table of the last card, transposed.)</p>
+      <p>The mask leaves its own mark on the table. Look at the first row, the one for <em>tom</em>.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>The formula for the mixes is Equation 1 of Vaswani et al. (2017), who call it scaled dot-product attention. In the part of the original Transformer that writes the output, the mask works as it does here: the scores of the words that must stay hidden are set to −∞ before the softmax (section 3.2.3). The part that reads the input has no such mask, because the whole input is known.</p>
+      <p>The mix is added to the word’s own vector there too, and the sum is then normalised, a step that we leave out (section 3.1).</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We have four words, two numbers for each, and one set of queries, keys and values. The original Transformer runs 8 such sets side by side, each with 64 numbers in a query (section 3.2.2), and it learns all the tables.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“Every word gets three lists. With the first it asks, with the second it can be found, and the third is what it hands over. Now all the words ask at once. I put the questions in the rows of one table and the labels in the columns of another. One matrix product then gives me every score. Later words are hidden: their scores become minus infinity, so softmax gives them nothing. Each row of shares adds up to 1. Multiply the shares by the values, and every word gets its own mix. Add that to what the word had, and pass it on.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A meeting where people speak in turn. Each speaker may pick up what they and the people before them have said, some of it more than the rest. <em>Where it breaks down:</em> speakers take turns, but here all the rows are worked out at the same moment. The mask only makes it look like taking turns.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Write the four words down the side and along the top of an empty 4 by 4 table.</li><li>Cross out everything above the diagonal.</li><li>Fill in the row of <em>from</em>: scores 0, 4, 0, 0, then shares 0.050, 0.849, 0.050, 0.050.</li><li>Fill in the row of <em>tom</em>. There’s only one cell left, so it’s 1.</li><li>Write the values beside the table, mix them for <em>from</em>, and add (1, 2).</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Is there a separate set of weights for each word?</strong> No. All the words use the same three tables. The queries differ because the words’ vectors do.</p>
+      <p><strong>Why does a word look at itself?</strong> The layout allows it, and the first word has nothing else to look at. How much of itself a word takes depends on its own key.</p>
+      <p><strong>What if the text gets longer?</strong> Q, K and V get more rows, but the three weight tables keep their size.</p>
+      <h3>Common misconception</h3>
+      <p>“The table of shares is part of what the model has learned.” It’s worked out afresh for every text. What’s learned is the three tables that make the queries, keys and values.</p>
+    </details>
+    <footer>Further reading: MML Ch 2.2.1 (matrix multiplication) and Ch 3.2 (inner products).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

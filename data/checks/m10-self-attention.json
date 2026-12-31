@@ -1,0 +1,61 @@
+{
+  "concept": "m10-self-attention",
+  "items": [
+    {
+      "id": "four-numbers",
+      "slot": "predict",
+      "prompt": "A query is (1, 2, 0, 1) and a key is (3, 2, 5, 0). What is the score after dividing by √d?",
+      "answer": {
+        "fn": "scaledScore",
+        "args": [
+          [
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            3,
+            2,
+            5,
+            0
+          ]
+        ]
+      },
+      "hint": "Take the dot product first. Then count how many numbers the query has: that’s d.",
+      "explain": "The dot product is 3 + 4 + 0 + 0 = 7. The query has 4 numbers, and √4 = 2, so the scaled score is 7 ÷ 2 = {answer}."
+    },
+    {
+      "id": "meeting",
+      "slot": "spot",
+      "prompt": "In a meeting there’s one rule: you may quote yourself and anyone who has already spoken, but nobody who is still waiting for their turn. Which part of self-attention works like this rule?",
+      "choices": [
+        {
+          "text": "The causal mask, which hides the scores of later words",
+          "why": "Each word may use itself and the earlier words. The later ones are hidden before the shares are worked out.",
+          "correct": true
+        },
+        {
+          "text": "The values, which hold what each of the words hands over",
+          "why": "The values are like what was said. The rule is about whom you may quote, not about what they said."
+        },
+        {
+          "text": "Dividing by √d, which keeps the scores from growing large",
+          "why": "That changes how strongly the shares differ. It doesn’t shut anyone out."
+        }
+      ]
+    },
+    {
+      "id": "first-row",
+      "slot": "reveal",
+      "prompt": "With the mask on, the first word’s share for itself is 1. Predict: would that still be so with other weights in the three tables, or with another first word?",
+      "reasoning": "Yes, always. The first word has no earlier words, and all the later ones are hidden. One score is left, its own. Softmax divides e to that score by the total, and the total is the same number. So the share is 1, whatever the score is. The weights still matter in one way: they set the value that the word hands to itself."
+    },
+    {
+      "id": "one-table",
+      "slot": "explain",
+      "prompt": "In your own words: what does one row of the table of shares tell you, and how does the mask change it?",
+      "model": "A row belongs to the word that’s looking. Its numbers say how much of each word’s value goes into that word’s mix, and they add up to 1. They come from the word’s query, compared with every key, divided by √d and put through softmax. The mask sets the scores of later words to minus infinity first. Those words get a share of 0, and the whole 1 is divided among the word itself and the earlier ones."
+    }
+  ]
+}

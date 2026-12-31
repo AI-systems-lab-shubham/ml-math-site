@@ -403,3 +403,12 @@ All computed numbers come from `assets/js/network-math.mjs` and are covered by `
 - Inventing attention · LLM: 64 numbers in each query, several attention steps side by side · Source: Vaswani et al., 2017, §3.2.2 (as under Matrices).
 - Inventing attention · the order of the steps is a teaching reconstruction, not history · Stated on the card.
 - Inventing attention · everyday examples (room, spice rack, film, library) · Conceptual.
+- Self-attention in full · the tables Q, K, V, scores and shares for “tom, school, blue, from”; the mix for “from” (−0.100, 1.799), result (0.900, 3.799), school 0.864; town 0.900 in the town story · Test: "the tables of the school story…", "the unchanged network after self-attention…". Only the query of “from” was designed, and the card says so.
+- Self-attention in full · doing all words at once gives the same as one at a time; words as columns give the same scores, flipped · Test: "all words at once…", "words as columns…".
+- Self-attention in full · with the mask, later words get share 0, each row adds up to 1 and the first word’s own share is 1 · Derived on the card. Test: "the mask: shares of later words are 0…".
+- Self-attention in full · without the mask, “blue” gives 0.141 to “from” · Test: "without the mask, “blue” gives 0.141…".
+- Self-attention in full · (1, 2, 0, 1) and (3, 2, 5, 0): 3.5 · Test: `scaledScore` in "answers come from tested maths…".
+- Self-attention in full · twice as many words, four times as many scores · Derived: n words give an n × n table.
+- Self-attention in full · LLM: softmax(QKᵀ/√d_k)V is Equation 1, “scaled dot-product attention”; the decoder’s scores for later words are set to −∞ before the softmax; the encoder’s are not masked · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.2.1 (Eq. 1) and §3.2.3. Checked.
+- Self-attention in full · LLM: the input is added to the result and the sum is normalised; 8 heads with 64 numbers in each query · Source: Vaswani et al., 2017, §3.1 and §3.2.2. Checked.
+- Self-attention in full · everyday examples (group chat, diary, cooking show, meeting) · Conceptual.

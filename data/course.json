@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 94,
+      "minutes": 112,
       "prerequisites": [
         "m02",
         "m04",
@@ -1414,7 +1414,7 @@
           "path": "modules/10-capstone/self-attention/",
           "size": "full",
           "minutes": 18,
-          "status": "planned",
+          "status": "built",
           "voice": "B",
           "objectives": [
             "Compute queries, keys and values from the word vectors",

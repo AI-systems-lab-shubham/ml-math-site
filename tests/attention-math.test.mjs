@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep, VECTORS, STORIES, IDEAS, lookBack, tryIdea, shareSlope, mixOf, times, KEY, VALUE, orderSums } from "../assets/js/attention-math.mjs";
+import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep, VECTORS, STORIES, IDEAS, lookBack, tryIdea, shareSlope, mixOf, times, KEY, VALUE, QUERY, orderSums, SENTENCES, rowsOf, selfAttention, scaledScore, chancesFor, matTimes, transposed } from "../assets/js/attention-math.mjs";
 import { softmax } from "../assets/js/probability-math.mjs";
 import { NET, networkForward, softmaxLoss } from "../assets/js/network-math.mjs";
 import { numericalGradient, numericalDerivative } from "../assets/js/calculus-math.mjs";
@@ -84,3 +84,41 @@ test("the values keep school and town apart in the mix", () => {
   const school = lookBack(STORIES[0].words).mix, town = lookBack(STORIES[1].words).mix; assert.ok(Math.abs(school[0] - town[0]) > 0.5);
 });
 test("the Predict question: scaled scores ln 6, 0, 0 give the first share 0.75", () => near(softmax([Math.log(6), 0, 0])[0], 0.75, 1e-12));
+
+/* ---------- self-attention in full ---------- */
+const X4 = rowsOf(SENTENCES.school), randomX = (r, n) => Array.from({ length: n }, () => [r() * 4 - 2, r() * 4 - 2]);
+test("all words at once agree with one word at a time: queries, keys, values, scores and mixes", () => {
+  const r = selfAttention(X4);
+  X4.forEach((x, i) => {
+    for (const [M, table] of [[r.Q, QUERY], [r.K, KEY], [r.V, VALUE]]) M[i].forEach((v, j) => near(v, times(table, x)[j], 1e-12));
+    const seen = X4.slice(0, i + 1), shares = softmax(seen.map((y) => scaledScore(times(QUERY, x), times(KEY, y))));
+    mixOf(shares, seen.map((y) => times(VALUE, y))).forEach((v, j) => near(v, r.mix[i][j], 1e-12));
+  });
+});
+test("the tables of the school story: Q, K, V, scores, and the row of “from”", () => {
+  const r = selfAttention(X4), plain = (M) => M.map((row) => row.map((v) => v + 0));
+  assert.deepEqual(plain(r.Q), [[-1, 0], [2, 2], [1, 0], [2, 0]]); assert.deepEqual(plain(r.K), [[0, -2], [2, 0], [0, 2], [0, 4]]); assert.deepEqual(plain(r.V), [[1, -1], [0, 2], [-1, 1], [-2, 2]]);
+  assert.deepEqual(plain(r.scores), [[0, -2, 0, 0], [-4, 4, 4, 8], [0, 2, 0, 0], [0, 4, 0, 0]]);
+  close(r.shares[3], [0.0502, 0.8494, 0.0502, 0.0502], 1e-4); close(r.mix[3], [-0.1004, 1.7992], 1e-4); close(r.out[3], [0.8996, 3.7992], 1e-4);
+});
+test("the unchanged network after self-attention: school 0.864, and town 0.900 in the town story", () => {
+  near(chancesFor(selfAttention(X4).out[3])[0], 0.8641, 1e-4); near(chancesFor(selfAttention(rowsOf(SENTENCES.town)).out[3])[1], 0.9, 1e-4);
+  const f = networkForward(NET, selfAttention(X4).out[3]); near(f.z[1], -0.1004, 1e-4); assert.equal(f.h[1], 0);
+});
+test("the mask: shares of later words are 0, every row adds up to 1, the first word gives itself 1, on 50 random texts", () => {
+  const r = seededRandom(83);
+  for (let k = 0; k < 50; k++) {
+    const { shares } = selfAttention(randomX(r, 2 + (k % 5))); assert.equal(shares[0][0], 1);
+    shares.forEach((row, i) => { near(row.reduce((a, b) => a + b, 0), 1, 1e-12); row.forEach((v, j) => (j > i ? assert.equal(v, 0) : assert.ok(v > 0))); });
+  }
+});
+test("with the mask, changing a later word changes no earlier result; without it, it does", () => {
+  const other = [...X4.slice(0, 3), [3, -1]], a = selfAttention(X4), b = selfAttention(other); assert.deepEqual(a.out.slice(0, 3), b.out.slice(0, 3)); assert.notDeepEqual(a.out[3], b.out[3]);
+  assert.notDeepEqual(selfAttention(X4, { mask: false }).out[0], selfAttention(other, { mask: false }).out[0]);
+});
+test("without the mask, “blue” gives 0.141 to “from”, the word it has to predict", () => near(selfAttention(X4, { mask: false }).shares[2][3], 0.1406, 1e-4));
+test("words as columns give the same scores, flipped", () => {
+  const Q = matTimes(QUERY, transposed(X4)), K = matTimes(KEY, transposed(X4)), S = matTimes(transposed(K), Q), { scores } = selfAttention(X4);
+  S.forEach((row, j) => row.forEach((v, i) => near(v, scores[i][j], 1e-12)));
+});
+test("the Predict question: (1, 2, 0, 1) and (3, 2, 5, 0) score 7, and 3.5 after dividing by √4", () => assert.equal(scaledScore([1, 2, 0, 1], [3, 2, 5, 0]), 3.5));

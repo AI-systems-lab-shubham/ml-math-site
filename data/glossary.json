@@ -592,7 +592,9 @@
     {"id": "query", "term": "query", "aliases": ["queries", "query vector"], "kind": "llm", "plain": "A vector that says what one token is looking for in the others. It is made from the token’s own vector with a table of learned weights.", "math": "\\mathbf{q}", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["token", "vector", "weight"], "looseUse": "Nothing is asked or understood. It is a list of numbers that goes into a dot product."},
     {"id": "key", "term": "key", "aliases": ["keys", "key vector"], "kind": "llm", "plain": "A vector that says what a token can be found by. Its dot product with another token’s query is the score for the pair.", "math": "\\mathbf{k}", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["token", "vector", "query", "dot-product"], "looseUse": null},
     {"id": "value", "term": "value", "aliases": ["values", "value vector"], "kind": "llm", "plain": "In attention: the vector a token hands over once its key has been compared with a query. The values are averaged, each with its share.", "math": "\\mathbf{v}", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["token", "vector", "key", "query", "attention"], "looseUse": null},
-    {"id": "recurrent-network", "term": "recurrent network", "aliases": ["recurrent neural network"], "kind": "ml", "plain": "A network that reads a sequence one item at a time and carries a vector along as its memory of what came before.", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["vector"], "looseUse": null}
+    {"id": "recurrent-network", "term": "recurrent network", "aliases": ["recurrent neural network"], "kind": "ml", "plain": "A network that reads a sequence one item at a time and carries a vector along as its memory of what came before.", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["vector"], "looseUse": null},
+    {"id": "self-attention", "term": "self-attention", "aliases": [], "kind": "llm", "plain": "Attention inside one text: every token makes its own query, key and value, and looks at the tokens of the same text.", "math": "\\operatorname{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d}}\\right)V", "llm": "The original Transformer is built around it (Vaswani et al., 2017, section 3.2).", "learnMore": "modules/10-capstone/self-attention/", "uses": ["attention", "token", "query", "key", "value"], "looseUse": null},
+    {"id": "causal-mask", "term": "causal mask", "aliases": ["masked", "mask"], "kind": "llm", "plain": "A rule that hides later tokens. Their scores are set to minus infinity before the softmax, so they get a share of 0.", "math": "a_{ij}=0\\ \\text{for}\\ j>i", "llm": "The original Transformer uses one in the part that writes the output (Vaswani et al., 2017, section 3.2.3).", "learnMore": "modules/10-capstone/self-attention/", "uses": ["token", "softmax"], "looseUse": null}
   ],
   "symbols": {
     "x": { "meaning": "The input or first unknown: how far across.", "color": "blue" },
@@ -671,6 +673,10 @@
     "keyK": { "meaning": "A key: what one earlier word can be found by.", "color": "teal" },
     "valueV": { "meaning": "A value: what one earlier word hands over.", "color": "blue" },
     "shareA": { "meaning": "The shares: how much each earlier word counts. They add up to 1.", "color": "ochre" },
-    "lenD": { "meaning": "How many numbers a query has. Here it is 2.", "color": "navy" }
+    "lenD": { "meaning": "How many numbers a query has. Here it is 2.", "color": "navy" },
+    "rowsX": { "meaning": "The words’ vectors, one row for each word.", "color": "navy" },
+    "rowsQ": { "meaning": "The queries, one row for each word that looks.", "color": "burgundy" },
+    "rowsK": { "meaning": "The keys, one row for each word that can be found.", "color": "teal" },
+    "rowsV": { "meaning": "The values, one row for each word: what it hands over.", "color": "blue" }
   }
 }

@@ -128,7 +128,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Inventing attention** (m10-inventing-attention). Mode AB. Basis: judgement (joins the weighted average to a dot product that sets the weights; no study was opened). Open with: two stories that need different answers, while the network sees the same word in both. Trip-up: (find in reader test); the text names one on judgement, averaging the keys where the values belong. Don’t lean on: the matrix form, which hides who asks and who answers.
 
+**Self-attention in full** (m10-self-attention). Mode B. Basis: judgement (the pieces of the last card written as matrices; no study was opened). Open with: what if every word looks back at once? Then a recall of Inventing attention, Matrix multiplication and Transpose. Trip-up: (find in reader test); the text names one on judgement, setting shares to 0 after the softmax. Don’t lean on: a story for the rows other than “from”.
+
 ## Count
-12 A, 26 AB, 12 B = 50 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network.
+12 A, 26 AB, 13 B = 51 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network, Self-attention in full.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

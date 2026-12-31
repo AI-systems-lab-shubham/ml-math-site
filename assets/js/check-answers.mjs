@@ -9,7 +9,7 @@ import { BAG, EVENTS, unionProbability, conditional, softmax } from "./probabili
 import { DATA, meanSquare, descentStep } from "./optimisation-math.mjs";
 import { surprise, averageSurprise } from "./information-math.mjs";
 import { NET, pathSlopes, neuron, runSquared, pMinusY, oneRight } from "./network-math.mjs";
-import { tableSize } from "./attention-math.mjs";
+import { tableSize, scaledScore } from "./attention-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -54,5 +54,6 @@ export const answers = {
   // slope of the running example's squared misses for the first-layer weight into sum i from input j
   firstLayerSlope: (x, targets, i, j) => runSquared(NET, x, targets).slopes.W[i][j],
   slopeForScore: (p, right, i) => pMinusY(p, oneRight(p.length, right))[i],
+  scaledScore: (q, k) => scaledScore(q, k),
   embeddingEntries: (words, width) => tableSize(words, width),
 };

@@ -6,7 +6,7 @@ import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from ".
 import { bootPage, stroke, fillOf, text, tup } from "./linalg-shared.mjs";
 import { softmax } from "./probability-math.mjs";
 import { secantSlope } from "./calculus-math.mjs";
-import { WORDS, TABLE, PLACES as SPOTS, lookup, wordAt, rowStep, VECTORS, STORIES, IDEAS, tryIdea, shareSlope, orderSums } from "./attention-math.mjs";
+import { WORDS, TABLE, PLACES as SPOTS, lookup, wordAt, rowStep, VECTORS, STORIES, IDEAS, tryIdea, shareSlope, orderSums, SENTENCES, rowsOf, ROW_TABLES, selfAttention, chancesFor } from "./attention-math.mjs";
 import { renderChecks } from "./checks.mjs";
 import { GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, spokenSlider } from "./calculus-shared.mjs";
 
@@ -305,6 +305,50 @@ function workbenchWidget(host) {
   draw();
 }
 
+/* ---------- 7. Self-attention in full ---------- */
+function shareTableWidget(host) {
+  const words = SENTENCES.school, X = rowsOf(words);
+  const g = widgetShell({
+    title: "Who looks at whom?",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "A square table of four rows and four columns. The rows are the words that look and the columns are the words that are looked at, both in the order tom, school, blue, from. Each cell holds a share and is shaded more strongly when the share is larger. With the mask on, the cells above the diagonal are crossed out, because a word may not look at later words. The row of the chosen word has a thick frame. Below the drawing, a table gives that word’s scores, the scores divided by the square root of 2, the shares and the values.",
+  });
+  const detail = html("div", { class: "number-tables is-one" });
+  g.controls.before(html("p", { class: "muted map-legend" }, ...["Row: the word that looks", "Column: the word it looks at", "Crossed out: hidden"].map((t) => html("span", { text: t }))), detail);
+  let row = LAST_ROW, mask = true;
+  const LEFT = 186, TOP = 44, WIDE = 87, HIGH = 84;
+  const draw = () => {
+    const r = selfAttention(X, { mask }), c = g.canvas;
+    c.replaceChildren();
+    words.forEach((w, j) => text(c, LEFT + WIDE * (j + 0.5), TOP - 14, w, { "text-anchor": "middle" }));
+    words.forEach((w, i) => {
+      const y = TOP + HIGH * i;
+      text(c, LEFT - 12, y + HIGH / 2 + 5, w, { "text-anchor": "end", style: i === row ? "fill:var(--c-burgundy);font-weight:600" : "font-weight:400" });
+      words.forEach((_, j) => {
+        const x = LEFT + WIDE * j, share = r.shares[i][j], hidden = mask && j > i;
+        svg("rect", { x, y, width: WIDE, height: HIGH, style: "fill:var(--surface);stroke:var(--rule);stroke-width:1" }, c);
+        if (hidden) { svg("path", { d: `M${x + 30} ${y + 28}l28 28m0 -28l-28 28`, style: stroke("navy", 1.5, "opacity:.55") }, c); return; }
+        // The bar at the foot of a cell repeats the shade, so the size never rests on colour alone.
+        svg("rect", { x: x + 1, y: y + 1, width: WIDE - 2, height: HIGH - 2, style: `fill:var(--c-teal);opacity:${(0.32 * share).toFixed(3)}` }, c);
+        svg("rect", { x: x + 8, y: y + HIGH - 16, width: (WIDE - 16) * share, height: 7, style: fillOf("teal") }, c);
+        text(c, x + WIDE / 2, y + HIGH / 2 + 2, f3(share), { "text-anchor": "middle", style: `font-weight:${i === row ? 600 : 400}` });
+      });
+    });
+    svg("rect", { x: LEFT, y: TOP + HIGH * row, width: 4 * WIDE, height: HIGH, style: stroke("burgundy", 4, "fill:none") }, c);
+    detail.replaceChildren(numberTable(`The row of “${words[row]}”`, ["score", "÷ √2", "share", "value"], words.map((w, j) => {
+      const hidden = mask && j > row;
+      return [w, fmt(r.scores[row][j]), hidden ? "−∞" : f3(r.scaled[row][j]), f3(r.shares[row][j]), tup(r.V[j])];
+    })));
+    const trip = (v) => `(${v.map(f3).join(", ")})`;
+    setReadoutRows(g.readout, [`Mix: ${trip(r.mix[row])}`, `Result: ${trip(r.out[row])}`, row === LAST_ROW ? `Network: school ${f3(chancesFor(r.out[row])[0])}` : "Only “from” feeds our network"]);
+  };
+  g.controls.append(
+    radios({ legend: "The word that looks", name: "share-row", value: String(row), columns: 2, options: words.map((label, i) => ({ value: String(i), label })), onChange: (v) => { row = Number(v); draw(); } }),
+    radios({ legend: "Mask", name: "share-mask", value: "on", options: [{ value: "on", label: "on: later words are hidden" }, { value: "off", label: "off: every word is visible" }], onChange: (v) => { mask = v === "on"; draw(); } }));
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   paths() {
@@ -390,6 +434,23 @@ stepperData.attention = () => {
   ];
 };
 
+const ALL = selfAttention(rowsOf(SENTENCES.school)), ALL_TOWN = selfAttention(rowsOf(SENTENCES.town)), OPEN = selfAttention(rowsOf(SENTENCES.school), { mask: false }), LAST_ROW = 3;
+stepperData["self-attention"] = () => {
+  const X = rowsOf(SENTENCES.school), tx = (v) => (v === -Infinity ? "-\\infty" : texOf(f3(v))), whole = (M) => matTex(M.map((r) => r.map((v) => texOf(fmt(v))))), exact = (M) => matTex(M.map((r) => r.map(tx)));
+  const q = ALL.Q[LAST_ROW], out = ALL.out[LAST_ROW], run = networkForward(NET, out), p = chancesFor(out), town = chancesFor(ALL_TOWN.out[LAST_ROW]), trip = (v) => `(${v.map(f3).join(", ")})`;
+  return [
+    { title: "One row for each word", text: `Write the four vectors under each other: ${SENTENCES.school.map((w, i) => `${w} ${tup(X[i])}`).join(", ")}. That’s X.`, tex: `X=${whole(X)}` },
+    { title: "All the queries", text: `Multiply X by the query table. The last row is the query of from: ${fmt(X[3][0])} × 2 + ${fmt(X[3][1])} × 0 = ${fmt(q[0])} and ${fmt(X[3][0])} × 2 + ${fmt(X[3][1])} × (−1) = ${fmt(q[1])}. It’s ${tup(q)}, as before.`, tex: `Q=XW_Q=${whole(X)}${whole(ROW_TABLES.Q)}=${whole(ALL.Q)}` },
+    { title: "All the keys and values", text: `Two more products. From gets a key and a value as well now, ${tup(ALL.K[3])} and ${tup(ALL.V[3])}, because the others may not see it, but it may look at itself.`, tex: `K=${whole(ALL.K)},\\quad V=${whole(ALL.V)}` },
+    { title: "All the scores", text: `Each row of Q meets each key. The row of from is ${listed(ALL.scores[3].map((v) => fmt(v)))}: only school answers its question.`, tex: `QK^{\\top}=${whole(ALL.scores)}` },
+    { title: "Divide and hide", text: `Divide every score by √2, and put −∞ wherever a word would look at a later one. The row of from keeps all four, because nothing comes after it.`, tex: exact(ALL.scaled) },
+    { title: "Shares", text: `Softmax along each row. Tom has one score left, so its share is 1. From gives ${f3(ALL.shares[3][1])} to school and ${f3(ALL.shares[3][0])} to each of the other three. Every row adds up to 1.`, tex: exact(ALL.shares) },
+    { title: "The mix for from", text: `Its four shares times the four values, added up: ${trip(ALL.mix[3])}. Add from’s own ${tup(X[3])}, and the result is ${trip(out)}.`, tex: `${matTex([X[3]])}+${exact([ALL.mix[3]])}=${exact([out])}` },
+    { title: "Into the network", text: `The same small network as always. The two sums are ${f3(run.z[0])} and ${f3(run.z[1])}, and ReLU turns the second into 0. The scores are ${f3(run.s[0])} for school and ${f3(run.s[1])} for town. School gets a chance of ${f3(p[0])}, and that’s right.`, tex: `p_{\\text{school}}=${tx(p[0])}` },
+    { title: "And with town in the story?", text: `Replace school by town in the second row and run everything again. The shares of from stay the same, but town hands over another value. The result is ${trip(ALL_TOWN.out[3])}, and the network gives town ${f3(town[1])}. Right again.`, tex: `p_{\\text{town}}=${tx(town[1])}` },
+  ];
+};
+
 /* ---------- numbers quoted in the prose ---------- */
 const DEEP = 10;   // layers of two numbers
 const calcs = {
@@ -429,6 +490,7 @@ Object.assign(calcs, {
   orderSumB: () => fmt(orderSums(["ann", "saw", "tom"]).sum),
   orderBentA: () => fmt(orderSums(["tom", "saw", "ann"]).bentSum),
   orderBentB: () => fmt(orderSums(["ann", "saw", "tom"]).bentSum),
+  blueSees: () => f3(OPEN.shares[2][3]),
   sumFrom: () => tup(wordAt("from", 4)),
   attSchoolRaw: () => f3(tryIdea(RAW, STORIES[0]).chance),
   attSchool: () => f3(tryIdea(DIVIDED, STORIES[0]).chance),
@@ -452,6 +514,6 @@ Object.assign(calcs, {
 const texCalcs = { slopeTable: () => `${colTex(RUN.slopes.s)}${matTex([RUN.h])}=${matTex(RUN.slopes.U)}` };
 
 /* ---------- boot ---------- */
-const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget, embedding: embeddingWidget, workbench: workbenchWidget };
+const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget, embedding: embeddingWidget, workbench: workbenchWidget, "share-table": shareTableWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

@@ -388,3 +388,12 @@
 @container (min-width: 584px) { [data-widget="workbench"] .widget-reserve { min-height: 587px; } }
 @container (min-width: 593px) { [data-widget="workbench"] .widget-reserve { min-height: 535px; } }
 @container (min-width: 726px) { [data-widget="workbench"] .widget-reserve { min-height: 453px; } }
+[data-widget="share-table"] .widget-reserve { min-height: 814px; }
+@container (min-width: 255px) { [data-widget="share-table"] .widget-reserve { min-height: 790px; } }
+@container (min-width: 264px) { [data-widget="share-table"] .widget-reserve { min-height: 766px; } }
+@container (min-width: 265px) { [data-widget="share-table"] .widget-reserve { min-height: 757px; } }
+@container (min-width: 277px) { [data-widget="share-table"] .widget-reserve { min-height: 748px; } }
+@container (min-width: 283px) { [data-widget="share-table"] .widget-reserve { min-height: 679px; } }
+@container (min-width: 490px) { [data-widget="share-table"] .widget-reserve { min-height: 558px; } }
+@container (min-width: 512px) { [data-widget="share-table"] .widget-reserve { min-height: 549px; } }
+@container (min-width: 536px) { [data-widget="share-table"] .widget-reserve { min-height: 541px; } }

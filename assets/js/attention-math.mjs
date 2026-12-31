@@ -72,3 +72,24 @@ export function tryIdea(idea, story) {
 }
 /** The slope of one option's share for its own number going into softmax: p(1 − p). */
 export const shareSlope = (p) => p * (1 - p);
+
+/* ---------- self-attention, all words at once ---------- */
+const flip = (M) => M[0].map((_, j) => M.map((r) => r[j]));
+export const matTimes = (A, B) => { const cols = flip(B); return A.map((r) => cols.map((c) => dot(r, c))); };
+export const transposed = flip;
+/** The words of the shortened stories as the rows of one table, in order. */
+export const SENTENCES = { school: ["tom", "school", "blue", "from"], town: ["tom", "town", "blue", "from"] };
+export const rowsOf = (words) => words.map((w) => VECTORS[w].slice());
+/** With words as rows, the tables of the last lesson stand on the right, transposed. */
+export const ROW_TABLES = { Q: flip(QUERY), K: flip(KEY), V: flip(VALUE) };
+/** One score for a query and a key, divided by √d. */
+export const scaledScore = (q, k) => dot(q, k) / Math.sqrt(q.length);
+/** Every word looks at every word. With `mask`, the scores of later words become −∞ before the softmax, so their shares are 0. `out` is the word's own vector plus its mix. */
+export function selfAttention(X, { mask = true, tables = ROW_TABLES } = {}) {
+  const Q = matTimes(X, tables.Q), K = matTimes(X, tables.K), V = matTimes(X, tables.V), scores = matTimes(Q, flip(K));
+  const scaled = scores.map((r, i) => r.map((s, j) => (mask && j > i ? -Infinity : s / Math.sqrt(Q[0].length)))), shares = scaled.map((r) => softmax(r));
+  const mix = matTimes(shares, V);
+  return { Q, K, V, scores, scaled, shares, mix, out: X.map((x, i) => plus(x, mix[i])) };
+}
+/** What the unchanged small network says about one word's result. */
+export const chancesFor = (out) => softmax(networkForward(NET, out).s);
