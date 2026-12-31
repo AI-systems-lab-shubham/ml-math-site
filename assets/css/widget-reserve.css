@@ -379,3 +379,11 @@
 @container (min-width: 490px) { [data-widget="p-minus-y"] .widget-reserve { min-height: 472px; } }
 [data-widget="embedding"] .widget-reserve { min-height: 755px; }
 @container (min-width: 490px) { [data-widget="embedding"] .widget-reserve { min-height: 617px; } }
+[data-widget="workbench"] .widget-reserve { min-height: 760px; }
+@container (min-width: 295px) { [data-widget="workbench"] .widget-reserve { min-height: 734px; } }
+@container (min-width: 301px) { [data-widget="workbench"] .widget-reserve { min-height: 725px; } }
+@container (min-width: 306px) { [data-widget="workbench"] .widget-reserve { min-height: 673px; } }
+@container (min-width: 490px) { [data-widget="workbench"] .widget-reserve { min-height: 596px; } }
+@container (min-width: 584px) { [data-widget="workbench"] .widget-reserve { min-height: 587px; } }
+@container (min-width: 593px) { [data-widget="workbench"] .widget-reserve { min-height: 535px; } }
+@container (min-width: 726px) { [data-widget="workbench"] .widget-reserve { min-height: 453px; } }

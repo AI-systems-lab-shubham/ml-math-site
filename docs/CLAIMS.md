@@ -388,3 +388,16 @@ All computed numbers come from `assets/js/network-math.mjs` and are covered by `
 - Embeddings and word order · LLM: a position vector is added; the model must “inject some information about the relative or absolute position”; learned position vectors gave “nearly identical results” · Source: Vaswani et al., 2017, §3.5. Checked.
 - Embeddings and word order · LLM: many newer models bring in the position in other ways · Conceptual, common published practice; no model is named.
 - Embeddings and word order · everyday examples (menu, postcode, seat, coat ticket, contact list) · Conceptual.
+- Inventing attention · all vectors, the three tables and the stories are invented; only the query of “from” was designed · Test: "the word table…". Moving a word without changing its place numbers is a simplification, stated on the card.
+- Inventing attention · scores 0, 4, 0; shares 0.018, 0.965, 0.018 undivided and 0.053, 0.894, 0.053 divided by √2 · Test: "scores 0, 4, 0…".
+- Inventing attention · the table of five ideas on three stories · Test: "the ideas on the three stories…". A chance of exactly a half does not count as right.
+- Inventing attention · the school story: mix (0, 1.789), input (1, 3.789), school 0.843 · Test: "the school story step by step…".
+- Inventing attention · dividing by √2 lowers the right answer here (0.869 → 0.843, 0.949 → 0.942); the slope of the place’s share is 0.034 undivided, 0.095 divided, 0.067 from the score before dividing · Test: "the ideas on the three stories…", "the slope of the place's share…".
+- Inventing attention · scaled scores ln 6, 0, 0: first share 0.75 · Test: `softmaxOfLogs` in "answers come from tested maths…", and "the Predict question: scaled scores…".
+- Inventing attention · a network that sees every slot can work, with many more weights · Conceptual; no figure is given.
+- Inventing attention · LLM: a softmax-weighted sum of annotations in a recurrent translation network, called “a mechanism of attention”, with scores from a small jointly trained network · Source: Bahdanau, Cho and Bengio, 2014, arXiv:1409.0473, §3.1 (Eqs. 5 and 6) and Appendix A.1.2. Checked.
+- Inventing attention · LLM: scaled dot-product attention; the authors “suspect” that large dot products push softmax into regions with extremely small gradients · Source: Vaswani et al., 2017, arXiv:1706.03762, §3.2.1. Checked.
+- Inventing attention · LLM: attention within one text was in use before 2017 · Source: Vaswani et al., 2017, §2. Checked.
+- Inventing attention · LLM: 64 numbers in each query, several attention steps side by side · Source: Vaswani et al., 2017, §3.2.2 (as under Matrices).
+- Inventing attention · the order of the steps is a teaching reconstruction, not history · Stated on the card.
+- Inventing attention · everyday examples (room, spice rack, film, library) · Conceptual.

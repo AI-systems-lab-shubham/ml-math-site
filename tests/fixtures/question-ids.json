@@ -47,5 +47,6 @@
   "m10-network": {"predict": ["one-neuron"], "spot": ["spot-m10-network-heater"]},
   "m10-network-backprop": {"predict": ["new-target"], "spot": ["spot-m10-network-backprop-two-workshops"]},
   "m10-p-minus-y": {"predict": ["third-right"], "spot": ["spot-m10-p-minus-y-tea-milk-jam"]},
-  "m10-embeddings": {"predict": ["table-size"], "spot": ["spot-m10-embeddings-coat-check"]}
+  "m10-embeddings": {"predict": ["table-size"], "spot": ["spot-m10-embeddings-coat-check"]},
+  "m10-inventing-attention": {"predict": ["first-share"], "spot": ["spot-m10-inventing-attention-library"]}
 }

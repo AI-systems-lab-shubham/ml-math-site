@@ -1,0 +1,55 @@
+{
+  "concept": "m10-inventing-attention",
+  "items": [
+    {
+      "id": "first-share",
+      "slot": "predict",
+      "prompt": "A word looks back at three others. After dividing by √d, the scores are ln 6, 0 and 0. What share does the first word get?",
+      "answer": {
+        "fn": "softmaxOfLogs",
+        "args": [
+          [
+            6,
+            1,
+            1
+          ],
+          0
+        ]
+      },
+      "hint": "Softmax raises e to each score. What is e to the ln 6? And e to the 0?",
+      "explain": "The powers are 6, 1 and 1, which make 8 together. The first share is 6 ÷ 8 = {answer}, and the other two words get 0.125 each."
+    },
+    {
+      "id": "library",
+      "slot": "spot",
+      "prompt": "In a library you want to know about bees. You go along the shelves, compare the subject on each spine with what you want, and read the books that fit. Which part plays the key?",
+      "choices": [
+        {
+          "text": "The subject on the spine, which you compare with your wish",
+          "why": "You use it to find the book, and then you leave it. That’s what a key does: it’s compared with the query and it sets the share.",
+          "correct": true
+        },
+        {
+          "text": "The text inside the book, which you take away with you",
+          "why": "That’s the value: what you get once the book is found. You didn’t search by it."
+        },
+        {
+          "text": "Your wish to read about bees, which you bring with you",
+          "why": "That’s the query. It belongs to the one who’s looking, and every key is compared with it."
+        }
+      ]
+    },
+    {
+      "id": "value-not-key",
+      "slot": "reveal",
+      "prompt": "Say that school and town had exactly the same key, because both answer “I’m a place”. That would make them equally easy to find. Predict: if we averaged the keys and had no values, what would “from” get in the school story, and what in the town story?",
+      "reasoning": "It would get the same mix in both. The scores are the same, so the shares are the same, and the keys that go into the average are the same too. “From” would find out that there was a place, but not which one. What makes a word easy to find is what it has in common with others like it. What we need from it is what sets it apart. One list can’t be made for both jobs at once, so each word gets a second one: the value."
+    },
+    {
+      "id": "three-jobs",
+      "slot": "explain",
+      "prompt": "In your own words: what are the jobs of the query, the key and the value, and why isn’t a fixed list of shares enough?",
+      "model": "The query belongs to the word that’s looking and says what it’s looking for. Each earlier word has a key, which says what it can be found by. The dot product of query and key is a score, and softmax turns the scores into shares. The value is what a word hands over, and the values are averaged with those shares. Fixed shares belong to slots, not to words. As soon as the word that matters stands somewhere else, the large share goes to the wrong word."
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep } from "../assets/js/attention-math.mjs";
+import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep, VECTORS, STORIES, IDEAS, lookBack, tryIdea, shareSlope, mixOf, times, KEY, VALUE } from "../assets/js/attention-math.mjs";
+import { softmax } from "../assets/js/probability-math.mjs";
 import { NET, networkForward, softmaxLoss } from "../assets/js/network-math.mjs";
-import { numericalGradient } from "../assets/js/calculus-math.mjs";
+import { numericalGradient, numericalDerivative } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ""} ${a} vs ${b}`);
@@ -35,3 +36,40 @@ test("one step of 0.05 on the row of “from”: slopes 2.559 and −1.097, row 
   all.flat().forEach((v, i) => near(v, e[i], 1e-6));
 });
 test("the Predict question: 30 words with 8 numbers each make 240", () => { assert.equal(tableSize(30, 8), 240); assert.equal(tableSize(WORDS.length, 2), TABLE.flat().length); });
+
+/* ---------- inventing attention ---------- */
+const by = (id) => IDEAS.find((i) => i.id === id), chances = (id) => STORIES.map((st) => tryIdea(by(id), st).chance), close = (got, want, tol = 5e-4) => got.forEach((v, i) => near(v, want[i], tol));
+test("the word table: keys and values of all five words, and the query of “from” is (2, 0)", () => {
+  const row = (w) => [VECTORS[w], times(KEY, VECTORS[w]), times(VALUE, VECTORS[w]).map((v) => v + 0)];
+  assert.deepEqual(row("tom"), [[-0.5, -1], [0, -2], [1, -1]]); assert.deepEqual(row("school"), [[1, 0], [2, 0], [0, 2]]); assert.deepEqual(row("town"), [[0.5, -1], [2, -2], [1, 1]]);
+  assert.deepEqual(row("blue"), [[0.5, 1], [0, 2], [-1, 1]]); assert.deepEqual(row("from"), [[1, 2], [0, 4], [-2, 2]]); assert.deepEqual(lookBack(["tom"]).query, [2, 0]);
+});
+test("scores 0, 4, 0: shares 0.018, 0.965, 0.018 undivided and 0.053, 0.894, 0.053 divided by √2, following the place when it moves", () => {
+  for (const [st, k] of STORIES.map((st, i) => [st, i === 2 ? 2 : 1])) {
+    const raw = tryIdea(by("match"), st), div = tryIdea(by("divided"), st);
+    assert.deepEqual(raw.scores.map((v) => v + 0), [0, 1, 2].map((i) => (i === k ? 4 : 0)));
+    close(raw.shares, [0, 1, 2].map((i) => (i === k ? 0.9647 : 0.0177))); close(div.shares, [0, 1, 2].map((i) => (i === k ? 0.8943 : 0.0529))); near(div.scaled[k], 2.8284, 1e-4);
+  }
+});
+test("the ideas on the three stories: chance of the right answer, and how many each gets right", () => {
+  close(chances("alone"), [0.2689, 0.7311, 0.7311]); close(chances("average"), [0.5, 0.8411, 0.8411]); close(chances("fixed"), [0.8455, 0.9427, 0.2592]);
+  close(chances("match"), [0.8692, 0.9493, 0.9493]); close(chances("divided"), [0.8433, 0.9421, 0.9421]);
+  assert.deepEqual(IDEAS.map((i) => STORIES.filter((st) => tryIdea(i, st).ok).length), [2, 2, 2, 3, 3]);
+  assert.equal(tryIdea(by("average"), STORIES[0]).ok, false, "a coin toss is not right");
+});
+test("the school story step by step: mix (0, 1.789), input (1, 3.789), school 0.843", () => {
+  const r = tryIdea(by("divided"), STORIES[0]); close(r.mix, [0, 1.7886]); close(r.input, [1, 3.7886]); near(r.chance, 0.8433, 1e-4);
+});
+test("shares are positive and add up to 1; the mix is an average that stays inside the values", () => {
+  for (const i of IDEAS.slice(1)) for (const st of STORIES) { const r = tryIdea(i, st); near(r.shares.reduce((a, b) => a + b, 0), 1, 1e-12); r.mix.forEach((m, j) => { const c = r.values.map((v) => v[j]); assert.ok(m >= Math.min(...c) - 1e-12 && m <= Math.max(...c) + 1e-12); }); }
+  assert.deepEqual(mixOf([0.5, 0.5], [[2, 0], [0, 4]]), [1, 2]);
+});
+test("the slope of the place's share: 0.034 undivided, 0.095 divided, 0.067 measured from the score before dividing", () => {
+  const at = (u) => softmax([0, u, 0])[1], d = Math.SQRT2;
+  near(shareSlope(at(4)), 0.0341, 1e-4); near(shareSlope(at(4 / d)), 0.0945, 1e-4); near(shareSlope(at(4 / d)) / d, 0.0668, 1e-4);
+  near(shareSlope(at(4)), numericalDerivative(at, 4), 1e-8); near(shareSlope(at(4 / d)) / d, numericalDerivative((u) => at(u / d), 4), 1e-8);
+});
+test("the values keep school and town apart in the mix", () => {
+  const school = lookBack(STORIES[0].words).mix, town = lookBack(STORIES[1].words).mix; assert.ok(Math.abs(school[0] - town[0]) > 0.5);
+});
+test("the Predict question: scaled scores ln 6, 0, 0 give the first share 0.75", () => near(softmax([Math.log(6), 0, 0])[0], 0.75, 1e-12));

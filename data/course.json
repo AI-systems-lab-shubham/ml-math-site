@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 72,
+      "minutes": 94,
       "prerequisites": [
         "m02",
         "m04",
@@ -1387,7 +1387,7 @@
           "path": "modules/10-capstone/inventing-attention/",
           "size": "full",
           "minutes": 22,
-          "status": "planned",
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Say what goes wrong with each simpler idea",

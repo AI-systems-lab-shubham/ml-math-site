@@ -588,7 +588,11 @@
     {"id": "activation", "term": "activation", "aliases": ["activation function", "activations"], "kind": "ml", "plain": "A bend applied to a number before it is passed on to the next layer. Without one, layers stacked on each other do no more than a single layer.", "llm": "The feed-forward layers of the original Transformer use ReLU (Vaswani et al., 2017, section 3.3).", "learnMore": "modules/10-capstone/network/", "uses": ["layer", "feed-forward-layer"], "looseUse": "The word is also used for the number that comes out of the bend."},
     {"id": "relu", "term": "ReLU", "aliases": [], "kind": "ml", "plain": "Short for rectified linear unit: an activation that keeps a positive number as it is and turns a negative one into 0.", "math": "\\mathrm{ReLU}(z)=\\max(0,z)", "llm": "The original Transformer uses it between the two weight matrices of each feed-forward layer (Vaswani et al., 2017, section 3.3).", "learnMore": "modules/10-capstone/network/", "uses": ["activation", "feed-forward-layer"], "looseUse": null},
     {"id": "one-hot", "term": "one-hot", "aliases": ["one-hot list"], "kind": "ml", "plain": "A list with a single 1 and zeros everywhere else. The place of the 1 says which item is meant.", "math": "(0,\\ldots,0,1,0,\\ldots,0)", "learnMore": "modules/10-capstone/embeddings/", "uses": [], "looseUse": null},
-    {"id": "position-vector", "term": "position vector", "aliases": ["position vectors"], "kind": "llm", "plain": "A row of numbers that belongs to a place in the text. It is added to the embedding of the token standing there, so the same token differs from place to place.", "llm": "The original Transformer made them from sines and cosines, and found learned ones nearly as good (Vaswani et al., 2017, section 3.5).", "learnMore": "modules/10-capstone/embeddings/", "uses": ["embedding", "token"], "looseUse": null}
+    {"id": "position-vector", "term": "position vector", "aliases": ["position vectors"], "kind": "llm", "plain": "A row of numbers that belongs to a place in the text. It is added to the embedding of the token standing there, so the same token differs from place to place.", "llm": "The original Transformer made them from sines and cosines, and found learned ones nearly as good (Vaswani et al., 2017, section 3.5).", "learnMore": "modules/10-capstone/embeddings/", "uses": ["embedding", "token"], "looseUse": null},
+    {"id": "query", "term": "query", "aliases": ["queries", "query vector"], "kind": "llm", "plain": "A vector that says what one token is looking for in the others. It is made from the token’s own vector with a table of learned weights.", "math": "\\mathbf{q}", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["token", "vector", "weight"], "looseUse": "Nothing is asked or understood. It is a list of numbers that goes into a dot product."},
+    {"id": "key", "term": "key", "aliases": ["keys", "key vector"], "kind": "llm", "plain": "A vector that says what a token can be found by. Its dot product with another token’s query is the score for the pair.", "math": "\\mathbf{k}", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["token", "vector", "query", "dot-product"], "looseUse": null},
+    {"id": "value", "term": "value", "aliases": ["values", "value vector"], "kind": "llm", "plain": "In attention: the vector a token hands over once its key has been compared with a query. The values are averaged, each with its share.", "math": "\\mathbf{v}", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["token", "vector", "key", "query", "attention"], "looseUse": null},
+    {"id": "recurrent-network", "term": "recurrent network", "aliases": ["recurrent neural network"], "kind": "ml", "plain": "A network that reads a sequence one item at a time and carries a vector along as its memory of what came before.", "learnMore": "modules/10-capstone/inventing-attention/", "uses": ["vector"], "looseUse": null}
   ],
   "symbols": {
     "x": { "meaning": "The input or first unknown: how far across.", "color": "blue" },
@@ -662,6 +666,11 @@
     "neuronOut": { "meaning": "What the neuron gives, after the bend. It is never below 0.", "color": "burgundy" },
     "sumZ": { "meaning": "The sum inside the neuron, before the bend.", "color": "teal" },
     "rightY": { "meaning": "The target for option number i: 1 for the right one, 0 for every other.", "color": "navy" },
-    "tableE": { "meaning": "The embedding table: one row of numbers for each word.", "color": "teal" }
+    "tableE": { "meaning": "The embedding table: one row of numbers for each word.", "color": "teal" },
+    "queryQ": { "meaning": "The query: what the word “from” is looking for.", "color": "burgundy" },
+    "keyK": { "meaning": "A key: what one earlier word can be found by.", "color": "teal" },
+    "valueV": { "meaning": "A value: what one earlier word hands over.", "color": "blue" },
+    "shareA": { "meaning": "The shares: how much each earlier word counts. They add up to 1.", "color": "ochre" },
+    "lenD": { "meaning": "How many numbers a query has. Here it is 2.", "color": "navy" }
   }
 }

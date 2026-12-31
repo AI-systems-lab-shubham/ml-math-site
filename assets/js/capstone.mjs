@@ -6,7 +6,7 @@ import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from ".
 import { bootPage, stroke, fillOf, text, tup } from "./linalg-shared.mjs";
 import { softmax } from "./probability-math.mjs";
 import { secantSlope } from "./calculus-math.mjs";
-import { WORDS, TABLE, PLACES as SPOTS, lookup, wordAt, rowStep } from "./attention-math.mjs";
+import { WORDS, TABLE, PLACES as SPOTS, lookup, wordAt, rowStep, VECTORS, STORIES, IDEAS, tryIdea, shareSlope } from "./attention-math.mjs";
 import { renderChecks } from "./checks.mjs";
 import { GRAPH_VIEW, GRAPH_NARROW, MIDDLE_VIEW, spokenSlider } from "./calculus-shared.mjs";
 
@@ -258,6 +258,53 @@ function embeddingWidget(host) {
   draw();
 }
 
+/* ---------- 6. Inventing attention ---------- */
+function workbenchWidget(host) {
+  const g = widgetShell({
+    title: "Try it on three stories",
+    narrowViewBox: MIDDLE_VIEW,
+    description: "Three rows, one for each story. A row shows the words that come before “from”, in order, with a bar above each word for its share of the average. At the end of the row is the chance the network gives the right answer, with a tick if that is more than a half and a cross if not. The first story needs school, the second needs town, and the third needs town again, with town moved to third place. The bars and the results appear when you run the chosen idea.",
+  });
+  g.controls.before(html("p", { class: "muted map-legend" }, ...["Bar: share (burgundy: the place)", "Right: chance of the answer"].map((t) => html("span", { text: t }))));
+  let pick = 0, open = 0, guess = null, shown = null;   // `open`: the last idea that can be chosen; `shown`: the idea whose results are on the screen
+  const draw = () => {
+    const c = g.canvas, idea = shown === null ? null : IDEAS[shown];
+    c.replaceChildren();
+    STORIES.forEach((story, r) => {
+      const floor = 98 + 126 * r, res = idea && tryIdea(idea, story);
+      svg("line", { class: "axis", x1: 112, x2: 400, y1: floor, y2: floor }, c);
+      story.words.forEach((w, i) => {
+        const x = 160 + 96 * i, share = res?.shares?.[i] ?? 0, high = 56 * share;
+        if (res?.shares) {
+          svg("rect", { x: x - 26, y: floor - high, width: 52, height: high, style: fillOf(w === story.name.split(",")[0] ? "burgundy" : "teal") }, c);
+          text(c, x, floor - high - 7, f3(share), { "text-anchor": "middle", style: "font-weight:400" });
+        }
+        text(c, x, floor + 23, w, { "text-anchor": "middle" });
+      });
+      text(c, 474, floor - 8, res ? `${f3(res.chance)} ${res.ok ? "✓" : "✗"}` : "?", { "text-anchor": "middle" });
+      text(c, 474, floor + 23, ["school", "town"][story.right], { "text-anchor": "middle", style: "fill:var(--muted);font-weight:400" });
+    });
+    const right = idea && STORIES.filter((st) => tryIdea(idea, st).ok).length;
+    setReadoutRows(g.readout, idea
+      ? [`Idea ${shown + 1}: ${right} of 3 right`, guess === null ? "No guess this time" : guess === right ? `You said ${guess}: yes` : `You said ${guess}`, NOTES[shown]]
+      : [`Idea ${pick + 1}: not run yet`, guess === null ? "Guess, then run it" : `Your guess: ${guess}`, "Results show here"]);
+  };
+  const NOTES = ["Always one guess", "School: a coin toss", "Blue got town’s 90%", "The share moves too", "Calmer, still right"];
+  const ideas = radios({ legend: "Idea", name: "bench-idea", value: "0", options: IDEAS.map((d, i) => ({ value: String(i), label: d.name })), onChange: (v) => { pick = Number(v); shown = null; setGuess(null); draw(); } });
+  const guesses = radios({ legend: "How many stories will it get right?", name: "bench-guess", value: "", columns: 2, options: [0, 1, 2, 3].map((n) => ({ value: String(n), label: String(n) })), onChange: (v) => { setGuess(Number(v)); if (shown !== null) shown = null; draw(); } });
+  const setGuess = (n) => { guess = n; guesses.querySelectorAll("input").forEach((i) => { i.checked = n !== null && Number(i.value) === n; }); };
+  const lock = () => ideas.querySelectorAll("input").forEach((i, k) => { i.disabled = k > open; });
+  const run = html("button", { type: "button", class: "button-secondary button-small", text: "Run this idea" }), all = html("button", { type: "button", class: "button-secondary button-small", text: "Open all ideas" });
+  run.addEventListener("click", () => { shown = pick; open = Math.max(open, Math.min(IDEAS.length - 1, pick + 1)); lock(); if (open === IDEAS.length - 1) finish(); draw(); });
+  // A disabled button cannot keep keyboard focus: hand it to the other one first.
+  const finish = () => { if (document.activeElement === all) run.focus(); all.disabled = true; };
+  all.addEventListener("click", () => { open = IDEAS.length - 1; lock(); finish(); });
+  g.controls.append(ideas, guesses, html("div", { class: "control" }, html("span", { class: "control-label", text: "Each idea opens the next" }), html("div", { class: "button-row" }, run, all)));
+  lock();
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   paths() {
@@ -301,7 +348,7 @@ stepperData.networkBackprop = () => {
     { title: "Back through ReLU", text: `Both sums are above 0, so ReLU’s slope is 1 for each, and ${two(d.h)} pass through unchanged.`, tex: `\\frac{\\partial L}{\\partial z_1}=${d.h[0]}\\cdot 1=${d.z[0]},\\quad\\frac{\\partial L}{\\partial z_2}=${d.h[1]}\\cdot 1=${d.z[1]}` },
     { title: "The first layer", text: `Now what went in is ${two(INPUT)}. The first neuron’s weights get ${fmt(d.z[0])} × ${INPUT[0]} = ${fmt(d.W[0][0])} and ${fmt(d.z[0])} × ${INPUT[1]} = ${fmt(d.W[0][1])}. The second’s get ${fmt(d.z[1])} × ${INPUT[0]} = ${fmt(d.W[1][0])} and ${fmt(d.z[1])} × ${INPUT[1]} = ${fmt(d.W[1][1])}. The biases take ${two(d.b)} as they are.`, tex: `${colTex(d.z)}${matTex([INPUT])}=${matTex(d.W)}` },
     { title: "Take one step", text: `Use a step size of ${SMALL}. Every weight and bias moves by ${SMALL} times its slope, the other way. The weight from h₁ to school goes from ${fmt(NET.U[0][0])} to ${fmt(NET.U[0][0])} − ${SMALL} × (${fmt(d.U[0][0])}) = ${fmt(moved.U[0][0])}, and so on for all ten.`, tex: `${matTex(NET.U)}-${SMALL}\\,${matTex(d.U)}=${matTex(moved.U.map((r) => r.map((v) => texOf(fmt(v)))))}` },
-    { title: "Did it help?", text: `Run it forwards again. The scores are now ${two(after.s)}, close to ${two(TARGETS)}, and the loss has dropped from ${fmt(loss)} to about ${fmt(after.loss, 3)}. One thing to notice: the second sum is now ${fmt(after.z[1])}, so that neuron has switched off. Its weights moved a long way, because their slopes were the largest.`, tex: `L:\\;${loss}\\;\\to\\;${texOf(fmt(after.loss, 3))}` },
+    { title: "Did it help?", text: `Run it forwards again. The scores are now ${two(after.s)}, much nearer to ${two(TARGETS)}, and the loss has dropped from ${fmt(loss)} to about ${fmt(after.loss, 3)}. One thing to notice: the second sum is now ${fmt(after.z[1])}, so that neuron has switched off. Its weights moved a long way, because their slopes were the largest.`, tex: `L:\\;${loss}\\;\\to\\;${texOf(fmt(after.loss, 3))}` },
   ];
 };
 
@@ -325,6 +372,21 @@ stepperData.embedding = () => {
     { title: "Into the network", text: `These are the two inputs you know. The middle numbers are ${fmt(f.h[0])} and ${fmt(f.h[1])}, the scores are ${fmt(f.s[0])} and ${fmt(f.s[1])}, and town is ahead with a chance of ${f3(softmax(f.s)[1])}.` },
     { title: "Slopes for the row", text: `Take the backward pass from the last card one step further back, to the inputs. Their slopes are ${f3(r.slope[0])} and ${f3(r.slope[1])}. The inputs are a sum, and a sum passes its slope on unchanged, so the row of from gets the same two numbers.`, tex: `\\frac{\\partial L}{\\partial x_1}=${tx(r.slope[0])},\\quad\\frac{\\partial L}{\\partial x_2}=${tx(r.slope[1])}` },
     { title: "Move the row", text: `One step of size ${SMALL}: ${fmt(row[0])} − ${SMALL} × ${f3(r.slope[0])} = ${f3(r.row[0])}, and ${fmt(row[1])} − ${SMALL} × (${f3(r.slope[1])}) = ${f3(r.row[1])}. With only this row moved, the loss goes from ${f3(r.before)} to ${f3(r.after)} nats. The other four rows met a 0 in the one-hot list, so their slopes are 0 and they stay where they are.`, tex: `(${row.join(",\\;")})\\;\\to\\;(${r.row.map(tx).join(",\\;")})` },
+  ];
+};
+
+const [RAW, DIVIDED] = IDEAS.slice(-2), listed = (v) => `${v.slice(0, -1).join(", ")} and ${v.at(-1)}`;
+stepperData.attention = () => {
+  const r = tryIdea(DIVIDED, STORIES[0]), t = tryIdea(DIVIDED, STORIES[1]), names = STORIES[0].words, x = VECTORS.from, tx = (v) => texOf(f3(v)), root = Math.sqrt(r.query.length);
+  return [
+    { title: "The query of from", text: `From is ${tup(x)}. The query table turns it into 2 × ${fmt(x[0])} + 0 × ${fmt(x[1])} = ${fmt(r.query[0])} and 2 × ${fmt(x[0])} − 1 × ${fmt(x[1])} = ${fmt(r.query[1])}. In our design a 2 in front means “I’m looking for a place”.`, tex: `\\begin{bmatrix}2&0\\\\2&-1\\end{bmatrix}${colTex(x)}=${colTex(r.query)}` },
+    { title: "Keys and values of the others", text: `Two other tables do the same for each earlier word. Keys: ${names.map((w, i) => `${w} ${tup(r.keys[i])}`).join(", ")}. Values: ${names.map((w, i) => `${w} ${tup(r.values[i])}`).join(", ")}.` },
+    { title: "Scores", text: `Take the dot product of the query with each key. ${names.map((w, i) => `${w[0].toUpperCase()}${w.slice(1)}: ${fmt(r.query[0])} × ${fmt(r.keys[i][0])} + ${fmt(r.query[1])} × ${r.keys[i][1] < 0 ? `(${fmt(r.keys[i][1])})` : fmt(r.keys[i][1])} = ${fmt(r.scores[i])}`).join(". ")}. Only the place answers the question.`, tex: `${listed(r.scores.map((v) => fmt(v))).replace(" and ", ",\\;")}` },
+    { title: "Divide by √d", text: `The query has ${r.query.length} numbers, so divide by √${r.query.length} ≈ ${f3(root)}. The 4 becomes ${f3(r.scaled[1])}, and the zeros stay.`, tex: `\\dfrac{4}{\\sqrt{2}}\\approx ${tx(r.scaled[1])}` },
+    { title: "Shares", text: `Softmax: the powers of e are ${listed(r.scaled.map((v) => f3(Math.exp(v))))}. Divide by their total, and the shares are ${listed(r.shares.map(f3))}. School has most of it.`, tex: `a=(${r.shares.map(tx).join(",\\;")})` },
+    { title: "Mix the values", text: `First numbers: ${f3(r.shares[0])} × ${fmt(r.values[0][0])} + ${f3(r.shares[1])} × ${fmt(r.values[1][0])} + ${f3(r.shares[2])} × (${fmt(r.values[2][0])}) = ${f3(r.mix[0])}. Tom and blue cancel. Second numbers: ${f3(r.shares[0])} × (${fmt(r.values[0][1])}) + ${f3(r.shares[1])} × ${fmt(r.values[1][1])} + ${f3(r.shares[2])} × ${fmt(r.values[2][1])}, about ${f3(r.mix[1])}.`, tex: `\\text{mix}=(${r.mix.map(tx).join(",\\;")})` },
+    { title: "Add, and run the network", text: `Add the mix to from’s own ${tup(x)}: (${r.input.map(f3).join(", ")}). The network hasn’t changed at all, but its input has, and now it gives school a chance of ${f3(r.chance)}.`, tex: `(${x.join(",\\;")})+(${r.mix.map(tx).join(",\\;")})=(${r.input.map(tx).join(",\\;")})` },
+    { title: "And the town story?", text: `From asks the same question. Town has the key ${tup(t.keys[1])}, so its score is 4 as well and the shares are the same. But town hands over its own value, ${tup(t.values[1])}. The mix is (${t.mix.map(f3).join(", ")}), and the network gives town ${f3(t.chance)}. Two stories, two right answers.`, tex: `\\text{mix}=(${t.mix.map(tx).join(",\\;")})` },
   ];
 };
 
@@ -362,6 +424,19 @@ Object.assign(calcs, {
   rowFrom: () => tup(lookup(TABLE, WORDS.indexOf("from"))),
   placeFour: () => tup(SPOTS[3]),
   sumFrom: () => tup(wordAt("from", 4)),
+  attSchoolRaw: () => f3(tryIdea(RAW, STORIES[0]).chance),
+  attSchool: () => f3(tryIdea(DIVIDED, STORIES[0]).chance),
+  attTownRaw: () => f3(tryIdea(RAW, STORIES[1]).chance),
+  attTown: () => f3(tryIdea(DIVIDED, STORIES[1]).chance),
+  slopeRaw: () => f3(shareSlope(tryIdea(RAW, STORIES[0]).shares[1])),
+  slopeDiv: () => f3(shareSlope(tryIdea(DIVIDED, STORIES[0]).shares[1])),
+  slopeFair: () => f3(shareSlope(tryIdea(DIVIDED, STORIES[0]).shares[1]) / Math.SQRT2),
+  avgSchool: () => f3(tryIdea(IDEAS[1], STORIES[0]).chance),
+  avgTown: () => f3(tryIdea(IDEAS[1], STORIES[1]).chance),
+  fixedMoved: () => f3(tryIdea(IDEAS[2], STORIES[2]).chance),
+  rawShares: () => listed(tryIdea(RAW, STORIES[0]).shares.map(f3)),
+  divShares: () => listed(tryIdea(DIVIDED, STORIES[0]).shares.map(f3)),
+  ...Object.fromEntries(IDEAS.flatMap((d, i) => STORIES.map((st, j) => [`idea${i}${j}`, () => f3(tryIdea(d, st).chance)]))),
   slopeW12: () => fmt(RUN.slopes.W[0][1]),
   nudgeW12: () => fmt(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 0.01)),
   stepSmall: () => fmt(stepped(SMALL).loss, 3),
@@ -371,6 +446,6 @@ Object.assign(calcs, {
 const texCalcs = { slopeTable: () => `${colTex(RUN.slopes.s)}${matTex([RUN.h])}=${matTex(RUN.slopes.U)}` };
 
 /* ---------- boot ---------- */
-const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget, embedding: embeddingWidget };
+const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget, embedding: embeddingWidget, workbench: workbenchWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

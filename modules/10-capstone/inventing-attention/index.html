@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-inventing-attention">
+  <title>Inventing attention - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="Simpler ideas fail one by one, until the words set the shares themselves with a query, keys and values.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
+        <li><a href="../p-minus-y/">Softmax with cross-entropy</a></li>
+        <li><a href="../embeddings/">Embeddings and word order</a></li>
+        <li><a href="./" aria-current="page">Inventing attention</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">Inventing attention</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-inventing-attention" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 6 of 9 in this module</p>
+      <h1>Inventing attention</h1>
+      <p class="muted">The answer stands three words back. How can “from” get hold of it?</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 22 min</span>
+        <span>Before this: <a href="../embeddings/">Embeddings and word order</a>, <a href="../../02-analytic-geometry/dot-product/">Dot product</a>, <a href="../../02-analytic-geometry/sqrt-dk/">Why attention scores are divided by the square root of d_k</a>, <a href="../../05-probability/softmax/">Categorical distributions and softmax</a>, <a href="../../00-foundations/ratios/">Ratios, percentages and averages</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Say what goes wrong with each simpler idea</li>
+          <li>Explain query, key and value by the job each one does</li>
+          <li>Turn scores into shares, and shares into a weighted average</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember how <a href="../embeddings/">Embeddings and word order</a> ended? <em>From</em> in place 4 became (1, 2), and our network said town, with a chance of 0.731. Now read two stories:</p>
+      <ul>
+        <li>tom, <strong>school</strong>, blue, from … The answer is school.</li>
+        <li>tom, <strong>town</strong>, blue, from … The answer is town.</li>
+      </ul>
+      <p>In both, the network sees only <em>from</em>. The same input goes in, so the same guess comes out. No training can fix that. Something has to carry a piece of the earlier words to <em>from</em>.</p>
+      <p>What could it carry? A <strong>weighted average</strong>: a bit of every earlier word, but mostly the one that matters. You know shares from <a href="../../00-foundations/ratios/">Ratios</a>: they add up to 1. The hard part is choosing them, because the word that matters is different in every story. So the words have to set the shares themselves. Three lists of numbers do it, and each has its own job:</p>
+      <ul>
+        <li><strong>The <span class="term" data-term="query">query</span></strong> belongs to the word that’s looking. It says what it’s looking for. For <em>from</em>, that’s “a place”.</li>
+        <li><strong>The <span class="term" data-term="key">key</span></strong> belongs to an earlier word. It says what the word can be found by: “I’m a place” or “I’m a colour”.</li>
+        <li><strong>The <span class="term" data-term="value">value</span></strong> belongs to the same earlier word. It’s what the word hands over once it’s found.</li>
+      </ul>
+      <p>How well do a query and a key match? Take their <a href="../../02-analytic-geometry/dot-product/">dot product</a>: it’s large when they agree. <span class="term" data-term="softmax">Softmax</span> turns these scores into shares, and the shares mix the values. This is <span class="term" data-term="attention">attention</span>. Write q for the query of <em>from</em>, k for the keys, v for the values, a for the shares and d for how many numbers q has. The small j runs over the earlier words:</p>
+      <div class="math-display" data-tex-display="\begin{gathered}\htmlData{sym=shareA}{a}=\operatorname{softmax}\!\left(\dfrac{\htmlData{sym=queryQ}{\mathbf q}\cdot\htmlData{sym=keyK}{\mathbf k_1}}{\sqrt{\htmlData{sym=lenD}{d}}},\;\dfrac{\htmlData{sym=queryQ}{\mathbf q}\cdot\htmlData{sym=keyK}{\mathbf k_2}}{\sqrt{\htmlData{sym=lenD}{d}}},\;\ldots\right)\\[6pt]\text{mix}=\sum_j \htmlData{sym=shareA}{a_j}\,\htmlData{sym=valueV}{\mathbf v_j}\end{gathered}">a = softmax(q·k₁/√d, q·k₂/√d, …); mix = Σ over j of a_j v_j</div>
+      <p>Read the second line as “the mix is the sum, over all earlier words, of a-sub-j times v-sub-j”. The √d is there for training. We’ll come to it.</p>
+      <p>The mix is added to <em>from</em>’s own (1, 2), and the sum goes into the same network as before. The formula looks like a lot at once. But every part of it repairs something, and you can find out what by trying to do without it.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Here’s a workbench with three stories and five ideas, from the simplest to the finished one. Every idea uses the same values and the same network. Only the shares change.</p>
+      <p>Pick an idea, say how many stories you think it’ll get right, and run it. Then look at the story it gets wrong. That failure is the reason for the next idea.</p>
+      <div data-widget="workbench">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Try it on three stories</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Three rows, one for each story. A row shows the words that come before “from”, in order, with a bar above each word for its share of the average. At the end of the row is the chance the network gives the right answer, with a tick if that is more than a half and a cross if not. The first story needs school, the second needs town, and the third needs town again, with town moved to third place. The bars and the results appear when you run the chosen idea.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>You look things up by one thing and take away another all the time.</p>
+      <ul>
+        <li>Asking a room for help. You say what you need, people know what they’re good at, and you listen most to those who fit.</li>
+        <li>A spice rack. You search by the label, but what goes into the pot is the spice.</li>
+        <li>Asking friends about a film. You count the opinion of the one who shares your taste for more, and still hear the others.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If a question is compared with labels, and the contents are then mixed according to how well the labels fit, think of query, key and value.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s follow <em>from</em> through the school story. Three small tables of weights turn a word’s vector into its query, its key and its value. I designed them so that a key starts with 2 for a place and with 0 for the other words.</p>
+      <div data-stepper="attention"></div>
+      <p>It’s easy to give the shares to the keys. Keys are for finding only. Once the shares are known, the keys have done their work, and what gets averaged is the values.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>Why divide by √d, if the answer gets worse?</strong> And here it does. In the school story the right answer drops from <span data-calc="attSchoolRaw">0.869</span> to <span data-calc="attSchool">0.843</span>, and in the town story from <span data-calc="attTownRaw">0.949</span> to <span data-calc="attTown">0.942</span>. Dividing makes the scores smaller, so the shares are less extreme and a little more of the other words gets in.</p>
+      <p>The gain is in training. When one share is close to 1, softmax is nearly flat, and flat means small slopes. Take the place’s share, and its slope for the number that goes into softmax: <span data-calc="slopeRaw">0.034</span> undivided and <span data-calc="slopeDiv">0.095</span> divided. To be fair, we should measure from the score before dividing, and then the second one is <span data-calc="slopeFair">0.067</span>. That’s still about twice as large, so a wrong share can be put right faster.</p>
+      <p>With d = 2 it hardly matters. But longer lists give larger scores, as you saw on <a href="../../02-analytic-geometry/sqrt-dk/">Why divide by √d<sub>k</sub></a>, and then it matters more.</p>
+      <p><strong>When don’t you need all this?</strong> If the word that matters always stands in the same place, fixed shares will do, and they cost less.</p>
+      <p><strong>What did we leave out?</strong> We moved a word without changing its place numbers, to see one effect at a time. And we designed the tables by hand. In a real model nobody writes them. They start out random, and the backward pass adjusts them along with every other weight.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span></p>
+      <p>Suppose nobody had told you about queries and keys. You have the network, and it needs to know the place. Here’s how you might get there. Each idea repairs the one before.</p>
+      <ol>
+        <li><strong>Look at the last few words.</strong> Any place can follow “came back from”. The answer lies too far back.</li>
+        <li><strong>Give every slot its own weights.</strong> Then the network sees the whole story. That can work, but it takes many more weights, and it has to learn “the place” again for every slot where a place can stand.</li>
+        <li><strong>Average all the earlier words.</strong> Now slots don’t matter, and no weights are needed. The town story comes out right, with <span data-calc="avgTown">0.841</span>. But the school story is a coin toss, <span data-calc="avgSchool">0.500</span>. And the longer the story, the smaller the place’s share.</li>
+        <li><strong>Use a weighted average.</strong> Give the second word 90%. Both stories come out right. Then move the place to third, and <em>blue</em> gets the 90%. The town story drops to <span data-calc="fixedMoved">0.259</span>.</li>
+        <li><strong>Let the words set the shares.</strong> No fixed list can be right for every story, so the shares have to be worked out from the words. <em>From</em> asks, and each word answers.</li>
+        <li><strong>Compare with a dot product.</strong> We need one number that says how well a question and an answer fit, and we have one. The scores are 0, 4 and 0.</li>
+        <li><strong>Turn scores into shares.</strong> They must be positive and add up to 1. That’s softmax: <span data-calc="rawShares">0.018, 0.965 and 0.018</span>. Move the place, and the large share moves with it.</li>
+        <li><strong>Keep the scores from growing.</strong> Divide by √d first, and the shares are <span data-calc="divShares">0.053, 0.894 and 0.053</span>.</li>
+      </ol>
+      <p>Here’s the chance each idea gives the right answer:</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Five ideas on three stories, scrolls sideways on narrow screens"><table><thead><tr><th scope="col">Idea</th><th scope="col">School story</th><th scope="col">Town story</th><th scope="col">Town moved</th></tr></thead><tbody>
+      <tr><th scope="row">Look only at “from”</th><td><span data-calc="idea00">0.269</span> (wrong)</td><td><span data-calc="idea01">0.731</span></td><td><span data-calc="idea02">0.731</span></td></tr>
+      <tr><th scope="row">Plain average</th><td><span data-calc="idea10">0.500</span> (a coin toss)</td><td><span data-calc="idea11">0.841</span></td><td><span data-calc="idea12">0.841</span></td></tr>
+      <tr><th scope="row">Fixed shares</th><td><span data-calc="idea20">0.846</span></td><td><span data-calc="idea21">0.943</span></td><td><span data-calc="idea22">0.259</span> (wrong)</td></tr>
+      <tr><th scope="row">Query and key</th><td><span data-calc="idea30">0.869</span></td><td><span data-calc="idea31">0.949</span></td><td><span data-calc="idea32">0.949</span></td></tr>
+      <tr><th scope="row">Query and key, divided by √2</th><td><span data-calc="idea40">0.843</span></td><td><span data-calc="idea41">0.942</span></td><td><span data-calc="idea42">0.942</span></td></tr>
+      </tbody></table></div>
+      <p>One question is left. Each word already has a key. Why not average the keys, and save ourselves the values?</p>
+      <div data-checks="reveal"></div>
+      <p>There’s one more rule for later use. In training, every word in a text gets to predict the word after it. A word may only look back then, or it could copy the answer.</p>
+      <p>Were these steps forced? No. A dot product isn’t the only way to compare two lists, and other ways have worked. That’s why this is a good fit and not a proof.</p>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>The story above is made up for teaching. The real history went another way.</p>
+      <p>Bahdanau, Cho and Bengio (2014) built a translation program with a <span class="term" data-term="recurrent-network">recurrent network</span>, one that reads a sentence word by word. Each time it wrote a word, it took a weighted sum of notes on all the words of the original sentence, with weights from a softmax (section 3.1). They call it “a mechanism of attention”. Their scores didn’t come from a dot product, but from a small network trained together with the rest.</p>
+      <p>Vaswani et al. (2017) built a whole model, the Transformer, around the version on this page: dot products divided by √d, softmax, and a weighted sum of values (section 3.2.1). They “suspect” that large dot products push softmax to where its slopes are extremely small, and that’s why they divide. Letting the words of one text look at each other wasn’t new. The paper says itself that this had been used before (section 2).</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Here one word looks back at three others, with two numbers in each query. In the original Transformer every word does it at once, with 64 numbers in each query, and several times side by side.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“The word ‘from’ needs to know the place, and the place could be anywhere in the story. So ‘from’ sends out a question: I’m looking for a place. That’s the query. Every earlier word carries a label that says what it is. That’s the key. I compare the question with every label, using a dot product, and turn the scores into shares with softmax. The place gets nearly all of it. Then I take what the words hand over, the values, and mix them in those shares. ‘From’ adds the mix to its own numbers, and now the network knows where tom went.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A library. Your question is the query, the subject on the spine is the key, and what’s written inside is the value. <em>Where it breaks down:</em> in a library you take one book or a few. Here you take a little of every book, in one blend. And nobody understands the question: it’s a dot product of lists of numbers.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Write the four words in a row: tom, school, blue, from.</li><li>Under <em>from</em>, write its query (2, 0). Under each of the others, write its key.</li><li>Take the three dot products: 0, 4, 0.</li><li>Divide by √2, use softmax, and write the shares: 0.053, 0.894, 0.053.</li><li>Write the values under the keys. Mix them with the shares, and add the mix to (1, 2).</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Who decides what a query means?</strong> Nobody. We gave ours a meaning by hand. In a trained model the tables are found by following slopes, and what the numbers stand for can be hard to say.</p>
+      <p><strong>Why not pick the best word and forget the rest?</strong> Because picking has no useful slope. A tiny change in a score would usually change nothing at all. Shares change a little with every score.</p>
+      <p><strong>Can a word’s share be 0?</strong> No. Softmax gives every word something, but it can be very little.</p>
+      <h3>Common misconception</h3>
+      <p>“Attention looks up the right word.” It never picks one. It mixes all of them, and the shares may be spread out or wrong.</p>
+    </details>
+    <footer>Further reading: MML Ch 3.2 (inner products).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

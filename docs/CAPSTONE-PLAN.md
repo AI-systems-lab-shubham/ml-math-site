@@ -68,7 +68,7 @@ One small network, one question: "tom went to **school** with a **blue** cup ...
 | Slopes for h₁, h₂ | −0.366, 1.462 |
 | One step of size 0.05 | loss 1.313 → 0.562 nats, school 0.269 → 0.570 |
 
-**Lesson 5: where (1, 2) comes from.** The row for "from" is (1, 1). The numbers for position 4 are (0, 1). Their sum is (1, 2).
+**Lesson 5: where (1, 2) comes from.** The row for "from" is (1, 1). The numbers for position 4 are (0, 1). Their sum is (1, 2). The other rows and places were chosen while building, so that row + place gives the vectors of the next table: tom (−½, 0), school (2, 0), town (1½, −1), blue (−½, 1); places 1 to 3 are (0, −1), (−1, 0), (1, 0).
 
 **Lessons 6 and 7: attention.** The story is shortened to four words: tom, school, blue, from. A second story has town instead of school.
 
@@ -204,6 +204,7 @@ Order as requested. I found no better one: 1 is needed for 4, and 5 for 6. All v
 | p, y | predicted chance, target. Position numbers therefore get no letter |
 | E, X | the embedding table (lesson 5), the word vectors as rows (lesson 7) |
 | q, k, v, d | query, key, value, and how many numbers a query has. k is never a counter |
+| a | a share in attention (lessons 6 and 7). In lesson 1’s questions, a and b are what x feeds |
 | L | the loss |
 
 ## 4. Maths and tests first
