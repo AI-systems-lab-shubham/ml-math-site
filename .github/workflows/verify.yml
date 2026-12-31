@@ -14,9 +14,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  # verify.mjs --full in three parallel parts. Each --full step is in exactly one part, and ui and ui-dark always run every
+  # page: tests/ci-split.test.mjs checks both, so a new step must be added to a list here. Balanced with the step times of
+  # CI run 52845945013. "minutes" is the expected time plus room for the failure report (at most 20 minutes).
+  part:
+    name: part (${{ matrix.part }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false   # one failing part does not hide the results of the others
+      matrix:
+        include:
+          - part: ui
+            minutes: 40
+            steps: ui
+          - part: ui-dark
+            minutes: 45
+            steps: ui-dark,e2e-widgets,e2e-lesson-nav
+          - part: rest
+            minutes: 45
+            steps: unit,course,lesson-top,page-chrome,glossary,fonts,claims,numbers-static,markup-static,markup,numbers,e2e-nav,e2e-symbols,e2e-progress-menu,e2e-first-hint,e2e-a11y-names,e2e-widget-inputs,e2e-structure,e2e-redirects,e2e-glossary-links,e2e-switcher,e2e-planned-labels,e2e-readout,e2e-measure,e2e-checks,e2e-quiz,e2e-answer-boxes,e2e-404,e2e-theme,email
     env:
       MLMATH_JOBS: "2"
     steps:
@@ -67,8 +84,8 @@ jobs:
           '
 
       # No retries: a failure or a TimeoutError fails the run. The email check is skipped (NOREPLY_EMAIL is not set; no secrets).
-      - name: Verify (full)
-        run: node tools/verify.mjs --full --timings
+      - name: Verify (full, this part)
+        run: node tools/verify.mjs --full --timings --only ${{ matrix.steps }}
 
       # On failure only: the Linux numbers for the widget reserve (assets/css/widget-reserve.css is measured on macOS).
       # Read-only (no --write): appends reserved vs measured height per widget and width to the job summary, with the runner's
@@ -92,7 +109,22 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: verify-reports
+          name: verify-reports-${{ matrix.part }}
           path: reports/
           retention-days: 7
           if-no-files-found: ignore
+
+  # The one result to look at (gh pr checks). It always runs, and anything but success in any part, including cancelled
+  # and skipped, fails it.
+  verify:
+    needs: part
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.part.result }}
+        run: |
+          echo "parts: $RESULT"
+          test "$RESULT" = "success"
