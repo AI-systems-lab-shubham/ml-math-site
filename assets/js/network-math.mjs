@@ -61,3 +61,19 @@ export function bentSum(neurons, x, bend = true) {
   const corners = bend ? [...new Set(neurons.filter(({ w }) => w !== 0).map(({ w, b }) => (b === 0 ? 0 : -b / w)))].sort((p, q) => p - q) : [];
   return { parts, sum: parts.reduce((s, v) => s + v, 0), corners };
 }
+
+/** Every weight and bias takes one step downhill. `g` is what networkBackward returns. */
+export function networkStep(net, g, rate) {
+  const down = (M, G) => M.map((row, i) => row.map((v, j) => v - rate * G[i][j]));
+  return { W: down(net.W, g.W), b: net.b.map((v, i) => v - rate * g.b[i]), U: down(net.U, g.U) };
+}
+/** One run on the squared misses, forwards and backwards. */
+export function runSquared(net, x, targets) {
+  const f = networkForward(net, x), miss = f.s.map((v, i) => v - targets[i]);
+  return { ...f, miss, loss: scoreLoss(f.s, targets), slopes: networkBackward(net, x, scoreSlopes(f.s, targets)) };
+}
+/** The loss when one first-layer weight is nudged, minus the loss before, divided by the nudge. */
+export function nudgeWeight(net, x, targets, i, j, t) {
+  const W = net.W.map((row, a) => row.map((v, c) => (a === i && c === j ? v + t : v)));
+  return (runSquared({ ...net, W }, x, targets).loss - runSquared(net, x, targets).loss) / t;
+}

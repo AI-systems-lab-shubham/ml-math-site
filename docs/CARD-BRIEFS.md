@@ -120,7 +120,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **A neuron and a small network** (m10-network). Mode A. Basis: judgement (a first meeting with something you can see, a line that gets a bend; no study was opened). Open with: a day at a fruit stall, where you add up the takings and never go below 0. Trip-up: (find in reader test); the text names one on judgement, cutting each product at 0 before the bias is added. Don’t lean on: the matrix form before both neurons are done one at a time.
 
+**Backpropagation through a small network** (m10-network-backprop). Mode B. Basis: judgement (backpropagation plus the path rule, nothing else new; no study was opened). Open with: how do you find ten slopes in one trip? Then a recall of Backpropagation, Slopes over several paths and A small network. Trip-up: (find in reader test); the text names one on judgement, multiplying by the weight itself where the number that went into it belongs. Don’t lean on: a general formula with several indices.
+
 ## Count
-12 A, 23 AB, 11 B = 46 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy.
+12 A, 23 AB, 12 B = 47 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

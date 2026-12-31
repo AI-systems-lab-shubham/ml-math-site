@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 28,
+      "minutes": 44,
       "prerequisites": [
         "m02",
         "m04",
@@ -1311,7 +1311,7 @@
           "path": "modules/10-capstone/network-backprop/",
           "size": "full",
           "minutes": 16,
-          "status": "planned",
+          "status": "built",
           "voice": "B",
           "objectives": [
             "Run the backward pass through two layers",

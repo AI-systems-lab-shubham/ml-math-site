@@ -44,5 +44,6 @@
   "m07-surprise": {"predict": ["one-in-32"], "spot": ["spot-m07-surprise-three-messages"]},
   "m07-cross-entropy": {"predict": ["four-tokens"], "spot": ["spot-m07-cross-entropy-rain"]},
   "m10-several-paths": {"predict": ["two-squares"], "spot": ["spot-m10-several-paths-fuel-price"]},
-  "m10-network": {"predict": ["one-neuron"], "spot": ["spot-m10-network-heater"]}
+  "m10-network": {"predict": ["one-neuron"], "spot": ["spot-m10-network-heater"]},
+  "m10-network-backprop": {"predict": ["new-target"], "spot": ["spot-m10-network-backprop-two-workshops"]}
 }

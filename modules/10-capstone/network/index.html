@@ -58,6 +58,7 @@
       <ul class="sub">
         <li><a href="../several-paths/">Slopes over several paths</a></li>
         <li><a href="./" aria-current="page">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
       </ul>
     </li>
   </ol>
@@ -170,7 +171,7 @@
 
     <section data-stage="how-to-arrive">
       <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
-      <p><span class="badge badge-motivated">Motivated</span></p>
+      <p><span class="badge badge-motivated">◆ Motivated</span></p>
       <p>Suppose you had to choose the bend yourself. What would you ask of it? It can’t be a straight line, or the layers collapse into one. It should be cheap, because a network does it a huge number of times. And it needs a useful slope, because training works by following slopes.</p>
       <p>A first idea is a switch: 0 for negative sums, 1 for positive ones. It isn’t a straight line, and it costs almost nothing. But it’s flat on both sides of the jump, so its slope is 0 wherever it has one. <a href="../../06-optimisation/gradient-descent/">Gradient descent</a> would never learn which way to go.</p>
       <p>What about squaring? That bends, and it has a slope. But it turns 100 into 10,000, and the next layer would square that again.</p>

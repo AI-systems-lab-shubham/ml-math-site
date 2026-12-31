@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-network-backprop">
+  <title>Backpropagation through a small network - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="Go back through two layers, add where paths meet, and collect the slopes in tables shaped like the weights.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="./" aria-current="page">Backpropagation through a small network</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">Backpropagation through a small network</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-network-backprop" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 3 of 9 in this module</p>
+      <h1>Backpropagation through a small network</h1>
+      <p class="muted">Ten weights and biases, one trip back, and a slope for every one of them.</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 16 min</span>
+        <span>Before this: <a href="../several-paths/">Slopes over several paths</a>, <a href="../network/">A neuron and a small network</a>, <a href="../../06-optimisation/gradient-descent/">Gradient descent</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Run the backward pass through two layers</li>
+          <li>Collect the slopes of a layer in a table shaped like its weights</li>
+          <li>Say what a switched-off neuron does to the slopes</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Two layers, eight weights and two biases. How do you find all ten slopes in one trip?</p>
+      <p>You already have the pieces. <a href="../../04-vector-calculus/backpropagation/">Backpropagation</a> gave you the order: from the <span class="term" data-term="loss">loss</span> back towards the input, reusing each slope. <a href="../several-paths/">Slopes over several paths</a> gave you the rule for a number that feeds two others: multiply along each path and add. And <a href="../network/">A neuron and a small network</a> gave you the network itself. Nothing else is needed.</p>
+      <p>We’ll keep the same story: inputs 1 and 2, middle numbers h₁ = 2 and h₂ = 1, scores 1 for school and 2 for town. The targets are 3 and 0 again, so the loss is <span data-calc="twoLoss">8</span>.</p>
+      <p>Go back one row at a time:</p>
+      <ol>
+        <li><strong>The scores.</strong> Their slopes are −4 and 4.</li>
+        <li><strong>The middle numbers.</strong> Each one feeds both scores, so add its two paths: <span data-calc="pathSum">−2</span> for h₁ and <span data-calc="pathSumH2">8</span> for h₂.</li>
+        <li><strong>Back through <span class="term" data-term="relu">ReLU</span>.</strong> Multiply by its slope, 1 for a neuron that’s on and 0 for one that’s off. Both are on, so −2 and 8 pass through to z₁ and z₂.</li>
+      </ol>
+      <p>Now the <span class="term" data-term="weight">weights</span>. A weight has only one way out: into the sum it belongs to. So there’s one product and nothing to add. For a weight w in the first layer, with z the sum it goes into and x the number it multiplies:</p>
+      <div class="math-display" data-tex-display="\frac{\partial \htmlData{sym=lossPair}{L}}{\partial \htmlData{sym=w}{w}}=\frac{\partial \htmlData{sym=lossPair}{L}}{\partial \htmlData{sym=sumZ}{z}}\cdot \htmlData{sym=neuronIn}{x}">∂L/∂w = ∂L/∂z · x</div>
+      <p>Read it as “partial L by partial w equals partial L by partial z, times x”. In words: what comes back to its sum, times what went into the weight. The weight from x₂ = 2 to z₁ gets −2 × 2 = <span data-calc="slopeW12">−4</span>.</p>
+      <p>The score weights follow the same rule, with a score in place of z and a middle number in place of x. A <span class="term" data-term="bias">bias</span> is added as it is, so its slope is the one that comes back to its sum: −2 for the first neuron and 8 for the second.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Step through it. The values come down first, and then the slopes go back up. Under the drawing, watch the slope tables: each one has the same shape as the table of weights beside it, so every weight finds its slope in the same place.</p>
+      <p>When you’ve reached the end, switch to the inputs 0 and 2 and go through it again. Now the second neuron is off. Which entries turn into 0, and are they only the ones in its own row?</p>
+      <div data-widget="network-backprop">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Values down, slopes back</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">The network as four rows of boxes joined by arrows pointing down: the two inputs, the two middle numbers, the two scores and the loss L. Every box is joined to every box in the next row. Going forwards, the empty boxes fill with values from the top down. Going backwards, the slope of the loss appears in teal beside one row after another, starting at the scores. Below the drawing, each layer has two tables of the same shape, one with its weights and one with their slopes, which fills in as you go. The calculation of each step is written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Feedback often travels back the way the work came.</p>
+      <ul>
+        <li>A sauce that goes into two dishes. Guests complain about one and praise the other, and both comments reach the cook who made the sauce.</li>
+        <li>A fault on a production line. It’s traced back station by station, and each station answers for its own part times what it was handed.</li>
+        <li>A choir with one microphone off. However that singer changes, the recording stays the same, so the recording can’t tell them what to improve.</li>
+      </ul>
+      <p class="recognise"><strong>Recognition rule.</strong> If blame or credit is passed back through stages, multiply at each stage, add where one thing served several others, and expect nothing from a part that was switched off.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Here’s the whole backward pass with its numbers, and then one step of <a href="../../06-optimisation/gradient-descent/">gradient descent</a> on all ten weights and biases at once.</p>
+      <div data-stepper="networkBackprop"></div>
+      <p>A common slip is to use the wrong number in front. The slope for a weight uses the value that went <em>into</em> it: h₁ or h₂ for the score weights, x₁ or x₂ for the first layer. The weight’s own value doesn’t appear.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>Why put the slopes in a table?</strong> Because the tables line up. To take a step, multiply the slope table by the <span class="term" data-term="learning-rate">learning rate</span> and subtract it from the weight table, entry by entry. And the table builds itself: the slopes that came back stand in a column, the numbers that went in stand in a row, and <a href="../../01-linear-algebra/matmul/">matrix multiplication</a> does the rest.</p>
+      <div class="math-display" data-tex-calc="slopeTable" data-tex-display="\begin{bmatrix}-4\\4\end{bmatrix}\begin{bmatrix}2&1\end{bmatrix}=\begin{bmatrix}-8&-4\\8&4\end{bmatrix}">(−4, 4) as a column times (2, 1) as a row = [−8 −4; 8 4]</div>
+      <p>That’s the table for the score weights. School’s row is −8 and −4, and town’s row is 8 and 4.</p>
+      <p><strong>What does it save?</strong> You could nudge each weight and bias in turn, but then every one needs its own run through the network, on top of the first. That’s ten extra runs here, and with a million weights it’s a million. The backward pass gets every slope from one trip.</p>
+      <p><strong>How far can you trust the slopes?</strong> Close by. They describe the loss at the weights you have now. A step of 0.05 brings the loss from 8 down to <span data-calc="stepSmall">0.477</span>. A step of 0.1 jumps over the low point, and the loss ends at <span data-calc="stepBig">8.539</span>, higher than where it began. That’s the trouble you met on <a href="../../06-optimisation/learning-rate/">Learning rate</a>.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-derived">✓ Derived</span></p>
+      <p>Take the weight from x₂ to z₁ and call it w. Let’s work out its slope with no rule for weights at all.</p>
+      <p>Nudge w by a small amount t. It’s multiplied by x₂ = 2, so z₁ rises by 2t. What happens after that? We’ve already worked it out: L changes by about −2 for each unit that z₁ rises. So L changes by about −2 × 2t = −4t. Divide by t, and the slope is −4.</p>
+      <p>Try it with a real nudge of 0.01 and you get <span data-calc="nudgeW12">−3.95</span>, and the smaller the nudge, the closer it comes to −4. Nothing in this argument was special to that weight, so the rule holds for all of them.</p>
+      <p>That was a neuron that’s on. What about one that’s off?</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>Rumelhart, Hinton and Williams (1986, pages 534 and 535) describe the same trip for networks with many layers. For a weight, the slope is what came back to the unit it feeds, times the output of the unit it comes from. For a unit in the middle, add up over all the units it feeds. Their bend was a smooth curve, not ReLU, so the slope at that step was a different one.</p>
+      <p>The weight tables of a <span class="term" data-term="language-model">language model</span> get their slopes by the same rules. Its <span class="term" data-term="feed-forward-layer">feed-forward layers</span> are two weight tables with a bend between them, as here. Only the tables are larger, and there are many more layers to go back through.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> We used one story and squared misses with invented targets. A language model is trained on many pieces of text at once, and the slopes from all of them are combined before a step is taken.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“First run the network forwards and keep every number. Then start at the loss and go back a row at a time. At each score, take the slope of its squared miss. At a middle number, add up what comes back along both paths. At ReLU, let the slope through if the neuron is on and stop it if it’s off. Now every weight is easy: what came back to the sum it feeds, times the number that went into it. Put those slopes in a table shaped like the weights, take a small step the other way, and the loss drops.”</p>
+      <h3>Everyday analogy</h3>
+      <p>A relay of notes going back through a kitchen. Each station adds up the comments on everything it supplied, then passes on its share to whoever supplied it. <em>Where it breaks down:</em> people soften or forget a comment. The backward pass multiplies by exact slopes and loses nothing.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Draw four rows: two inputs, two middle numbers, two scores, one loss. Fill in the values.</li><li>In another colour, write −4 and 4 beside the scores.</li><li>Add the paths into h₁ and h₂: −2 and 8.</li><li>Draw an empty table shaped like the score weights, and fill it in: −8, −4, 8, 4.</li><li>Do the same for the first layer: −2, −4, 8, 16, and the biases −2 and 8.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Do I need the slopes for the inputs as well?</strong> Not to change these weights. But if something before this network had weights of its own, you’d hand the slopes back to it in the same way.</p>
+      <p><strong>Do I change the weights while going back?</strong> No. Finish all the slopes first. They all belong to the old weights.</p>
+      <p><strong>What if a weight’s input was 0?</strong> Then its slope is 0 too. For this input, the weight had no effect.</p>
+      <h3>Common misconception</h3>
+      <p>“A slope of 0 means the weight is as good as it can be.” Not here. It can also mean that its neuron was off, or that its input was 0, so this example had nothing to say about it.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.6.1 (gradients in a deep network).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

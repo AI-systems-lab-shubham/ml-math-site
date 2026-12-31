@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NET, INPUT, TARGETS, relu, reluSlope, networkForward, networkBackward, scoreLoss, scoreSlopes, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, collapsed, bentSum } from "../assets/js/network-math.mjs";
+import { NET, INPUT, TARGETS, relu, reluSlope, networkForward, networkBackward, scoreLoss, scoreSlopes, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, collapsed, bentSum, networkStep, runSquared, nudgeWeight } from "../assets/js/network-math.mjs";
 import { numericalDerivative, numericalGradient } from "../assets/js/calculus-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
 
@@ -110,4 +110,25 @@ test("two neurons added: straight between the corners it reports, bent at them, 
     for (const c of corners) assert.ok(bendAt(f, c) > 0.4, "a real corner");
     for (let x = -4.03; x <= 4; x += 0.1) { if (corners.every((c) => Math.abs(c - x) > 2e-3)) near(bendAt(f, x), 0, 1e-9); near(at(ns, false)(x), (w1 + w2) * x + b1 + b2, 1e-12); }
   }
+});
+
+/* ---------- backpropagation through the small network ---------- */
+test("one step of 0.05 on all ten weights and biases: 8 → 0.4772, scores 3.64 and 0.26, and the second neuron is off; 0.1 overshoots to 8.539", () => {
+  const { slopes } = runSquared(NET, INPUT, TARGETS), small = runSquared(networkStep(NET, slopes, 0.05), INPUT, TARGETS), big = runSquared(networkStep(NET, slopes, 0.1), INPUT, TARGETS);
+  near(small.loss, 0.4772, 1e-9); near(small.s[0], 3.64, 1e-9); near(small.s[1], 0.26, 1e-9); near(small.z[1], -1.4, 1e-9); assert.equal(small.h[1], 0);
+  near(big.loss, 8.5392, 1e-9);
+});
+test("the input (0, 2): the second neuron is off, so its own weights and the weights it feeds get slope 0", () => {
+  const { slopes: g, miss } = runSquared(NET, [0, 2], TARGETS);
+  assert.deepEqual(miss, [-2, 0.5]); assert.deepEqual(g.s, [-4, 1]); assert.deepEqual(g.h, [-3.5, 5]);
+  assert.deepEqual(g.z.map((v) => v + 0), [-3.5, 0]); assert.deepEqual(g.W, [[-0, -7], [0, 0]]); assert.deepEqual(g.b, [-3.5, 0]); assert.deepEqual(g.U, [[-4, -0], [1, 0]]);
+  for (const j of [0, 1]) assert.equal(nudgeWeight(NET, [0, 2], TARGETS, 1, j, 0.01), 0, "a nudge to an off neuron's weight changes nothing");
+});
+test("the Predict question: town's target 0.5 gives −5 for the weight from x2 to z1", () => {
+  const g = runSquared(NET, INPUT, [3, 0.5]).slopes; assert.deepEqual(g.s, [-4, 3]); assert.deepEqual(g.h, [-2.5, 7]); assert.equal(g.W[0][1], -5);
+});
+test("a slope table is the slopes behind the layer times the numbers in front of it; a nudge of 0.01 agrees", () => {
+  const { slopes: g, h } = runSquared(NET, INPUT, TARGETS);
+  g.s.forEach((d, i) => h.forEach((v, j) => assert.equal(g.U[i][j], d * v))); g.z.forEach((d, i) => INPUT.forEach((v, j) => assert.equal(g.W[i][j], d * v)));
+  near(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 0.01), -3.95, 1e-9); near(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 1e-6), -4, 1e-4);
 });

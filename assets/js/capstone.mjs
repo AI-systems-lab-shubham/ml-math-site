@@ -1,7 +1,7 @@
 // Module 10 (the capstone): widgets, worked examples and the numbers quoted in the prose.
 // Every number comes from network-math.mjs (tests/network-math.test.mjs). The Predict, Spot it, reveal and
 // Explain-it-back items are data: data/checks/<concept-id>.json, drawn by checks.mjs.
-import { NET, INPUT, TARGETS, networkForward, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, reluSlope, bentSum } from "./network-math.mjs";
+import { NET, INPUT, TARGETS, networkForward, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount, neuron, reluSlope, bentSum, networkStep, runSquared, nudgeWeight } from "./network-math.mjs";
 import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from "./widgets.mjs";
 import { bootPage, stroke, fillOf, text } from "./linalg-shared.mjs";
 import { renderChecks } from "./checks.mjs";
@@ -105,6 +105,81 @@ function bendWidget(host) {
   draw();
 }
 
+/* ---------- 3. Backpropagation through a small network ---------- */
+/** A small table of numbers with a caption. rows: [[name, ...values]]; an empty value shows a dash until it is known. */
+export function numberTable(caption, heads, rows) {
+  return html("table", { class: "number-table" }, html("caption", { text: caption }),
+    html("thead", {}, html("tr", {}, html("td", {}), ...heads.map((t) => html("th", { scope: "col", text: t })))),
+    html("tbody", {}, ...rows.map(([name, ...vals]) => html("tr", {}, html("th", { scope: "row", text: name }), ...vals.map((v) => html("td", { text: v ?? "·" }))))));
+}
+const OTHER = [0, 2];   // switches the second neuron off
+function networkBackpropWidget(host) {
+  const g = widgetShell({
+    title: "Values down, slopes back",
+    viewBox: GRAPH_VIEW, narrowViewBox: GRAPH_NARROW,
+    description: "The network as four rows of boxes joined by arrows pointing down: the two inputs, the two middle numbers, the two scores and the loss L. Every box is joined to every box in the next row. Going forwards, the empty boxes fill with values from the top down. Going backwards, the slope of the loss appears in teal beside one row after another, starting at the scores. Below the drawing, each layer has two tables of the same shape, one with its weights and one with their slopes, which fills in as you go. The calculation of each step is written below.",
+  });
+  const tables = html("div", { class: "number-tables" });
+  g.controls.before(tables);
+  const back = html("button", { type: "button", class: "button-secondary button-small", text: "Back" }), next = html("button", { type: "button", class: "button-secondary button-small", text: "Next step" });
+  let i = 0, x = INPUT;
+  const LAST = 8;
+  const draw = () => {
+    const r = runSquared(NET, x, TARGETS), d = r.slopes, pair = ([a, b]) => `${fmt(a)} and ${fmt(b)}`, from = (k, v) => (i >= k ? fmt(v) : null);
+    const NOTES = [
+      ["Inputs in, nothing worked out yet", "Forward pass next"],
+      [`Sums ${pair(r.z)}`, `After ReLU: ${pair(r.h)}`],
+      [`Scores ${pair(r.s)}`, `Targets ${pair(TARGETS)}`],
+      [`Misses ${pair(r.miss)}`, `Loss ${fmt(r.loss)}`],
+      [`At the scores: ${pair(d.s)}`, "2 × each miss"],
+      ["Score weights: 4 slopes", "Slope at the score × h"],
+      [`At h: ${pair(d.h)}`, "Two paths each, added"],
+      [`Before ReLU: ${pair(d.z)}`, r.z[1] > 0 ? "Both neurons are on" : "Neuron 2 is off: 0"],
+      ["First layer: 6 slopes", "Slope at the sum × input"],
+    ];
+    const ROW = [32, 142, 252, 362], COL = [178, 462], c = g.canvas;
+    c.replaceChildren();
+    const box = (cx, cy, name, value, on, slope, right) => {
+      svg("rect", { x: cx - HALF_W, y: cy - HALF_H, width: 2 * HALF_W, height: 2 * HALF_H, rx: 8, style: `fill:var(--paper);stroke:var(--c-${on ? "burgundy" : "navy"});stroke-width:${on ? 4 : 1.5}` }, c);
+      text(c, cx, cy - 6, name, { "text-anchor": "middle" });
+      if (value != null) text(c, cx, cy + 20, value, { "text-anchor": "middle", style: "font-weight:400" });
+      if (slope != null) text(c, cx + (right ? -1 : 1) * (HALF_W + 10), cy + 6, slope, { "text-anchor": right ? "end" : "start", style: "fill:var(--c-teal);font-weight:600" });
+    };
+    const line = (x1, k, x2) => {
+      const y1 = ROW[k] + HALF_H, y2 = ROW[k + 1] - HALF_H - 2, len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      svg("line", { x1, y1, x2: x2 - ux * 10, y2: y2 - uy * 10, style: stroke("navy", 1.5) }, c);
+      svg("polygon", { points: `${x2},${y2} ${x2 - ux * 11 - uy * 5},${y2 - uy * 11 + ux * 5} ${x2 - ux * 11 + uy * 5},${y2 - uy * 11 - ux * 5}`, style: fillOf("navy") }, c);
+    };
+    for (const k of [0, 1]) for (const a of COL) for (const b of COL) line(a, k, b);
+    for (const a of COL) line(a, 2, 320);
+    [0, 1].forEach((k) => {
+      const right = k === 1;
+      box(COL[k], ROW[0], ["x₁", "x₂"][k], fmt(x[k]), i === 0, null, right);
+      box(COL[k], ROW[1], ["h₁", "h₂"][k], from(1, r.h[k]), i === 1 || i === 6 || i === 7, i >= 7 ? fmt(d.z[k]) : from(6, d.h[k]), right);
+      box(COL[k], ROW[2], ["school", "town"][k], from(2, r.s[k]), i === 2 || i === 4, from(4, d.s[k]), right);
+    });
+    box(320, ROW[3], "L", from(3, r.loss), i === 3);
+    tables.replaceChildren(
+      numberTable("Score weights", ["h₁", "h₂"], [["school", ...NET.U[0].map((v) => fmt(v))], ["town", ...NET.U[1].map((v) => fmt(v))]]),
+      numberTable("Their slopes", ["h₁", "h₂"], [["school", ...d.U[0].map((v) => from(5, v))], ["town", ...d.U[1].map((v) => from(5, v))]]),
+      numberTable("First layer", ["x₁", "x₂", "bias"], [["z₁", ...NET.W[0].map((v) => fmt(v)), fmt(NET.b[0])], ["z₂", ...NET.W[1].map((v) => fmt(v)), fmt(NET.b[1])]]),
+      numberTable("Their slopes", ["x₁", "x₂", "bias"], [["z₁", ...d.W[0].map((v) => from(8, v)), from(8, d.b[0])], ["z₂", ...d.W[1].map((v) => from(8, v)), from(8, d.b[1])]]));
+    setReadoutRows(g.readout, [`Step ${i} of ${LAST}: ${i === 0 ? "ready" : i <= 3 ? "forward" : "backward"}`, ...NOTES[i]]);
+    // Enable first, hand keyboard focus over, then disable: a disabled button cannot keep focus.
+    const focused = document.activeElement;
+    back.disabled = next.disabled = false;
+    if (i === LAST && focused === next) back.focus();
+    if (i === 0 && focused === back) next.focus();
+    back.disabled = i === 0; next.disabled = i === LAST;
+  };
+  const go = (k) => () => { i = Math.min(LAST, Math.max(0, i + k)); draw(); };
+  back.addEventListener("click", go(-1)); next.addEventListener("click", go(1));
+  g.controls.append(html("div", { class: "control" }, html("span", { class: "control-label", text: "Step through both passes" }), html("div", { class: "button-row" }, back, next)),
+    radios({ legend: "Inputs", name: "backprop-input", value: "on", options: [{ value: "on", label: "1 and 2: both neurons on" }, { value: "off", label: "0 and 2: neuron 2 off" }], onChange: (v) => { x = v === "on" ? INPUT : OTHER; i = 0; draw(); } }));
+  host.append(g.root);
+  draw();
+}
+
 /* ---------- worked examples (steppers) ---------- */
 const stepperData = {
   paths() {
@@ -122,7 +197,6 @@ const stepperData = {
   },
 };
 
-const OTHER = [0, 2];   // switches the second neuron off
 const matTex = (M) => `\\begin{bmatrix}${M.map((r) => r.join("&")).join("\\\\")}\\end{bmatrix}`, colTex = (v) => matTex(v.map((n) => [n]));
 stepperData.network = () => {
   const [x1, x2] = INPUT, f = networkForward(NET, INPUT), o = networkForward(NET, OTHER), flat = networkForward(NET, OTHER, { bend: false }), [y1, y2] = OTHER;
@@ -135,6 +209,21 @@ stepperData.network = () => {
     { title: "Now a different input", text: `Try ${y1} and ${y2}. The sums are ${y1} + ${y2} − 1 = ${fmt(o.z[0])} and 2 × ${y1} − ½ × ${y2} = ${fmt(o.z[1])}. ReLU keeps the ${fmt(o.h[0])} and turns ${fmt(o.z[1])} into ${fmt(o.h[1])}. The second neuron is off.`, tex: `${layer(OTHER, o.z)}\\;\\to\\;${colTex(o.h)}` },
     { title: "Its scores", text: `School gets ${fmt(o.h[0])} − ${fmt(o.h[1])} = ${fmt(o.s[0])}, and town gets ½ × ${fmt(o.h[0])} + ${fmt(o.h[1])} = ${fmt(o.s[1])}. This time school is ahead, and h₂ had no part in it.`, tex: `${matTex(NET.U)}${colTex(o.h)}=${colTex(o.s)}` },
     { title: "The same input without ReLU", text: `Leave the bend out, and the ${fmt(flat.h[1])} goes on to the next layer. School gets ${fmt(flat.h[0])} − (${fmt(flat.h[1])}) = ${fmt(flat.s[0])}, and town gets ½ × ${fmt(flat.h[0])} + (${fmt(flat.h[1])}) = ${fmt(flat.s[1])}. So the bend does change the result, but only when a sum is negative.`, tex: `${matTex(NET.U)}${colTex(flat.h)}=${colTex(flat.s)}` },
+  ];
+};
+
+const RUN = runSquared(NET, INPUT, TARGETS), stepped = (rate) => runSquared(networkStep(NET, RUN.slopes, rate), INPUT, TARGETS), SMALL = 0.05, BIG = 0.1;
+stepperData.networkBackprop = () => {
+  const { h, s, z, miss, loss, slopes: d } = RUN, after = stepped(SMALL), over = stepped(BIG), two = (v) => `${fmt(v[0])} and ${fmt(v[1])}`, moved = networkStep(NET, d, SMALL);
+  return [
+    { title: "What we kept from the way down", text: `Inputs ${two(INPUT)}. Sums ${two(z)}, and after ReLU ${two(h)}. Scores ${two(s)}. The misses are ${two(miss)}, so the loss is ${fmt(loss)}.`, tex: `L=(${miss[0]})^2+${miss[1]}^2=${loss}` },
+    { title: "Slopes at the scores", text: `Twice each miss: 2 × (${fmt(miss[0])}) = ${fmt(d.s[0])} for school, and 2 × ${fmt(miss[1])} = ${fmt(d.s[1])} for town.`, tex: `\\frac{\\partial L}{\\partial s_1}=${d.s[0]},\\quad\\frac{\\partial L}{\\partial s_2}=${d.s[1]}` },
+    { title: "The score weights", text: `What came back to the score, times what went into the weight. School’s two weights got ${two(h)}, so their slopes are ${fmt(d.s[0])} × ${fmt(h[0])} = ${fmt(d.U[0][0])} and ${fmt(d.s[0])} × ${fmt(h[1])} = ${fmt(d.U[0][1])}. Town’s are ${fmt(d.s[1])} × ${fmt(h[0])} = ${fmt(d.U[1][0])} and ${fmt(d.s[1])} × ${fmt(h[1])} = ${fmt(d.U[1][1])}.`, tex: `${colTex(d.s)}${matTex([h])}=${matTex(d.U)}` },
+    { title: "Back to the middle numbers", text: `Each one feeds both scores, so add two paths. h₁: ${fmt(d.s[0])} × 1 + ${fmt(d.s[1])} × ½ = ${fmt(d.h[0])}. h₂: ${fmt(d.s[0])} × (−1) + ${fmt(d.s[1])} × 1 = ${fmt(d.h[1])}.`, tex: `\\frac{\\partial L}{\\partial h_1}=${d.h[0]},\\quad\\frac{\\partial L}{\\partial h_2}=${d.h[1]}` },
+    { title: "Back through ReLU", text: `Both sums are above 0, so ReLU’s slope is 1 for each, and ${two(d.h)} pass through unchanged.`, tex: `\\frac{\\partial L}{\\partial z_1}=${d.h[0]}\\cdot 1=${d.z[0]},\\quad\\frac{\\partial L}{\\partial z_2}=${d.h[1]}\\cdot 1=${d.z[1]}` },
+    { title: "The first layer", text: `Now what went in is ${two(INPUT)}. The first neuron’s weights get ${fmt(d.z[0])} × ${INPUT[0]} = ${fmt(d.W[0][0])} and ${fmt(d.z[0])} × ${INPUT[1]} = ${fmt(d.W[0][1])}. The second’s get ${fmt(d.z[1])} × ${INPUT[0]} = ${fmt(d.W[1][0])} and ${fmt(d.z[1])} × ${INPUT[1]} = ${fmt(d.W[1][1])}. The biases take ${two(d.b)} as they are.`, tex: `${colTex(d.z)}${matTex([INPUT])}=${matTex(d.W)}` },
+    { title: "Take one step", text: `Use a step size of ${SMALL}. Every weight and bias moves by ${SMALL} times its slope, the other way. The weight from h₁ to school goes from ${fmt(NET.U[0][0])} to ${fmt(NET.U[0][0])} − ${SMALL} × (${fmt(d.U[0][0])}) = ${fmt(moved.U[0][0])}, and so on for all ten.`, tex: `${matTex(NET.U)}-${SMALL}\\,${matTex(d.U)}=${matTex(moved.U.map((r) => r.map((v) => texOf(fmt(v)))))}` },
+    { title: "Did it help?", text: `Run it forwards again. The scores are now ${two(after.s)}, close to ${two(TARGETS)}, and the loss has dropped from ${fmt(loss)} to about ${fmt(after.loss, 3)}. One thing to notice: the second sum is now ${fmt(after.z[1])}, so that neuron has switched off. Its weights moved a long way, because their slopes were the largest.`, tex: `L:\\;${loss}\\;\\to\\;${texOf(fmt(after.loss, 3))}` },
   ];
 };
 
@@ -160,11 +249,15 @@ Object.assign(calcs, {
   scoreSchool: () => fmt(networkForward(NET, INPUT).s[0]),
   scoreTown: () => fmt(networkForward(NET, INPUT).s[1]),
   slopeOn: () => fmt(reluSlope(MIDDLE[0])),
+  slopeW12: () => fmt(RUN.slopes.W[0][1]),
+  nudgeW12: () => fmt(nudgeWeight(NET, INPUT, TARGETS, 0, 1, 0.01)),
+  stepSmall: () => fmt(stepped(SMALL).loss, 3),
+  stepBig: () => fmt(stepped(BIG).loss, 3),
   slopeOff: () => fmt(reluSlope(-MIDDLE[0])),
 });
-const texCalcs = {};
+const texCalcs = { slopeTable: () => `${colTex(RUN.slopes.s)}${matTex([RUN.h])}=${matTex(RUN.slopes.U)}` };
 
 /* ---------- boot ---------- */
-const widgetMounts = { branch: branchWidget, bend: bendWidget };
+const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget };
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

@@ -657,6 +657,7 @@
     "lossPair": { "meaning": "The loss: here, the total of the two squared misses.", "color": "burgundy" },
     "neuronIn": { "meaning": "An input: a number that goes into the neuron.", "color": "blue" },
     "neuronBias": { "meaning": "The bias: a number added to the weighted sum, whatever the inputs are.", "color": "ochre" },
-    "neuronOut": { "meaning": "What the neuron gives, after the bend. It is never below 0.", "color": "burgundy" }
+    "neuronOut": { "meaning": "What the neuron gives, after the bend. It is never below 0.", "color": "burgundy" },
+    "sumZ": { "meaning": "The sum inside the neuron, before the bend.", "color": "teal" }
   }
 }

@@ -1,0 +1,59 @@
+{
+  "concept": "m10-network-backprop",
+  "items": [
+    {
+      "id": "new-target",
+      "slot": "predict",
+      "prompt": "Same network, same inputs 1 and 2, but town’s target is now 0.5 where it was 0. School’s target is still 3. What’s the slope of the loss for the weight from x₂ to z₁?",
+      "answer": {
+        "fn": "firstLayerSlope",
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0.5
+          ],
+          0,
+          1
+        ]
+      },
+      "hint": "Start at the scores, 1 and 2, with the new misses. Then add the two paths into h₁. The weights from h₁ to the scores are 1 and ½. At the end, multiply by the number that went into the weight.",
+      "explain": "The misses are −2 and 1.5, so the slopes at the scores are −4 and 3. For h₁, add the paths: −4 × 1 + 3 × ½ = −2.5. The neuron is on, so that reaches z₁. The number that went in is x₂ = 2, and −2.5 × 2 = {answer}."
+    },
+    {
+      "id": "two-workshops",
+      "slot": "spot",
+      "prompt": "A sawmill sends the same planks to two workshops. Each reports what 1 mm more thickness would do: one would lose £4, the other would gain £1. One notch on the saw makes the planks 2 mm thicker. How does the sawmill work out what one notch is worth?",
+      "choices": [
+        {
+          "text": "Add the two reports, then multiply by the 2 mm for one notch",
+          "why": "The planks reach the result by two routes, so the reports add: −4 + 1 = −3 pounds for each mm. The notch comes one step earlier, so multiply: −3 × 2 = −6 pounds.",
+          "correct": true
+        },
+        {
+          "text": "Multiply the two reports, then add the 2 mm for one notch",
+          "why": "The workshops stand side by side, and neither feeds the other. Their effects add. The notch and the thickness follow one another, and that’s where you multiply."
+        },
+        {
+          "text": "Follow the larger report, and multiply by the 2 mm for one notch",
+          "why": "The smaller report counts too. Leave it out and you’d expect to lose £8 for a notch, where the real figure is £6."
+        }
+      ]
+    },
+    {
+      "id": "off-weights",
+      "slot": "reveal",
+      "prompt": "Feed the network the inputs 0 and 2. The second neuron’s sum is −1, so ReLU turns it off. Predict: slopes still come back from the scores to h₂. What do the second neuron’s own weights get?",
+      "reasoning": "They get 0. The slope that reaches h₂ is 5, but the next step back goes through ReLU, and its slope is 0 when the neuron is off. 5 × 0 = 0, and everything behind it is multiplied by that 0. It makes sense without the rule, too: nudge one of those weights a little, and the sum stays below 0. The output is still 0, and the loss doesn’t move."
+    },
+    {
+      "id": "back-one-row",
+      "slot": "explain",
+      "prompt": "In your own words: how do you get the slope for a weight in the first layer, and when is it 0?",
+      "model": "Go back from the loss. Take the slopes at the scores, add up the two paths into the middle number, and multiply by ReLU’s slope to reach the neuron’s sum. Then multiply by the input that the weight was multiplied by. It’s 0 when the neuron is off, because ReLU’s slope is 0 there, and when the input is 0. It’s also 0 if the paths happen to cancel."
+    }
+  ]
+}
