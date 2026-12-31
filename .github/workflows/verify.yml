@@ -33,7 +33,7 @@ jobs:
             steps: ui-dark,e2e-widgets,e2e-lesson-nav
           - part: rest
             minutes: 45
-            steps: unit,course,lesson-top,page-chrome,glossary,fonts,claims,numbers-static,markup-static,markup,numbers,e2e-nav,e2e-symbols,e2e-progress-menu,e2e-first-hint,e2e-a11y-names,e2e-widget-inputs,e2e-structure,e2e-redirects,e2e-glossary-links,e2e-switcher,e2e-planned-labels,e2e-readout,e2e-measure,e2e-checks,e2e-quiz,e2e-answer-boxes,e2e-404,e2e-theme,email
+            steps: unit,course,lesson-top,page-chrome,glossary,fonts,claims,numbers-static,markup-static,markup,numbers,e2e-nav,e2e-symbols,e2e-progress-menu,e2e-first-hint,e2e-a11y-names,e2e-widget-inputs,e2e-structure,e2e-redirects,e2e-glossary-links,e2e-switcher,e2e-planned-labels,e2e-readout,e2e-measure,e2e-checks,e2e-quiz,e2e-answer-boxes,e2e-404,e2e-predictor,e2e-theme,email
     env:
       MLMATH_JOBS: "2"
     steps:

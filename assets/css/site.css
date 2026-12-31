@@ -741,3 +741,28 @@ main:focus { outline: none; }
 .explain-back textarea { display: block; }
 .explain-back:not(.is-ready) textarea { margin-bottom: var(--note-h); }
 .explain-note { box-sizing: border-box; height: var(--note-h); margin: 0; padding-top: var(--s1); font-size: .875rem; line-height: 1.5; }
+
+/* Module 10, the live demo (assets/js/predictor.mjs). The note keeps room for its longest text, so nothing below it moves when training ends. */
+.predictor-buttons { grid-column: 1 / -1; }
+.predictor-note { margin: var(--s4) 0 0; min-height: calc(3 * 1.65em); max-width: none; }
+@container (max-width: 515.98px) { .predictor-note { min-height: calc(6 * 1.65em); } }
+.predictor-story { margin: var(--s4) 0 0; max-width: none; line-height: 2; min-height: 8em; }
+@container (max-width: 515.98px) { .predictor-story { min-height: 14em; } }
+.predictor-story .word { padding: 3px 5px; border-radius: 5px; background: color-mix(in srgb, var(--c-burgundy) calc(var(--share) * .42), transparent); }
+.predictor-story .word.is-near { text-decoration: underline 2px var(--c-navy); text-underline-offset: 5px; }
+.predictor-story .gap { display: inline-block; min-width: 3em; border: 2px dashed var(--line-strong); border-radius: 5px; line-height: 1.5; text-align: center; font-weight: 600; }
+.predictor-under { margin-top: var(--s4); border-top: 1px solid var(--rule); }
+.predictor-sub { font-weight: 600; margin: var(--s4) 0 var(--s2); }
+.predictor-how { font-size: .9375rem; }
+.predictor-facts { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--s1) var(--s4); margin: 0; }
+.predictor-facts dt, .predictor-facts dd { margin: 0; min-width: 0; padding: var(--s1) 0; }
+.predictor-facts dd { font: 500 .9375rem/1.6 var(--font-mono); overflow-wrap: anywhere; }
+@container (max-width: 515.98px) { .predictor-facts { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.predictor-rows details { border-bottom: 1px solid var(--rule); }
+.predictor-rows summary { display: grid; grid-template-columns: 1rem minmax(0, 1fr) 4rem 4rem; gap: var(--s2); align-items: center; min-height: 44px; padding: 0 var(--s2); color: var(--navy); font-weight: 400; list-style: none; background: linear-gradient(var(--accent-wash-strong), var(--accent-wash-strong)) no-repeat left / var(--share) 100%; }
+.predictor-rows summary > .s, .predictor-rows summary > .a { text-align: right; font: 500 .9375rem var(--font-mono); }
+.predictor-rows .predictor-facts { padding: var(--s2) 0 var(--s3) var(--s4); }
+.predictor-text { padding: 0; margin: 0 0 var(--s4); list-style: none; }
+.predictor-text li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
+.predictor-text mark { background: var(--accent-wash-strong); color: inherit; font-weight: 600; }
+#predictor-find { width: min(100%, 320px); }

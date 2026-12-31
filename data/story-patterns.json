@@ -1,0 +1,16 @@
+{
+  "about": "The only file to edit to change the stories. After a change, run: node tools/train-demo.mjs --write",
+  "names": ["mia", "leo", "ana", "tom", "zoe", "sam"],
+  "places": ["school", "town", "camp", "work", "class"],
+  "colours": ["red", "blue", "green", "gold", "black"],
+  "things": ["bag", "hat", "kite", "cup"],
+  "first": "{name} went to {place} with a {colour} {thing} .",
+  "middle": ["it rained all day .", "the sun was out .", "they had lunch and sang .", "nobody was in a hurry .", "the bus came late again ."],
+  "middleCount": [1, 2],
+  "last": ["the {thing} looked {colour} .", "{name} came back from {place} ."],
+  "askPlaceAfter": "from",
+  "askColourAfter": "looked",
+  "trainingStories": 400,
+  "testStories": 60,
+  "heldBack": 120
+}

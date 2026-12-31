@@ -273,6 +273,37 @@ Built last, after everything else in the module works. A stored trained model, n
 - **Files:** only the few stories shown and the trained model. Never the full dataset.
 - If lesson 9 becomes too long, propose a split at review.
 
+### Results, 2026-12-31 (our tested code, Apple M1, Node 24)
+Pass: at least 59 of 60 on both questions. Settings compared on starts 1 to 30; all use Adam with rate 0.02. "Fall" is level for the first half, then a straight line down to 0.001.
+
+| Setting | Passed |
+|---|---|
+| Level, 1,600 steps (the trial's) | 26 of 30 |
+| Fall, 1,600 | 25 of 30 |
+| Small queries (a tenth), level, 1,600 | 27 of 30 |
+| Small queries, fall, 1,600 | 28 of 30 |
+| Small queries, fall, 1,200 | 28 of 30 |
+| The same with batches of 32 | 28 of 30 |
+| The same with queries at a hundredth | 26 of 30 |
+| **Small queries, fall, 1,200, 32 numbers per word instead of 24 (chosen)** | **30 of 30** |
+
+**Fresh starts 31 to 60, run once: 29 of 30.** Start 56 got stuck (60 places, 8 colours). This is the only figure for the page.
+
+| Model, 10 starts (1 to 10) | Numbers | Steps | Places | Colours |
+|---|---|---|---|---|
+| Last 3 words, no attention | 2,701 | 1,200 | 12.5 of 60 (21%) | 8.0 of 60 (13%) |
+| Whole story, no attention, ReLU | 22,045 | 800 | 52.2 of 60 (87%) | 50.4 of 60 (84%) |
+| Chosen model, plain gradient descent, rate 0.3 | 7,793 | 1,200 | 12.5 | 10.7 |
+| The same, rate 1 | 7,793 | 1,200 | 44.8 | 29.6 |
+| The same, rate 3 | 7,793 | 1,200 | 60 | 60 (10 of 10 passed) |
+
+- **"Adam is needed" is not true for this model.** Plain gradient descent at rate 3 passed 10 of 10. Lesson 8 may not claim it. Whether to keep Adam at all is open.
+- The whole-story model has 2.8 times as many numbers (not four), and took 17.7 s against 8.2 s for 800 against 1,200 steps.
+- The most-watched word was the right one in 83% of the answers on average (places and colours, 30 fresh starts).
+- Training both in Chromium on this Mac: 9.5 s. `data/trained-demo.json` is 83 KB (start 31).
+- Changes from section 5: the attention model has 7,793 numbers and lists of 32; both models share one bar chart, so no switch is needed at 390; the buttons stand below the chart, as DESIGN.md asks.
+- The demo lives on `tests/pages/predictor/` until lesson 8 is written. Then the lesson page takes it over, `tests/e2e/predictor.mjs` points there, and the folder goes.
+
 ## 7. What could fail
 | Risk | Fallback |
 |---|---|

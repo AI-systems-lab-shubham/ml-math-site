@@ -56,6 +56,7 @@ const ALL_STEPS = [
   { name: "e2e-quiz", cmd: ["node", "tests/e2e/quiz.mjs"], browser: true },
   { name: "e2e-answer-boxes", cmd: ["node", "tests/e2e/answer-boxes.mjs"], browser: true },
   { name: "e2e-404", cmd: ["node", "tests/e2e/404.mjs"], browser: true },
+  { name: "e2e-predictor", cmd: ["node", "tests/e2e/predictor.mjs"], browser: true },
   { name: "e2e-theme", cmd: ["node", "tests/e2e/theme.mjs"], browser: true },
   { name: "ui", cmd: ["node", "tools/ui-verify.mjs"], browser: true, ui: true },
   // Dark theme at three widths (its own --widths comes first, so --changed's appended widths do not override it).
