@@ -1,0 +1,82 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { NET, INPUT, TARGETS, relu, reluSlope, networkForward, networkBackward, scoreLoss, scoreSlopes, pathSlopes, linesFrom, nudgeSlope, pathCount, arrowCount } from "../assets/js/network-math.mjs";
+import { numericalDerivative, numericalGradient } from "../assets/js/calculus-math.mjs";
+import { seededRandom } from "../assets/js/analytic-math.mjs";
+
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ""} ${a} vs ${b}`);
+const flat = (n, x) => [...n.W.flat(), ...n.b, ...n.U.flat(), ...x];
+const build = (v) => [{ W: [v.slice(0, 2), v.slice(2, 4)], b: v.slice(4, 6), U: [v.slice(6, 8), v.slice(8, 10)] }, v.slice(10)];
+const lossOf = (targets) => (v) => { const [n, x] = build(v); return scoreLoss(networkForward(n, x).s, targets); };
+const slopesOf = (n, x, targets) => { const g = networkBackward(n, x, scoreSlopes(networkForward(n, x).s, targets)); return flat(g, g.x); };
+
+test("the running example forwards: sums (2, 1), after ReLU (2, 1), scores (1, 2), total squared miss 8", () => {
+  assert.deepEqual(networkForward(NET, INPUT), { z: [2, 1], h: [2, 1], s: [1, 2] });
+  assert.equal(scoreLoss([1, 2], TARGETS), 8); assert.deepEqual(scoreSlopes([1, 2], TARGETS), [-4, 4]);
+});
+test("the running example backwards: every slope in the plan", () => {
+  const g = networkBackward(NET, INPUT, [-4, 4]);
+  assert.deepEqual(g.h, [-2, 8]); assert.deepEqual(g.U, [[-8, -4], [8, 4]]); assert.deepEqual(g.W, [[-2, -4], [8, 16]]);
+  assert.deepEqual(g.b, [-2, 8]); assert.deepEqual(g.x, [14, -6]);
+});
+test("ReLU and its slope, with the stated choice at 0; away from 0 the slope matches a nudge", () => {
+  assert.deepEqual([-1, 0, 2].map(relu), [0, 0, 2]); assert.deepEqual([-1, 0, 2].map(reluSlope), [0, 0, 1]);
+  for (const z of [-3, -0.4, 0.4, 3]) near(reluSlope(z), numericalDerivative(relu, z), 1e-9);
+});
+test("every slope matches a numerical estimate: the example, and 300 random networks away from the corners of ReLU", () => {
+  const r = seededRandom(71), check = (n, x, t) => {
+    const g = slopesOf(n, x, t), e = numericalGradient(lossOf(t), flat(n, x)); g.forEach((v, i) => near(v, e[i], 1e-5 * Math.max(1, Math.abs(v)), `number ${i}`)); };
+  check(NET, INPUT, TARGETS);
+  let off = 0, done = 0;
+  while (done < 300) {
+    const [n, x] = build(Array.from({ length: 12 }, () => r() * 4 - 2)), { z } = networkForward(n, x);
+    if (z.some((v) => Math.abs(v) < 1e-3)) continue;
+    check(n, x, [r() * 4 - 2, r() * 4 - 2]); done++; if (z.some((v) => v < 0)) off++;
+  }
+  assert.ok(off > 50, "many of them have a switched-off number");
+});
+test("a broken backward pass is caught: dropping one path, or ignoring ReLU's slope, disagrees with the nudge", () => {
+  const e = numericalGradient(lossOf(TARGETS), flat(NET, INPUT)), g = networkBackward(NET, INPUT, [-4, 4]);
+  assert.ok(Math.abs(-4 * NET.U[0][0] - g.h[0]) > 1, "the school path alone is not the slope for h1");
+  const n = { ...NET, b: [-9, 0] }, dS = scoreSlopes(networkForward(n, INPUT).s, TARGETS), noRelu = dS[0] * n.U[0][0] + dS[1] * n.U[1][0];
+  const est = numericalGradient(lossOf(TARGETS), flat(n, INPUT))[4]; near(est, 0, 1e-9); assert.ok(Math.abs(noRelu - est) > 1); near(e[4], -2, 1e-6);
+});
+test("the paths from h1: −4 + 2 = −2; from h2: 4 + 4 = 8; both match a nudge and the backward pass", () => {
+  const one = linesFrom(NET, INPUT, 0), two = linesFrom(NET, INPUT, 1);
+  assert.deepEqual(one, [{ a: 1, b: -1 }, { a: 0.5, b: 1 }]); assert.deepEqual(two, [{ a: -1, b: 2 }, { a: 1, b: 1 }]);
+  const p = pathSlopes(one, TARGETS, 2), q = pathSlopes(two, TARGETS, 1);
+  assert.deepEqual(p.paths.map((v) => v.product), [-4, 2]); assert.equal(p.sum, -2); assert.equal(p.loss, 8);
+  assert.deepEqual(q.paths.map((v) => v.product), [4, 4]); assert.equal(q.sum, 8); assert.equal(q.loss, 8);
+  near(nudgeSlope(one, TARGETS, 2), -1.9875, 1e-9); near(nudgeSlope(one, TARGETS, 2, 0.001), -1.99875, 1e-9);
+  near(nudgeSlope(two, TARGETS, 1), 8.02, 1e-9);
+});
+test("the nudge written out: divided by h, the change is −2 + 1.25h", () => {
+  const one = linesFrom(NET, INPUT, 0); for (const h of [1, 0.4, 0.1, -0.1, 0.01]) near(nudgeSlope(one, TARGETS, 2, h), -2 + 1.25 * h, 1e-9);
+});
+test("the two paths cancel at h1 = 2.8, where the total is lowest: 7.2", () => {
+  const one = linesFrom(NET, INPUT, 0), at = pathSlopes(one, TARGETS, 2.8); near(at.sum, 0, 1e-12); near(at.loss, 7.2, 1e-12);
+  near(at.paths[0].product, -2.4, 1e-12); near(at.paths[1].product, 2.4, 1e-12);
+  for (let x = 0; x <= 6; x += 0.1) assert.ok(pathSlopes(one, TARGETS, x).loss >= at.loss - 1e-12);
+});
+test("adding the paths matches a nudge for 200 random branches with 1 to 5 paths; multiplying or averaging does not", () => {
+  const r = seededRandom(72); let wrong = 0;
+  for (let k = 0; k < 200; k++) {
+    const n = 1 + (k % 5), lines = Array.from({ length: n }, () => ({ a: r() * 4 - 2, b: r() * 4 - 2 })), t = lines.map(() => r() * 4 - 2), x = r() * 4 - 2;
+    const p = pathSlopes(lines, t, x), est = numericalDerivative((v) => pathSlopes(lines, t, v).loss, x); near(p.sum, est, 1e-5);
+    if (n > 1 && Math.abs(p.paths.reduce((m, q) => m * q.product, 1) - est) > 0.01 && Math.abs(p.sum / n - est) > 0.01) wrong++;
+  }
+  assert.ok(wrong > 130);
+});
+test("the Predict question: x = 2 into 2x and x + 1, both squared, gives 22", () => {
+  assert.equal(pathSlopes([{ a: 2, b: 0 }, { a: 1, b: 1 }], [0, 0], 2).sum, 22);
+});
+test("adding also holds when the two results are multiplied, not summed: x² · (x + 1) at 2", () => {
+  // paths: slope of the product for each factor is the other factor
+  const x = 2, sum = 2 * x * (x + 1) + 1 * x ** 2; near(sum, numericalDerivative((v) => v * v * (v + 1), x), 1e-6); assert.equal(sum, 16);
+});
+test("path and arrow counts match walking a small network; ten layers of two give 1024 paths over 40 arrows", () => {
+  const walk = (w, layers) => (layers === 0 ? 1 : w * walk(w, layers - 1));
+  const arrows = (w, layers) => { const sizes = [1, ...Array(layers).fill(w), 1]; let n = 0; for (let i = 1; i < sizes.length; i++) for (let a = 0; a < sizes[i - 1]; a++) for (let b = 0; b < sizes[i]; b++) n++; return n; };
+  for (const w of [1, 2, 3]) for (const l of [1, 2, 5]) { assert.equal(pathCount(w, l), walk(w, l)); assert.equal(arrowCount(w, l), arrows(w, l)); }
+  assert.equal(pathCount(2, 10), 1024); assert.equal(arrowCount(2, 10), 40);
+});

@@ -1249,8 +1249,241 @@
         "m06",
         "m07"
       ],
-      "outcomes": [],
-      "concepts": []
+      "outcomes": [
+        "Work out how a number that feeds a small network changes its loss, along every path",
+        "Explain how attention lets one word use another word that came much earlier",
+        "Train a tiny next-word predictor, and judge it fairly on stories it has never seen"
+      ],
+      "concepts": [
+        {
+          "id": "m10-several-paths",
+          "title": "Slopes over several paths",
+          "anchor": "concept-several-paths",
+          "path": "modules/10-capstone/several-paths/",
+          "size": "full",
+          "minutes": 12,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Find every path from a number to the loss on a [[computation graph|computation-graph]]",
+            "Multiply the slopes along each path, then add the results",
+            "Check the sum against a small nudge"
+          ],
+          "takeaways": [
+            "Along one path, slopes multiply. Over several paths, the results add.",
+            "Paths can pull in opposite directions. Then part of the effect cancels.",
+            "Leave out a path and the slope is wrong, even if every number you used is right."
+          ],
+          "requires": [
+            "m04-chain-rule",
+            "m04-backpropagation"
+          ]
+        },
+        {
+          "id": "m10-network",
+          "title": "A neuron and a small network",
+          "anchor": "concept-network",
+          "path": "modules/10-capstone/network/",
+          "size": "full",
+          "minutes": 16,
+          "status": "planned",
+          "voice": "A",
+          "objectives": [
+            "Compute the output of a neuron",
+            "Explain why layers need an activation between them",
+            "Run a small network forwards"
+          ],
+          "takeaways": [
+            "A neuron is a weighted sum plus a bias, followed by an activation.",
+            "Without an activation, two layers do no more than one.",
+            "ReLU passes positive numbers on and turns negative ones into 0."
+          ],
+          "requires": [
+            "m00-slope",
+            "m00-functions",
+            "m01-matmul",
+            "m01-transformations"
+          ]
+        },
+        {
+          "id": "m10-network-backprop",
+          "title": "Backpropagation through a small network",
+          "anchor": "concept-network-backprop",
+          "path": "modules/10-capstone/network-backprop/",
+          "size": "full",
+          "minutes": 16,
+          "status": "planned",
+          "voice": "B",
+          "objectives": [
+            "Run the backward pass through two layers",
+            "Collect the slopes of a layer in a table shaped like its weights",
+            "Say what a switched-off neuron does to the slopes"
+          ],
+          "takeaways": [
+            "Go back one layer at a time, and add wherever paths meet.",
+            "Each weight’s slope is what comes back to its output, times what went into it.",
+            "A switched-off neuron passes no slope back, so its own weights get 0."
+          ],
+          "requires": [
+            "m10-several-paths",
+            "m10-network",
+            "m06-gradient-descent"
+          ]
+        },
+        {
+          "id": "m10-p-minus-y",
+          "title": "Softmax with cross-entropy",
+          "anchor": "concept-p-minus-y",
+          "path": "modules/10-capstone/p-minus-y/",
+          "size": "full",
+          "minutes": 16,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Give the slopes of e to a power and of ln x",
+            "Work out the slope of the loss for each score",
+            "Read that slope as too much or too little"
+          ],
+          "takeaways": [
+            "The slope for each score is the predicted chance minus the target: p − y.",
+            "For the right answer the target is 1, so its slope is never positive.",
+            "The slopes over all the scores add up to 0."
+          ],
+          "requires": [
+            "m10-several-paths",
+            "m05-softmax",
+            "m07-cross-entropy",
+            "m04-derivatives"
+          ]
+        },
+        {
+          "id": "m10-embeddings",
+          "title": "Embeddings and word order",
+          "anchor": "concept-embeddings",
+          "path": "modules/10-capstone/embeddings/",
+          "size": "compact",
+          "minutes": 12,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Look up a word’s row in a table of numbers",
+            "Show that the lookup is a matrix product",
+            "Explain why numbers for the position are added"
+          ],
+          "takeaways": [
+            "An embedding table has one row of numbers for each word.",
+            "Picking a row is the same as multiplying by a list with a single 1 in it.",
+            "Adding numbers for the position lets the same word differ from place to place."
+          ],
+          "requires": [
+            "m01-matrices",
+            "m01-matmul",
+            "m10-network"
+          ]
+        },
+        {
+          "id": "m10-inventing-attention",
+          "title": "Inventing attention",
+          "anchor": "concept-inventing-attention",
+          "path": "modules/10-capstone/inventing-attention/",
+          "size": "full",
+          "minutes": 22,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Say what goes wrong with each simpler idea",
+            "Explain query, key and value by the job each one does",
+            "Turn scores into shares, and shares into a weighted average"
+          ],
+          "takeaways": [
+            "The weights must change with every story, so the words themselves have to set them.",
+            "A query says what a word is looking for. A key says what a word can be found by.",
+            "Shares come from scores, and the values are averaged with those shares."
+          ],
+          "requires": [
+            "m10-embeddings",
+            "m02-dot-product",
+            "m02-sqrt-dk",
+            "m05-softmax",
+            "m00-ratios"
+          ]
+        },
+        {
+          "id": "m10-self-attention",
+          "title": "Self-attention in full",
+          "anchor": "concept-self-attention",
+          "path": "modules/10-capstone/self-attention/",
+          "size": "full",
+          "minutes": 18,
+          "status": "planned",
+          "voice": "B",
+          "objectives": [
+            "Compute queries, keys and values from the word vectors",
+            "Fill in a table of shares that hides later words",
+            "Follow one word’s result into the network"
+          ],
+          "takeaways": [
+            "Every word makes its own query, key and value.",
+            "A word may look at itself and at earlier words, never at later ones.",
+            "The weighted average of the values is added to the word’s own vector."
+          ],
+          "requires": [
+            "m10-inventing-attention",
+            "m01-matmul",
+            "m01-transpose"
+          ]
+        },
+        {
+          "id": "m10-tiny-predictor",
+          "title": "A tiny next-word predictor",
+          "anchor": "concept-tiny-predictor",
+          "path": "modules/10-capstone/tiny-predictor/",
+          "size": "full",
+          "minutes": 20,
+          "status": "planned",
+          "voice": "B",
+          "objectives": [
+            "Read two loss curves as they fall",
+            "Compare two models on stories that neither has seen",
+            "Trace one real prediction down to its numbers"
+          ],
+          "takeaways": [
+            "Judge a model on examples that were kept out of its training.",
+            "Training starts from random numbers, and some starts get stuck.",
+            "The word a model looks at most is not always the reason for its answer."
+          ],
+          "requires": [
+            "m10-self-attention",
+            "m10-p-minus-y",
+            "m06-learning-rate",
+            "m07-cross-entropy"
+          ]
+        },
+        {
+          "id": "m10-full-picture",
+          "title": "The full picture",
+          "anchor": "concept-full-picture",
+          "path": "modules/10-capstone/full-picture/",
+          "size": "compact",
+          "minutes": 12,
+          "status": "planned",
+          "voice": "AB",
+          "objectives": [
+            "Name the parts of a decoder-only stack in order",
+            "Match each part to an idea you have met",
+            "Say what the tiny predictor leaves out"
+          ],
+          "takeaways": [
+            "A decoder-only model repeats one block: attention, then a small network.",
+            "Around each part, the input is added back to the output.",
+            "At the end, scores become chances for the next token."
+          ],
+          "requires": [
+            "m10-self-attention",
+            "m10-tiny-predictor"
+          ]
+        }
+      ]
     }
   ]
 }

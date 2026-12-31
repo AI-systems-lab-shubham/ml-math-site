@@ -270,7 +270,7 @@ Built last, after everything else in the module works. A stored trained model, n
 | The demo page fails the layout or motion checks | Fix the page. No check is loosened without asking you |
 
 ## 8. Build order
-1. Planned entries in `course.json`, glossary terms, `network-math.mjs` with tests.
+1. Planned entries in `course.json`, `network-math.mjs` with tests. Glossary terms are added with the lesson that explains them, because each one links to its page.
 2. Lesson 1. **Review stop.**
 3. Lessons 2 to 5, one commit each.
 4. `attention-math.mjs` with tests, lesson 6. **Review stop.**
