@@ -770,5 +770,6 @@ main:focus { outline: none; }
 /* The stack of the last card: the note keeps room for its longest text, so the readout below it stays where it is. */
 .stack-note { margin: var(--s4) 0 0; max-width: none; min-height: calc(2 * 1.65em); }
 .stack-where { margin: var(--s2) 0 0; }
+@container (max-width: 515.98px) { [data-widget="stack"] .radio-grid { grid-template-columns: minmax(0, 1fr); } }
 @container (max-width: 639.98px) { .stack-note { min-height: calc(3 * 1.65em); } }
 @container (max-width: 515.98px) { .stack-note { min-height: calc(6 * 1.65em); } .stack-where { min-height: calc(3 * 1.65em); } }

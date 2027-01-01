@@ -2,7 +2,7 @@
 // The worker (predictor-worker.mjs) trains and sends the weights; this page puts them into its own copy of the models, so every number shown comes from predictor-math.mjs.
 // Nothing starts by itself, and no start is promised to work: at the end the page checks the score and says what it found.
 import { svg, html, fmt, radios, widgetShell, setReadoutRows, drawAxes } from "./widgets.mjs";
-import { attentionModel, windowModel, countNumbers, passed, traceAnswer, averageTopShare } from "./predictor-math.mjs";
+import { attentionModel, windowModel, countNumbers, passed, traceAnswer, averageTopShare, hidingTest } from "./predictor-math.mjs";
 import { buildStories, fingerprint, lowestLoss, evenPick } from "./story-math.mjs";
 import { DEMO, PLACES_KEPT } from "./predictor-setup.mjs";
 
@@ -212,7 +212,7 @@ const root32 = Math.sqrt(DEMO.attention.model.d);
 function storedNumbers(patterns, stored) {
   const S = buildStories(patterns), V = S.vocabulary.length, a = attentionModel(1, { V, places: PLACES_KEPT, ...DEMO.attention.model }), w = windowModel(1, { V, ...DEMO.window.model });
   for (const [k, m] of [["attention", a], ["window", w]]) for (const name in stored.shown.tables[k]) m.P[name].set(stored.shown.tables[k][name]);
-  const ids = S.testIds[0], i = ids.lastIndexOf(S.ask.colour), t = traceAnswer(a, ids, i), other = traceAnswer(a, ids, ids.lastIndexOf(S.ask.place)), top = averageTopShare(a, S.testIds, S.ask), word = (j) => S.vocabulary[ids[j]], right = S.vocabulary[t.right], plainChance = w.run(ids).p[i * V + t.right];
+  const ids = S.testIds[0], i = ids.lastIndexOf(S.ask.colour), t = traceAnswer(a, ids, i), other = traceAnswer(a, ids, ids.lastIndexOf(S.ask.place)), top = averageTopShare(a, S.testIds, S.ask), hide = hidingTest(a, S.testIds, S.ask), word = (j) => S.vocabulary[ids[j]], right = S.vocabulary[t.right], plainChance = w.run(ids).p[i * V + t.right];
   const four = (v) => `(${v.slice(0, 4).map((x) => fmt(x, 2)).join(", ")}, …)`, f2 = (v) => fmt(v, 2), result = (name) => stored.results.find((r) => r.setting === name), low = lowestLoss(patterns), tex = (v) => v.replaceAll("−", "-");
   const best = t.wordScores.map((_, k) => k).slice(1).sort((x, y) => t.wordScores[y] - t.wordScores[x]).slice(0, 3), small = (v) => (v < 0.0005 ? "less than 0.001" : f3(v)), near1 = (v) => (v > 0.9995 ? "more than 0.999" : f3(v));
   const steps = [
@@ -230,7 +230,7 @@ function storedNumbers(patterns, stored) {
   const calcs = {
     tpPassed: () => String(demo.passed), tpFresh: () => String(demo.starts[1] - demo.starts[0] + 1), tpTried: () => String(stored.tried.attention.length),
     tpRate: () => fmt(DEMO.attention.training.rate), tpRateWindow: () => fmt(DEMO.window.training.rate),
-    tpStory: () => ids.slice(1, i + 1).map((k) => S.vocabulary[k]).join(" ").replaceAll(" .", "."), tpScore: () => f2(t.scores[t.most]), tpRoot: () => f2(root32), tpScaled: () => f2(t.scaled[t.most]), tpShare: () => f3(t.shares[t.most]), tpTopColour: () => top.colour.toFixed(2), tpTopPlace: () => top.place.toFixed(2), tpOther: () => f3(other.shares[other.most]), tpOtherWord: () => S.vocabulary[ids[other.most]],
+    tpStory: () => ids.slice(1, i + 1).map((k) => S.vocabulary[k]).join(" ").replaceAll(" .", "."), tpScore: () => f2(t.scores[t.most]), tpRoot: () => f2(root32), tpScaled: () => f2(t.scaled[t.most]), tpShare: () => f3(t.shares[t.most]), tpTopColour: () => top.colour.toFixed(2), tpTopPlace: () => top.place.toFixed(2), tpHidePlace: () => String(hide.place.answer), tpHideColour: () => String(hide.colour.answer), tpOpenPlace: () => String(hide.place.open), tpOpenColour: () => String(hide.colour.open), tpWatchPlace: () => String(hide.place.watched), tpWatchColour: () => String(hide.colour.watched), tpOther: () => f3(other.shares[other.most]), tpOtherWord: () => S.vocabulary[ids[other.most]],
     tpName: () => evenPick(patterns.names).toFixed(2), tpFloorBits: () => low.bits.toFixed(1), tpFloorWords: () => low.words.toFixed(1), tpFloor: () => low.perWord.toFixed(2),
     tpBits: () => stored.shown.score.attention.bits.toFixed(2), tpBitsWindow: () => stored.shown.score.window.bits.toFixed(2), tpWords: () => String(V - 1),
     tpWholePlace: () => share(whole, "place"), tpWholeColour: () => share(whole, "colour"), tpWholeNumbers: () => whole.numbers.toLocaleString("en"), tpNumbers: () => demo.numbers.toLocaleString("en"),

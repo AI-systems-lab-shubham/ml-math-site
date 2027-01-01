@@ -187,7 +187,7 @@
           <tr><th scope="row">Two layers</th><td><span data-calc="fpTwoN">6,213</span></td><td><span data-calc="fpTwoS">10 of 10</span></td><td><span data-calc="fpTwoA">99.6%</span></td></tr>
         </tbody>
       </table></div>
-      <p>If you always answer with the last place in the story, you get <span data-calc="fpLast">52%</span> right. The one-layer models did no better than that. They didn’t learn it in our tests, not even with more numbers than the two-layer model. That isn’t a proof that they can’t. With two layers, every start got between <span data-calc="fpLow">98.9%</span> and <span data-calc="fpHigh">100.0%</span> right. Two layers are no guarantee either, though: when we trained them in another way, <span data-calc="fpOther">2</span> of 10 starts didn’t learn it.</p>
+      <p>If you always answer with the last place in the story, you get <span data-calc="fpLast">52%</span> right. The one-layer models did no better than that. They didn’t learn it in our tests, not even with more numbers than the two-layer model. That isn’t a proof that they can’t. With two layers, every start got between <span data-calc="fpLow">98.9%</span> and <span data-calc="fpHigh">100.0%</span> right. Two layers are no guarantee either, though: when we trained them in another way, <span data-calc="fpOther">2</span> of 10 starts didn’t learn it. Both one-layer models failed all 10 starts that way as well.</p>
       <p>Look inside one of the two-layer models. Which places does layer 1 fill with a name, and which one does the question pick in layer 2? Then hide the person from the picked place and see what happens to the answer.</p>
       <div data-widget="two-layers">
         <div class="widget widget-placeholder">
@@ -202,7 +202,7 @@
         <p>The test set has 1,000 questions. We left out <span data-calc="fpLeft">16</span> of them, because the same story with the same question also appears in training.</p>
         <p>A start counts as having learned the task if it gets at least 95% right. No start came out between <span data-calc="fpGapLow">50.9%</span> and <span data-calc="fpGapHigh">98.9%</span>.</p>
       </details>
-      <p class="muted">Stories: bAbI tasks, Facebook Research (<a href="https://arxiv.org/abs/1502.05698">Weston et al., 2015</a>; <a href="https://arxiv.org/abs/1511.06931">Dodge et al., 2016</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from <a href="https://research.fb.com/downloads/babi/">the bAbI project</a>. Text lowercased and question marks removed.</p>
+      <p class="muted">Stories: bAbI tasks, Facebook Research (<a href="https://arxiv.org/abs/1502.05698">Weston et al., 2015</a>; <a href="https://arxiv.org/abs/1511.06931">Dodge et al., 2016</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from <a href="https://huggingface.co/datasets/facebook/babi_qa">the dataset’s page on Hugging Face</a>. Text lowercased and question marks removed.</p>
       <p><strong>When is one layer enough?</strong> When one look is enough. Our tiny predictor only needs the place that was named, so a single attention step does it. Every extra layer brings its own weights and takes its own time.</p>
     </section>
 

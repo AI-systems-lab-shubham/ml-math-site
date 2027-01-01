@@ -30,6 +30,7 @@ function lastLayerBack(P, g, V, size, h, hAt, p, pAt, target, dh) {
  * One attention step, one head, later words hidden: word row + place row, then queries, keys and values, the mix added to the word's own vector, then the scores.
  * `queryScale` makes the starting query table smaller, so that the first shares are nearly equal.
  * run(ids, g) reads the text once and predicts every next word; with `g` (tables of zeros, shaped like the weights) it adds the slopes to it.
+ * `hidden` is a list of { at, from }: the word at position `at` may not look at the one at `from`. Its score is hidden before the softmax, as the causal mask does it.
  * The arrays it returns are reused by the next run: copy what you want to keep.
  */
 export function attentionModel(seed, { V, places, d = 24, queryScale = 1 }) {
@@ -37,7 +38,7 @@ export function attentionModel(seed, { V, places, d = 24, queryScale = 1 }) {
   const P = { word: randomTable(V * d, r, s), place: randomTable(places * d, r, 0.3 * s), query: randomTable(d * d, r, s * queryScale), key: randomTable(d * d, r, s), value: randomTable(d * d, r, s), out: randomTable(V * d, r, 0.3 * s), bias: new Float64Array(V) };
   const buf = () => new Float64Array(places * d), x = buf(), q = buf(), k = buf(), v = buf(), h = buf(), dx = buf(), dq = buf(), dk = buf(), dv = buf(), dh = new Float64Array(d), pull = new Float64Array(places);
   const shares = new Float64Array(places * places), scores = new Float64Array(places * places), p = new Float64Array(places * V), scale = 1 / Math.sqrt(d);
-  function run(ids, g) {
+  function run(ids, g, hidden = []) {
     const n = ids.length - 1;
     if (n > places) throw new RangeError(`a text of ${n} words does not fit into ${places} places`);
     let loss = 0;
@@ -51,6 +52,7 @@ export function attentionModel(seed, { V, places, d = 24, queryScale = 1 }) {
       }
       const at = i * places;
       for (let j = 0; j <= i; j++) { let u = 0; const other = j * d; for (let a = 0; a < d; a++) u += q[row + a] * k[other + a]; scores[at + j] = u; shares[at + j] = u * scale; }
+      for (const b of hidden) if (b.at === i) shares[at + b.from] = -Infinity;
       softmaxAt(shares, at, i + 1);
       for (let a = 0; a < d; a++) h[row + a] = x[row + a];
       for (let j = 0; j <= i; j++) { const share = shares[at + j], other = j * d; for (let a = 0; a < d; a++) h[row + a] += share * v[other + a]; }
@@ -174,6 +176,23 @@ export function traceAnswer(model, ids, i) {
 export function averageTopShare(model, texts, ask) {
   const at = (q) => texts.reduce((s, ids) => { const t = traceAnswer(model, ids, ids.lastIndexOf(ask[q])); return s + t.shares[t.most]; }, 0) / texts.length;
   return { place: at("place"), colour: at("colour") };
+}
+/**
+ * The hiding test: does the answer depend on the look back at the answer word? Only the look from the gap's own position is changed; the rest runs as before.
+ * open: nothing hidden. answer: every earlier place of the answer word hidden. watched: the most-watched other word hidden. other: the answer to the other question hidden where the story opens (the colour when the place is asked for, and the other way round).
+ * Gives the number of right answers for each.
+ */
+export function hidingTest(model, texts, ask) {
+  const count = (q) => {
+    const right = { open: 0, answer: 0, watched: 0, other: 0 }, rest = q === "place" ? "colour" : "place";
+    for (const ids of texts) {
+      const i = ids.lastIndexOf(ask[q]), want = ids[i + 1], t = traceAnswer(model, ids, i), at = (word) => t.shares.flatMap((_, j) => (ids[j] === word ? [j] : []));
+      const others = t.shares.map((_, j) => j).filter((j) => ids[j] !== want), top = others.reduce((a, b) => (t.shares[b] > t.shares[a] ? b : a)), swap = at(ids[ids.lastIndexOf(ask[rest]) + 1])[0];
+      for (const [k, from] of [["open", []], ["answer", at(want)], ["watched", [top]], ["other", [swap]]]) right[k] += bestWord(model.run(ids, null, from.map((f) => ({ at: i, from: f }))).p, model.V, i) === want;
+    }
+    return right;
+  };
+  return { place: count("place"), colour: count("colour") };
 }
 /** A run counts as passed with at least 59 of 60 right on both questions; for other numbers of stories, one miss is allowed. */
 export const passed = (score, stories) => score.place >= stories - 1 && score.colour >= stories - 1;

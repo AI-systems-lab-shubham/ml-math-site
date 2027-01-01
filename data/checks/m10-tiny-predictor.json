@@ -39,7 +39,7 @@
       "id": "look-and-answer",
       "slot": "reveal",
       "prompt": "The model answers “school”, the right word, and the shade shows that it looks most at “school”. Predict: does this prove that it answered “school” because it looked there?",
-      "reasoning": "No, it isn’t proof. The share says how much of a word’s value goes into the mix. It doesn’t say what the value holds, or what the last table makes of it. Other words are mixed in too, and the word before the gap adds its own vector. In our stories the words near the answer can also carry traces of the story, and in some runs the most-watched word isn’t the answer although the prediction is right. To find out, you’d have to change something: take the word away from the attention step, and see whether the answer changes."
+      "reasoning": "No, it isn’t proof. The share says how much of a word’s value goes into the mix. It doesn’t say what the value holds, or what the last table makes of it. Other words are mixed in too, and the word before the gap adds its own vector. In our stories the words near the answer can also carry traces of the story, and in some runs the most-watched word isn’t the answer although the prediction is right. To find out, you’d have to change something: take the word away from the attention step, and see whether the answer changes. We did that with our trained model. There, the right answers did depend on that look. But it took the test to show it, not the shade."
     },
     {
       "id": "fair-test",

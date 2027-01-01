@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { attentionModel, windowModel, zerosLike, countNumbers, rateAt, adamStep, plainStep, allFinite, trainer, scoreStories, bestWord, passed, traceAnswer, averageTopShare } from "../assets/js/predictor-math.mjs";
+import { attentionModel, windowModel, zerosLike, countNumbers, rateAt, adamStep, plainStep, allFinite, trainer, scoreStories, bestWord, passed, traceAnswer, averageTopShare, hidingTest } from "../assets/js/predictor-math.mjs";
 import { DEMO, PLACES_KEPT } from "../assets/js/predictor-setup.mjs";
 import { buildStories, fingerprint } from "../assets/js/story-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
@@ -114,6 +114,14 @@ test("the stored model's scores are far larger than an untrained one's, and its 
   const before = averageTopShare(raw, S.testIds, S.ask), after = averageTopShare(done, S.testIds, S.ask); assert.ok(before.place < 0.06 && before.colour < 0.06); assert.ok(after.place > 0.8 && after.colour > 0.9, JSON.stringify(after));
   const at = (m, q) => traceAnswer(m, S.testIds[0], S.testIds[0].lastIndexOf(S.ask[q])), top = (t) => t.shares[t.most];
   assert.ok(at(raw, "colour").scores.every((v) => Math.abs(v) < 1)); assert.ok(at(done, "colour").scores.some((v) => v > 20)); assert.ok(top(at(done, "colour")) > 0.9, "the worked example is a typical one"); assert.ok(top(at(done, "place")) < 0.8, "and the page names this one as the exception");
+});
+test("a hidden look gets the share 0, the rest still add up to 1, and no other position changes", () => {
+  const m = attentionModel(3, { V, places: 48 }), ids = S.testIds[0], at = 12, row = (o, i) => Array.from(o.shares.slice(i * 48, i * 48 + i + 1)), open = m.run(ids), before = ids.slice(1).map((_, i) => row(open, i)), o = m.run(ids, null, [{ at, from: 3 }]);
+  assert.equal(row(o, at)[3], 0); near(row(o, at).reduce((a, b) => a + b, 0), 1, 1e-12); before.forEach((r, i) => { if (i !== at) assert.deepEqual(row(o, i), r); });
+});
+test("the hiding test on the stored model: without the look at the answer word it only guesses, without another word nothing changes", () => {
+  const m = attentionModel(1, { V, places: PLACES_KEPT, ...DEMO.attention.model }); for (const [name, t] of Object.entries(stored.shown.tables.attention)) m.P[name].set(t);
+  assert.deepEqual(hidingTest(m, S.testIds, S.ask), { place: { open: 60, answer: 11, watched: 60, other: 60 }, colour: { open: 60, answer: 13, watched: 60, other: 60 } });
 });
 test("the stored results: 30 fresh starts that were not used to choose a setting, and what was tried before", () => {
   const [demo, window, whole] = stored.results, fresh = 30; assert.deepEqual(stored.results.map((r) => r.setting), ["demo", "window", "whole-story-plain"]);
