@@ -1239,7 +1239,7 @@
       "title": "Capstone: a tiny language model",
       "path": "modules/10-capstone/",
       "status": "built",
-      "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
+      "summary": "Neurons, backpropagation and attention, a tiny next-word predictor that you train yourself, and why models stack layers.",
       "minutes": 163,
       "prerequisites": [
         "m02",
@@ -1251,7 +1251,8 @@
       "outcomes": [
         "Work out how a number that feeds a small network changes its loss, along every path",
         "Explain how attention lets one word use another word that came much earlier",
-        "Train a tiny next-word predictor, and judge it fairly on stories it has never seen"
+        "Train a tiny next-word predictor, and judge it fairly on stories it has never seen",
+        "Explain why models stack layers, and name the parts of a decoder-only model in order"
       ],
       "concepts": [
         {

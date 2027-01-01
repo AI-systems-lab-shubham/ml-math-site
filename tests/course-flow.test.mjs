@@ -73,6 +73,20 @@ test("Continue: Surprise continues to Cross-entropy, which continues to the Modu
 test("Module 10 needs Modules 2, 4, 5, 6 and 7, and nothing from the modules set aside for later", () => {
   assert.deepEqual(course.modules.find((m) => m.id === "m10").prerequisites, ["m02", "m04", "m05", "m06", "m07"]);
 });
+test("Continue: each of the ten Module 10 concepts continues to the next one, and The full picture ends the course", () => {
+  const ids = ["m10-several-paths", "m10-network", "m10-network-backprop", "m10-p-minus-y", "m10-embeddings", "m10-inventing-attention", "m10-self-attention", "m10-tiny-predictor", "m10-why-stack-layers", "m10-full-picture"];
+  assert.deepEqual(course.modules.find((m) => m.id === "m10").concepts.map((c) => c.id), ids);
+  ids.slice(0, -1).forEach((id, i) => assert.equal(continueTarget(course, id).id, ids[i + 1]));
+  assert.equal(continueTarget(course, "m10-full-picture"), null);
+});
+test("the home page shows each built module's minutes, and they are the sum of its concepts", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const m of course.modules.filter((x) => x.status === "built")) {
+    assert.equal(m.minutes, m.concepts.reduce((sum, c) => sum + c.minutes, 0), m.id);
+    const card = home.split(`<a class="module-card" href="${m.path}">`)[1].split("</a>")[0];
+    assert.ok(card.includes(`>About ${m.minutes} min<`), `${m.id}: the card on the home page has another time`);
+  }
+});
 test("Continue: the last built concept of the course has no target, and every other built concept has one", () => {
   const ids = course.modules.filter((m) => m.status === "built").flatMap((m) => m.concepts).filter((c) => c.status === "built").map((c) => c.id);
   assert.equal(continueTarget(course, ids.at(-1)), null);

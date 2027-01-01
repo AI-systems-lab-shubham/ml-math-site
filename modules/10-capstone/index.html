@@ -8,7 +8,7 @@
   <meta name="site-root" content="../../">
   <meta name="module-id" content="m10">
   <title>Module 10: Capstone: a tiny language model - ML Math</title>
-  <meta name="description" content="Neurons, backpropagation, attention and a tiny next-token predictor.">
+  <meta name="description" content="Neurons, backpropagation and attention, a tiny next-word predictor that you train yourself, and why models stack layers.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,13 +77,14 @@
     <!-- chrome-breadcrumb:end -->
     <p class="eyebrow">Module 10</p>
     <h1>Capstone: a tiny language model</h1>
-    <p class="lede">Everything so far comes together here. You’ll follow one small network that has to finish a story, and see how it’s wrong, how its slopes put it right, and what it still can’t know. Everything in it is small enough to work out by hand.</p>
+    <p class="lede">Everything so far comes together here. You’ll follow one small network that has to finish a story, and see how it’s wrong, how its slopes put it right, and what it still can’t know. That part is small enough to work out by hand. Then you’ll train a tiny model on your own device, and find out what larger ones add to it.</p>
     <p class="overview-meta">About 163 min · 10 concepts</p>
     <h2>By the end of this module you’ll be able to…</h2>
     <ul class="overview-outcomes">
       <li>Work out how a number that feeds a small network changes its loss, along every path</li>
       <li>Explain how attention lets one word use another word that came much earlier</li>
       <li>Train a tiny next-word predictor, and judge it fairly on stories it has never seen</li>
+      <li>Explain why models stack layers, and name the parts of a decoder-only model in order</li>
     </ul>
     <p class="module-progress muted" data-module-progress aria-live="polite"></p>
     <p class="overview-action"><a class="button" href="several-paths/" data-overview-action>Start</a></p>

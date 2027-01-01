@@ -122,7 +122,7 @@
     <section data-stage="meaning">
       <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
       <p>Remember the look back from the gap to the place in the story? That was one attention step, and your tiny predictor had exactly one. Models that write whole pages are built around the same step. What else is in there, and where does it go?</p>
-      <p>Here’s where people stall: a diagram of such a model looks like a machine full of strange parts. Read it as a list instead, from the text so far to the next <span class="term" data-term="token">token</span>, and you’ll know nearly every line.</p>
+      <p>It’s easy to be put off at this point, because a diagram of such a model looks like a machine full of strange parts. Read it as a list instead, from the text so far to the next <span class="term" data-term="token">token</span>, and you’ll know nearly every line.</p>
       <ol>
         <li><strong>Look up.</strong> Each token becomes a list of numbers, its <span class="term" data-term="embedding">embedding</span>, with numbers for its place added.</li>
         <li><strong>Look back.</strong> In a masked <span class="term" data-term="self-attention">self-attention</span> step, each token fetches something from itself and the earlier ones.</li>
@@ -177,7 +177,7 @@
       <p>And when do you need less than the full stack?</p>
       <ul>
         <li><strong>When one look is enough.</strong> Our tiny predictor only needs the place that was named. Each extra block would bring its own weights and take its own time.</li>
-        <li><strong>When the whole text is there from the start.</strong> The mask is for writing on from left to right. If you only want to sort finished reviews into good and bad, nothing is given away when a word looks ahead. Then you can leave the mask out.</li>
+        <li><strong>When the whole text is there from the start.</strong> The mask is for writing on from left to right. If you only want to sort emails by topic, nothing is given away when a word looks ahead. Then you can leave the mask out.</li>
       </ul>
     </section>
 

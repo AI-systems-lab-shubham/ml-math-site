@@ -134,7 +134,7 @@ Not scheduled.
 - Logistic regression and classification (F, **outside MML**), decision trees (F, **outside MML**), k-means (C, **outside MML**)
 - *LLM:* a mixture of experts is a different mechanism; do not conflate it with a GMM.
 
-## [ ] Module 10: Capstone. **Outside MML**
+## [x] Module 10: Capstone. **Outside MML**
 _Core. Planned in `docs/CAPSTONE-PLAN.md` (ten lessons, their order, the live demo and its honesty rules), approved 2026-12-31._
 - Slopes over several paths (F): when a number reaches the loss by more than one route, add the contributions
 - A neuron and a small network, with activations (F)

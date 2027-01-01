@@ -157,7 +157,7 @@
         <li>The index of a book. You look up a word and get a page number. With the number you find the page, and there’s your answer.</li>
         <li>A dripping tap. Your neighbour tells you the name of a good plumber. With the name you find the number in your contacts.</li>
       </ul>
-      <p>In one respect these are poor pictures. The detective knows the question from the start. In the model, every place takes its first look before the question comes, whether anyone will need it or not.</p>
+      <p>These pictures break in one place. The detective knows the question from the start. In the model, every place takes its first look before the question comes, whether anyone will need it or not.</p>
       <p class="recognise"><strong>Recognition rule.</strong> If a question needs the answer to another question first, one look isn’t enough. Think of layers.</p>
       <div data-checks="spot"></div>
     </section>
@@ -167,7 +167,7 @@
       <p>Let’s follow <em>where is mary</em> through both layers by hand. I made these numbers up, and they’re small so that you can check them. The widget above uses a trained model, and its numbers look quite different.</p>
       <p>We keep nine words of the story, the names and the places: <em>john, office, mary, kitchen, mary, garden, daniel, office</em>, and the <em>mary</em> of the question. We start with layer 2 on its own, to see what goes wrong.</p>
       <div data-stepper="two-layers"></div>
-      <p>Did you notice that kitchen carries Mary’s name as well? She really was there. The name alone narrows it down to two places, and the sentence number decides between them.</p>
+      <p>Look at kitchen once more. It carries Mary’s name as well, because she really was there. The name alone narrows it down to two places, and the sentence number decides between them.</p>
       <div data-checks="predict"></div>
     </section>
 
@@ -216,7 +216,7 @@
         <li><strong>Do without it.</strong> Take the last place in the story. That works about half the time.</li>
         <li><strong>Make the layer wider.</strong> The key gets longer, but it’s still made from the same word and position.</li>
         <li><strong>Write the name in by hand.</strong> You could add the person to each place before the model starts. Then you’d need a new rule for every kind of text.</li>
-        <li><strong>Let attention write it in.</strong> Fetching something from an earlier word is just what an attention step does. So put one in front, and let training find out what’s worth fetching.</li>
+        <li><strong>Let attention write it in.</strong> Fetching something from an earlier word is exactly what an attention step does. So put one in front, and let training find out what’s worth fetching.</li>
       </ol>
       <p>The last one needs no new part, only the same step again with weights of its own. But does it matter who looks first?</p>
       <div data-checks="reveal"></div>
