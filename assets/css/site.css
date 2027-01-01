@@ -766,3 +766,9 @@ main:focus { outline: none; }
 .predictor-text li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
 .predictor-text mark { background: var(--accent-wash-strong); color: inherit; font-weight: 600; }
 #predictor-find { width: min(100%, 320px); }
+.predictor-story.is-quote { min-height: 0; margin: 0 0 var(--s4); padding-left: var(--s4); border-left: 3px solid var(--line-strong); line-height: 1.65; }
+/* The stack of the last card: the note keeps room for its longest text, so the readout below it stays where it is. */
+.stack-note { margin: var(--s4) 0 0; max-width: none; min-height: calc(2 * 1.65em); }
+.stack-where { margin: var(--s2) 0 0; }
+@container (max-width: 639.98px) { .stack-note { min-height: calc(3 * 1.65em); } }
+@container (max-width: 515.98px) { .stack-note { min-height: calc(6 * 1.65em); } .stack-where { min-height: calc(3 * 1.65em); } }

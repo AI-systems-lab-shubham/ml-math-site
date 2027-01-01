@@ -1,5 +1,6 @@
 // The registry of numeric-answer functions that data/checks/*.json may name. Each is a thin call into tested maths
 // (tests/decomposition-math.test.mjs, tests/calculus-math.test.mjs, tests/probability-math.test.mjs, tests/optimisation-math.test.mjs, tests/information-math.test.mjs, tests/network-math.test.mjs, tests/attention-math.test.mjs); tests/checks.test.mjs pins the value each one returns.
+import { stepsToDraw } from "./story-math.mjs";
 import {
   det2, trace, eigenvalues2, discriminant2, svd, rankFromSingular, storageTruncated, storageLoRA, storageFull,
   bestErrorFrobSq, bestErrorSpectral, powerViaEigen, traceOfProduct3, matMul, frobeniusSq, signedArea, unitSquareImage, shapeOf,
@@ -9,7 +10,7 @@ import { BAG, EVENTS, unionProbability, conditional, softmax } from "./probabili
 import { DATA, meanSquare, descentStep } from "./optimisation-math.mjs";
 import { surprise, averageSurprise } from "./information-math.mjs";
 import { NET, pathSlopes, neuron, runSquared, pMinusY, oneRight } from "./network-math.mjs";
-import { tableSize, scaledScore } from "./attention-math.mjs";
+import { tableSize, scaledScore, allowedScores } from "./attention-math.mjs";
 
 export const answers = {
   det2: (A) => det2(A),
@@ -56,4 +57,6 @@ export const answers = {
   slopeForScore: (p, right, i) => pMinusY(p, oneRight(p.length, right))[i],
   scaledScore: (q, k) => scaledScore(q, k),
   embeddingEntries: (words, width) => tableSize(words, width),
+  allowedScores: (n) => allowedScores(n),
+  stepsToDraw: (stories, batch) => stepsToDraw(stories, batch),
 };

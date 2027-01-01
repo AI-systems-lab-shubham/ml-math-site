@@ -130,7 +130,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **Self-attention in full** (m10-self-attention). Mode B. Basis: judgement (the pieces of the last card written as matrices; no study was opened). Open with: what if every word looks back at once? Then a recall of Inventing attention, Matrix multiplication and Transpose. Trip-up: (find in reader test); the text names one on judgement, setting shares to 0 after the softmax. Don’t lean on: a story for the rows other than “from”.
 
+**A tiny next-word predictor** (m10-tiny-predictor). Mode B. Basis: judgement (the parts of this module running at once; no study was opened). Open with: could a small model find such numbers by itself? Then a recall of Self-attention, Softmax with cross-entropy and Gradient descent. Trip-up: (find in reader test); the text names one on judgement, taking a loss that levels off above 0 for a model that has stopped learning. Don’t lean on: “understanding”, or the shade as the reason for an answer.
+
 ## Count
-12 A, 26 AB, 13 B = 51 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network, Self-attention in full.
+12 A, 26 AB, 14 B = 52 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network, Self-attention in full, A tiny next-word predictor.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

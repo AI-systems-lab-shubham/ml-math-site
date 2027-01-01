@@ -1,0 +1,51 @@
+{
+  "concept": "m10-tiny-predictor",
+  "items": [
+    {
+      "id": "batches",
+      "slot": "predict",
+      "prompt": "There are 400 training stories, and every step uses a batch of 16. After how many steps have as many stories been drawn as there are in the training data?",
+      "answer": {
+        "fn": "stepsToDraw",
+        "args": [
+          400,
+          16
+        ]
+      },
+      "hint": "Each step draws 16 stories. How often does 16 go into 400?",
+      "explain": "400 ÷ 16 = {answer}. The stories are drawn at random, so by then some have come up twice and others not at all. Our runs take 1,200 steps, so on average each story comes up 48 times."
+    },
+    {
+      "id": "practice-sheet",
+      "slot": "spot",
+      "prompt": "A pupil works through a sheet of 30 practice questions until all the answers are right. The test at school has the same 30 questions, and the pupil gets full marks. The teacher wants to know whether the pupil can solve new questions of this kind. What’s missing?",
+      "choices": [
+        {
+          "text": "Held-out questions, which the pupil hasn’t practised on",
+          "why": "Full marks on practised questions can come from memory. Only new questions of the same kind show whether the method was learned.",
+          "correct": true
+        },
+        {
+          "text": "A smaller batch, with fewer of the questions at a time",
+          "why": "That changes how the practising goes. It doesn’t tell the teacher what the pupil can do with new questions."
+        },
+        {
+          "text": "A new random start, so that the pupil begins from scratch",
+          "why": "Starting again might change how well the pupil learns. The test would still have the practised questions in it."
+        }
+      ]
+    },
+    {
+      "id": "look-and-answer",
+      "slot": "reveal",
+      "prompt": "The model answers “school”, the right word, and the shade shows that it looks most at “school”. Predict: does this prove that it answered “school” because it looked there?",
+      "reasoning": "No, it isn’t proof. The share says how much of a word’s value goes into the mix. It doesn’t say what the value holds, or what the last table makes of it. Other words are mixed in too, and the word before the gap adds its own vector. In our stories the words near the answer can also carry traces of the story, and in some runs the most-watched word isn’t the answer although the prediction is right. To find out, you’d have to change something: take the word away from the attention step, and see whether the answer changes."
+    },
+    {
+      "id": "fair-test",
+      "slot": "explain",
+      "prompt": "In your own words: why do we count right answers on stories that were kept out of training, and why does the loss still not reach 0 there?",
+      "model": "On the training stories a model could do well by learning them by heart. Stories it has never seen show whether it learned the pattern: look back and find the place. The loss doesn’t reach 0 because parts of every story can’t be known in advance, such as the name it opens with. The best a model can do there is to spread its chances fairly, and that still costs some surprise."
+    }
+  ]
+}

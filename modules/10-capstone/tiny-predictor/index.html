@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-tiny-predictor">
+  <title>A tiny next-word predictor - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="Train two small models in your browser, with and without attention, and test them on stories they have never seen.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
+        <li><a href="../p-minus-y/">Softmax with cross-entropy</a></li>
+        <li><a href="../embeddings/">Embeddings and word order</a></li>
+        <li><a href="../inventing-attention/">Inventing attention</a></li>
+        <li><a href="../self-attention/">Self-attention in full</a></li>
+        <li><a href="./" aria-current="page">A tiny next-word predictor</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">A tiny next-word predictor</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-tiny-predictor" data-size="full">
+    <header>
+      <p class="eyebrow">Concept 8 of 9 in this module</p>
+      <h1>A tiny next-word predictor</h1>
+      <p class="muted">Two small models learn from 400 stories, and only one of them can look back.</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 24 min</span>
+        <span>Before this: <a href="../self-attention/">Self-attention in full</a>, <a href="../p-minus-y/">Softmax with cross-entropy</a>, <a href="../../06-optimisation/learning-rate/">Learning rate</a>, <a href="../../07-information-theory/cross-entropy/">Cross-entropy</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Read two loss curves as they fall</li>
+          <li>Compare two models on stories that neither has seen</li>
+          <li>Trace one real prediction down to its numbers</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>So far I chose the numbers so that the story came out right. Could a small model find such numbers by itself, from examples alone?</p>
+      <p>You already have all the parts. <a href="../self-attention/">Self-attention</a> lets a word look back and fetch something. <a href="../p-minus-y/">Softmax with cross-entropy</a> turns the scores into a loss, and gives the slope p − y for each score. <a href="../../06-optimisation/gradient-descent/">Gradient descent</a> moves every weight a small step against its slope. Now let them all run together, over and over, on a computer.</p>
+      <p>Here’s the job. The model reads a very short story and has to predict each next word: <em>tom came back from …</em> The place was named once, many words earlier. Four things make up the training:</p>
+      <ol>
+        <li><strong>The stories.</strong> There are 400 of them for training, all built from a few sentence patterns. They’re the <span class="term" data-term="training-data">training data</span>.</li>
+        <li><strong>A <span class="term" data-term="random-start">random start</span>.</strong> Every weight begins as a small random number, so the first guesses are nonsense.</li>
+        <li><strong>A <span class="term" data-term="batch">batch</span>.</strong> For each step we draw 16 stories at random, average the slopes over all their words, and take one step of <span class="term" data-term="gradient-descent">gradient descent</span>. Using all 400 every time would give a more exact slope, but each step would take much longer.</li>
+        <li><strong>The test.</strong> Another 60 stories never take part in the training. They’re <span class="term" data-term="held-out-data">held-out data</span>. No training story has the same name, place, colour and thing together as one of them, so knowing the training stories by heart doesn’t help.</li>
+      </ol>
+      <p>And to see what <span class="term" data-term="attention">attention</span> is good for, we train two models side by side. One has a single attention step, as in the last card, and can look back at every word. The other has no attention. It has a layer of <span class="term" data-term="neuron">neurons</span> instead, and it only sees the last 3 words. The answer always lies further back than that.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Nothing below starts until you press a button. Press <strong>Train both</strong> and watch the two lines. They show the average <span class="term" data-term="surprise">surprise</span> per word, which is the <span class="term" data-term="cross-entropy">cross-entropy</span> loss in <span class="term" data-term="bit">bits</span>. When the training ends, the table counts the right answers on the 60 held-out stories.</p>
+      <p>Before you press: which of the two lines will stay higher, and will either of them reach 0?</p>
+      <div data-widget="predictor">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Train both models</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A line chart. Training steps run across, from 0 to the end of training. The average surprise per word, in bits, runs up from 0 to 2; lower is better. A dashed navy line shows the model without attention and a solid burgundy line shows the model with attention. Both lines come in from above the chart after a few steps. The lines grow while the models train. The score, the state of the training and the time left are written below.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+      <p>A run can end in three ways, and the page tells you which it was. It learns the task, it gets stuck, or its numbers run away. On our test machine, <span data-calc="tpPassed">30</span> of <span data-calc="tpFresh">30</span> new random starts learned it, which means at most one wrong answer out of 60 on each question. Those starts were kept aside while we chose the step size. That’s no promise for your run, though. Computers can round differently in the last digit, and over many steps such tiny differences can grow. So the same start can work on one device and fail on another.</p>
+      <p>Now try the models on a story that neither has seen. The shade behind a word shows its share: how much the attention model looks at it from the gap.</p>
+      <div data-widget="predictor-story">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">What comes next?</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">A bar chart with five words that could fill the gap in the story, one below the other. Each word has two bars: a navy outlined bar for the chance given by the model without attention, and a filled burgundy bar for the model with attention. The chance is written beside each bar, and the right word has a tick. The story and its gap stand below the chart, and behind each word is a shade that shows how much attention looks at it.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+      <p>The model learned from nothing but these stories:</p>
+      <details class="predictor-under"><summary>The training text</summary><div data-predictor-text></div></details>
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Learning from examples, and then being tested on new ones, isn’t special to machines.</p>
+      <ul>
+        <li>A driving lesson. You practise on some streets, and the examiner picks others.</li>
+        <li>A recipe you’ve cooked ten times. Whether you understood it shows when one ingredient is missing.</li>
+        <li>A child who learns “walked, talked, played” and then says “goed”. The rule was learned, and then used on a word where it doesn’t hold.</li>
+      </ul>
+      <p>The comparison goes only so far. A learner driver knows why they stop at a red light. Our model has only ever lowered one number.</p>
+      <p class="recognise"><strong>Recognition rule.</strong> If someone reports how well a model does, ask: on which examples? If it had seen them during training, the number says little about new ones.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s follow one real prediction, from the trained model that the button shows. The story is the first held-out one, and this time the gap asks for the colour: <em><span data-calc="tpStory">tom went to school with a blue cup. nobody was in a hurry. tom came back from school. the cup looked</span> …</em> Every number comes from the model’s own weights. Each word has 32 numbers here, so I’ll show the first four and let the computer add up the rest.</p>
+      <div data-stepper="tiny-predictor"></div>
+      <p>Look at the score before the division. In our hand-made example the largest score was 4. Here it’s <span data-calc="tpScore">55.93</span>. Dividing by √32 ≈ <span data-calc="tpRoot">5.66</span> still leaves <span data-calc="tpScaled">9.89</span>, far ahead of the rest, and the share is <span data-calc="tpShare">0.991</span>. That’s typical: over the 60 stories, the largest share is <span data-calc="tpTopColour">0.97</span> on average for the colours and <span data-calc="tpTopPlace">0.89</span> for the places. (It isn’t so clear every time. In this same story, the place gets only <span data-calc="tpOther">0.566</span>.)</p>
+      <p>Why doesn’t the division prevent such large shares? Because √d is one fixed number, and the weights that make the queries and keys aren’t. Training can make them as large as it likes. If the loss falls when the share gets closer to 1, the scores keep growing. The division mainly helps early in training, before the model has learned anything: it keeps random scores from giving extreme shares, which would leave the slopes almost flat. Our model gets a second help at that point. Its query table starts with extra small numbers, so the first shares are nearly equal.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <p><strong>Why doesn’t the loss go to 0?</strong> Here’s where people trip: a loss that levels off looks like a model that has stopped learning. But look at how a story opens. The first word is a name, and there are 6 names, each as likely as the others. Nothing comes before it, so no model can know which one it will be. The fairest guess gives each name a chance of one sixth, and that costs log₂ 6 ≈ <span data-calc="tpName">2.58</span> bits every time. The place, the colour, the thing and the sentences in the middle can’t be known in advance either, when they appear for the first time.</p>
+      <p>We made the patterns ourselves, so we can work out the lowest average that a model can reach by knowing them. A story holds <span data-calc="tpFloorBits">14.7</span> bits of real surprise, spread over <span data-calc="tpFloorWords">28.4</span> words on average. That makes <strong><span data-calc="tpFloor">0.52</span> bits per word</strong>. Our trained model has <span data-calc="tpBits">0.58</span> on the held-out stories, so there’s little left to gain. The model without attention has <span data-calc="tpBitsWindow">0.88</span>. The gap between the two is what looking back is worth here.</p>
+      <p><strong>Could a model go below that?</strong> On the training stories, yes: by learning them by heart. That’s <span class="term" data-term="overfitting">overfitting</span>. The model fits details that belong to its examples and not to the patterns behind them. Its loss on the training stories keeps falling, while on new ones it gets worse. This is why we count the right answers on held-out stories only.</p>
+      <p><strong>Is attention the only way?</strong> No. We also trained a model without attention that sees the whole story at once. Over 10 random starts it got <span data-calc="tpWholePlace">71%</span> of the places and <span data-calc="tpWholeColour">77%</span> of the colours right on average. That’s far better than guessing, and other ways of training can bring it further. But it has <span data-calc="tpWholeNumbers">22,045</span> weights and biases, against <span data-calc="tpNumbers">7,793</span> with attention. And it can’t take in a story longer than the ones it was built for.</p>
+      <p><strong>What goes wrong in a bad run?</strong> Two different things. In a stuck run the loss settles too high: the model finds one of the two answers, say, and never learns to look for the other. In a run that breaks off, the steps were too large. The model overshoots, the slopes grow, and the next step is larger still, as you saw in <a href="../../06-optimisation/learning-rate/">Learning rate</a>. A new random start often helps with both.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-design">◆ Design choice</span> the step size, the batch and the size of the model</p>
+      <p>Attention itself you’ve already invented. What’s left is a list of settings that no formula gives you. How do you choose a step size without fooling yourself?</p>
+      <ol>
+        <li><strong>Try a few.</strong> We trained the attention model from 30 random starts with each of <span data-calc="tpTried">3</span> settings.</li>
+        <li><strong>Keep the simplest that works.</strong> That was a step size of <span data-calc="tpRate">3</span> from the first step to the last. The model without attention got its own trial, and <span data-calc="tpRateWindow">0.3</span> suited it best.</li>
+        <li><strong>Now test the choice on something new.</strong> The best of several settings was partly lucky on those 30 starts. So we ran 30 fresh ones, once. The count above comes from them.</li>
+      </ol>
+      <p>That’s the same idea as the held-out stories, one level up. Whatever you used to make a choice can’t also be the fair test of it.</p>
+      <p>One more thing to be careful with. The shade in the demo is tempting: it seems to show why the model answered as it did.</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>Our model is a small demo, not a transformer. It has one attention step and nothing after it, it knows <span data-calc="tpWords">48</span> words, and it learned from 400 stories. But the goal is the one that published language models have been trained for: make the log-probability of the token that really came next as large as possible (Radford et al., 2018, Equation 1).</p>
+      <p>Large models usually don’t use <span class="term" data-term="gradient-descent">plain gradient descent</span> as it is, but a refinement of it. A well-known one is <span class="term" data-term="adam">Adam</span>, which the original Transformer was trained with (Vaswani et al., 2017, section 5.3).</p>
+      <p>What does carry over is the caution. A loss has a floor that nobody knows for real text, since nobody has the patterns it was made from. And a model is judged on text that was kept out of its training.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our stories come from a handful of patterns, and our tokens are whole words. Real training text is far more varied, and it isn’t free of repeats, so keeping the test text apart from it takes real work.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>60-second explanation</h3>
+      <p>“We take a model full of random numbers and show it 16 little stories. At every word it guesses the next one. We measure how surprised it was, work out the slope for every weight, and move each weight a small step. Then we do it again with 16 other stories, more than a thousand times. One model can look back over the whole story, and one sees only the last three words. When the story says ‘tom came back from’, the first one has learned to look for the place. The second can only guess. And we check that on stories that neither has ever seen.”</p>
+      <h3>Everyday analogy</h3>
+      <p>Practice questions and an exam. The practice questions teach you, and the exam has new ones, so it shows whether you learned the method or the answers. <em>Where it breaks down:</em> a pupil can say what they understood. Here there’s only the count of right answers.</p>
+      <h3>Whiteboard sequence</h3>
+      <ol><li>Write “tom went to school with a blue cup … tom came back from ___”.</li><li>Put a bracket around the last three words: that’s all the first model sees.</li><li>Draw an arrow from the gap back to “school”: that’s what the second model can do.</li><li>Draw two falling loss curves, one levelling off above the other.</li><li>Draw a dashed line below both and write “the name can’t be known” beside it.</li></ol>
+      <h3>Questions learners ask</h3>
+      <p><strong>Did the model understand the story?</strong> It learned which earlier word to copy from. Give it a sentence outside its patterns and it has nothing to go on.</p>
+      <p><strong>Why do my numbers differ from my neighbour’s?</strong> The random start with the same number is the same for both of you, but devices can round differently, and the runs drift apart.</p>
+      <p><strong>Why not train until the loss stops falling altogether?</strong> You can. With few stories and many weights, the last bit of falling is often overfitting, so watch the held-out stories.</p>
+      <h3>Common misconception</h3>
+      <p>“A loss that stays above 0 means that the model is bad.” Part of the text can’t be known in advance, and every model pays for that part. Compare the loss with what’s possible, or with another model on the same text.</p>
+    </details>
+    <footer>Further reading: MML Ch 7.1 (gradient descent, with batches in 7.1.3) and Ch 8.2 (testing on examples that were kept out).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

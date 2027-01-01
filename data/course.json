@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 112,
+      "minutes": 136,
       "prerequisites": [
         "m02",
         "m04",
@@ -1438,8 +1438,8 @@
           "anchor": "concept-tiny-predictor",
           "path": "modules/10-capstone/tiny-predictor/",
           "size": "full",
-          "minutes": 20,
-          "status": "planned",
+          "minutes": 24,
+          "status": "built",
           "voice": "B",
           "objectives": [
             "Read two loss curves as they fall",
@@ -1448,6 +1448,7 @@
           ],
           "takeaways": [
             "Judge a model on examples that were kept out of its training.",
+            "Part of a text can’t be known in advance, so the best possible loss is above 0.",
             "Training starts from random numbers, and some starts get stuck.",
             "The word a model looks at most is not always the reason for its answer."
           ],

@@ -49,5 +49,6 @@
   "m10-p-minus-y": {"predict": ["third-right"], "spot": ["spot-m10-p-minus-y-tea-milk-jam"]},
   "m10-embeddings": {"predict": ["table-size"], "spot": ["spot-m10-embeddings-coat-check"]},
   "m10-inventing-attention": {"predict": ["first-share"], "spot": ["spot-m10-inventing-attention-library"]},
-  "m10-self-attention": {"predict": ["four-numbers"], "spot": ["spot-m10-self-attention-meeting"]}
+  "m10-self-attention": {"predict": ["four-numbers"], "spot": ["spot-m10-self-attention-meeting"]},
+  "m10-tiny-predictor": {"predict": ["batches"], "spot": ["spot-m10-tiny-predictor-practice-sheet"]}
 }

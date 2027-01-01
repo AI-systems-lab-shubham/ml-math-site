@@ -1,6 +1,7 @@
 // Trains both models of the tiny predictor away from the page, so that the page stays responsive. It starts only when told to.
 // In:  { type: "start", seed, patterns } | { type: "pause" } | { type: "resume" }
 // Out: { type: "pace", seconds } once, after the first steps; { type: "update", step, loss: [window, attention], tables, score } about ten times a second (score only now and then);
+//      { type: "away", step } when a loss or a weight is no longer finite: the run is over, and the last update stays the last;
 //      { type: "done", step, tables, score }. A score is { window, attention }, counted on the stories kept out of training.
 import { attentionModel, windowModel, trainer, scoreStories } from "./predictor-math.mjs";
 import { buildStories } from "./story-math.mjs";
@@ -22,7 +23,9 @@ function work(mine) {
   const from = performance.now(), sum = [0, 0]; let n = 0;
   while (run.step < STEPS && performance.now() - from < EVERY) {
     const t = performance.now();
-    run.steps.forEach((take, i) => { sum[i] += take(); }); n++; run.step++; run.spent += performance.now() - t;
+    run.steps.forEach((take, i) => { sum[i] += take(); });
+    if (sum.some(Number.isNaN)) { going = false; postMessage({ type: "away", step: run.step + 1 }); return; }
+    n++; run.step++; run.spent += performance.now() - t;
     if (run.step === TIMED) postMessage({ type: "pace", seconds: (run.spent / TIMED) * STEPS / 1000 });
   }
   const loss = sum.map((s) => s / n);

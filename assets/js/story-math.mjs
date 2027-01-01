@@ -65,3 +65,20 @@ export function fingerprint(p) {
   for (const c of JSON.stringify(data)) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
   return h.toString(16).padStart(8, "0");
 }
+
+/**
+ * The lowest average loss per word that a model can reach by knowing the patterns, in bits.
+ * A model that knows them gives every story its true chance: 1 of all the combinations, one of the possible numbers of middle sentences, one of the middle sentences each time,
+ * and one of two orders at the end. Its surprises over the words of a story add up to −log₂ of that chance, and no other model has a lower average (Module 7: cross-entropy is never below entropy).
+ * It knows the patterns, not which combinations were held back, and not the 400 stories themselves: a model that learned those by heart could go lower on them.
+ */
+export function lowestLoss(p) {
+  const combos = p.names.length * p.places.length * p.colours.length * p.things.length, [low, high] = p.middleCount, counts = high - low + 1, n = (t) => words(t).length;
+  const middles = (low + high) / 2, choices = { combination: Math.log2(combos), middle: Math.log2(counts) + middles * Math.log2(p.middle.length), order: 1 };
+  const bits = choices.combination + choices.middle + choices.order, length = n(p.first) + middles * (p.middle.reduce((s, t) => s + n(t), 0) / p.middle.length) + p.last.reduce((s, t) => s + n(t), 0);
+  return { bits, words: length, perWord: bits / length, choices };
+}
+/** How many steps it takes to draw as many stories as there are. */
+export const stepsToDraw = (stories, batch) => stories / batch;
+/** The surprise of one word that is picked evenly from a list, in bits: what every model pays for the name that opens a story. */
+export const evenPick = (list) => Math.log2(list.length);

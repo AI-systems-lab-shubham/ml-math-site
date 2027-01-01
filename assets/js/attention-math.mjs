@@ -93,3 +93,5 @@ export function selfAttention(X, { mask = true, tables = ROW_TABLES } = {}) {
 }
 /** What the unchanged small network says about one word's result. */
 export const chancesFor = (out) => softmax(networkForward(NET, out).s);
+/** How many scores a causal mask leaves in the table of n words: the first word has 1, the second 2, and so on. */
+export const allowedScores = (n) => Array.from({ length: n }, (_, i) => i + 1).reduce((a, b) => a + b, 0);

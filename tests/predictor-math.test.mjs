@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { attentionModel, windowModel, zerosLike, countNumbers, rateAt, adamStep, trainer, scoreStories, bestWord, passed } from "../assets/js/predictor-math.mjs";
+import { attentionModel, windowModel, zerosLike, countNumbers, rateAt, adamStep, plainStep, allFinite, trainer, scoreStories, bestWord, passed, traceAnswer, averageTopShare } from "../assets/js/predictor-math.mjs";
 import { DEMO, PLACES_KEPT } from "../assets/js/predictor-setup.mjs";
 import { buildStories, fingerprint } from "../assets/js/story-math.mjs";
 import { seededRandom } from "../assets/js/analytic-math.mjs";
@@ -31,7 +31,7 @@ for (const kind of ["attention", "window"]) {
   test(`${kind}: and after 50 training steps`, () => {
     const texts = Array.from({ length: 12 }, (_, i) => randomText(500 + i));
     let m, seed = 6, ids;
-    do { m = small[kind](seed++); const step = trainer(m, texts, { seed, batch: 4, rate: 0.02, steps: 50 }); for (let i = 0; i < 50; i++) step(); ids = texts.find((t) => kind === "attention" || m.run(t).corner > 1e-3); } while (!ids);
+    do { m = small[kind](seed++); const step = trainer(m, texts, { seed, batch: 4, rate: 0.5, steps: 50 }); for (let i = 0; i < 50; i++) step(); ids = texts.find((t) => kind === "attention" || m.run(t).corner > 1e-3); } while (!ids);
     for (const [name, e] of Object.entries(worst(m, ids))) assert.ok(e < 1e-5, `${name}: ${e}`);
   });
   test(`${kind}: a gradient that is 1% wrong is caught, in each table`, () => {
@@ -74,12 +74,27 @@ test("Adam's second step on slopes 2 and then 1, worked out by hand", () => {
 });
 test("100 training steps on the real stories bring the loss down, for all three models", () => {
   for (const m of [attentionModel(1, { V, places: 48 }), windowModel(1, { V }), windowModel(1, { V, sees: 33, hidden: 48 })]) {
-    const step = trainer(m, S.trainingIds, { seed: 1, rate: 0.02, steps: 100 }), first = step(); let last = 0; for (let i = 1; i < 100; i++) { const l = step(); if (i >= 90) last += l / 10; } assert.ok(first > 4 && last < 2.5, `${first} to ${last}`);
+    const step = trainer(m, S.trainingIds, { seed: 1, rate: 1, steps: 100 }), first = step(); let last = 0; for (let i = 1; i < 100; i++) { const l = step(); if (i >= 90) last += l / 10; } assert.ok(first > 4 && last < 2.5, `${first} to ${last}`);
   }
+});
+test("one prediction taken apart: each part follows from the one before", () => {
+  const m = attentionModel(4, { V, places: 48, d: 8 }), ids = S.testIds[0], i = ids.lastIndexOf(S.ask.place), t = traceAnswer(m, ids, i), dot = (a, b) => a.reduce((s, v, k) => s + v * b[k], 0), sum = (l) => l.reduce((a, b) => a + b, 0);
+  near(dot(t.query, t.key), t.scores[t.most], 1e-12); near(t.scaled[t.most], t.scores[t.most] / Math.sqrt(8), 1e-12); assert.equal(t.shares.length, i + 1); assert.equal(t.shares[t.most], Math.max(...t.shares));
+  const e = t.scaled.map(Math.exp); t.shares.forEach((v, j) => near(v, e[j] / sum(e), 1e-12)); t.h.forEach((v, a) => near(v, t.x[a] + t.mix[a], 1e-12));
+  const f = t.wordScores.map(Math.exp); t.p.forEach((v, w) => near(v, f[w] / sum(f), 1e-12)); assert.equal(t.right, ids[i + 1]); near(t.bits, -Math.log2(t.p[t.right]), 1e-12); near(t.gap, t.p[t.right] - 1, 1e-12);
 });
 test("scoring counts right answers, and one miss is allowed", () => {
   const s = scoreStories(attentionModel(1, { V, places: 48 }), S.testIds, S.ask); assert.ok(s.place <= 60 && s.colour <= 60 && s.bits > 4 && s.watched.place >= 0);
   assert.equal(bestWord(Float64Array.from([0.9, 0.05, 0.03, 0.02]), 4, 0), 1); assert.ok(passed({ place: 59, colour: 60 }, 60)); assert.ok(!passed({ place: 60, colour: 58 }, 60));
+});
+
+test("a plain step moves each weight against its slope, by the step size times the slope", () => { const P = { a: Float64Array.from([1, 2]) }; plainStep(P, { a: [4, -1] }, 0.5); assert.deepEqual([...P.a], [-1, 2.5]); });
+test("steps that are far too large: the run stops with NaN before or as soon as a number is not finite, and takes no further step", () => {
+  for (const m of [attentionModel(1, { V, places: 48, d: 8 }), windowModel(1, { V })]) {
+    const step = trainer(m, S.trainingIds, { seed: 1, rate: 1e6, steps: 200 }); let at = 0, last = 0;
+    for (let i = 1; i <= 200 && !at; i++) { const l = step(); if (Number.isNaN(l)) at = i; else { assert.ok(Number.isFinite(l) && allFinite(m.P), "every step before it was sound"); last = l; } }
+    assert.ok(at > 1, `${m.kind} never ran away`); assert.ok(Number.isFinite(last)); const was = JSON.stringify([...m.P.out]); assert.ok(Number.isNaN(step())); assert.equal(JSON.stringify([...m.P.out]), was);
+  }
 });
 
 /* ---------- the stored models: scored again, never trained again ---------- */
@@ -94,7 +109,17 @@ test("the stored models give the stored scores, and the one with attention passe
   }
   assert.ok(passed(stored.shown.score.attention, S.testIds.length));
 });
-test("the stored results: 30 fresh starts that were not used to choose the setting, and 10 for each comparison", () => {
-  const [demo, ...others] = stored.results; assert.equal(demo.setting, "demo"); assert.deepEqual(demo.starts, [31, 60]); assert.equal(demo.steps, DEMO.attention.training.steps);
-  for (const r of others) assert.deepEqual(r.starts, [1, 10], r.setting);
+test("the stored model's scores are far larger than an untrained one's, and its largest share is usually, not always, close to 1", () => {
+  const model = () => attentionModel(stored.shown.start, { V, places: PLACES_KEPT, ...DEMO.attention.model }), raw = model(), done = model(); for (const [name, t] of Object.entries(stored.shown.tables.attention)) done.P[name].set(t);
+  const before = averageTopShare(raw, S.testIds, S.ask), after = averageTopShare(done, S.testIds, S.ask); assert.ok(before.place < 0.06 && before.colour < 0.06); assert.ok(after.place > 0.8 && after.colour > 0.9, JSON.stringify(after));
+  const at = (m, q) => traceAnswer(m, S.testIds[0], S.testIds[0].lastIndexOf(S.ask[q])), top = (t) => t.shares[t.most];
+  assert.ok(at(raw, "colour").scores.every((v) => Math.abs(v) < 1)); assert.ok(at(done, "colour").scores.some((v) => v > 20)); assert.ok(top(at(done, "colour")) > 0.9, "the worked example is a typical one"); assert.ok(top(at(done, "place")) < 0.8, "and the page names this one as the exception");
+});
+test("the stored results: 30 fresh starts that were not used to choose a setting, and what was tried before", () => {
+  const [demo, window, whole] = stored.results, fresh = 30; assert.deepEqual(stored.results.map((r) => r.setting), ["demo", "window", "whole-story-plain"]);
+  for (const [r, k] of [[demo, "attention"], [window, "window"]]) { assert.deepEqual(r.starts, [61, 90]); assert.equal(r.steps, DEMO[k].training.steps); assert.equal(r.rate, DEMO[k].training.rate); }
+  assert.ok(demo.passed >= 27 && demo.passed <= fresh, "plain gradient descent was kept because at least 27 of 30 fresh starts passed"); assert.deepEqual(whole.starts, [11, 20]);
+  for (const [k, list] of Object.entries(stored.tried)) { assert.ok(list.length <= 4, k); for (const r of list) assert.ok(r.starts[1] <= 30); }
+  assert.ok(stored.tried.attention.some((r) => r.rate === demo.rate && !r.fallFrom)); assert.ok(stored.tried.window.some((r) => r.rate === window.rate)); assert.ok(stored.tried.wholeStory.some((r) => r.rate === whole.rate));
+  const best = (list, key) => list.reduce((a, b) => (key(b) > key(a) ? b : a)); assert.equal(best(stored.tried.window, (r) => -r.bits).rate, window.rate); assert.equal(best(stored.tried.wholeStory, (r) => r.place + r.colour).rate, whole.rate);
 });

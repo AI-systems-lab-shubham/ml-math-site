@@ -397,3 +397,16 @@
 @container (min-width: 490px) { [data-widget="share-table"] .widget-reserve { min-height: 558px; } }
 @container (min-width: 512px) { [data-widget="share-table"] .widget-reserve { min-height: 549px; } }
 @container (min-width: 536px) { [data-widget="share-table"] .widget-reserve { min-height: 541px; } }
+[data-widget="predictor"] .widget-reserve { min-height: 814px; }
+@container (min-width: 255px) { [data-widget="predictor"] .widget-reserve { min-height: 738px; } }
+@container (min-width: 264px) { [data-widget="predictor"] .widget-reserve { min-height: 714px; } }
+@container (min-width: 302px) { [data-widget="predictor"] .widget-reserve { min-height: 690px; } }
+@container (min-width: 308px) { [data-widget="predictor"] .widget-reserve { min-height: 667px; } }
+@container (min-width: 356px) { [data-widget="predictor"] .widget-reserve { min-height: 644px; } }
+@container (min-width: 453px) { [data-widget="predictor"] .widget-reserve { min-height: 592px; } }
+@container (min-width: 516px) { [data-widget="predictor"] .widget-reserve { min-height: 503px; } }
+[data-widget="predictor-story"] .widget-reserve { min-height: 832px; }
+@container (min-width: 273px) { [data-widget="predictor-story"] .widget-reserve { min-height: 808px; } }
+@container (min-width: 282px) { [data-widget="predictor-story"] .widget-reserve { min-height: 781px; } }
+@container (min-width: 490px) { [data-widget="predictor-story"] .widget-reserve { min-height: 691px; } }
+@container (min-width: 516px) { [data-widget="predictor-story"] .widget-reserve { min-height: 583px; } }

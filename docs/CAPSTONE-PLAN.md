@@ -177,7 +177,8 @@ Order as requested. I found no better one: 1 is needed for 4, and 5 for 6. All v
 - **Objectives:** read two falling loss curves; compare models on stories they never saw; trace one real prediction down to its numbers.
 - **Worked:** one real query from the stored trained model, with every number from its file.
 - **Widget:** the demo, section 5.
-- **Adam, briefly:** it keeps a running average of each weight's slopes and of their squares, and sizes each weight's step from the two. In the trial, plain gradient descent at rate 1 averaged 87% and 60% over 4 starts (**to repeat over 10**). The claim is limited to this model, these steps and the rates we tried.
+- **Plain gradient descent only** (decided 2026-12-31, section 6b). One or two sentences say that large models usually use a refinement of it such as Adam. It is not taught.
+- **Also explained:** why the loss levels off well above 0, with the exact lowest value (0.518 bits per word, `lowestLoss` in `story-math.mjs`); why the trained scores are so large that the share is almost 1 even after dividing by √d; that the pass rate comes from our test machine.
 - **Also here:** batches, random starts, held-out stories, and overfitting in one paragraph.
 - **Predict:** batches of 16 from 400 stories: steps to draw 400 stories (**25**). **Spot:** marking a pupil on the practice questions. **Reveal:** why a right answer does not prove the highlighted word was used.
 - **Needs:** all earlier lessons here, Learning rate, Cross-entropy.
@@ -232,13 +233,14 @@ Order as requested. I found no better one: 1 is needed for 4, and 5 for 6. All v
 4. Look underneath: the story's words as buttons, then query, keys, scores, shares and values. Values have 24 entries, so show the first 4 and open the rest on request.
 5. The training text, with search.
 
-**At 390.** The same order in one column. "With" and "without" become one switch above a single story, and both scores stay visible. The look-underneath table becomes one row per word (word, score, share), which opens to show its key and value. Search shows 25 results at a time. Nothing scrolls sideways.
+**At 390.** The same order in one column. "With" and "without" become one switch above a single story, and both scores stay visible. The look-underneath table becomes one row per word (word, score, share), which opens to show its key and value. Search shows 20 results at a time (25 would give away the Predict answer). Nothing scrolls sideways.
 
 **Links.** Each number's label links back to its lesson: query, key and score to 6; shares to Softmax; mix to 7; loss to Cross-entropy; p − y to 4.
 
 **When training ends**, the page checks the score on the unseen stories.
 - Passed (at least 59 of 60 on both questions): it says so.
 - Stuck: it says plainly that this run got stuck and shows the score, then offers "Try another start" and "Show a trained model".
+- Ran away: as soon as a loss or a weight is not finite the run stops, the chart keeps its last good losses, no number is shown for the story, and the message says that the steps were too large, with a link to Learning rate and the same two buttons.
 - The page never promises that a start will work, not even the first. Pass rates are labelled as coming from our test machine.
 - An e2e test forces the stuck state and checks the message, both buttons, the keyboard and the announcement.
 
@@ -254,7 +256,7 @@ Order as requested. I found no better one: 1 is needed for 4, and 5 for 6. All v
 ## 6. Results to repeat before any wording is final
 At least 10 random starts each, stored by the tool:
 - both demo models, and the whole-story model
-- Adam against plain gradient descent at several rates
+- plain gradient descent at several rates, for both demo models and the whole-story model
 - how often the most-watched word is the right one (README: 70% to 100%, 8 starts)
 
 Draft wording: "A model that saw the whole story without attention also did well: 88% and 87% on average over 10 starts. It used about four times as many numbers and took 3.5 times as long to train." This is at 800 steps against 1,600 for attention, and the card must say so.
@@ -273,7 +275,7 @@ Built last, after everything else in the module works. A stored trained model, n
 - **Files:** only the few stories shown and the trained model. Never the full dataset.
 - If lesson 9 becomes too long, propose a split at review.
 
-### Results, 2026-12-31 (our tested code, Apple M1, Node 24)
+### Results with Adam, 2026-12-31 (superseded by section 6b; our tested code, Apple M1, Node 24)
 Pass: at least 59 of 60 on both questions. Settings compared on starts 1 to 30; all use Adam with rate 0.02. "Fall" is level for the first half, then a straight line down to 0.001.
 
 | Setting | Passed |
@@ -287,7 +289,7 @@ Pass: at least 59 of 60 on both questions. Settings compared on starts 1 to 30; 
 | The same with queries at a hundredth | 26 of 30 |
 | **Small queries, fall, 1,200, 32 numbers per word instead of 24 (chosen)** | **30 of 30** |
 
-**Fresh starts 31 to 60, run once: 29 of 30.** Start 56 got stuck (60 places, 8 colours). This is the only figure for the page.
+**Fresh starts 31 to 60, run once: 29 of 30.** Start 56 got stuck (60 places, 8 colours). It was the figure for the page until plain gradient descent replaced Adam.
 
 | Model, 10 starts (1 to 10) | Numbers | Steps | Places | Colours |
 |---|---|---|---|---|
@@ -297,12 +299,49 @@ Pass: at least 59 of 60 on both questions. Settings compared on starts 1 to 30; 
 | The same, rate 1 | 7,793 | 1,200 | 44.8 | 29.6 |
 | The same, rate 3 | 7,793 | 1,200 | 60 | 60 (10 of 10 passed) |
 
-- **"Adam is needed" is not true for this model.** Plain gradient descent at rate 3 passed 10 of 10. Lesson 8 may not claim it. Whether to keep Adam at all is open.
+- **"Adam is needed" is not true for this model.** Plain gradient descent at rate 3 passed 10 of 10. It replaced Adam: see section 6b, whose figures are the ones on the page.
 - The whole-story model has 2.8 times as many numbers (not four), and took 17.7 s against 8.2 s for 800 against 1,200 steps.
 - The most-watched word was the right one in 83% of the answers on average (places and colours, 30 fresh starts).
 - Training both in Chromium on this Mac: 9.5 s. `data/trained-demo.json` is 83 KB (start 31).
 - Changes from section 5: the attention model has 7,793 numbers and lists of 32; both models share one bar chart, so no switch is needed at 390; the buttons stand below the chart, as DESIGN.md asks.
-- The demo lives on `tests/pages/predictor/` until lesson 8 is written. Then the lesson page takes it over, `tests/e2e/predictor.mjs` points there, and the folder goes.
+- The demo now lives in lesson 8; `tests/pages/predictor/` is gone and `tests/e2e/predictor.mjs` tests the lesson page.
+
+### 6b. Results with plain gradient descent, 2026-12-31 (Apple M1, Node 24): the ones on the page
+Decision: plain gradient descent for all three models, because at least 27 of 30 fresh starts passed. All runs take 1,200 steps with batches of 16.
+
+**Choosing the step size.** At most four tries for each model. A reviewer's Linux machine gave 59 of 60 at rate 3 (start 37 ran away) and 57 of 60 at rate 2, on starts 1 to 60.
+
+| Model | Rate | Starts | Passed | Places and colours of 60 | Bits per word, unseen stories |
+|---|---|---|---|---|---|
+| With attention | 2 | 1 to 30 | 29 of 30 | 60 and 58.23 | 0.582 |
+| With attention | 3 | 1 to 30 | 30 of 30 | 60 and 60 | 0.586 |
+| With attention | 3, then falling to 0.3 from step 600 | 1 to 30 | 30 of 30 | 60 and 60 | 0.56 |
+| Last 3 words | 0.1 | 1 to 30 | 0 of 30 | 12.4 and 8.9 | 0.971 |
+| Last 3 words | 0.3 | 1 to 30 | 0 of 30 | 12.17 and 10.87 | 0.895 |
+| Last 3 words | 1 | 1 to 30 | 0 of 30 | 12.07 and 10.13 | 0.902 |
+| Last 3 words | 3 | 1 to 30 | 0 of 30 | 12.07 and 10.23 | 0.91 |
+| Whole story | 0.3 | 1 to 3 | 0 of 3 | 12 and 16.33 | 0.88 |
+| Whole story | 0.5 | 1 to 3 | 0 of 3 | 15.33 and 17.33 | 0.87 |
+| Whole story | 1 | 1 to 3 | 0 of 3 | 44.33 and 44.67 | 0.747 |
+| Whole story | 2 | 1 to 3 | 0 of 3 | all ran away | none |
+
+- With attention: rate 3, level. The falling version passed as often, so the simpler one was taken.
+- Last 3 words: nothing passes, so the rate with the lowest loss on the unseen stories was taken.
+- Whole story: chosen on 3 starts only (35 s each), by right answers.
+
+**Fresh starts, run once.** Starts 31 to 60 were not used as fresh: they had been seen.
+
+| Model | Rate | Numbers | Starts | Passed | Places | Colours | Bits | Time |
+|---|---|---|---|---|---|---|---|---|
+| With attention | 3 | 7,793 | 61 to 90 | 30 | 60 (100%) | 60 (100%) | 0.588 | 8.66 s |
+| Last 3 words | 0.3 | 2,701 | 61 to 90 | 0 | 12.13 (20%) | 9.77 (16%) | 0.897 | 5.11 s |
+| Whole story | 1 | 22,045 | 11 to 20 | 0 | 42.6 (71%) | 46.2 (77%) | 0.747 | 31.26 s |
+
+- **Fresh pass rate for the page: 30 of 30.** No run with attention ran away on our machine. The page still says that a run can get stuck or run away.
+- The whole-story model did better with Adam (87% and 84%, starts 1 to 10, 800 steps). The page says that other ways of training can bring it further.
+- The most-watched word was the right one in 94% of the answers (fresh starts, places and colours).
+- **The shares are less extreme than with Adam.** On the stored model the largest share averages 0.89 (places) and 0.97 (colours); with Adam it was 0.97 and 1.00, with scores of 170 to 280 instead of 40 to 60. "The share is almost 1" is therefore written for the worked example (0.991) and as an average, and the page names an exception (0.566).
+- Lowest possible average loss: 0.518 bits per word for a model that knows the patterns (exact, tested by listing all 36,000 stories).
 
 ## 7. What could fail
 | Risk | Fallback |
@@ -337,7 +376,7 @@ Each lesson gets the per-card checks. No merge to `main` while a lesson is plann
 | Slopes for a whole weight table | Lesson 3 |
 | One-hot lists, position numbers | Lesson 5 |
 | Weighted average of vectors, masking | Lessons 6 and 7 |
-| Batches, random starts, held-out stories, overfitting, Adam | Lesson 8 |
+| Batches, random starts, held-out stories, overfitting | Lesson 8 |
 | Residual addition, layer normalisation, several heads | Lesson 7 (addition only), lesson 9 (named, not derived) |
 
 **Glossary, new:** activation, ReLU, one-hot, position vector, query, key, value, self-attention, causal mask, batch, Adam, training data, held-out data, overfitting, random start, residual connection, layer normalisation, attention head, decoder.

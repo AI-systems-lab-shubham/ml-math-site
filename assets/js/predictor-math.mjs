@@ -1,4 +1,4 @@
-// Maths for the tiny next-word predictor (Module 10): one attention model, one model that sees a fixed number of words, their slopes, Adam, and scoring.
+// Maths for the tiny next-word predictor (Module 10): one attention model, one model that sees a fixed number of words, their slopes, plain gradient descent and Adam, and scoring.
 // Pure functions, no DOM, so the page, its worker and the tests share them; covered by tests/predictor-math.test.mjs. Losses are in nats unless a name says bits.
 import { seededRandom } from "./analytic-math.mjs";
 
@@ -126,17 +126,24 @@ export function adamStep(P, G, state, rate, { b1 = 0.9, b2 = 0.999, tiny = 1e-8 
 }
 export function plainStep(P, G, rate) { for (const name in P) { const p = P[name], g = G[name]; for (let i = 0; i < p.length; i++) p[i] -= rate * g[i]; } }
 
-/** Returns a function that takes one step on a random batch and gives the batch's average loss per word, in bits. */
-export function trainer(model, texts, { seed, batch = 16, method = "adam", ...schedule }) {
+export const allFinite = (P) => Object.values(P).every((t) => t.every(Number.isFinite));
+/**
+ * Returns a function that takes one step on a random batch and gives the batch's average loss per word, in bits.
+ * It gives NaN when the numbers have run away (the loss or a weight is no longer finite), and then takes no further step: check for it after every call.
+ */
+export function trainer(model, texts, { seed, batch = 16, method = "plain", ...schedule }) {
   const r = seededRandom(seed + 99), g = zerosLike(model.P), state = { t: 0, mean: zerosLike(model.P), square: zerosLike(model.P) };
-  let t = 0;
+  let t = 0, away = false;
   return () => {
+    if (away) return NaN;
     for (const name in g) g[name].fill(0);
     let loss = 0, n = 0;
     for (let i = 0; i < batch; i++) { const o = model.run(texts[Math.floor(r() * texts.length)], g); loss += o.loss; n += o.n; }
+    if (!Number.isFinite(loss)) { away = true; return NaN; }
     for (const name in g) { const G = g[name]; for (let i = 0; i < G.length; i++) G[i] /= n; }
     const rate = rateAt(++t, schedule);
     if (method === "adam") adamStep(model.P, g, state, rate); else plainStep(model.P, g, rate);
+    if (!allFinite(model.P)) { away = true; return NaN; }
     return loss / n / Math.LN2;
   };
 }
@@ -154,6 +161,19 @@ export function scoreStories(model, texts, ask) {
     }
   }
   return { ...right, bits: loss / n / Math.LN2, ...(model.kind === "attention" ? { watched } : {}) };
+}
+/** One prediction of the attention model, taken apart: everything that leads from the word at position i to the chance of the word that really follows. Copies, safe to keep. */
+export function traceAnswer(model, ids, i) {
+  const { V, d, P } = model, o = model.run(ids), row = (t, n, w = d) => Array.from(t.slice(n * w, n * w + w)), first = (t) => Array.from(t.slice(i * o.places, i * o.places + i + 1));
+  const scores = first(o.scores), shares = first(o.shares), scaled = scores.map((v) => v / Math.sqrt(d)), order = shares.map((_, j) => j).sort((a, b) => shares[b] - shares[a]), [most, second] = order;
+  const x = row(o.x, i), h = row(o.h, i), p = row(o.p, i, V), right = ids[i + 1];
+  const wordScores = Array.from({ length: V }, (_, w) => P.bias[w] + h.reduce((s, v, a) => s + v * P.out[w * d + a], 0));
+  return { x, query: row(o.q, i), key: row(o.k, most), value: row(o.v, most), scores, scaled, shares, most, second, mix: h.map((v, a) => v - x[a]), h, wordScores, p, right, chance: p[right], bits: -Math.log2(p[right]), gap: p[right] - 1 };
+}
+/** The largest share at the gap, averaged over the texts, for each of the two questions. */
+export function averageTopShare(model, texts, ask) {
+  const at = (q) => texts.reduce((s, ids) => { const t = traceAnswer(model, ids, ids.lastIndexOf(ask[q])); return s + t.shares[t.most]; }, 0) / texts.length;
+  return { place: at("place"), colour: at("colour") };
 }
 /** A run counts as passed with at least 59 of 60 right on both questions; for other numbers of stories, one miss is allowed. */
 export const passed = (score, stories) => score.place >= stories - 1 && score.colour >= stories - 1;

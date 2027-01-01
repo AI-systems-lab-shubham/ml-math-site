@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep, VECTORS, STORIES, IDEAS, lookBack, tryIdea, shareSlope, mixOf, times, KEY, VALUE, QUERY, orderSums, SENTENCES, rowsOf, selfAttention, scaledScore, chancesFor, matTimes, transposed } from "../assets/js/attention-math.mjs";
+import { WORDS, TABLE, PLACES, oneHot, lookup, oneHotTimes, plus, wordAt, tableSize, tableSlopes, rowStep, VECTORS, STORIES, IDEAS, lookBack, tryIdea, shareSlope, mixOf, times, KEY, VALUE, QUERY, orderSums, SENTENCES, rowsOf, selfAttention, scaledScore, chancesFor, matTimes, transposed, allowedScores } from "../assets/js/attention-math.mjs";
 import { softmax } from "../assets/js/probability-math.mjs";
 import { NET, networkForward, softmaxLoss } from "../assets/js/network-math.mjs";
 import { numericalGradient, numericalDerivative } from "../assets/js/calculus-math.mjs";
@@ -122,3 +122,7 @@ test("words as columns give the same scores, flipped", () => {
   S.forEach((row, j) => row.forEach((v, i) => near(v, scores[i][j], 1e-12)));
 });
 test("the Predict question: (1, 2, 0, 1) and (3, 2, 5, 0) score 7, and 3.5 after dividing by √4", () => assert.equal(scaledScore([1, 2, 0, 1], [3, 2, 5, 0]), 3.5));
+test("allowed scores under the mask: 10 for 4 words, 15 for 5, counted in the real table", () => {
+  assert.equal(allowedScores(4), 10); assert.equal(allowedScores(5), 15); assert.equal(allowedScores(4) * 8 * 6, 480);
+  assert.equal(selfAttention(rowsOf(SENTENCES.school)).scaled.flat().filter((v) => v !== -Infinity).length, allowedScores(4));
+});

@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { START, buildStories, distanceBack, fingerprint, heldBack, patternProblems } from "../assets/js/story-math.mjs";
+import { START, buildStories, distanceBack, fingerprint, heldBack, patternProblems, lowestLoss, evenPick, stepsToDraw } from "../assets/js/story-math.mjs";
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), patterns = JSON.parse(read("data/story-patterns.json")), S = buildStories(patterns);
+const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
 const combo = (s) => [s.name, s.place, s.colour, s.thing].join(" ");
 
 test("400 training stories and 60 test stories, all different, the same on every call", () => {
@@ -36,3 +37,18 @@ test("the patterns file passes its rules, and broken ones are named", () => {
 test("the fingerprint changes with the patterns and not with the note", () => {
   assert.equal(fingerprint(patterns), fingerprint({ ...patterns, about: "" })); assert.notEqual(fingerprint(patterns), fingerprint({ ...patterns, heldBack: 119 }));
 });
+test("the lowest average loss: every possible story listed, and each next word given its true chance", () => {
+  const p = patterns, list = [];
+  const fill = (t, s) => t.replace(/\{(\w+)\}/g, (_, k) => s[k]);
+  for (const name of p.names) for (const place of p.places) for (const colour of p.colours) for (const thing of p.things) {
+    const s = { name, place, colour, thing }, last = p.last.map((t) => fill(t, s)), middles = [...p.middle.map((m) => [m]), ...p.middle.flatMap((a) => p.middle.map((b) => [a, b]))];
+    for (const m of middles) for (const end of [last, last.slice().reverse()]) list.push({ words: [fill(p.first, s), ...m, ...end].join(" ").split(" "), chance: 1 / 600 / 2 / 5 ** m.length / 2 });
+  }
+  assert.equal(new Set(list.map((s) => s.words.join(" "))).size, 36000); near(list.reduce((a, s) => a + s.chance, 0), 1);
+  // Chance of every beginning, then the surprise of each next word from the beginnings alone: no use is made of how the story was put together.
+  const start = new Map(); for (const s of list) { let b = ""; start.set(b, (start.get(b) ?? 0) + s.chance); for (const w of s.words) { b += ` ${w}`; start.set(b, (start.get(b) ?? 0) + s.chance); } }
+  let bits = 0, words = 0; for (const s of list) { let b = "", from = start.get(b), sum = 0; for (const w of s.words) { b += ` ${w}`; const to = start.get(b); sum -= Math.log2(to / from); from = to; } bits += s.chance * sum; words += s.chance * s.words.length; }
+  const low = lowestLoss(p); near(low.bits, bits); near(low.words, words); near(low.words, 28.4); near(low.perWord, bits / words); near(low.perWord, 0.5180, 5e-5);
+  near(evenPick(p.names), 2.585, 5e-4);
+});
+test("batches of 16 from 400 stories: 25 steps", () => assert.equal(stepsToDraw(patterns.trainingStories, 16), 25));
