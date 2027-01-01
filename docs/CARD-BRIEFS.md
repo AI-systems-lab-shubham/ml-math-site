@@ -132,7 +132,9 @@ Evidence limits: studies are mostly university students, small samples. Several 
 
 **A tiny next-word predictor** (m10-tiny-predictor). Mode B. Basis: judgement (the parts of this module running at once; no study was opened). Open with: could a small model find such numbers by itself? Then a recall of Self-attention, Softmax with cross-entropy and Gradient descent. Trip-up: (find in reader test); the text names one on judgement, taking a loss that levels off above 0 for a model that has stopped learning. Don’t lean on: “understanding”, or the shade as the reason for an answer.
 
+**The full picture** (m10-full-picture). Mode AB. Basis: judgement (joins the learner’s own pieces to the published plan; no study was opened). Open from the look back in the tiny predictor, then name the gap: a diagram that looks like a machine full of strange parts. Trip-up: (find in reader test); the text names one on judgement, that same diagram. Don’t lean on: jobs assigned to layers, or “cannot” for the one-layer model.
+
 ## Count
-12 A, 26 AB, 14 B = 52 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network, Self-attention in full, A tiny next-word predictor.
+12 A, 27 AB, 14 B = 53 cards. A: Variables, Equations, Slope, Exponents, Ratios, Notation, Vectors, Combining vectors, Matrices, Probability basics, Loss, A neuron and a small network. B: Transpose/identity/inverse, Distance, Orthogonality, √d_k, Trace, Eigendecomposition, Low-rank, Partial derivatives, Backpropagation, Learning rate, Cross-entropy, Backpropagation through a small network, Self-attention in full, A tiny next-word predictor.
 
 Pilot cards: Variables (A) and Eigenvalues and eigenvectors (AB) are already rewritten. Check them against their briefs before the reader test.

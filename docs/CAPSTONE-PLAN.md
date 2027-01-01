@@ -264,7 +264,9 @@ Draft wording: "A model that saw the whole story without attention also did well
 ## 6a. "Why stack layers?" in lesson 9 (bAbI task 1)
 Built last, after everything else in the module works. A stored trained model, no live training.
 
-**Scratch result, to be rebuilt:** 9,000 steps, 10 starts each, scored on 1,000 test questions. One layer solved it on 0 of 10 starts (51% on average), a wider one-layer model with more numbers on 0 of 10 (51%), two layers on 7 of 10 (99.7% to 100%, the other three 50% to 51%). Always answering the last place mentioned gets 53%.
+**Rebuilt 2026-12-31: section 6c has the figures on the page.** They come from plain gradient descent, which learned the task on 10 of 10 fresh starts. Lesson 9 is now about 1,850 words and 18 minutes (planned: 12), longer than lesson 7. A split is proposed at review: "Why stack layers?" as a card of its own, after "The full picture".
+
+**Scratch result, superseded:** 9,000 steps, 10 starts each, scored on 1,000 test questions. One layer solved it on 0 of 10 starts (51% on average), a wider one-layer model with more numbers on 0 of 10 (51%), two layers on 7 of 10 (99.7% to 100%, the other three 50% to 51%). Always answering the last place mentioned gets 53%.
 
 - **Our own code, with tests:** `stacked-math.mjs`, with numerical gradient checks for every weight table in both layers.
 - **Wording:** one layer "did not learn it in our tests", never that it cannot. Show the counts and the 53% baseline.
@@ -342,6 +344,42 @@ Decision: plain gradient descent for all three models, because at least 27 of 30
 - The most-watched word was the right one in 94% of the answers (fresh starts, places and colours).
 - **The shares are less extreme than with Adam.** On the stored model the largest share averages 0.89 (places) and 0.97 (colours); with Adam it was 0.97 and 1.00, with scores of 170 to 280 instead of 40 to 60. "The share is almost 1" is therefore written for the worked example (0.991) and as an average, and the page names an exception (0.566).
 - Lowest possible average loss: 0.518 bits per word for a model that knows the patterns (exact, tested by listing all 36,000 stories).
+
+### 6c. "Why stack layers?" rebuilt, 2026-12-31 (our tested code, Apple M1, Node 24)
+9,000 training questions of bAbI task 1, 9,000 steps, batches of 16, loss on the answer word only. Scored on 984 test questions: the 16 that also appear in training are left out. Always answering the last place gets 52.2%.
+
+**Plain gradient descent, rate 0.1: the figures on the page.** The rate was chosen for the two-layer model on starts 1 to 3: rates 1 (2 starts) and 0.3 (3 starts) ran away every time, 0.1 learned the task on both starts tried. **The two-layer model does not need Adam.** The one-layer models got the same rate and no search of their own; the Adam runs below are the second opinion.
+
+| Model | Numbers | Starts | Learned it (95% or more) | Average | Each start, % |
+|---|---|---|---|---|---|
+| One layer | 4,485 | 11 to 20 | 0 of 10 | 49.4% | 49.8, 49.0, 50.6, 49.7, 49.8, 49.8, 48.5, 50.9, 47.9, 48.4 |
+| One layer, wider | 6,741 | 11 to 20 | 0 of 10 | 49.4% | 49.0, 49.4, 50.7, 49.4, 49.7, 49.4, 49.7, 49.7, 48.8, 48.6 |
+| Two layers | 6,213 | 11 to 20 | 10 of 10 | 99.6% | 100.0, 99.7, 98.9, 100.0, 99.0, 99.8, 99.4, 100.0, 99.9, 99.4 |
+
+**The same with Adam** (rate 0.005, falling to 0.0015), not on the page:
+
+| Model | Numbers | Starts | Learned it (95% or more) | Average | Each start, % |
+|---|---|---|---|---|---|
+| One layer | 4,485 | 1 to 10 | 0 of 10 | 50.1% | 48.3, 51.6, 50.7, 49.7, 50.3, 50.8, 49.3, 50.1, 50.2, 50.0 |
+| One layer, wider | 6,741 | 1 to 10 | 0 of 10 | 50.1% | 48.8, 51.6, 50.2, 50.1, 50.6, 50.3, 49.3, 50.2, 50.1, 49.4 |
+| Two layers | 6,213 | 1 to 10 | 8 of 10 | 92.8% | 99.4, 99.8, 81.5, 98.1, 99.8, 50.6, 99.5, 99.9, 99.9, 99.9 |
+
+**The blocking test**, on every two-layer model of the first table that learned the task. At the place word that layer 2 watches most, one word of that place's own sentence is hidden in layer 1: the person, or as a control the word after the person.
+
+| Start | Nothing hidden | Person hidden | Control | Most-watched word was no place (not blocked) |
+|---|---|---|---|---|
+| 11 | 100.0% | 34.4% | 100.0% | 0 |
+| 12 | 99.7% | 25.0% | 99.7% | 0 |
+| 13 | 98.9% | 37.4% | 98.9% | 0 |
+| 14 | 100.0% | 39.2% | 100.0% | 0 |
+| 15 | 99.0% | 25.4% | 98.9% | 5 |
+| 16 | 99.8% | 34.6% | 99.8% | 0 |
+| 17 | 99.4% | 28.1% | 99.4% | 1 |
+| 18 | 100.0% | 43.4% | 100.0% | 0 |
+| 19 | 99.9% | 34.2% | 99.9% | 0 |
+| 20 | 99.4% | 34.4% | 99.4% | 2 |
+
+The explanation stands: without the person, the model falls below even the last-place guess; the control changes almost nothing.
 
 ## 7. What could fail
 | Risk | Fallback |

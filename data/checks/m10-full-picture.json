@@ -1,0 +1,50 @@
+{
+  "concept": "m10-full-picture",
+  "items": [
+    {
+      "id": "five-words",
+      "slot": "predict",
+      "prompt": "A text has 5 words. How many scores does the mask leave in one table, for one head?",
+      "answer": {
+        "fn": "allowedScores",
+        "args": [
+          5
+        ]
+      },
+      "hint": "The first word may look at 1 word, the second at 2. Go on, then add.",
+      "explain": "1 + 2 + 3 + 4 + 5 = {answer}. The whole table has 25 places, so 10 are hidden."
+    },
+    {
+      "id": "who-exchanges",
+      "slot": "spot",
+      "prompt": "In an office, everyone gets a folder. Twice a day there’s a round in which people may read what’s in the folders of those who sit further forward and add notes to their own. The rest of the time each person works on their own folder, all by the same handbook. Which part of the stack is the round?",
+      "choices": [
+        {
+          "text": "The masked attention, where a token takes from earlier ones",
+          "why": "It’s the only part in which something passes from one folder to another, and only from those further forward.",
+          "correct": true
+        },
+        {
+          "text": "The small network, which works through each list by itself",
+          "why": "That’s the rest of the day: everyone alone, all with the same handbook. The handbook is the shared weights."
+        },
+        {
+          "text": "The last table, which gives each token in the list a score",
+          "why": "It comes once, at the very end, and it also works on each token’s list by itself."
+        }
+      ]
+    },
+    {
+      "id": "way-around",
+      "slot": "reveal",
+      "prompt": "Suppose the attention and the small network in one block both give out nothing but zeros. Predict: what leaves the block if the input is added back, and what if it isn’t? (Leave the normalising out.)",
+      "reasoning": "With the adding, the input leaves the block as it came in: list + 0 + 0. Without it, only zeros leave, and everything the earlier blocks found is lost. So with the adding, a block doesn’t have to rebuild the list. It only has to work out what to change. It helps on the way back too. Remember that slopes add up over several paths: one path goes through the box, and one goes around it with a slope of 1. Even if the path through the box is almost flat, the slope still reaches the blocks before it."
+    },
+    {
+      "id": "tell-the-stack",
+      "slot": "explain",
+      "prompt": "In your own words: what happens to a text on its way through a decoder-only model, from the tokens to the chances for the next one?",
+      "model": "Each token becomes a list of numbers, with numbers for its place added. Then comes a block. In its attention step every token fetches something from itself and the earlier tokens, and in the small network each token’s list is worked on alone. After both steps the input is added back and the list is brought to a standard size. The block is repeated several times with other weights, so that later looks can use what earlier ones found. At the end a table gives every token in the vocabulary a score, and softmax turns the scores into chances."
+    }
+  ]
+}

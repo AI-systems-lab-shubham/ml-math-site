@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 136,
+      "minutes": 154,
       "prerequisites": [
         "m02",
         "m04",
@@ -1465,8 +1465,8 @@
           "anchor": "concept-full-picture",
           "path": "modules/10-capstone/full-picture/",
           "size": "compact",
-          "minutes": 12,
-          "status": "planned",
+          "minutes": 18,
+          "status": "built",
           "voice": "AB",
           "objectives": [
             "Name the parts of a decoder-only stack in order",
@@ -1476,6 +1476,7 @@
           "takeaways": [
             "A decoder-only model repeats one block: attention, then a small network.",
             "Around each part, the input is added back to the output.",
+            "A later layer can use what an earlier layer found.",
             "At the end, scores become chances for the next token."
           ],
           "requires": [

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-full-picture">
+  <title>The full picture - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="The parts of a decoder-only model in order, what each is for, and a test that shows why layers are stacked.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
+        <li><a href="../p-minus-y/">Softmax with cross-entropy</a></li>
+        <li><a href="../embeddings/">Embeddings and word order</a></li>
+        <li><a href="../inventing-attention/">Inventing attention</a></li>
+        <li><a href="../self-attention/">Self-attention in full</a></li>
+        <li><a href="../tiny-predictor/">A tiny next-word predictor</a></li>
+        <li><a href="./" aria-current="page">The full picture</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">The full picture</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-full-picture" data-size="compact">
+    <header>
+      <p class="eyebrow">Concept 9 of 9 in this module</p>
+      <h1>The full picture</h1>
+      <p class="muted">Every part you’ve met, in its place, and the few that are still missing.</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 18 min</span>
+        <span>Before this: <a href="../self-attention/">Self-attention in full</a>, <a href="../tiny-predictor/">A tiny next-word predictor</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Name the parts of a decoder-only stack in order</li>
+          <li>Match each part to an idea you have met</li>
+          <li>Say what the tiny predictor leaves out</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Remember the look back from the gap to the place in the story? That was one attention step, and your tiny predictor had exactly one. Models that write whole pages are built around the same step. What else is in there, and where does it go?</p>
+      <p>Here’s where people stall: a diagram of such a model looks like a machine full of strange parts. Read it as a list instead, from the text so far to the next <span class="term" data-term="token">token</span>, and you’ll know nearly every line.</p>
+      <ol>
+        <li><strong>Look up.</strong> Each token becomes a list of numbers, its <span class="term" data-term="embedding">embedding</span>, with numbers for its place added.</li>
+        <li><strong>Look back.</strong> In a masked <span class="term" data-term="self-attention">self-attention</span> step, each token fetches something from itself and the earlier ones.</li>
+        <li><strong>Think alone.</strong> A small network, two <span class="term" data-term="layer">layers</span> with a bend between them, works on each token’s list by itself.</li>
+        <li><strong>Repeat.</strong> Steps 2 and 3 together are one block. A block takes in one list for each token and gives back one list for each token, so another block can follow, with weights of its own. Then another.</li>
+        <li><strong>Score.</strong> A last table gives every token in the vocabulary a score, and <span class="term" data-term="softmax">softmax</span> turns the scores into chances.</li>
+      </ol>
+      <p>Two small helpers stand around step 2 and again around step 3. What went in is added to what came out: a <span class="term" data-term="residual-connection">residual connection</span>. And the list is brought back to a standard size: <span class="term" data-term="layer-normalisation">layer normalisation</span>. A model built from such blocks, in which tokens only ever look back, is called <span class="term" data-term="decoder-only">decoder-only</span>.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Follow the arrows down from the text to the next token. Choose a part to see what it does, where you met it, and whether our tiny predictor has it.</p>
+      <p>Look at the two thick teal arrows on the left as well. They go around a box and come back in below it. That’s the adding.</p>
+      <div data-widget="stack">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">The stack, part by part</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">Seven boxes in a column, joined by arrows that point down: word and place, attention, add and normalise, small network, add and normalise, scores, softmax. A dashed frame holds the four boxes from attention to the second add and normalise, and beside it stands the word repeat. Two arrows on the left leave the column, one before the attention and one before the small network. Each goes around its box and comes back in at the add and normalise below it. The chosen box has a thick outline.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>Exchange first, then work alone, then exchange again: plenty of work is organised like that.</p>
+      <ul>
+        <li>A team project. In the meeting people pick up what they need from each other. Then each goes back to their own desk. Next week there’s another meeting, and it starts from what everyone has worked out since.</li>
+        <li>A text that goes round for comments. Each reader adds notes in the margin, and the text itself stays readable underneath. That’s the adding: nothing is replaced.</li>
+        <li>A detective story. First you find out who was in which room. Only with that can you ask who was near the safe.</li>
+      </ul>
+      <p>In one respect the team is a poor picture. People choose what to talk about. In the model, all of it follows from weights that training has set.</p>
+      <p class="recognise"><strong>Recognition rule.</strong> If a question needs the answer to another question first, one look isn’t enough. Think of layers.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>How much looking goes on in such a stack? Let’s count the scores for a text of 4 words.</p>
+      <ol>
+        <li>The mask lets the first word look at itself only: 1 score. The second word gets 2, the third 3, the fourth 4.</li>
+        <li>Add them: 1 + 2 + 3 + 4 = <span data-calc="fpTen">10</span>. The whole table has 4 × 4 = 16 places, and the other 6 are hidden.</li>
+        <li>A layer can hold several attention steps side by side, each with its own queries, keys and values. Each of them is a <span class="term" data-term="attention-head">head</span>. The original Transformer has 8 in every layer, so one layer has 8 × <span data-calc="fpTen">10</span> = <span data-calc="fpHeads">80</span> scores.</li>
+        <li>The part of it that writes the output has 6 layers: 6 × <span data-calc="fpHeads">80</span> = <span data-calc="fpStack">480</span> scores in its masked attention, for four words.</li>
+      </ol>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <h3>Why stack layers?</h3>
+      <p>Why not one attention step with more numbers in it? Let’s test that on a kind of question where a single look has little to go on. Here’s one from a published set of small reading tasks, called bAbI:</p>
+      <p class="predictor-story is-quote"><span data-calc="fpStory">john travelled to the office. mary journeyed to the kitchen. mary moved to the garden. daniel went to the office. where is mary</span></p>
+      <p>The last word of the question is the name. It has to find a place. But which one? The word <em><span data-calc="fpPlace">garden</span></em> doesn’t say who went there. In a first layer, its key is made from its own row and its position, and from nothing else. So the name can ask for a place, but it can’t ask for <em>its own</em> place.</p>
+      <p>Now add a second layer. In layer 1, each place can look at the person in its sentence and take that with it. In layer 2, the name can then look for the place that carries the same name. The second look uses what the first one found.</p>
+      <p>That’s the idea. Does a trained model really do it? We trained three models from 10 random starts each and gave them <span data-calc="fpScored">984</span> test questions:</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results of the three models, scrolls sideways on narrow screens"><table>
+        <caption>How many of the 10 starts learned the task</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Numbers</th><th scope="col">Learned it</th><th scope="col">Right, on average</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One layer</th><td><span data-calc="fpOneN">4,485</span></td><td><span data-calc="fpOneS">0 of 10</span></td><td><span data-calc="fpOneA">49.4%</span></td></tr>
+          <tr><th scope="row">One wider layer</th><td><span data-calc="fpWideN">6,741</span></td><td><span data-calc="fpWideS">0 of 10</span></td><td><span data-calc="fpWideA">49.4%</span></td></tr>
+          <tr><th scope="row">Two layers</th><td><span data-calc="fpTwoN">6,213</span></td><td><span data-calc="fpTwoS">10 of 10</span></td><td><span data-calc="fpTwoA">99.6%</span></td></tr>
+        </tbody>
+      </table></div>
+      <p>If you always answer with the last place in the story, you get <span data-calc="fpLast">52%</span> right. The one-layer models did no better than that. They didn’t learn it in our tests, not even with more numbers than the two-layer model. That isn’t a proof that they can’t. With two layers, every start got between <span data-calc="fpLow">98.9%</span> and <span data-calc="fpHigh">100.0%</span> right. Two layers are no guarantee either, though: when we trained them in another way, <span data-calc="fpOther">2</span> of 10 starts didn’t learn it.</p>
+      <p>Look inside one of the two-layer models. Which places does layer 1 fill with a name, and which one does the question pick in layer 2? Then hide the person from the picked place and see what happens to the answer.</p>
+      <div data-widget="two-layers">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Two layers answer a question</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">The sentences of a short story stand below each other, one in each row, with the question in the last row. Each row shows the person, the word after it and the place; small words are left out. Under each person, a teal bar shows how much the place in the same row looks at that person in layer 1. Under each place, a burgundy bar shows how much the end of the question looks at that place in layer 2. A word that is hidden is crossed out.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+      <p>In three of these four stories, hiding the person flips the answer to a place where the same person was earlier. In story 2 the answer survives, so a single story proves little. That’s why we did the same with all <span data-calc="fpModels">10</span> two-layer models, on every test question. With nothing hidden they got at least <span data-calc="fpOpenLow">98.9%</span> right. With the person hidden from the picked place, that fell to between <span data-calc="fpPersonLow">25%</span> and <span data-calc="fpPersonHigh">43%</span>, worse than always answering the last place. With the word after the person hidden instead, it stayed at <span data-calc="fpControlLow">98.9%</span> or more. So the second look really does depend on what the first one found.</p>
+      <details class="reveal"><summary>How we ran this test</summary>
+        <p>The models have attention layers only, each added back to its input, and no small network. They were trained on <span data-calc="fpTrain">9,000</span> questions for <span data-calc="fpSteps">9,000</span> steps, and only on the answer, not on every next word. So you can’t compare these numbers with those of the tiny predictor. They learned with plain gradient descent at a step size of 0.1. We chose it for the two-layer model on other random starts; larger ones made the numbers run away.</p>
+        <p>The test set has 1,000 questions. We left out <span data-calc="fpLeft">16</span> of them, because the same story with the same question also appears in training.</p>
+        <p>A start counts as having learned the task if it gets at least 95% right. No start came out between <span data-calc="fpGapLow">50.9%</span> and <span data-calc="fpGapHigh">98.9%</span>.</p>
+      </details>
+      <p class="muted">Stories: bAbI tasks, Facebook Research (<a href="https://arxiv.org/abs/1502.05698">Weston et al., 2015</a>; <a href="https://arxiv.org/abs/1511.06931">Dodge et al., 2016</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from <a href="https://research.fb.com/downloads/babi/">the bAbI project</a>. Text lowercased and question marks removed.</p>
+      <p><strong>When is one layer enough?</strong> When one look is enough. Our tiny predictor only needs the place that was named, so a single attention step does it. Every extra layer brings its own weights and takes its own time.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-design">◆ Design choice</span> which parts there are, and in which order</p>
+      <p>Nobody can derive this stack from a formula. But you can ask of each part: what goes wrong without it?</p>
+      <ol>
+        <li><strong>One look isn’t enough.</strong> So repeat the attention, with new weights each time.</li>
+        <li><strong>Attention only mixes.</strong> Once the shares are set, the result is a weighted average of the values. To work on what was fetched, a token needs a step with a bend in it. That’s the small network.</li>
+        <li><strong>One set of shares answers one question.</strong> A word may need its place and its colour at once. So run several heads side by side.</li>
+        <li><strong>After many additions the numbers can drift.</strong> Lists that get larger and larger are hard to train with. Normalising brings each list back to a standard size.</li>
+      </ol>
+      <p>That leaves the arrows that go around the boxes. What are they for?</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>The original Transformer was made for translation. It has two stacks of 6 layers: an encoder that reads the input, and a decoder that writes the output. Around each step, the input is added to the output and the sum is then normalised, and attention runs with 8 heads of 64 numbers each (Vaswani et al., 2017, sections 3.1 and 3.2.2). A language model that only continues a text can do with one stack. Radford et al. (2018, section 4.1) trained such a decoder-only model.</p>
+      <p>And our tiny predictor? It has the lookup, one attention step with the adding, and the scores. It leaves out the small network, the normalising, the further heads and all the repeating. It also reads whole words, not tokens.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> This is the published plan in outline. Newer systems change many details, such as where the normalising happens and how places are marked, and for many of them the details aren’t public.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>Everyday analogy</h3>
+      <p>A weekly team meeting. People exchange what they know, then each works alone, and the next meeting builds on that. Everyone keeps their own notes and adds to them. <em>Where it breaks down:</em> in a meeting, people can answer each other. In this stack a token never hears from a later one.</p>
+      <h3>Common misconception</h3>
+      <p>“Each layer has a job that someone gave it, such as grammar first and meaning later.” Nobody assigns jobs. Every layer starts from random numbers, and training sets them all together. What a layer ends up doing has to be found out by tests, like the one with the hidden person.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.6 (gradients in a network of many layers).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

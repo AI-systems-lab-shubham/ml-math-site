@@ -1,0 +1,9 @@
+The stories in data/stacked-demo.json (the "stories" list and the words in "vocabulary") come from the bAbI tasks and keep their own licence.
+
+Credit:   bAbI tasks, Facebook Research (Weston et al., 2015; Dodge et al., 2016), CC BY 3.0. Text lowercased and question marks removed.
+Source:   https://research.fb.com/downloads/babi/
+Papers:   Weston et al., 2015, arXiv:1502.05698; Dodge et al., 2016, arXiv:1511.06931
+Licence:  Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/
+Changes:  Text lowercased, question marks removed, full stops split off as words of their own, earlier questions of a story left out. Only a few stories of task 1 are included.
+
+The numbers in the same file (the trained weights and the results) were made by tools/train-stacked.mjs, which was given 9,000 questions of task 1. The full dataset is not part of this repository.
