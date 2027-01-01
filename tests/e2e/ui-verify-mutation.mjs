@@ -20,6 +20,8 @@ for (const f of ["index.html", "modules", "assets", "data", "vendor"]) fs.cpSync
 const edit = (dir, file, fn) => { const p = path.join(dir, file); const before = fs.readFileSync(p, "utf8"); const after = fn(before); if (after === before) throw new Error(`mutation did not change ${file}`); fs.writeFileSync(p, after); };
 const css = (rules) => (dir) => fs.appendFileSync(path.join(dir, "assets/css/site.css"), `\n${rules}\n`);
 const M0 = "modules/00-foundations/equations/index.html";   // a concept page
+const M10 = "modules/10-capstone/index.html";   // an overview whose open outline scrolls while Tab walks down its status buttons
+const script = (file, js) => (dir) => edit(dir, file, (s) => s.replace("</body>", `<script>${js}</script></body>`));
 const intoMain = (html) => (dir) => edit(dir, M0, (s) => s.replace('<main id="main">', `<main id="main">${html}`));
 
 const MUTATIONS = [
@@ -40,6 +42,9 @@ const MUTATIONS = [
   { name: "layout-shift: late 300px insert", check: "layout-shift", pages: "m00-equations", widths: "1280", apply: (dir) => edit(dir, M0, (s) => s.replace("</body>", '<script>setTimeout(()=>{const d=document.createElement("div");d.style.height="300px";document.querySelector("main").prepend(d)},150)</script></body>')) },
   { name: "focus-ring: indicators removed", check: "focus-ring", pages: "m00-equations", widths: "1280", apply: css("*:focus-visible,*:focus{box-shadow:none!important;outline:none!important}") },
   { name: "tab-reach: Tab trapped on first link", check: "tab-reach", pages: "m00-equations", widths: "1280", apply: (dir) => edit(dir, M0, (s) => s.replace("</body>", '<script>document.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();document.querySelector("main a, main button, main summary")?.focus()}})</script></body>')) },
+  { name: "tab-reach: Tab jumps over the ten status buttons in the outline", check: "tab-reach", pages: "m10", widths: "1280", apply: script(M10, `document.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const all=[...document.querySelectorAll("a[href],button")].filter(x=>x.checkVisibility()&&x.tabIndex>=0),skip=x=>x.matches("#site-nav [data-status-of]");let i=all.indexOf(document.activeElement)+1;if(!all[i]||!skip(all[i]))return;while(skip(all[i]))i++;e.preventDefault();all[i].focus()})`) },
+  { name: "focus-ring: one status button among ten with the same label has none", check: "focus-ring", pages: "m10", widths: "1280", apply: css('#site-nav [data-status-of="m10-full-picture"]:focus{box-shadow:none!important;outline:none!important}') },
+  { name: "keyboard-trap: Tab goes round three lessons and never leaves", check: "keyboard-trap", pages: "m10", widths: "1280", apply: script(M10, `document.addEventListener("keydown",e=>{const l=document.querySelectorAll(".overview-list a");if(e.key==="Tab"&&document.activeElement===l[2]){e.preventDefault();l[0].focus()}})`) },
   { name: "esc-popover: Esc handler broken", check: "esc-popover", pages: "m00-equations", widths: "1280", apply: (dir) => edit(dir, "assets/js/glossary.mjs", (s) => s.replace('ev.key === "Escape" && !pop.hidden', 'ev.key === "Escape__" && !pop.hidden')) },
   { name: "console: uncaught error and 404 image", check: "console", pages: "m00-equations", widths: "1280", apply: (dir) => edit(dir, M0, (s) => s.replace("</body>", '<img src="nope.png" alt=""><script>throw new Error("boom")</script></body>')) },
   { name: "glossary-ids: misspelt term", check: "glossary-ids", pages: "m00-equations", widths: "1280", apply: (dir) => edit(dir, M0, (s) => s.replace('data-term="equation"', 'data-term="equaton"')) },

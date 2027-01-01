@@ -3,12 +3,14 @@
 //  - choosing a module (left outline, right-panel switcher, home card) goes to its overview;
 //  - choosing a concept (outline, switcher, overview list, home syllabus) goes straight to its concept page;
 //  - Continue on an overview goes to the first concept that is not complete.
+// Env: SITE_DIR  serve another copy of the site (to plant a defect in it)
 // Run: node tests/e2e/structure.mjs   (Playwright needed; prints SKIPPED and exits 1 otherwise)
 import { readFileSync } from "node:fs";
 import { requirePlaywright, serveStatic, siteRoot } from "../../tools/lib/playwright.mjs";
+import { foreignTitles } from "../../tools/lib/foreign-titles.mjs";
 
 const pw = await requirePlaywright("structure e2e");
-const { base, close } = await serveStatic();
+const { base, close } = await serveStatic(process.env.SITE_DIR || siteRoot);
 const browser = await pw.chromium.launch();
 const course = JSON.parse(readFileSync(`${siteRoot}/data/course.json`, "utf8"));
 const built = course.modules.filter((m) => m.status === "built");
@@ -52,8 +54,8 @@ for (const m of built) {
   check(o.outcomes.join("|") === m.outcomes.join("|"), `${m.id} overview: shows the module outcomes`);
   check(o.meta.includes(`${m.minutes} min`), `${m.id} overview: shows the estimated time (${o.meta})`);
   check(o.cards === 0 && o.widgets === 0 && o.tools === 0, `${m.id} overview: no concept content, widgets or page tools`);
-  const foreign = course.modules.filter((x) => x.id !== m.id).flatMap((x) => x.concepts).filter((c) => o.main.includes(c.title) || (o.list.some((l) => l.title === c.title))).map((c) => c.title);
-  check(foreign.length === 0, `${m.id} overview: no concept of another module or any planned concept is mentioned (got ${foreign})`);
+  const foreign = course.modules.filter((x) => x.id !== m.id).flatMap((x) => x.concepts).map((c) => c.title), mentioned = foreignTitles(o.main, own.map((c) => c.title), foreign).concat(foreign.filter((t) => o.list.some((l) => l.title === t)));
+  check(mentioned.length === 0, `${m.id} overview: no concept of another module or any planned concept is mentioned (got ${[...new Set(mentioned)]})`);
   check(planned.every((c) => !o.main.includes(c.title)), `${m.id} overview: no planned concept title`);
   check(o.primary.length === 1 && /^(Start|Continue|Review from the start)$/.test(o.primary[0]), `${m.id} overview: exactly one filled button, Start (got ${o.primary})`);
   check(o.title === `Module ${course.modules.indexOf(m)}: ${m.title} - ML Math`, `${m.id} overview: unique title (got ${o.title})`);

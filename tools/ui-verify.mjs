@@ -327,7 +327,9 @@ async function tabWalk(page, pg, width) {
       return true;
     }).length;
   }, probes.interactiveSel);
-  await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); });
+  // A control is the element itself: each gets a number when Tab first reaches it. Its label and position don't identify it,
+  // because several status buttons share a label and the outline scrolls them to the same place on the screen.
+  await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); window.__tabStops = new Map(); });
   const seen = new Set();
   const issues = [];
   let first = null, cycled = false;
@@ -343,7 +345,7 @@ async function tabWalk(page, pg, width) {
       const top = document.elementFromPoint(cx, cy);
       const ring = (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow && cs.boxShadow !== "none");
       return {
-        key: `${el.tagName}|${el.id}|${el.className}|${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 20)}|${Math.round(r.left)},${Math.round(r.top + scrollY)}`,
+        key: window.__tabStops.get(el) ?? (window.__tabStops.set(el, window.__tabStops.size), window.__tabStops.size - 1),
         name: (el.id ? `#${el.id}` : el.tagName.toLowerCase() + (typeof el.className === "string" && el.className ? "." + el.className.split(/\s+/)[0] : "")) + ` “${(el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 24)}”`,
         ring, onScreen: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth,
         covered: !!top && top !== el && !el.contains(top) && !top.contains(el) && !(el.closest(".katex") && top.closest(".katex")),
