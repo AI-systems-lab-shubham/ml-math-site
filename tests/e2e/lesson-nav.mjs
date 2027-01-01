@@ -437,7 +437,12 @@ for (const [name, url, hashId] of [["slope", SLOPE, "concept-slope-picture"], ["
 }
 
 // 11. The primary button and where it goes: labels, same module, module boundary, course end, undo across pages.
-const statusOf = (page, id) => page.evaluate((i) => document.querySelector(`#site-nav [data-status-of="${i}"]`).dataset.status, id);
+// The outline is built after course.json has loaded, which can be after waitForURL returns, so wait for the lesson's status button before reading it.
+const statusOf = async (page, id) => {
+  const button = page.locator(`#site-nav [data-status-of="${id}"]`).first();
+  await button.waitFor({ state: "attached", timeout: 5000 }).catch((cause) => { throw new Error(`the outline has no status for "${concepts.find((c) => c.id === id)?.title ?? "unknown lesson"}" (${id}) after 5 s on ${page.url()}`, { cause }); });
+  return button.getAttribute("data-status");
+};
 const toastText = (page) => page.evaluate(() => { const t = document.querySelector(".toast"); return t.hidden ? null : t.querySelector(".toast-text").textContent; });
 const focused = (page) => page.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, inToast: !!a.closest(".toast") }; });
 const labelOf = (page) => page.locator("[data-continue]").innerText();
@@ -473,6 +478,7 @@ for (const w of [375, 768, 1280]) {
   check(await labelOf(page) === "Continue", `Complete: the label is exactly "Continue" (got ${await labelOf(page)})`);
   await page.locator("[data-continue]").click();
   await page.waitForURL(new RegExp(`${EQ}$`));
+  await page.waitForSelector("#site-nav [data-status-of]", { state: "attached" });   // the toast is made after the outline
   await page.waitForTimeout(400);
   check(await toastText(page) === null, "Continue on a Complete concept shows no undo toast");
   await ctx.close();

@@ -26,7 +26,7 @@ for (const [i, c] of order.entries()) {
   if (only && !only.includes(c.id)) continue;
   const page = await ctx.newPage();
   await page.goto(new URL(c.path, server.base).href);
-  await page.waitForSelector(".term[data-term]", { state: "attached" });
+  await page.waitForSelector(".term[data-term][data-ready]", { state: "attached" });   // the terms are in the HTML, but open only once glossary.json and course.json have loaded
   const terms = [...new Set(await page.$$eval(".term[data-term]", (els) => els.map((e) => e.dataset.term)))];
   const seen = new Set();   // entries whose popover was already read on this page
   const read = () => page.evaluate(() => {
@@ -71,7 +71,7 @@ for (const [i, c] of order.entries()) {
 {
   const page = await ctx.newPage();
   await page.goto(new URL(order[0].path, server.base).href);
-  await page.waitForSelector(".term[data-term]", { state: "attached" });
+  await page.waitForSelector(".term[data-term][data-ready]", { state: "attached" });
   const fwd = await page.$$eval(".term[data-term]", (els) => els.map((e) => e.dataset.term));
   const target = fwd.find((id) => { const l = byId.get(id)?.learnMore; return l && indexOfPath.get(l) !== undefined && indexOfPath.get(l) > 0; });
   if (target) {
