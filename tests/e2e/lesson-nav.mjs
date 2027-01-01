@@ -26,6 +26,22 @@ async function open(width, url, { height = 800, ctxOpts = {}, init } = {}) {
   return { ctx, page };
 }
 
+// Opens a concept page with its clock stopped at NOW from before the page loads, so a slow load uses up no page time: only
+// page.clock.runFor moves it. The toast element is made in the same step that reads the pending undo and starts the 2 s
+// "opened" timer, so once it is there both have happened.
+const NOW = Date.parse("2026-06-01T12:00:00.000Z");
+async function openPaused(width, url, { init } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+  if (init) await ctx.addInitScript(init);
+  const page = await ctx.newPage();
+  await page.clock.install({ time: NOW - 60_000 });   // pauseAt can only move forward, so start a little earlier
+  await page.clock.pauseAt(NOW);
+  await page.goto(base + url, { waitUntil: "networkidle" });
+  await page.waitForSelector("#site-nav [data-status-of]", { state: "attached" });
+  await page.waitForSelector(".toast", { state: "attached" });
+  return { ctx, page };
+}
+
 // Expand all and Collapse all live in the page menu beside the breadcrumb.
 const fromMenu = async (page, item) => { await page.click("[data-page-menu]"); await page.click(item); };
 
@@ -549,15 +565,13 @@ for (const w of [375, 768, 1280]) {
   check(await page.locator(".lesson-home-link").count() === 0, "a concept with a next step has no Back to course home link");
   await ctx.close();
 }
-// 11f. The cross-page undo expires after about 60 s; a changed concept refuses it.
+// 11f. The cross-page undo expires after about 60 s; a changed concept refuses it (clock stopped).
 {
-  const mk = (ageMs) => `if (!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded", "1"); sessionStorage.setItem("mlmath:continue:v1", JSON.stringify({ id: "m00-notation", title: "Reading mathematical notation", previous: { status: "in-progress" }, expectedAt: "2026-01-01T00:00:00.000Z", at: Date.now() - ${ageMs} })); }`;
-  const stale = await open(1280, VEC, { init: mk(61000) });
-  await stale.page.waitForTimeout(500);
+  const mk = (ageMs) => `if (!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded", "1"); sessionStorage.setItem("mlmath:continue:v1", JSON.stringify({ id: "m00-notation", title: "Reading mathematical notation", previous: { status: "in-progress" }, expectedAt: "2026-01-01T00:00:00.000Z", at: ${NOW - ageMs} })); }`;
+  const stale = await openPaused(1280, VEC, { init: mk(61000) });
   check(await toastText(stale.page) === null, "an undo older than 60 s is ignored");
   await stale.ctx.close();
-  const fresh = await open(1280, VEC, { init: mk(59000) });
-  await fresh.page.waitForTimeout(500);
+  const fresh = await openPaused(1280, VEC, { init: mk(59000) });
   check(/Reading mathematical notation/.test(await toastText(fresh.page) ?? ""), "an undo 59 s old is still offered");
   await fresh.page.locator(".toast-action").click();
   check(/Could not undo/.test(await toastText(fresh.page) ?? ""), `an undo whose concept has changed is refused (got ${await toastText(fresh.page)})`);
@@ -611,22 +625,27 @@ for (const w of [375, 768, 1280]) {
   });
 }
 
-// 13. In progress after about 2 s visible (never changes Complete or Revisit); the first-visit hint.
+// 13. In progress after about 2 s visible (never changes Complete or Revisit; clock stopped, moved by hand); the first-visit hint.
 {
-  const { ctx, page } = await open(1280, P("m00-functions"));
+  const { ctx, page } = await openPaused(1280, P("m00-functions"));
   check(await statusOf(page, "m00-functions") === "not-started", "a fresh page starts Not started");
-  await page.waitForTimeout(2600);
-  check(await statusOf(page, "m00-functions") === "in-progress", "after about 2 s visible, Not started becomes In progress");
+  await page.clock.runFor(1900);
+  check(await statusOf(page, "m00-functions") === "not-started", "after 1.9 s visible: still Not started");
+  await page.clock.runFor(200);
+  check(await statusOf(page, "m00-functions") === "in-progress", "after 2.1 s visible, Not started becomes In progress");
   await ctx.close();
   for (const st of ["complete", "revisit"]) {
     const init = `try { if (!localStorage.getItem("mlmath:progress:v1")) localStorage.setItem("mlmath:progress:v1", JSON.stringify({ v: 2, concepts: { "m00-functions": { status: "${st}", statusAt: "2026-01-01T00:00:00.000Z" } }, last: null, open: {}, quiz: {} })); } catch (e) {}`;
-    const k = await open(1280, P("m00-functions"), { init });
-    await k.page.waitForTimeout(2600);
-    check(await statusOf(k.page, "m00-functions") === st, `after 2 s, ${st} is left alone`);
+    const k = await openPaused(1280, P("m00-functions"), { init });
+    check(await statusOf(k.page, "m00-functions") === st, `a page saved as ${st} starts as ${st}`);
+    await k.page.clock.runFor(1900);
+    check(await statusOf(k.page, "m00-functions") === st, `after 1.9 s, ${st} is left alone`);
+    await k.page.clock.runFor(200);
+    check(await statusOf(k.page, "m00-functions") === st, `after 2.1 s, ${st} is left alone`);
     await k.ctx.close();
   }
-  const quick = await open(1280, P("m00-slope"));
-  await quick.page.waitForTimeout(800);
+  const quick = await openPaused(1280, P("m00-slope"));
+  await quick.page.clock.runFor(800);
   check(await statusOf(quick.page, "m00-slope") === "not-started", "under 2 s: still Not started");
   await quick.ctx.close();
 }
