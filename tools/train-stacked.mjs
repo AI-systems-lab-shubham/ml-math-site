@@ -1,4 +1,4 @@
-// Trains the one- and two-layer models of "Why stack layers?" (Module 10, the full picture) on task 1 of the bAbI tasks and writes the results. Run by hand, never in CI.
+// Trains the one- and two-layer models of "Why stack layers?" (Module 10) on task 1 of the bAbI tasks and writes the results. Run by hand, never in CI.
 // The dataset is never kept in this repository: --data names a folder with train.json and test.json (lists of stories, each a list of [sentence, answer or null]).
 //   node tools/train-stacked.mjs --data <folder> --facts                             sizes, overlap between training and test, and the simple guesses
 //   node tools/train-stacked.mjs --data <folder> --run <setting> --starts 1-10       saved with the weights in reports/stacked-runs/ (git-ignored). Two of these at a time at most.

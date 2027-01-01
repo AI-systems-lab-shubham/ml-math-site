@@ -1,4 +1,4 @@
-// Maths for "Why stack layers?" (Module 10, the full picture): one or two attention layers, each added back to its input, that answer "where is ...?" after a short story.
+// Maths for "Why stack layers?" (Module 10): one or two attention layers, each added back to its input, that answer "where is ...?" after a short story.
 // Pure functions, no DOM; covered by tests/stacked-math.test.mjs. Trained by tools/train-stacked.mjs on task 1 of the bAbI tasks; the page only runs a stored model.
 import { seededRandom } from "./analytic-math.mjs";
 

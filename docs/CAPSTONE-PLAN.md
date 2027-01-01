@@ -184,13 +184,23 @@ Order as requested. I found no better one: 1 is needed for 4, and 5 for 6. All v
 - **Needs:** all earlier lessons here, Learning rate, Cross-entropy.
 - **LLM:** a small demo, not a transformer. Adam: Vaswani §5.3 and Kingma and Ba 2015, already checked.
 
-### 9. The full picture · `m10-full-picture` · AB · compact · 12 min, plus "Why stack layers?" (section 6a)
+### 9. Why stack layers? · `m10-why-stack-layers` · AB · compact · 15 min
+Split off from the full picture on 2026-12-31 (your decision). The module has 10 lessons, and the full picture stays last.
+- **Mode:** joins one attention step to a second one that reads its results.
+- **Objectives:** explain how a second look can use what a first look found; follow one question through two layers; say what was changed, kept and compared in a blocking test.
+- **Worked:** "where is mary" by hand with invented numbers (`hand-layers.mjs`), said so on the page. Layer 2 alone picks the last place, both layers pick garden (0.984), and with Mary hidden from garden the answer flips to kitchen.
+- **Widget:** the stored trained model on four bAbI stories, with one word hidden in layer 1. Facts and wording: sections 6a and 6c.
+- **Predict:** the score of the earlier office when the question asks for John (**11**). **Spot:** the two club lists. **Reveal:** the two layers in the wrong order.
+- **Needs:** Self-attention in full, Tiny predictor. **Tag:** Motivated.
+- **LLM:** 6 layers in each part of the original Transformer: Vaswani §3.1. Say that our test doesn't show how large models answer.
+
+### 10. The full picture · `m10-full-picture` · AB · compact · 12 min
 - **Mode:** joins the learner's own pieces to the published diagram.
 - **Objectives:** name the parts of a decoder-only stack in order; match each to a lesson; say what the demo leaves out.
 - **Worked:** count the allowed scores in a masked table for 4 words: 10.
 - **Widget:** the stack as blocks. Choose one to see its job, the lesson behind it, and "in our demo: yes or no".
 - **Predict:** allowed scores for 5 words (**15**). **Spot:** which part lets words exchange information. **Reveal:** what the additions around each block are for.
-- **Needs:** Self-attention in full, Tiny predictor. **Tag:** Design choice.
+- **Needs:** Tiny predictor, Why stack layers? **Tag:** Design choice.
 - **LLM:** 8 heads of size 64, a residual connection then layer normalisation around each sub-layer, 6 + 6 layers, an encoder and a decoder: Vaswani §3.1, §3.2.2. **Checked.** Decoder-only: Radford et al. 2018, §4.1, already opened. State that newer systems differ, with no detail about any company's models.
 
 ### Letters
@@ -261,10 +271,10 @@ At least 10 random starts each, stored by the tool:
 
 Draft wording: "A model that saw the whole story without attention also did well: 88% and 87% on average over 10 starts. It used about four times as many numbers and took 3.5 times as long to train." This is at 800 steps against 1,600 for attention, and the card must say so.
 
-## 6a. "Why stack layers?" in lesson 9 (bAbI task 1)
+## 6a. "Why stack layers?", lesson 9 (bAbI task 1)
 Built last, after everything else in the module works. A stored trained model, no live training.
 
-**Rebuilt 2026-12-31: section 6c has the figures on the page.** They come from plain gradient descent, which learned the task on 10 of 10 fresh starts. Lesson 9 is now about 1,850 words and 18 minutes (planned: 12), longer than lesson 7. A split is proposed at review: "Why stack layers?" as a card of its own, after "The full picture".
+**Rebuilt 2026-12-31: section 6c has the figures on the page.** They come from plain gradient descent, which learned the task on 10 of 10 fresh starts. It is a card of its own since the review of 2026-12-31, before "The full picture".
 
 **Scratch result, superseded:** 9,000 steps, 10 starts each, scored on 1,000 test questions. One layer solved it on 0 of 10 starts (51% on average), a wider one-layer model with more numbers on 0 of 10 (51%), two layers on 7 of 10 (99.7% to 100%, the other three 50% to 51%). Always answering the last place mentioned gets 53%.
 
@@ -275,7 +285,7 @@ Built last, after everything else in the module works. A stored trained model, n
 - **Overlap:** leave the 16 test questions that also appear in training out of the scoring, and say so.
 - **Licence:** the text is CC BY 3.0 and keeps its own licence, stated on the page and beside the data file, with the credit, the source link, the licence link and our changes. Credit: "bAbI tasks, Facebook Research (Weston et al., 2015; Dodge et al., 2016), CC BY 3.0. Text lowercased and question marks removed."
 - **Files:** only the few stories shown and the trained model. Never the full dataset.
-- If lesson 9 becomes too long, propose a split at review.
+- Split at review on 2026-12-31: see lessons 9 and 10 in section 4.
 
 ### Results with Adam, 2026-12-31 (superseded by section 6b; our tested code, Apple M1, Node 24)
 Pass: at least 59 of 60 on both questions. Settings compared on starts 1 to 30; all use Adam with rate 0.02. "Fall" is level for the first half, then a straight line down to 0.001.
@@ -399,8 +409,8 @@ The explanation stands: without the person, the model falls below even the last-
 4. `attention-math.mjs` with tests, lesson 6. **Review stop.**
 5. Lesson 7.
 6. Story and predictor maths with tests, the 10-start runs, then the demo. **Review stop** once it works.
-7. The text of lesson 8, then lesson 9.
-8. "Why stack layers?" in lesson 9.
+7. The text of lesson 8, then the full picture.
+8. "Why stack layers?", then its split into a card of its own.
 9. Module polish, `--full` once, the UI review.
 
 Each lesson gets the per-card checks. No merge to `main` while a lesson is planned.
@@ -415,7 +425,7 @@ Each lesson gets the per-card checks. No merge to `main` while a lesson is plann
 | One-hot lists, position numbers | Lesson 5 |
 | Weighted average of vectors, masking | Lessons 6 and 7 |
 | Batches, random starts, held-out stories, overfitting | Lesson 8 |
-| Residual addition, layer normalisation, several heads | Lesson 7 (addition only), lesson 9 (named, not derived) |
+| Residual addition, layer normalisation, several heads | Lesson 7 (addition only), lesson 10 (named, not derived) |
 
 **Glossary, new:** activation, ReLU, one-hot, position vector, query, key, value, self-attention, causal mask, batch, Adam, training data, held-out data, overfitting, random start, residual connection, layer normalisation, attention head, decoder.
 

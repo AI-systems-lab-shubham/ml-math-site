@@ -1240,7 +1240,7 @@
       "path": "modules/10-capstone/",
       "status": "built",
       "summary": "Neurons, backpropagation, attention and a tiny next-token predictor.",
-      "minutes": 154,
+      "minutes": 163,
       "prerequisites": [
         "m02",
         "m04",
@@ -1460,12 +1460,37 @@
           ]
         },
         {
+          "id": "m10-why-stack-layers",
+          "title": "Why stack layers?",
+          "anchor": "concept-why-stack-layers",
+          "path": "modules/10-capstone/why-stack-layers/",
+          "size": "compact",
+          "minutes": 15,
+          "status": "built",
+          "voice": "AB",
+          "objectives": [
+            "Explain how a second look can use what a first look found",
+            "Follow one question through two layers of attention",
+            "Say what was changed, kept and compared in a blocking test"
+          ],
+          "takeaways": [
+            "A later layer can use what an earlier layer found.",
+            "More numbers in one layer don’t give it a second look.",
+            "To find out what a model depends on, change one thing, keep a control and compare.",
+            "“It didn’t learn this in our tests” is not “it can’t”."
+          ],
+          "requires": [
+            "m10-self-attention",
+            "m10-tiny-predictor"
+          ]
+        },
+        {
           "id": "m10-full-picture",
           "title": "The full picture",
           "anchor": "concept-full-picture",
           "path": "modules/10-capstone/full-picture/",
           "size": "compact",
-          "minutes": 18,
+          "minutes": 12,
           "status": "built",
           "voice": "AB",
           "objectives": [
@@ -1476,12 +1501,11 @@
           "takeaways": [
             "A decoder-only model repeats one block: attention, then a small network.",
             "Around each part, the input is added back to the output.",
-            "A later layer can use what an earlier layer found.",
             "At the end, scores become chances for the next token."
           ],
           "requires": [
-            "m10-self-attention",
-            "m10-tiny-predictor"
+            "m10-tiny-predictor",
+            "m10-why-stack-layers"
           ]
         }
       ]

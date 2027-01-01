@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { stackedModel, questionsOf, vocabularyOf, encodeWith, textOf, placeByRule, lastPlace, sentencesAt, answerOf, accuracy, mostWatched, blockingTest } from "../assets/js/stacked-math.mjs";
+import { handExample, secondLook, questionFor, TEXT } from "../assets/js/hand-layers.mjs";
 import { zerosLike, countNumbers, trainer } from "../assets/js/predictor-math.mjs";
 
 // A story of our own in the shape of the task. The task's text itself is not kept in this repository.
@@ -67,3 +68,16 @@ test("the stored results of the stacked models: 10 starts each, and the counts f
 test("the blocking test: hiding the person hurts far more than hiding the next word, in every model that learned the task", () => {
   assert.equal(stored.blocking.length, stored.results[2].solved); for (const b of stored.blocking) { assert.ok(b.open - b.person > 0.3, `start ${b.start}`); assert.ok(b.open - b.control < 0.05, `start ${b.start}`); }
 });
+
+/* ---------- the worked example with made-up numbers ---------- */
+test("the hand-made example: layer 2 alone picks the last place, both layers pick garden, and with Mary hidden from garden the answer is kitchen", () => {
+  const r = handExample(), near = (a, b) => assert.ok(Math.abs(a - b) < 5e-4, `${a} is not ${b}`), all = (a, b) => b.forEach((v, i) => near(a[i], v));
+  const q = stored.shown.stories[0]; assert.deepEqual(TEXT, [...q.facts.flatMap((f) => [f[0], f.at(-2)]), q.question.at(-1)], "the page's first story"); assert.equal(q.answer, "garden");
+  assert.deepEqual([r.alone.answer, r.both.answer, r.hidden.answer], [lastPlace(q), "garden", "kitchen"]);
+  all(r.alone.scores, [4, 8, 12, 16]); near(r.looks[2].scaled[4], 5); near(r.looks[2].shares[4], Math.exp(5) / (Math.exp(5) + 5)); near(r.looks[2].shares[4], 0.967);
+  all(r.lists[1], [0.007, 0.980, 0, 2]); all(r.lists[2], [0.007, 0.974, 0, 3]); all(r.lists[3], [0.006, 0.013, 0.955, 4]);
+  all(r.both.scores, [4, 25.643, 29.531, 16.232]); all(r.both.shares, [0, 0.125, 0.874, 0.001]); all(r.both.mix, [0.007, 0.751, 5.243]); near(r.both.chances[2], 0.984);
+  assert.equal(r.blocked.shares[4], 0); all(r.blocked.list, [0.2, 0.2, 0, 3]); near(r.hidden.scores[2], 15.6); near(r.hidden.scores[1], 25.643);
+  for (const o of [...r.looks, r.both, r.alone, r.blocked, r.hidden]) near(o.shares.reduce((a, b) => a + b, 0), 1);
+});
+test("the hand-made example also answers for John and Daniel", () => { const { lists } = handExample(); assert.equal(secondLook(lists, "john").answer, "office"); assert.equal(secondLook(lists, "daniel").answer, "office"); assert.deepEqual(questionFor("john"), [18, 0, 0, 4]); const j = secondLook(lists, "john").shares; assert.ok(j[0] > j[3]); });

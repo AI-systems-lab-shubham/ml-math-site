@@ -515,8 +515,8 @@ const texCalcs = { slopeTable: () => `${colTex(RUN.slopes.s)}${matTex([RUN.h])}=
 
 /* ---------- boot ---------- */
 const widgetMounts = { branch: branchWidget, bend: bendWidget, "network-backprop": networkBackpropWidget, "p-minus-y": pMinusYWidget, embedding: embeddingWidget, workbench: workbenchWidget, "share-table": shareTableWidget };
-// These two pages load a stored model, so their scripts are fetched there only.
-const OWN = { predictor: async () => (await import("./predictor.mjs")).setUpPredictor(), "two-layers": async () => (await import("./full-picture.mjs")).setUpFullPicture() };
+// These pages have scripts of their own, fetched there only.
+const OWN = { predictor: async () => (await import("./predictor.mjs")).setUpPredictor(), "two-layers": async () => (await import("./why-stack-layers.mjs")).setUpTwoLayers(), stack: async () => (await import("./full-picture.mjs")).setUpFullPicture() };
 for (const [widget, setUp] of Object.entries(OWN)) if (document.querySelector(`[data-widget="${widget}"]`)) { const own = await setUp(); Object.assign(widgetMounts, own.widgetMounts); Object.assign(stepperData, own.stepperData); Object.assign(calcs, own.calcs); }
 const { predictions } = await renderChecks();
 bootPage({ widgetMounts, stepperData, predictions, calcs, texCalcs });

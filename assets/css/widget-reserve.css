@@ -410,10 +410,6 @@
 @container (min-width: 282px) { [data-widget="predictor-story"] .widget-reserve { min-height: 781px; } }
 @container (min-width: 490px) { [data-widget="predictor-story"] .widget-reserve { min-height: 691px; } }
 @container (min-width: 516px) { [data-widget="predictor-story"] .widget-reserve { min-height: 583px; } }
-[data-widget="stack"] .widget-reserve { min-height: 762px; }
-@container (min-width: 264px) { [data-widget="stack"] .widget-reserve { min-height: 738px; } }
-@container (min-width: 516px) { [data-widget="stack"] .widget-reserve { min-height: 458px; } }
-@container (min-width: 640px) { [data-widget="stack"] .widget-reserve { min-height: 428px; } }
 [data-widget="two-layers"] .widget-reserve { min-height: 555px; }
 @container (min-width: 272px) { [data-widget="two-layers"] .widget-reserve { min-height: 546px; } }
 @container (min-width: 315px) { [data-widget="two-layers"] .widget-reserve { min-height: 520px; } }
@@ -422,3 +418,7 @@
 @container (min-width: 611px) { [data-widget="two-layers"] .widget-reserve { min-height: 381px; } }
 @container (min-width: 611px) { [data-widget="two-layers"] .widget-reserve { min-height: 408px; } }
 @container (min-width: 612px) { [data-widget="two-layers"] .widget-reserve { min-height: 381px; } }
+[data-widget="stack"] .widget-reserve { min-height: 762px; }
+@container (min-width: 264px) { [data-widget="stack"] .widget-reserve { min-height: 738px; } }
+@container (min-width: 516px) { [data-widget="stack"] .widget-reserve { min-height: 458px; } }
+@container (min-width: 640px) { [data-widget="stack"] .widget-reserve { min-height: 428px; } }

@@ -9,7 +9,7 @@
   <meta name="module-id" content="m10">
   <meta name="concept-id" content="m10-full-picture">
   <title>The full picture - Capstone: a tiny language model - ML Math</title>
-  <meta name="description" content="The parts of a decoder-only model in order, what each is for, and a test that shows why layers are stacked.">
+  <meta name="description" content="The parts of a decoder-only model in order, what each is for, and which of them the tiny predictor leaves out.">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -64,6 +64,7 @@
         <li><a href="../inventing-attention/">Inventing attention</a></li>
         <li><a href="../self-attention/">Self-attention in full</a></li>
         <li><a href="../tiny-predictor/">A tiny next-word predictor</a></li>
+        <li><a href="../why-stack-layers/">Why stack layers?</a></li>
         <li><a href="./" aria-current="page">The full picture</a></li>
       </ul>
     </li>
@@ -99,13 +100,13 @@
 
   <article class="concept-card" id="concept-full-picture" data-size="compact">
     <header>
-      <p class="eyebrow">Concept 9 of 9 in this module</p>
+      <p class="eyebrow">Concept 10 of 10 in this module</p>
       <h1>The full picture</h1>
       <p class="muted">Every part you’ve met, in its place, and the few that are still missing.</p>
       <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
       <p class="lesson-meta">
-        <span>About 18 min</span>
-        <span>Before this: <a href="../self-attention/">Self-attention in full</a>, <a href="../tiny-predictor/">A tiny next-word predictor</a></span>
+        <span>About 12 min</span>
+        <span>Before this: <a href="../tiny-predictor/">A tiny next-word predictor</a>, <a href="../why-stack-layers/">Why stack layers?</a></span>
       </p>
       <div class="outcomes">
         <h2 class="box-title">By the end of this card you’ll be able to…</h2>
@@ -151,10 +152,10 @@
       <ul>
         <li>A team project. In the meeting people pick up what they need from each other. Then each goes back to their own desk. Next week there’s another meeting, and it starts from what everyone has worked out since.</li>
         <li>A text that goes round for comments. Each reader adds notes in the margin, and the text itself stays readable underneath. That’s the adding: nothing is replaced.</li>
-        <li>A detective story. First you find out who was in which room. Only with that can you ask who was near the safe.</li>
+        <li>An orchestra. In rehearsal the players listen to each other. At home each practises their own part. At the next rehearsal they all start from a better place.</li>
       </ul>
       <p>In one respect the team is a poor picture. People choose what to talk about. In the model, all of it follows from weights that training has set.</p>
-      <p class="recognise"><strong>Recognition rule.</strong> If a question needs the answer to another question first, one look isn’t enough. Think of layers.</p>
+      <p class="recognise"><strong>Recognition rule.</strong> If everyone first takes in what the others have, then works alone, and then the round starts again, think of blocks.</p>
       <div data-checks="spot"></div>
     </section>
 
@@ -172,38 +173,12 @@
 
     <section data-stage="why-when">
       <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
-      <h3>Why stack layers?</h3>
-      <p>Why not one attention step with more numbers in it? Let’s test that on a kind of question where a single look has little to go on. Here’s one from a published set of small reading tasks, called bAbI:</p>
-      <p class="predictor-story is-quote"><span data-calc="fpStory">john travelled to the office. mary journeyed to the kitchen. mary moved to the garden. daniel went to the office. where is mary</span></p>
-      <p>The last word of the question is the name. It has to find a place. But which one? The word <em><span data-calc="fpPlace">garden</span></em> doesn’t say who went there. In a first layer, its key is made from its own row and its position, and from nothing else. So the name can ask for a place, but it can’t ask for <em>its own</em> place.</p>
-      <p>Now add a second layer. In layer 1, each place can look at the person in its sentence and take that with it. In layer 2, the name can then look for the place that carries the same name. The second look uses what the first one found.</p>
-      <p>That’s the idea. Does a trained model really do it? We trained three models from 10 random starts each and gave them <span data-calc="fpScored">984</span> test questions:</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Results of the three models, scrolls sideways on narrow screens"><table>
-        <caption>How many of the 10 starts learned the task</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">Numbers</th><th scope="col">Learned it</th><th scope="col">Right, on average</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">One layer</th><td><span data-calc="fpOneN">4,485</span></td><td><span data-calc="fpOneS">0 of 10</span></td><td><span data-calc="fpOneA">49.4%</span></td></tr>
-          <tr><th scope="row">One wider layer</th><td><span data-calc="fpWideN">6,741</span></td><td><span data-calc="fpWideS">0 of 10</span></td><td><span data-calc="fpWideA">49.4%</span></td></tr>
-          <tr><th scope="row">Two layers</th><td><span data-calc="fpTwoN">6,213</span></td><td><span data-calc="fpTwoS">10 of 10</span></td><td><span data-calc="fpTwoA">99.6%</span></td></tr>
-        </tbody>
-      </table></div>
-      <p>If you always answer with the last place in the story, you get <span data-calc="fpLast">52%</span> right. The one-layer models did no better than that. They didn’t learn it in our tests, not even with more numbers than the two-layer model. That isn’t a proof that they can’t. With two layers, every start got between <span data-calc="fpLow">98.9%</span> and <span data-calc="fpHigh">100.0%</span> right. Two layers are no guarantee either, though: when we trained them in another way, <span data-calc="fpOther">2</span> of 10 starts didn’t learn it. Both one-layer models failed all 10 starts that way as well.</p>
-      <p>Look inside one of the two-layer models. Which places does layer 1 fill with a name, and which one does the question pick in layer 2? Then hide the person from the picked place and see what happens to the answer.</p>
-      <div data-widget="two-layers">
-        <div class="widget widget-placeholder">
-          <p class="widget-title">Two layers answer a question</p>
-          <figure class="widget-draw"><figcaption class="widget-desc">The sentences of a short story stand below each other, one in each row, with the question in the last row. Each row shows the person, the word after it and the place; small words are left out. Under each person, a teal bar shows how much the place in the same row looks at that person in layer 1. Under each place, a burgundy bar shows how much the end of the question looks at that place in layer 2. A word that is hidden is crossed out.</figcaption></figure>
-          <div class="widget-reserve" aria-hidden="true"></div>
-        </div>
-      </div><!-- /widget -->
-      <p>In three of these four stories, hiding the person flips the answer to a place where the same person was earlier. In story 2 the answer survives, so a single story proves little. That’s why we did the same with all <span data-calc="fpModels">10</span> two-layer models, on every test question. With nothing hidden they got at least <span data-calc="fpOpenLow">98.9%</span> right. With the person hidden from the picked place, that fell to between <span data-calc="fpPersonLow">25%</span> and <span data-calc="fpPersonHigh">43%</span>, worse than always answering the last place. With the word after the person hidden instead, it stayed at <span data-calc="fpControlLow">98.9%</span> or more. So the second look really does depend on what the first one found.</p>
-      <details class="reveal"><summary>How we ran this test</summary>
-        <p>The models have attention layers only, each added back to its input, and no small network. They were trained on <span data-calc="fpTrain">9,000</span> questions for <span data-calc="fpSteps">9,000</span> steps, and only on the answer, not on every next word. So you can’t compare these numbers with those of the tiny predictor. They learned with plain gradient descent at a step size of 0.1. We chose it for the two-layer model on other random starts; larger ones made the numbers run away.</p>
-        <p>The test set has 1,000 questions. We left out <span data-calc="fpLeft">16</span> of them, because the same story with the same question also appears in training.</p>
-        <p>A start counts as having learned the task if it gets at least 95% right. No start came out between <span data-calc="fpGapLow">50.9%</span> and <span data-calc="fpGapHigh">98.9%</span>.</p>
-      </details>
-      <p class="muted">Stories: bAbI tasks, Facebook Research (<a href="https://arxiv.org/abs/1502.05698">Weston et al., 2015</a>; <a href="https://arxiv.org/abs/1511.06931">Dodge et al., 2016</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from <a href="https://huggingface.co/datasets/facebook/babi_qa">the dataset’s page on Hugging Face</a>. Text lowercased and question marks removed.</p>
-      <p><strong>When is one layer enough?</strong> When one look is enough. Our tiny predictor only needs the place that was named, so a single attention step does it. Every extra layer brings its own weights and takes its own time.</p>
+      <p>Why do the blocks repeat? Because one look often isn’t enough. A later block works on lists that the earlier ones have already added to, so it can use what they found. In <a href="../why-stack-layers/">Why stack layers?</a> you saw that in a test: two attention layers learned a task that one layer didn’t learn.</p>
+      <p>And when do you need less than the full stack?</p>
+      <ul>
+        <li><strong>When one look is enough.</strong> Our tiny predictor only needs the place that was named. Each extra block would bring its own weights and take its own time.</li>
+        <li><strong>When the whole text is there from the start.</strong> The mask is for writing on from left to right. If you only want to sort finished reviews into good and bad, nothing is given away when a word looks ahead. Then you can leave the mask out.</li>
+      </ul>
     </section>
 
     <section data-stage="how-to-arrive">
@@ -233,7 +208,7 @@
       <h3>Everyday analogy</h3>
       <p>A weekly team meeting. People exchange what they know, then each works alone, and the next meeting builds on that. Everyone keeps their own notes and adds to them. <em>Where it breaks down:</em> in a meeting, people can answer each other. In this stack a token never hears from a later one.</p>
       <h3>Common misconception</h3>
-      <p>“Each layer has a job that someone gave it, such as grammar first and meaning later.” Nobody assigns jobs. Every layer starts from random numbers, and training sets them all together. What a layer ends up doing has to be found out by tests, like the one with the hidden person.</p>
+      <p>“Each layer has a job that someone gave it, such as grammar first and meaning later.” Nobody assigns jobs. Every layer starts from random numbers, and training sets them all together. What a layer ends up doing has to be found out by tests, like the one in the last card, where we hid the person.</p>
     </details>
     <footer>Further reading: MML Ch 5.6 (gradients in a network of many layers).</footer>
   </article>

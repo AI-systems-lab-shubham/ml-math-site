@@ -51,5 +51,6 @@
   "m10-inventing-attention": {"predict": ["first-share"], "spot": ["spot-m10-inventing-attention-library"]},
   "m10-self-attention": {"predict": ["four-numbers"], "spot": ["spot-m10-self-attention-meeting"]},
   "m10-tiny-predictor": {"predict": ["batches"], "spot": ["spot-m10-tiny-predictor-practice-sheet"]},
+  "m10-why-stack-layers": {"predict": ["where-is-john"], "spot": ["spot-m10-why-stack-layers-training-times"]},
   "m10-full-picture": {"predict": ["five-words"], "spot": ["spot-m10-full-picture-who-exchanges"]}
 }

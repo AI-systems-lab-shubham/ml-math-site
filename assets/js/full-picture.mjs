@@ -1,11 +1,8 @@
-// The full picture (Module 10): the parts of a decoder-only stack, and "Why stack layers?" with a stored two-layer model on a few bAbI stories.
-// The model's numbers come from stacked-math.mjs (tests/stacked-math.test.mjs) and data/stacked-demo.json (tools/train-stacked.mjs). Nothing is trained here.
+// The full picture (Module 10): the parts of a decoder-only stack, one at a time.
 import { svg, html, radios, widgetShell, setReadoutRows } from "./widgets.mjs";
-import { stackedModel, encodeWith, answerOf, mostWatched, sentencesAt } from "./stacked-math.mjs";
 import { allowedScores } from "./attention-math.mjs";
 
 const root = new URL(document.querySelector('meta[name="site-root"]')?.content ?? "./", document.baseURI), url = (path) => new URL(path, root);
-const percent = (v) => (v > 0 && v < 0.01 ? "<1%" : v < 1 && v > 0.99 ? ">99%" : `${Math.round(100 * v)}%`);
 const text = (parent, x, y, str, attrs = {}) => { const t = svg("text", { x, y, class: "label", ...attrs }, parent); t.textContent = str; return t; };
 
 /* ---------- the stack ---------- */
@@ -52,65 +49,6 @@ function stackWidget(host) {
   host.append(g.root); draw();
 }
 
-/* ---------- two layers at work ---------- */
-const HIDE = [["none", "nothing"], ["person", "the person"], ["verb", "the word after the person"]];
-const layersWidget = (stored) => (host) => {
-  const { model: size, vocabulary, stories, tables } = stored.shown, model = stackedModel(1, size), encode = encodeWith(vocabulary);
-  for (const k in tables) model.P[k].set(tables[k]);
-  const g = widgetShell({
-    title: "Two layers answer a question", narrowViewBox: "96 0 448 400",
-    description: "The sentences of a short story stand below each other, one in each row, with the question in the last row. Each row shows the person, the word after it and the place; small words are left out. Under each person, a teal bar shows how much the place in the same row looks at that person in layer 1. Under each place, a burgundy bar shows how much the end of the question looks at that place in layer 2. A word that is hidden is crossed out.",
-  });
-  g.controls.before(html("p", { class: "muted map-legend" }, ...["Teal, layer 1: place to person", "Burgundy, layer 2: question to place", "Crossed out: hidden in layer 1"].map((t) => html("span", { text: t }))));
-  let k = 0, hide = "none";
-  const X = [168, 312, 464], BAR = 92;
-  const draw = () => {
-    const q = stories[k], item = encode(q), at = mostWatched(model, item), rows = sentencesAt(q), picked = rows.find((s) => s.place === at), blocked = hide === "none" || !picked ? [] : [{ layer: 1, at, from: picked[hide] }];
-    const o = model.run(item, null, blocked), last = item.ids.length - 1, one = o.shares[0], two = o.shares[1], share = (t, i, j) => t[i * o.places + j], best = answerOf(o.p), c = g.canvas;
-    c.replaceChildren();
-    rows.forEach((s, r) => {
-      const y = 42 + 72 * r;
-      [[s.person, "teal", share(one, s.place, s.person)], [s.verb, null, 0], [s.place, "burgundy", share(two, last, s.place)]].forEach(([word, color, v], i) => {
-        text(c, X[i], y, vocabulary[item.ids[word]], { "text-anchor": "middle", style: `font-weight:${i === 1 ? 400 : 600}` });
-        if (color) { svg("rect", { x: X[i] - BAR / 2, y: y + 10, width: BAR, height: 9, style: "fill:none;stroke:var(--line-strong);stroke-width:1" }, c); svg("rect", { x: X[i] - BAR / 2, y: y + 10, width: BAR * v, height: 9, style: `fill:var(--c-${color})` }, c); }
-        if (blocked[0]?.from === word) svg("path", { d: `M${X[i] - 40} ${y - 18}L${X[i] + 40} ${y + 6}M${X[i] - 40} ${y + 6}L${X[i] + 40} ${y - 18}`, style: "stroke:var(--c-ochre);stroke-width:3" }, c);
-      });
-    });
-    svg("line", { x1: 112, x2: 528, y1: 306, y2: 306, class: "axis" }, c);
-    text(c, 320, 348, q.question.join(" "), { "text-anchor": "middle" });
-    setReadoutRows(g.readout, [`Answer: ${vocabulary[best]} ${best === item.answer ? "✓" : "✗"}`, `Its chance: ${percent(o.p[best])}`, `Right answer: ${q.answer}`]);
-  };
-  g.controls.append(
-    radios({ legend: "Story", name: "layers-story", value: "0", columns: 2, options: stories.map((_, i) => ({ value: String(i), label: String(i + 1) })), onChange: (v) => { k = Number(v); draw(); } }),
-    radios({ legend: "In layer 1, hide from the picked place", name: "layers-hide", value: hide, options: HIDE.map(([value, label]) => ({ value, label })), onChange: (v) => { hide = v; draw(); } }));
-  host.append(g.root); draw();
-};
-
 /* ---------- the numbers in the text ---------- */
-const HEADS = 8, DECODER_LAYERS = 6;   // the original Transformer: Vaswani et al., 2017, sections 3.1 and 3.2.2
-function numbersOf(stored) {
-  const of = (n) => stored.results.find((r) => r.setting === n), one = of("one-plain"), wide = of("one-wide-plain"), two = of("two-plain"), pc = (v) => `${(100 * v).toFixed(1)}%`, whole = (v) => `${Math.round(100 * v)}%`, many = (r) => r.starts[1] - r.starts[0] + 1, count = (r) => `${r.solved} of ${many(r)}`;
-  const all = stored.results.flatMap((r) => r.tests).sort((a, b) => a - b), learned = two.tests.filter((v) => v >= 0.95), rest = all.filter((v) => v < 0.95), story = stored.shown.stories[0], ten = allowedScores(4);
-  const range = (k) => { const v = stored.blocking.map((b) => b[k]); return [Math.min(...v), Math.max(...v)]; };
-  const calcs = {
-    fpTen: () => String(ten), fpHeads: () => String(HEADS * ten), fpStack: () => String(DECODER_LAYERS * HEADS * ten),
-    fpStory: () => [...story.facts, story.question].map((f) => f.join(" ").replace(" .", ".")).join(" "), fpPlace: () => story.answer,
-    fpScored: () => String(stored.scored), fpLeft: () => String(stored.leftOut), fpLast: () => whole(stored.lastPlace), fpTrain: () => stored.training.questions.toLocaleString("en"), fpSteps: () => stored.training.steps.toLocaleString("en"),
-    fpOneN: () => one.numbers.toLocaleString("en"), fpWideN: () => wide.numbers.toLocaleString("en"), fpTwoN: () => two.numbers.toLocaleString("en"),
-    fpOneS: () => count(one), fpWideS: () => count(wide), fpTwoS: () => count(two), fpOneA: () => pc(one.average), fpWideA: () => pc(wide.average), fpTwoA: () => pc(two.average),
-    fpFailed: () => String(many(two) - two.solved), fpLow: () => pc(Math.min(...learned)), fpHigh: () => pc(Math.max(...learned)), fpGapLow: () => pc(Math.max(...rest)), fpGapHigh: () => pc(Math.min(...learned)),
-    fpModels: () => String(stored.blocking.length), fpOpenLow: () => pc(range("open")[0]), fpPersonLow: () => whole(range("person")[0]), fpPersonHigh: () => whole(range("person")[1]), fpControlLow: () => pc(range("control")[0]), fpOther: () => { const r = stored.withAdam.find((x) => x.layers === 2); return String(many(r) - r.solved); },
-  };
-  return Object.fromEntries(Object.entries(calcs).map(([k, f]) => { const v = f(); return [k, () => v]; }));
-}
-/** What bootPage needs for this page. Without the stored file the text keeps the numbers it was written with, and the second widget says that it is missing. */
-export async function setUpFullPicture() {
-  try {
-    const r = await fetch(url("data/stacked-demo.json")); if (!r.ok) throw new Error(`data/stacked-demo.json: ${r.status}`);
-    const stored = await r.json();
-    return { widgetMounts: { stack: stackWidget, "two-layers": layersWidget(stored) }, stepperData: {}, calcs: numbersOf(stored) };
-  } catch (e) {
-    console.warn(e.message); document.querySelectorAll("[data-calc]").forEach((el) => el.removeAttribute("data-calc"));
-    return { widgetMounts: { stack: stackWidget, "two-layers": (h) => h.append(html("p", { class: "muted", text: "The trained model couldn’t be loaded. Try again later." })) }, stepperData: {}, calcs: {} };
-  }
-}
+const HEADS = 8, DECODER_LAYERS = 6, ten = allowedScores(4);   // the original Transformer: Vaswani et al., 2017, sections 3.1 and 3.2.2
+export const setUpFullPicture = () => ({ widgetMounts: { stack: stackWidget }, stepperData: {}, calcs: { fpTen: () => String(ten), fpHeads: () => String(HEADS * ten), fpStack: () => String(DECODER_LAYERS * HEADS * ten) } });

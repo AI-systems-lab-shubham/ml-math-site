@@ -1,0 +1,61 @@
+{
+  "concept": "m10-why-stack-layers",
+  "items": [
+    {
+      "id": "where-is-john",
+      "slot": "predict",
+      "prompt": "Now ask where John is. His query in layer 2 is (18, 0, 0, 4). Suppose the office of sentence 1 carries exactly (1, 0, 0, 1) after layer 1. What is its score, divided by √4?",
+      "answer": {
+        "fn": "scaledScore",
+        "args": [
+          [
+            18,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "hint": "Multiply slot by slot and add: 18 × 1 for John, 4 × 1 for the sentence. Then divide by 2.",
+      "explain": "(18 × 1 + 4 × 1) ÷ 2 = {answer}. Daniel’s office carries (0, 0, 1, 4) and gets (4 × 4) ÷ 2 = 8. So the earlier office wins, because it carries the right name."
+    },
+    {
+      "id": "training-times",
+      "slot": "spot",
+      "prompt": "Two lists hang in a sports club. One says which team each member plays in. The other says when each team trains. You want to know when your friend Lena trains. What does this share with two layers of attention?",
+      "choices": [
+        {
+          "text": "The second list can only be searched with what the first one gave you",
+          "why": "The second list knows teams, not Lena. Her team, found in the first look, is what you search with in the second.",
+          "correct": true
+        },
+        {
+          "text": "Two lists hold more entries than one, so Lena is easier to find",
+          "why": "That’s one wider layer: more to look through, but still a single look. A longer list of teams wouldn’t tell you which one is hers."
+        },
+        {
+          "text": "You read both lists at the same time and average what they say",
+          "why": "Two looks side by side can’t use each other’s results. Here the order matters: first the team, then the time."
+        }
+      ]
+    },
+    {
+      "id": "wrong-order",
+      "slot": "reveal",
+      "prompt": "Swap the jobs. In layer 1 the question looks for its place, and in layer 2 the places look for their person. Predict: can the question still find the right place?",
+      "reasoning": "No. In layer 1 no place carries a name yet, so the question can only go by the word and its position. In layer 2 the places do collect their names, but the question looks at the same moment, and the keys it meets there are still the ones without names. What a layer finds can only be used in a later layer. With a third layer it would work again."
+    },
+    {
+      "id": "tell-two-looks",
+      "slot": "explain",
+      "prompt": "In your own words: why can two layers answer “where is Mary”, when one layer has so little to go on? And how did we check that the trained models really use the first look?",
+      "model": "In one layer, a place’s key is made from its own word and position, so it doesn’t say who went there. With two layers, each place first looks at the person in its sentence and adds that to its list. Then the question can look for a place that carries Mary’s name. To check it, we hid the person from the picked place and changed nothing else. The answers got much worse. As a control we hid another word of the same sentence, and the answers stayed right. So these models depend on that first look."
+    }
+  ]
+}

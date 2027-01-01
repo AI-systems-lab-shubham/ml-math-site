@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="site-root" content="../../../">
+  <meta name="module-id" content="m10">
+  <meta name="concept-id" content="m10-why-stack-layers">
+  <title>Why stack layers? - Capstone: a tiny language model - ML Math</title>
+  <meta name="description" content="Why a model needs more than one attention layer: a second look that uses what the first one found, followed by hand and tested by blocking.">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../vendor/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../vendor/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/widget-reserve.css">
+  <noscript><style>[data-nav-toggle], [data-theme-toggle], [data-highlight-toggle], [data-page-toc], [data-page-tools] { display: none; } .topbar-progress-text { visibility: hidden; }</style></noscript>
+  <script src="../../../assets/js/rail-init.js"></script>
+  <script src="../../../vendor/katex/katex.min.js"></script>
+  <script type="module" src="../../../assets/js/capstone.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome-header:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<header class="topbar" id="site-header">
+  <button class="button-secondary button-small outline-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Show outline"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="outline-toggle-text">Outline</span></button>
+  <a class="brand" translate="no" href="../../../index.html">ML Math</a>
+  <div class="topbar-actions">
+    <a class="topbar-progress" href="../../../index.html#syllabus" data-course-progress aria-label="– of – complete, course progress"><svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rule)" stroke-width="3"/></svg><span class="topbar-progress-text">– of – complete</span></a>
+      <button class="button-secondary button-small" type="button" data-highlight-toggle aria-label="Highlight all terms" aria-pressed="false"><span class="long">Highlight all terms</span><span class="short">Terms</span></button>
+    <button class="button-secondary button-small theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- chrome-header:end -->
+<noscript><p class="notice">This course uses JavaScript for its widgets, outline and progress. The text still reads without it. <a href="../../../index.html">Course home</a></p></noscript>
+
+<div class="layout">
+<!-- chrome-outline:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+<nav class="site-nav" id="site-nav" aria-label="Course outline">
+  <p class="outline-heading">Modules</p>
+  <ol>
+    <li><a href="../../00-foundations/">0 · Foundations</a></li>
+    <li><a href="../../01-linear-algebra/">1 · Linear algebra</a></li>
+    <li><a href="../../02-analytic-geometry/">2 · Analytic geometry</a></li>
+    <li><a href="../../03-matrix-decompositions/">3 · Matrix decompositions</a></li>
+    <li><a href="../../04-vector-calculus/">4 · Vector calculus</a></li>
+    <li><a href="../../05-probability/">5 · Probability and distributions</a></li>
+    <li><a href="../../06-optimisation/">6 · Continuous optimisation</a></li>
+    <li><a href="../../07-information-theory/">7 · Information theory</a></li>
+    <li><span class="soon"><span>8 · When models meet data</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li><span class="soon"><span>9 · Models</span> <span class="outline-soon">Going deeper (later)</span></span></li>
+    <li>
+      <a href="../">10 · Capstone: a tiny language model</a>
+      <ul class="sub">
+        <li><a href="../several-paths/">Slopes over several paths</a></li>
+        <li><a href="../network/">A neuron and a small network</a></li>
+        <li><a href="../network-backprop/">Backpropagation through a small network</a></li>
+        <li><a href="../p-minus-y/">Softmax with cross-entropy</a></li>
+        <li><a href="../embeddings/">Embeddings and word order</a></li>
+        <li><a href="../inventing-attention/">Inventing attention</a></li>
+        <li><a href="../self-attention/">Self-attention in full</a></li>
+        <li><a href="../tiny-predictor/">A tiny next-word predictor</a></li>
+        <li><a href="./" aria-current="page">Why stack layers?</a></li>
+        <li><a href="../full-picture/">The full picture</a></li>
+      </ul>
+    </li>
+  </ol>
+</nav>
+<!-- chrome-outline:end -->
+
+<main id="main">
+  <nav class="page-toc" id="page-toc" aria-label="On this page" data-page-toc>
+    <button class="page-toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc-panel"><span class="page-toc-label">On this page</span><span class="page-toc-current" data-toc-current></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="page-toc-panel" id="page-toc-panel" data-toc-panel><p class="page-toc-title">On this page</p></div>
+  </nav>
+
+  <div class="column page-hero">
+    <div class="page-bar">
+      <!-- chrome-breadcrumb:start (generated from data/course.json by tools/page-chrome.mjs; do not edit) -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+      <li><a href="../../../index.html">Course</a></li>
+      <li><a href="../">Module 10: Capstone: a tiny language model</a></li>
+      <li><span aria-current="page">Why stack layers?</span></li></ol></nav>
+      <!-- chrome-breadcrumb:end -->
+      <div class="page-tools" data-page-tools>
+        <button class="page-menu-btn" type="button" data-page-menu aria-haspopup="menu" aria-expanded="false" aria-controls="page-menu" aria-label="Page options" title="Page options"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+        <div class="page-menu" id="page-menu" role="menu" aria-label="Page options" hidden>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-expand-all>Expand all</button>
+          <button class="status-item" type="button" role="menuitem" tabindex="-1" data-collapse-all>Collapse all</button>
+        </div>
+        <p class="sr-only" role="status" data-tools-status></p>
+      </div>
+    </div>
+    <script src="../../../assets/js/first-hint.js"></script>
+  </div>
+
+  <article class="concept-card" id="concept-why-stack-layers" data-size="compact">
+    <header>
+      <p class="eyebrow">Concept 9 of 10 in this module</p>
+      <h1>Why stack layers?</h1>
+      <p class="muted">One look back isn’t always enough. We test that on a real reading task.</p>
+      <!-- lesson-top:start (generated from data/course.json by tools/lesson-top.mjs; do not edit) -->
+      <p class="lesson-meta">
+        <span>About 15 min</span>
+        <span>Before this: <a href="../self-attention/">Self-attention in full</a>, <a href="../tiny-predictor/">A tiny next-word predictor</a></span>
+      </p>
+      <div class="outcomes">
+        <h2 class="box-title">By the end of this card you’ll be able to…</h2>
+        <ul>
+          <li>Explain how a second look can use what a first look found</li>
+          <li>Follow one question through two layers of attention</li>
+          <li>Say what was changed, kept and compared in a blocking test</li>
+        </ul>
+      </div>
+      <!-- lesson-top:end -->
+    </header>
+
+    <section data-stage="meaning">
+      <h2 class="stage-heading"><span class="stage-number">01</span> Meaning</h2>
+      <p>Your tiny predictor looked back once, and once was enough: its stories named a single place. But what if a story names three places, and only one of them is the answer? Here’s such a question, from a published set of small reading tasks called bAbI:</p>
+      <p class="predictor-story is-quote"><span data-calc="wsStory">john travelled to the office. mary journeyed to the kitchen. mary moved to the garden. daniel went to the office. where is mary</span></p>
+      <p>How do you answer it yourself? You look for the last sentence about Mary and read off the place: <span data-calc="wsPlace">garden</span>. You use the name to find the place.</p>
+      <p>Now let a single <span class="term" data-term="attention">attention</span> step try. The last word of the question is the name, and it has to fetch a place. But the word <em><span data-calc="wsPlace">garden</span></em> doesn’t say who went there. In a first <span class="term" data-term="layer">layer</span>, its <span class="term" data-term="key">key</span> is made from its own row and its position, and from nothing else. So the name can ask for a place, but it can’t ask for <em>its own</em> place.</p>
+      <p>Add a second layer, and the work can be shared out:</p>
+      <ol>
+        <li><strong>Layer 1: the places look.</strong> Each place looks back at the person in its sentence and adds that to its own list. Now <em><span data-calc="wsPlace">garden</span></em> also carries <em>mary</em>.</li>
+        <li><strong>Layer 2: the question looks.</strong> The name at the end asks for a place that carries the same name. It finds one, because the keys of layer 2 are made from the lists that layer 1 has changed.</li>
+      </ol>
+      <p>The second look uses what the first one found.</p>
+      <p>It’s tempting to ask for a bigger layer instead: more numbers, so it can do more. But a wider key is still made from the same word and the same position. What’s missing is a second look.</p>
+      <p>One more thing. The places take their look before the question has been asked, and because of the <span class="term" data-term="causal-mask">mask</span> they can’t see it coming. So every place has to collect its person, just in case.</p>
+    </section>
+
+    <section data-stage="picture">
+      <h2 class="stage-heading"><span class="stage-number">02</span> Picture</h2>
+      <p>Here’s a model with two layers that we trained on such stories. Story 1 is the one you’ve just read. Look at the teal bars first: which places take their person with them? Then look at the burgundy bars: which place does the question pick?</p>
+      <p>Now make a guess. What will the answer be if the picked place may not see its person? Hide the person and check. Then hide the word after the person instead, and try the other stories.</p>
+      <div data-widget="two-layers">
+        <div class="widget widget-placeholder">
+          <p class="widget-title">Two layers answer a question</p>
+          <figure class="widget-draw"><figcaption class="widget-desc">The sentences of a short story stand below each other, one in each row, with the question in the last row. Each row shows the person, the word after it and the place; small words are left out. Under each person, a teal bar shows how much the place in the same row looks at that person in layer 1. Under each place, a burgundy bar shows how much the end of the question looks at that place in layer 2. A word that is hidden is crossed out.</figcaption></figure>
+          <div class="widget-reserve" aria-hidden="true"></div>
+        </div>
+      </div><!-- /widget -->
+      <p class="muted">Stories: bAbI tasks, Facebook Research (<a href="https://arxiv.org/abs/1502.05698">Weston et al., 2015</a>; <a href="https://arxiv.org/abs/1511.06931">Dodge et al., 2016</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from <a href="https://huggingface.co/datasets/facebook/babi_qa">the dataset’s page on Hugging Face</a>. Text lowercased and question marks removed.</p>
+    </section>
+
+    <section data-stage="real-life">
+      <h2 class="stage-heading"><span class="stage-number">03</span> Real life</h2>
+      <p>You often need one answer before you can even ask the next question.</p>
+      <ul>
+        <li>A detective story. First you find out who was in which room. Only with that can you ask who was near the safe.</li>
+        <li>The index of a book. You look up a word and get a page number. With the number you find the page, and there’s your answer.</li>
+        <li>A dripping tap. Your neighbour tells you the name of a good plumber. With the name you find the number in your contacts.</li>
+      </ul>
+      <p>In one respect these are poor pictures. The detective knows the question from the start. In the model, every place takes its first look before the question comes, whether anyone will need it or not.</p>
+      <p class="recognise"><strong>Recognition rule.</strong> If a question needs the answer to another question first, one look isn’t enough. Think of layers.</p>
+      <div data-checks="spot"></div>
+    </section>
+
+    <section data-stage="worked-example">
+      <h2 class="stage-heading"><span class="stage-number">04</span> Worked example</h2>
+      <p>Let’s follow <em>where is mary</em> through both layers by hand. I made these numbers up, and they’re small so that you can check them. The widget above uses a trained model, and its numbers look quite different.</p>
+      <p>We keep nine words of the story, the names and the places: <em>john, office, mary, kitchen, mary, garden, daniel, office</em>, and the <em>mary</em> of the question. We start with layer 2 on its own, to see what goes wrong.</p>
+      <div data-stepper="two-layers"></div>
+      <p>Did you notice that kitchen carries Mary’s name as well? She really was there. The name alone narrows it down to two places, and the sentence number decides between them.</p>
+      <div data-checks="predict"></div>
+    </section>
+
+    <section data-stage="why-when">
+      <h2 class="stage-heading"><span class="stage-number">05</span> Why and when</h2>
+      <h3>Does a second layer really help?</h3>
+      <p>Numbers I made up prove nothing about training. So we trained three models from 10 random starts each and gave them <span data-calc="wsScored">984</span> test questions:</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results of the three models, scrolls sideways on narrow screens"><table>
+        <caption>How many of the 10 starts learned the task</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Numbers</th><th scope="col">Learned it</th><th scope="col">Right, on average</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One layer</th><td><span data-calc="wsOneN">4,485</span></td><td><span data-calc="wsOneS">0 of 10</span></td><td><span data-calc="wsOneA">49.4%</span></td></tr>
+          <tr><th scope="row">One wider layer</th><td><span data-calc="wsWideN">6,741</span></td><td><span data-calc="wsWideS">0 of 10</span></td><td><span data-calc="wsWideA">49.4%</span></td></tr>
+          <tr><th scope="row">Two layers</th><td><span data-calc="wsTwoN">6,213</span></td><td><span data-calc="wsTwoS">10 of 10</span></td><td><span data-calc="wsTwoA">99.6%</span></td></tr>
+        </tbody>
+      </table></div>
+      <p>If you always answer with the last place in the story, you get <span data-calc="wsLast">52%</span> right. The one-layer models did no better than that. They didn’t learn it in our tests, not even with more numbers than the two-layer model. That isn’t a proof that they can’t.</p>
+      <p>With two layers, every start got between <span data-calc="wsLow">98.9%</span> and <span data-calc="wsHigh">100.0%</span> right. Two layers are no guarantee either, though: when we trained them in another way, <span data-calc="wsOther">2</span> of 10 starts didn’t learn it. Both one-layer models failed all 10 starts that way as well.</p>
+      <h3>Does it work the way we think?</h3>
+      <p>A right answer doesn’t tell you how the model got there. You can find out by blocking one thing:</p>
+      <ol>
+        <li><strong>Change one thing.</strong> In layer 1, the place that the question picks may not look at its person. Everything else stays the same.</li>
+        <li><strong>Keep a control.</strong> Blocking anything at all might upset a model. So do it again, but hide a word that shouldn’t matter: the one after the person.</li>
+        <li><strong>Compare.</strong> If only the first block hurts, it’s the person that counts, and not the blocking.</li>
+      </ol>
+      <p>In the widget, hiding the person flips the answer in three of the four stories. In story 2 the answer survives, so a single story proves little. That’s why we ran all <span data-calc="wsModels">10</span> two-layer models on every test question:</p>
+      <ul>
+        <li>Nothing hidden: at least <span data-calc="wsOpenLow">98.9%</span> right.</li>
+        <li>The person hidden: between <span data-calc="wsPersonLow">25%</span> and <span data-calc="wsPersonHigh">43%</span> right, worse than always answering the last place.</li>
+        <li>The word after the person hidden: still <span data-calc="wsControlLow">98.9%</span> or more.</li>
+      </ul>
+      <p>So in these models the second look depends on what the first one found. The test says that about these models and these questions. It doesn’t say how every model works.</p>
+      <details class="reveal"><summary>How we ran this test</summary>
+        <p>The models have attention layers only, each added back to its input, and no small network. They were trained on <span data-calc="wsTrain">9,000</span> questions for <span data-calc="wsSteps">9,000</span> steps, and only on the answer, not on every next word. So you can’t compare these numbers with those of the tiny predictor. They learned with plain gradient descent at a step size of 0.1. We chose it for the two-layer model on other random starts; larger ones made the numbers run away.</p>
+        <p>The test set has 1,000 questions. We left out <span data-calc="wsLeft">16</span> of them, because the same story with the same question also appears in training.</p>
+        <p>A start counts as having learned the task if it gets at least 95% right. No start came out between <span data-calc="wsGapLow">50.9%</span> and <span data-calc="wsGapHigh">98.9%</span>.</p>
+      </details>
+      <p><strong>When is one layer enough?</strong> When one look is enough. Our tiny predictor only needs the place that was named, so a single attention step does it. Every extra layer brings more weights and takes more time.</p>
+    </section>
+
+    <section data-stage="how-to-arrive">
+      <h2 class="stage-heading"><span class="stage-number">06</span> How to arrive at it</h2>
+      <p><span class="badge badge-motivated">◆ Motivated</span> by what the question needs</p>
+      <p>Start from what’s missing. The question needs a place whose key carries the person. How could the name get in there?</p>
+      <ol>
+        <li><strong>Do without it.</strong> Take the last place in the story. That works about half the time.</li>
+        <li><strong>Make the layer wider.</strong> The key gets longer, but it’s still made from the same word and position.</li>
+        <li><strong>Write the name in by hand.</strong> You could add the person to each place before the model starts. Then you’d need a new rule for every kind of text.</li>
+        <li><strong>Let attention write it in.</strong> Fetching something from an earlier word is just what an attention step does. So put one in front, and let training find out what’s worth fetching.</li>
+      </ol>
+      <p>The last one needs no new part, only the same step again with weights of its own. But does it matter who looks first?</p>
+      <div data-checks="reveal"></div>
+    </section>
+
+    <section data-stage="in-an-llm">
+      <h2 class="stage-heading"><span class="stage-number">07</span> In an LLM</h2>
+      <p>Large models stack many layers. The original Transformer, made for translation, already had 6 in each of its two parts (Vaswani et al., 2017, section 3.1). Every layer works on lists that the earlier layers have added to, so a later look can use what an earlier one found.</p>
+      <p>Do large models answer such questions in the same two steps as ours? Our test can’t tell you. The link here is the idea, and you’d have to run a blocking test on the large model itself.</p>
+      <div class="callout simplified"><p><strong>Simplified.</strong> Our models have attention layers only. In a large language model, each attention step is followed by a small network, and there are many more layers.</p></div>
+      <div data-checks="explain"></div>
+    </section>
+
+    <details class="teach-it">
+      <summary>Teach it</summary>
+      <h3>Everyday analogy</h3>
+      <p>A treasure hunt. The first note tells you where the second one is, and only the second leads to the treasure. Reading the first note more carefully doesn’t help. <em>Where it breaks down:</em> you read one note after the other, for one treasure. In layer 1, all the places look at the same time, and most of what they collect is never used.</p>
+      <h3>Common misconception</h3>
+      <p>“More layers are just more numbers.” Our wider one-layer model had more numbers than the one with two layers, and it still didn’t learn the task. What the second layer adds is a look at results, not only at words.</p>
+    </details>
+    <footer>Further reading: MML Ch 5.6 (gradients in a network of many layers).</footer>
+  </article>
+</main>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

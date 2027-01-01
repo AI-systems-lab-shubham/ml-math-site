@@ -135,7 +135,7 @@ Not scheduled.
 - *LLM:* a mixture of experts is a different mechanism; do not conflate it with a GMM.
 
 ## [ ] Module 10: Capstone. **Outside MML**
-_Core. Planned in `docs/CAPSTONE-PLAN.md` (nine lessons, their order, the live demo and its honesty rules), approved 2026-12-31._
+_Core. Planned in `docs/CAPSTONE-PLAN.md` (ten lessons, their order, the live demo and its honesty rules), approved 2026-12-31._
 - Slopes over several paths (F): when a number reaches the loss by more than one route, add the contributions
 - A neuron and a small network, with activations (F)
 - Backpropagation through a small network (F)
@@ -144,4 +144,5 @@ _Core. Planned in `docs/CAPSTONE-PLAN.md` (nine lessons, their order, the live d
 - Inventing attention (F): each idea fixes a problem in the one before; a teaching reconstruction, not history
 - Self-attention in full (F): softmax(QKᵀ/√d_k)V with small numbers
 - A tiny next-word predictor (F), trained live, with and without attention. Label it clearly: a small demo, not a transformer.
-- The full picture (C): the decoder-only stack from public knowledge only, plus "Why stack layers?"
+- Why stack layers? (C): a second look that uses what the first one found, tested on bAbI questions
+- The full picture (C): the decoder-only stack from public knowledge only
